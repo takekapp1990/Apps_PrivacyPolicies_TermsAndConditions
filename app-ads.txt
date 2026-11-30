@@ -196,3 +196,4 @@ pubmatic.com, 158357, RESELLER, 5d62403b186f2ace
 video.unrulymedia.com, 5444561541445527220, RESELLER, 29bc7d05d309e1bc
 xandr.com, 8449, RESELLER
 openx.com, 671286566, DIRECT, 6a698e2ec38604c6
+rubiconproject.com, 22884, DIRECT, 0bfd66d529a55807
