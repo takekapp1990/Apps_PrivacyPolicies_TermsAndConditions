@@ -197,3 +197,9 @@ video.unrulymedia.com, 5444561541445527220, RESELLER, 29bc7d05d309e1bc
 xandr.com, 8449, RESELLER
 openx.com, 671286566, DIRECT, 6a698e2ec38604c6
 rubiconproject.com, 22884, DIRECT, 0bfd66d529a55807
+
+# Equativ Google Open Bidding
+smartadserver.com, 4194-OB, RESELLER, 060d053dcf45cbf3
+smartadserver.com, 4194, RESELLER, 060d053dcf45cbf3
+sharethrough.com, 4194-OB, RESELLER, 060d053dcf45cbf3
+sharethrough.com, 4194, RESELLER, 060d053dcf45cbf3
