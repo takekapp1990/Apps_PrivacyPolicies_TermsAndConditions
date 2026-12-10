@@ -1,10 +1,26 @@
 (() => {
   const challenge = document.querySelector('[data-challenge]');
   if (challenge) {
+    // Bundled app examples: crea_0043, plant_0042, fish_0101 in assets/data/kanji_*.json.
     const questions = [
-      { word: '海月', answer: 'くらげ', options: ['くらげ', 'なまこ', 'ひとで', 'いそぎんちゃく'] },
-      { word: '土筆', answer: 'つくし', options: ['どふで', 'つくし', 'すぎな', 'たんぽぽ'] },
-      { word: '河豚', answer: 'ふぐ', options: ['かっぱ', 'いるか', 'ふぐ', 'かわうそ'] },
+      {
+        word: '海月',
+        answer: 'くらげ',
+        options: ['くらげ', 'くも', 'くちなし', 'とかげ'],
+        explanation: '傘のような形で海を漂う生き物です。水に浮かぶ姿を月に見立てたといわれます。',
+      },
+      {
+        word: '土筆',
+        answer: 'つくし',
+        options: ['どふで', 'つくし', 'つちばな', 'つくぶし'],
+        explanation: '春に見かけるスギナの胞子茎です。土に筆をさしたような姿が、漢字の由来です。',
+      },
+      {
+        word: '河豚',
+        answer: 'ふぐ',
+        options: ['ふな', 'ふか', 'ふぐ', 'そうだがつお'],
+        explanation: '体をふくらませることで知られる魚です。ふくらんだ姿が豚に似ることから「河豚」と書くといわれます。',
+      },
     ];
     let index = 0;
     let answered = false;
@@ -13,6 +29,10 @@
     const buttons = [...options.querySelectorAll('button')];
     const feedback = challenge.querySelector('[data-challenge-feedback]');
     const position = challenge.querySelector('[data-question-position]');
+    const next = challenge.querySelector('[data-challenge-next]');
+    const reading = feedback.querySelector('strong');
+    const explanation = document.createElement('p');
+    const initial = reading.textContent;
     const render = () => {
       const question = questions[index];
       word.textContent = question.word;
@@ -22,10 +42,13 @@
         button.textContent = question.options[i];
         button.dataset.choice = question.options[i];
         button.disabled = false;
+        button.removeAttribute('aria-disabled');
+        button.removeAttribute('tabindex');
         button.classList.remove('is-correct', 'is-wrong');
       });
       challenge.classList.remove('is-solved');
-      feedback.textContent = 'どれだと思う？ 選んでみよう。';
+      reading.textContent = initial;
+      explanation.remove();
       delete feedback.dataset.result;
       answered = false;
     };
@@ -35,18 +58,25 @@
       const question = questions[index];
       const correct = button.dataset.choice === question.answer;
       buttons.forEach((candidate) => {
-        candidate.disabled = true;
+        // Keep the active button focused until the player chooses to move on.
+        candidate.setAttribute('aria-disabled', 'true');
+        candidate.tabIndex = -1;
         if (candidate.dataset.choice === question.answer) candidate.classList.add('is-correct');
       });
       if (!correct) button.classList.add('is-wrong');
-      feedback.textContent = correct ? `正解！ ${question.word}は「${question.answer}」` : `おしい！ 正解は「${question.answer}」`;
+      reading.textContent = correct ? `正解！ ${question.word}は「${question.answer}」` : `${question.word}の正しい読みは「${question.answer}」`;
+      explanation.textContent = question.explanation;
+      feedback.append(explanation);
       feedback.dataset.result = correct ? 'correct' : 'wrong';
       challenge.classList.add('is-solved');
     }));
-    challenge.querySelector('[data-challenge-next]').addEventListener('click', () => {
+    next.addEventListener('click', () => {
       index = (index + 1) % questions.length;
       render();
+      buttons[0].focus();
     });
+    next.disabled = false;
+    render();
   }
 
   const showcase = document.querySelector('[data-game-showcase]');

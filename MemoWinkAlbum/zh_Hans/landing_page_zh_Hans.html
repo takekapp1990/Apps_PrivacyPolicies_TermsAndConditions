@@ -4,21 +4,21 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>魔法相册 | 点击屏幕即可享受有趣效果。，孩子安心的照片 App</title>
+        <title>魔法相册 | 亲子照片浏览器，轻点屏幕玩特效</title>
         <link rel="icon" href="../images/app_icon/favicon.ico">
         <link rel="apple-touch-icon" href="../images/app_icon/pop_photo_gallery_app_icon_ios.png">
-        <meta name="description" content="点击屏幕即可享受有趣效果。一款让孩子安心的照片 App。回顾拍摄的照片，增进与家人的互动。">
+        <meta name="description" content="和孩子一起回看照片与视频，轻点屏幕即可触发趣味特效。照片和视频会保留在您的设备上。">
 
         <!-- OGP -->
         <meta property="og:type" content="website">
-        <meta property="og:title" content="魔法相册">
-        <meta property="og:description" content="点击屏幕即可享受有趣效果。一款让孩子安心的照片 App。">
+        <meta property="og:title" content="魔法相册 | 亲子照片浏览器，轻点屏幕玩特效">
+        <meta property="og:description" content="和孩子一起回看照片与视频，轻点屏幕即可触发趣味特效。照片和视频会保留在您的设备上。">
         <meta property="og:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/zh_Hans/ogp_image.png">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="魔法相册">
-        <meta name="twitter:description" content="点击屏幕即可享受有趣效果。一款让孩子安心的照片 App。">
+        <meta name="twitter:title" content="魔法相册 | 亲子照片浏览器，轻点屏幕玩特效">
+        <meta name="twitter:description" content="和孩子一起回看照片与视频，轻点屏幕即可触发趣味特效。照片和视频会保留在您的设备上。">
         <meta name="twitter:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/zh_Hans/ogp_image.png">
 
         <!-- Fonts -->
@@ -357,7 +357,7 @@
 
             .solution-grid {
                 display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
                 gap: 32px;
                 margin-top: 60px;
             }
@@ -504,6 +504,10 @@
 
             /* --- Responsive --- */
             @media (max-width: 768px) {
+              .container {
+                overflow-wrap: anywhere;
+              }
+
                 .hero {
                     padding: 80px 0 60px;
                 }
@@ -514,9 +518,7 @@
 
                 .feature-card {
                     display: grid;
-                    grid-template-areas:
-                        "icon title"
-                        "desc desc";
+                    grid-template-areas: "icon title";
                     grid-template-columns: auto 1fr;
                     align-items: center;
                     column-gap: 12px;
@@ -538,8 +540,8 @@
                     font-size: 1.1rem;
                 }
 
-                .feature-card p {
-                    grid-area: desc;
+                .feature-card > p {
+                    grid-column: 1 / -1;
                     margin-top: 8px;
                 }
 
@@ -565,7 +567,7 @@
   "@type": "MobileApplication",
   "name": "魔法相册",
   "url": "https://takekapp.com/MemoWinkAlbum/zh_Hans/landing_page_zh_Hans.html",
-  "description": "点击屏幕即可享受有趣效果。一款让孩子安心的照片 App。回顾拍摄的照片，增进与家人的互动。",
+  "description": "和孩子一起回看照片与视频，轻点屏幕即可触发趣味特效。照片和视频会保留在您的设备上。",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Android, iOS",
   "offers": {
@@ -589,6 +591,7 @@
         gtag('config', 'G-0VCS46ZTHC');
     </script>
     <script defer src="/js/app_store_analytics.js"></script>
+    <script defer src="/js/app_store_region.js"></script>
     <link rel="stylesheet" href="/css/site_navigation.css">
     <link rel="alternate" hreflang="ar" href="https://takekapp.com/MemoWinkAlbum/ar/landing_page_ar.html">
     <link rel="alternate" hreflang="bn" href="https://takekapp.com/MemoWinkAlbum/bn/landing_page_bn.html">
@@ -634,11 +637,11 @@
         <section class="hero">
             <div class="container">
                 <div class="app-header fade-in-up">
-                    <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="魔法相册 Icon" class="app-icon" decoding="async" width="1024" height="1024">
+                    <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="" class="app-icon" decoding="async" width="1024" height="1024">
                     <span class="app-name">魔法相册</span>
                 </div>
-                <div class="hero-badge fade-in-up">只读 & 孩子安心</div>
-                <h1 class="fade-in-up delay-100">点击屏幕即可享受有趣效果。<br>一款让孩子安心的照片 App。</h1>
+                <div class="hero-badge fade-in-up">仅供浏览</div>
+                <h1 class="fade-in-up delay-100">全家一起看照片<br>轻点屏幕，玩出趣味特效</h1>
                 <p class="fade-in-up delay-200">回顾拍摄的照片，<br class="mobile-only">增进与家人的互动</p>
 
                 <div class="cta-group fade-in-up delay-300">
@@ -703,17 +706,20 @@
         <!-- Safety Section -->
         <section class="section-safety">
             <div class="container">
-                <h2 class="section-title" style="text-align: center;">魔法相册安全可靠！</h2>
+                <h2 class="section-title" style="text-align: center;">隐私与家长控制</h2>
                 <div class="solution-grid">
                     <div class="feature-card">
                         <div class="feature-icon">📱</div>
-                        <div class="feature-title">离线 & 安全</div>
-                        <p>所有数据都在本地。不上传，也没有删除功能，绝对安全。</p>
+                        <div class="feature-title">在设备上浏览</div>
+                        <p>您的照片和视频会保留在设备上。应用只读取并显示它们，不会上传到我们的服务器，也不会从设备的照片库中删除它们。</p>
+                        <p style="margin-top: 0.75em;">应用可能收集使用情况和设备信息，用于分析。
+                          <a href="../en/privacy_policy_en.html" hreflang="en">隐私政策（英文）</a>
+                        </p>
                     </div>
                     <div class="feature-card">
                         <div class="feature-icon">🔒</div>
-                        <div class="feature-title">家长保护门</div>
-                        <p>打开设置和购买界面需要计算。不必担心设置在不知不觉中被更改。</p>
+                        <div class="feature-title">家长验证</div>
+                        <p>进入设置或购买页面前设有家长验证，可减少孩子误触进入的情况。</p>
                     </div>
                 </div>
             </div>
@@ -726,7 +732,7 @@
                 <div class="scene-list">
                     <div class="scene-badge">🏠 亲子一起看照片的时间</div>
                     <div class="scene-badge">🚌 等待或外出时的短暂陪伴</div>
-                    <div class="scene-badge">🎁 想安心把手机交给孩子时</div>
+                    <div class="scene-badge">🎁 和孩子一起体验点按特效</div>
                     <div class="scene-badge">👴 和爷爷奶奶一起看照片</div>
                     <div class="scene-badge">😭 当孩子哭闹时</div>
                     <div class="scene-badge">☕️ 您的独处休息时光</div>
@@ -739,9 +745,6 @@
             <div class="container">
                 <div class="pricing-box">
                     <h2 class="pricing-title">基本功能免费<br>无广告</h2>
-                    <p style="margin-bottom: 32px; font-weight: 500;">
-                        没有广告，不用担心孩子误触。<br>绝对安全。
-                    </p>
 
                     <div
                         style="background: rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.2);">

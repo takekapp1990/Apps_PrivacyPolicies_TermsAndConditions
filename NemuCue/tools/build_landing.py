@@ -14,6 +14,15 @@ def caption_text(sentence, lang):
 def phone(lang, name, alt, eager=False):
     return f'<div class="phone"><img src="../images/lp/{lang}/{name}.jpg" alt="{esc(alt)}" width="640" height="1388" loading="{"eager" if eager else "lazy"}" {"fetchpriority=high" if eager else ""}></div>'
 
+def store_links(lang, ios_note, position):
+    apple_badge = 'Download_on_the_App_Store_Badge_JP_RGB_blk_100317.svg' if lang == 'ja' else 'Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg'
+    play_badge = 'GetItOnGooglePlay_Badge_Web_color_Japanese.png' if lang == 'ja' else 'GetItOnGooglePlay_Badge_Web_color_English.png'
+    apple_alt = 'App Storeからダウンロード' if lang == 'ja' else 'Download on the App Store'
+    play_alt = 'Google Playで手に入れよう' if lang == 'ja' else 'Get it on Google Play'
+    note_id = f'iphone-{position}-note'
+    return f'''<div class="store-links"><a href="https://apps.apple.com/{'jp' if lang == 'ja' else 'us'}/app/id6827425453" class="store-badge" aria-describedby="{note_id}"><img src="../../commonImages/badgeiOSAppStore/{apple_badge}" alt="{apple_alt}" width="{'109' if lang == 'ja' else '120'}" height="40"></a><a href="https://play.google.com/store/apps/details?id=com.takekapp1990.nemucue&amp;hl={lang}" class="store-badge"><img src="../../commonImages/badgeAndroid/{play_badge}" alt="{play_alt}" width="270" height="80"></a></div>
+      <p class="ios-short" id="{note_id}">{esc(ios_note)}</p>'''
+
 for locale in LOCALES:
     lang = locale['tag']
     c = COPY[lang]
@@ -21,11 +30,6 @@ for locale in LOCALES:
     (ROOT/lang).mkdir(exist_ok=True)
     language_menu = ''.join(f"<span lang='{item['tag']}' dir='auto' aria-current='true'>✓ {esc(item['name'])}</span>" if item['tag'] == lang else f"<a href='../{item['tag']}/index.html' lang='{item['tag']}' dir='auto' hreflang='{item['tag']}' data-language='{item['tag']}'>{esc(item['name'])}</a>" for item in LOCALES)
     alternates = ''.join(f"<link rel='alternate' hreflang='{item['tag']}' href='https://takekapp.com/NemuCue/{item['tag']}/index.html'>" for item in LOCALES) + '<link rel="alternate" hreflang="x-default" href="https://takekapp.com/NemuCue/">'
-    apple_badge = 'Download_on_the_App_Store_Badge_JP_RGB_blk_100317.svg' if lang == 'ja' else 'Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg'
-    play_badge = 'GetItOnGooglePlay_Badge_Web_color_Japanese.png' if lang == 'ja' else 'GetItOnGooglePlay_Badge_Web_color_English.png'
-    apple_alt = 'App Storeからダウンロード' if lang == 'ja' else 'Download on the App Store'
-    play_alt = 'Google Playで手に入れよう' if lang == 'ja' else 'Get it on Google Play'
-    badges = f'''<div class="store-links"><a href="https://apps.apple.com/{'jp' if lang == 'ja' else 'us'}/app/id6827425453" class="store-badge"><img src="../../commonImages/badgeiOSAppStore/{apple_badge}" alt="{apple_alt}" width="{'109' if lang == 'ja' else '120'}" height="40"></a><a href="https://play.google.com/store/apps/details?id=com.takekapp1990.nemucue&amp;hl={lang}" class="store-badge"><img src="../../commonImages/badgeAndroid/{play_badge}" alt="{play_alt}" width="270" height="80"></a></div>'''
     nav = ''.join(f'<a href="#{target}">{label}</a>' for target,label in zip(['features','how','pricing','faq'],c['nav']))
     overview = ''.join(f'<a href="#{target}"><span>0{i+1}</span>{label}<b aria-hidden="true">↗</b></a>' for i,(target,label) in enumerate(zip(['features','reminders','stop'],c['overview'])))
     waves = ''.join(f'<div class="rhythm-row"><span>{label}</span><div class="pulses pulses-{i}" aria-hidden="true">'+''.join('<i></i>' for _ in range(12))+'</div></div>' for i,label in enumerate(c['rhythms']))
@@ -48,6 +52,15 @@ for locale in LOCALES:
   <meta property="og:type" content="website"><meta property="og:title" content="{esc(c['title'])}"><meta property="og:description" content="{esc(c['description'])}"><meta property="og:url" content="https://takekapp.com/NemuCue/{lang}/index.html"><meta property="og:image" content="https://takekapp.com/NemuCue/images/ogp/{lang}.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="800"><meta property="og:image:alt" content="{esc(c['name'] + ' — ' + c['category'])}">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(c['title'])}"><meta name="twitter:description" content="{esc(c['description'])}"><meta name="twitter:image" content="https://takekapp.com/NemuCue/images/ogp/{lang}.jpg"><meta name="twitter:image:alt" content="{esc(c['name'] + ' — ' + c['category'])}">
   <link rel="icon" href="../images/app_icon.png"><link rel="stylesheet" href="../landing.css?v={CSS_VERSION}"><script src="../language-router.js" defer></script><script src="../landing.js" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VCS46ZTHC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {{ dataLayer.push(arguments); }}
+    gtag('js', new Date());
+    gtag('config', 'G-0VCS46ZTHC');
+  </script>
+  <script src="/js/app_store_analytics.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">{c['skip']}</a>
@@ -66,7 +79,7 @@ for locale in LOCALES:
       <p class="category"><span aria-hidden="true"></span>{c['category']}</p>
       <h1 id="hero-title">{c['headline']}</h1>
       <p class="audience">{c['audience']}</p>
-      {badges}
+      {store_links(lang, c['iosShort'], 'hero')}
       <div class="actions"><a class="text-link" href="#features">{c['heroCta']} <span aria-hidden="true">↓</span></a></div>
     </div>
     <figure class="hero-visual" data-hero-carousel role="region" aria-roledescription="{ctl[7]}" aria-label="{ctl[1]}">
@@ -126,7 +139,8 @@ for locale in LOCALES:
   <section class="faq wrap" id="faq"><div class="section-heading"><p class="section-label">{c['nav'][3]}</p><h2>{c['faqTitle']}</h2></div><div class="faq-list">{faq}</div><a class="text-link" href="../{c['legalLang']}/support.html" hreflang="{c['legalLang']}">{c['support']} <span aria-hidden="true">↗</span></a></section>
 
   <section class="download-band" id="download"><div class="wrap download-content"><img src="../images/app_icon.png" width="64" height="64" alt=""><p class="section-label">{c['download']}</p><h2>{esc(c['downloadTitle'])}</h2><p>{c['downloadBody']}</p>
-    {badges}<p class="download-note">{c['freeNote']}</p><p class="requirements">{c['requirements']}</p>
+    {store_links(lang, c['iosShort'], 'download')}
+    <p class="download-note">{c['freeNote']}</p><p class="requirements">{c['requirements']}</p>
   </div></section>
 </main>
 <footer class="footer wrap"><a class="brand" href="#top">{esc(c['name'])}</a><div>{foot}</div><small>© 2026 TakeKApp</small><a class="back-top" href="#top" aria-label="{c['top']}">↑</a></footer>

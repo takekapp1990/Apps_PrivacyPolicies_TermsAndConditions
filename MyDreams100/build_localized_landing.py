@@ -30,6 +30,10 @@ def language_menu(loc):
 
 
 def wire_common(html, loc):
+    title = escape(f"{loc['store_name']} — {loc['title_suffix']}")
+    html = re.sub(r'<title>[^<]*</title>', lambda _: f'<title>{title}</title>', html)
+    html = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(">)',
+                  lambda m: m[1] + title + m[2], html)
     html = re.sub(r'  <link rel="alternate" hreflang="[^\"]+" href="[^\"]+">\n', '', html)
     alternates = ''.join(f'  <link rel="alternate" hreflang="{other["tag"]}" href="{page_url(other)}">\n' for other in LOCALES)
     alternates += f'  <link rel="alternate" hreflang="x-default" href="{page_url(BY_CODE["en"])}">\n'
@@ -42,7 +46,8 @@ def wire_common(html, loc):
                   lambda m: m[1] + share_image + m[2], html)
     html = re.sub(r'<details class="language-switcher">.*?</details>|<a class="language"[^>]*>.*?</a>', lambda _: language_menu(loc), html, flags=re.S)
     def schema(m):
-        data = json.loads(m[1]); data['inLanguage'] = TAGS
+        data = json.loads(m[1])
+        data.update(name=loc['store_name'], inLanguage=TAGS)
         return '<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False)+'</script>'
     html = re.sub(r'<script type="application/ld\+json">(.*?)</script>', schema, html, flags=re.S)
     if loc['code'] in TRANSLATIONS:
@@ -71,11 +76,9 @@ class Localize(HTMLParser):
         if tag == 'html': attrs['lang'] = self.loc['tag']
         if tag == 'script':
             self.in_script = True; self.script_type = attrs.get('type')
-        title = self.translation['text']['My Dreams 100 — A bucket list that feels like you']
         if tag == 'meta':
             key = attrs.get('name', attrs.get('property'))
             if key in ('description', 'og:description', 'twitter:description'): attrs['content'] = self.translation['description']
-            if key in ('og:title', 'twitter:title'): attrs['content'] = title
             if key == 'og:locale': attrs['content'] = self.loc['og']
             if key == 'og:url': attrs['content'] = page_url(self.loc)
             if key in ('og:image:alt', 'twitter:image:alt'): attrs['content'] = self.loc['name']
@@ -109,7 +112,10 @@ class Localize(HTMLParser):
     def handle_data(self, text):
         if self.in_script:
             if self.script_type == 'application/ld+json':
-                data = json.loads(text);data.update(name=self.loc['name'],url=page_url(self.loc),description=self.translation['description'],inLanguage=TAGS);data['offers']['priceCurrency']=self.loc['currency'];text=json.dumps(data,ensure_ascii=False)
+                data = json.loads(text)
+                data.update(url=page_url(self.loc), description=self.translation['description'])
+                data['offers']['priceCurrency'] = self.loc['currency']
+                text = json.dumps(data, ensure_ascii=False)
             self.out.append(text);return
         key = text.strip()
         if key:
@@ -120,6 +126,7 @@ class Localize(HTMLParser):
 
 # Normalize the language picker before using the English body as the template.
 source = (ROOT / 'en/landing_page_en.html').read_text()
+source = re.sub(r'<title>[^<]*</title>', '<title></title>', source)
 source = re.sub(r'<details class="language-switcher">.*?</details>', '<a class="language" href="../ja/landing_page_ja.html" lang="ja" hreflang="ja">日本語</a>', source, flags=re.S)
 for code,translation in TRANSLATIONS.items():
     loc = BY_CODE[code];renderer=Localize(loc,translation);renderer.feed(source)
@@ -127,4 +134,4 @@ for code,translation in TRANSLATIONS.items():
     path = ROOT / code / f'landing_page_{code}.html';path.parent.mkdir(exist_ok=True);path.write_text(html)
 for code in ('ja','en'):
     path = ROOT / code / f'landing_page_{code}.html';path.write_text(wire_common(path.read_text(),BY_CODE[code]))
-print(f'Built {len(TRANSLATIONS)} localized pages; updated navigation and alternate URLs for all {len(LOCALES)} locales.')
+print(f'Built {len(TRANSLATIONS)} localized pages; updated metadata and navigation for all {len(LOCALES)} locales.')

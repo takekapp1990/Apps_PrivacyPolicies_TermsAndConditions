@@ -4,22 +4,21 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MemoWink Album | Fun effects with screen taps., a kid-safe photo app</title>
+    <title>MemoWink Album | Family photo gallery with tap effects</title>
     <link rel="icon" href="../images/app_icon/favicon.ico">
     <link rel="apple-touch-icon" href="../images/app_icon/pop_photo_gallery_app_icon_ios.png">
-    <meta name="description"
-      content="Fun effects with screen taps. A photo app safe for kids. Look back on your photos and increase family bonding time.">
+    <meta name="description" content="A photo and video gallery for families. Tap the screen for playful effects. Your photos and videos stay on your device.">
 
     <!-- OGP -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="MemoWink Album">
-    <meta property="og:description" content="Fun effects with screen taps. A photo app safe for kids.">
+    <meta property="og:title" content="MemoWink Album | Family photo gallery with tap effects">
+    <meta property="og:description" content="A photo and video gallery for families. Tap the screen for playful effects. Your photos and videos stay on your device.">
     <meta property="og:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/en/ogp_image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="MemoWink Album">
-    <meta name="twitter:description" content="Fun effects with screen taps. A photo app safe for kids.">
+    <meta name="twitter:title" content="MemoWink Album | Family photo gallery with tap effects">
+    <meta name="twitter:description" content="A photo and video gallery for families. Tap the screen for playful effects. Your photos and videos stay on your device.">
     <meta name="twitter:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/en/ogp_image.png">
 
     <!-- Fonts -->
@@ -337,7 +336,7 @@
 
       .solution-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: 32px;
         margin-top: 60px;
       }
@@ -484,6 +483,10 @@
 
       /* --- Responsive --- */
       @media (max-width: 768px) {
+        .container {
+          overflow-wrap: anywhere;
+        }
+
         .hero {
           padding: 80px 0 60px;
         }
@@ -494,9 +497,7 @@
 
         .feature-card {
           display: grid;
-          grid-template-areas:
-            "icon title"
-            "desc desc";
+          grid-template-areas: "icon title";
           grid-template-columns: auto 1fr;
           align-items: center;
           column-gap: 12px;
@@ -518,8 +519,8 @@
           font-size: 1.1rem;
         }
 
-        .feature-card p {
-          grid-area: desc;
+        .feature-card > p {
+          grid-column: 1 / -1;
           margin-top: 8px;
         }
 
@@ -545,7 +546,7 @@
   "@type": "MobileApplication",
   "name": "MemoWink Album",
   "url": "https://takekapp.com/MemoWinkAlbum/en/landing_page_en.html",
-  "description": "Fun effects with screen taps. A photo app safe for kids. Look back on your photos and increase family bonding time.",
+  "description": "A photo and video gallery for families. Tap the screen for playful effects. Your photos and videos stay on your device.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Android, iOS",
   "offers": {
@@ -569,6 +570,7 @@
         gtag('config', 'G-0VCS46ZTHC');
     </script>
     <script defer src="/js/app_store_analytics.js"></script>
+    <script defer src="/js/app_store_region.js"></script>
     <link rel="stylesheet" href="/css/site_navigation.css">
     <link rel="alternate" hreflang="ar" href="https://takekapp.com/MemoWinkAlbum/ar/landing_page_ar.html">
     <link rel="alternate" hreflang="bn" href="https://takekapp.com/MemoWinkAlbum/bn/landing_page_bn.html">
@@ -614,13 +616,12 @@
     <section class="hero">
       <div class="container">
         <div class="app-header fade-in-up">
-          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="MemoWink Album Icon" class="app-icon" decoding="async" width="1024" height="1024">
+          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="" class="app-icon" decoding="async" width="1024" height="1024">
           <span class="app-name">MemoWink Album</span>
         </div>
-        <div class="hero-badge fade-in-up">Viewer-only & Kid-safe</div>
-        <h1 class="fade-in-up delay-100">Fun effects with screen taps.<br>A photo app safe for kids.</h1>
-        <p class="fade-in-up delay-200">Look back on your photos and<br class="mobile-only">increase family bonding
-          time.</p>
+        <div class="hero-badge fade-in-up">View-only gallery</div>
+        <h1 class="fade-in-up delay-100">A photo gallery for the whole family<br>Playful effects with every tap</h1>
+        <p class="fade-in-up delay-200">Rediscover your favorite memories together.</p>
 
         <div class="cta-group fade-in-up delay-300">
           <a href="https://apps.apple.com/app/id6758781267"
@@ -685,18 +686,20 @@
     <!-- Safety Section -->
     <section class="section-safety">
       <div class="container">
-        <h2 class="section-title" style="text-align: center;">MemoWink Album is Safe & Secure!</h2>
+        <h2 class="section-title" style="text-align: center;">Privacy and parental controls</h2>
         <div class="solution-grid">
           <div class="feature-card">
             <div class="feature-icon">📱</div>
-            <div class="feature-title">Offline & Safe</div>
-            <p>Everything stays on your device. No data is sent safely. No feature to delete photos accidentally.</p>
+            <div class="feature-title">On-device viewing</div>
+            <p>Your photos and videos stay on your device. The app displays them without uploading them to our servers or deleting them from your library.</p>
+            <p style="margin-top: 0.75em;">The app may collect usage and device information for analytics.
+              <a href="privacy_policy_en.html" hreflang="en">Privacy policy</a>
+            </p>
           </div>
           <div class="feature-card">
             <div class="feature-icon">🔒</div>
-            <div class="feature-title">Parental Gate</div>
-            <p>Calculation is required to open settings and purchase screens. No worries about them changing without
-              your knowledge.</p>
+            <div class="feature-title">Parental gate</div>
+            <p>A parental check helps prevent children from opening the settings or purchase screens by accident.</p>
           </div>
         </div>
       </div>
@@ -709,7 +712,7 @@
         <div class="scene-list">
           <div class="scene-badge">🏠 Family time looking back at photos</div>
           <div class="scene-badge">🚌 Waiting moments or outings</div>
-          <div class="scene-badge">🎁 Handing a phone to kids safely</div>
+          <div class="scene-badge">🎁 Letting kids try the tap effects</div>
           <div class="scene-badge">👴 Showing photos to grandparents</div>
           <div class="scene-badge">😭 When your child is fussy</div>
           <div class="scene-badge">☕️ For your own break time</div>
@@ -722,9 +725,6 @@
       <div class="container">
         <div class="pricing-box">
           <h2 class="pricing-title">Basic features are free<br>No ads</h2>
-          <p style="margin-bottom: 32px; font-weight: 500;">
-            No worry about accidental taps on ads,<br>so you can safely hand it to your child.
-          </p>
 
           <div
             style="background: rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.2);">

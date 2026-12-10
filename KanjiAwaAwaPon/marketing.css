@@ -166,8 +166,8 @@ footer small{color:var(--muted);font-size:10px}
 .challenge-word{text-align:center;font-size:88px;line-height:1.35;letter-spacing:.14em;padding-left:.14em;font-weight:900;margin:0 0 12px;color:#352440}
 .challenge-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .challenge-options button{background:white;border:1.5px solid #d6c7e7;border-radius:12px;min-height:47px;padding:8px 4px;color:#453055;font-size:16px;font-weight:700;transition:background .15s,transform .15s,border-color .15s}
-.challenge-options button:hover:not(:disabled){background:#f1e7ff;border-color:#7044bf;transform:translateY(-2px)}
-.challenge-options button:disabled{opacity:1;cursor:default}
+.challenge-options button:hover:not([aria-disabled="true"]):not(:disabled){background:#f1e7ff;border-color:#7044bf;transform:translateY(-2px)}
+.challenge-options button:disabled,.challenge-options button[aria-disabled="true"]{opacity:1;cursor:default}
 .challenge-options button.is-correct{background:#e6f5ed;border-color:#36845d;color:#246642}
 .challenge-options button.is-wrong{background:#fff0e8;border-color:#d28a61;color:#a55425}
 .challenge-card.is-solved .challenge-word{animation:kanji-pop .35s ease}
@@ -256,3 +256,14 @@ footer small{color:var(--muted);font-size:10px}
 @media(max-width:760px) and (min-width:651px){.game-screen a{width:160px;height:265px}.game-screen img{height:auto}}
 @media(max-width:650px){.game-screen a{width:min(100%,155px);height:260px}.game-screen img{width:100%;height:auto;max-height:none}}
 @media(max-width:360px){.game-screen a{height:237px}}
+
+.challenge-prompt { font-weight: 800; }
+.challenge-feedback p {
+  margin: 4px 0 8px;
+  text-align: left;
+  color: #453055;
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 500;
+}
+.challenge-bottom button { min-height: 44px; }

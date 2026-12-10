@@ -58,26 +58,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "TakeKAppのアプリは無料ですか？",
+          "name": "アプリは無料ですか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "はい、すべてのアプリは無料でダウンロード・利用できます。一部のアプリには広告が含まれていますが、基本的な機能は無料でお楽しみいただけます。"
+            "text": "基本機能は無料で使えます。一部のアプリには広告やアプリ内購入があります。"
           }
         },
         {
           "@type": "Question",
-          "name": "アプリはどのプラットフォームで利用できますか？",
+          "name": "どこからダウンロードできますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "アプリはAndroid（Google Play）とiOS（App Store）の両方で利用できます。各アプリの詳細ページでダウンロードリンクをご確認ください。"
+            "text": "対応ストアはアプリによって異なります。各アプリの詳細ページでご確認ください。"
           }
         },
         {
           "@type": "Question",
-          "name": "サポートやお問い合わせはどうすればよいですか？",
+          "name": "サポートへの問い合わせ方法は？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "お問い合わせはtakekapp1990@gmail.comまでメールでお送りください。アプリの不具合やご要望など、お気軽にご連絡ください。"
+            "text": "不具合やご要望は次のメールアドレスへお送りください。 takekapp1990@gmail.com"
           }
         }
       ]
@@ -111,7 +111,7 @@
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "あわあわポン",
+      "name": "あわあわポン - 記憶力・集中力の脳トレゲーム",
       "alternateName": "Awa Pop",
       "applicationCategory": "GameApplication",
       "operatingSystem": "Android, iOS",
@@ -134,7 +134,7 @@
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "Post Drafts",
+      "name": "Post Drafts - SNS ポスト向けメモ",
       "applicationCategory": "ProductivityApplication",
       "operatingSystem": "Android, iOS",
       "description": "SNS投稿の下書き管理を効率化。文字数カウント、ハッシュタグ管理、OGP確認、翻訳機能で完璧な投稿を。",
@@ -200,7 +200,7 @@
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "25文字めいろクイズ",
+      "name": "25文字めいろクイズ - なぞって解く一筆書き脳トレ",
       "alternateName": "Maze 25 Characters Quiz",
       "applicationCategory": "GameApplication",
       "operatingSystem": "Android, iOS",
@@ -596,6 +596,7 @@
     <meta name="description" content="TakeKAppは、毎日を少し楽しくするモバイルアプリを個人開発しています。ゲーム、学習、日記、仕事効率化など、Android・iOS向けアプリを紹介します。">
     <link rel="canonical" href="https://takekapp.com/">
     <script defer src="/js/app_store_analytics.js?v=20261023-release"></script>
+    <script defer src="/js/app_store_region.js"></script>
 </head>
 
     <body>
@@ -609,16 +610,16 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav me-auto">
                         <li class="nav-item">
-                            <a class="nav-link" href="#apps">Apps</a>
+                            <a class="nav-link" href="#apps" data-home-text="apps">Apps</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="/blog/">開発日記</a>
+                            <a class="nav-link" href="/blog/" data-home-text="diary">開発日記</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="/about.html">About</a>
+                            <a class="nav-link" href="/about.html" data-home-text="about">About</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#contact">Contact</a>
+                            <a class="nav-link" href="#contact" data-home-text="contact">Contact</a>
                         </li>
                     </ul>
                     <!-- 言語切り替えボタン -->
@@ -628,54 +629,61 @@
                             Language
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdown">
-                            <li><button class="dropdown-item" type="button" onclick="switchLanguage('ja')">日本語</button>
+                            <li><button class="dropdown-item" type="button" lang="ja" data-home-language="ja">日本語</button>
                             </li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('en')">English</button></li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('ar')">العربية</button></li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('bn')">বাংলা</button></li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('da')">Dansk</button></li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('es')">Español</button></li>
-                            <li><button class="dropdown-item" type="button" onclick="switchLanguage('ko')">한국어</button>
+                            <li><button class="dropdown-item" type="button" lang="en"
+                                    data-home-language="en">English</button></li>
+                            <li><button class="dropdown-item" type="button" lang="ar"
+                                    data-home-language="ar">العربية</button></li>
+                            <li><button class="dropdown-item" type="button" lang="bn"
+                                    data-home-language="bn">বাংলা</button></li>
+                            <li><button class="dropdown-item" type="button" lang="cs" data-home-language="cs">Čeština</button></li>
+                            <li><button class="dropdown-item" type="button" lang="da"
+                                    data-home-language="da">Dansk</button></li>
+                            <li><button class="dropdown-item" type="button" lang="el" data-home-language="el">Ελληνικά</button></li>
+                            <li><button class="dropdown-item" type="button" lang="es"
+                                    data-home-language="es">Español</button></li>
+                            <li><button class="dropdown-item" type="button" lang="ko" data-home-language="ko">한국어</button>
                             </li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('zh_CN')">简体中文</button></li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('zh_TW')">繁體中文</button></li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('de')">Deutsch</button></li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('fr')">Français</button></li>
-                            <li><button class="dropdown-item" type="button" onclick="switchLanguage('id')">Bahasa
+                            <li><button class="dropdown-item" type="button" lang="zh-Hans"
+                                    data-home-language="zh_CN">简体中文</button></li>
+                            <li><button class="dropdown-item" type="button" lang="zh-Hant"
+                                    data-home-language="zh_TW">繁體中文</button></li>
+                            <li><button class="dropdown-item" type="button" lang="de"
+                                    data-home-language="de">Deutsch</button></li>
+                            <li><button class="dropdown-item" type="button" lang="fi" data-home-language="fi">Suomi</button></li>
+                            <li><button class="dropdown-item" type="button" lang="fr"
+                                    data-home-language="fr">Français</button></li>
+                            <li><button class="dropdown-item" type="button" lang="id" data-home-language="id">Bahasa
                                     Indonesia</button></li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('nl')">Nederlands</button></li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('no')">Norsk</button></li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('pl')">Polski</button></li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('th')">ภาษาไทย</button></li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('pt')">Português</button></li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('ru')">Русский</button></li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('sw')">Kiswahili</button></li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('tr')">Türkçe</button></li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('uk')">Українська</button></li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('vi')">Tiếng Việt</button></li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('hi')">हिन्दी</button></li>
-                            <li><button class="dropdown-item" type="button"
-                                    onclick="switchLanguage('it')">Italiano</button></li>
+                            <li><button class="dropdown-item" type="button" lang="nl"
+                                    data-home-language="nl">Nederlands</button></li>
+                            <li><button class="dropdown-item" type="button" lang="no"
+                                    data-home-language="no">Norsk</button></li>
+                            <li><button class="dropdown-item" type="button" lang="pl"
+                                    data-home-language="pl">Polski</button></li>
+                            <li><button class="dropdown-item" type="button" lang="th"
+                                    data-home-language="th">ภาษาไทย</button></li>
+                            <li><button class="dropdown-item" type="button" lang="pt-BR"
+                                    data-home-language="pt">Português (Brasil)</button></li>
+                            <li><button class="dropdown-item" type="button" lang="pt-PT" data-home-language="pt_PT">Português (Portugal)</button></li>
+                            <li><button class="dropdown-item" type="button" lang="ru"
+                                    data-home-language="ru">Русский</button></li>
+                            <li><button class="dropdown-item" type="button" lang="sw"
+                                    data-home-language="sw">Kiswahili</button></li>
+                            <li><button class="dropdown-item" type="button" lang="tr"
+                                    data-home-language="tr">Türkçe</button></li>
+                            <li><button class="dropdown-item" type="button" lang="uk"
+                                    data-home-language="uk">Українська</button></li>
+                            <li><button class="dropdown-item" type="button" lang="vi"
+                                    data-home-language="vi">Tiếng Việt</button></li>
+                            <li><button class="dropdown-item" type="button" lang="hi"
+                                    data-home-language="hi">हिन्दी</button></li>
+                            <li><button class="dropdown-item" type="button" lang="it"
+                                    data-home-language="it">Italiano</button></li>
+                            <li><button class="dropdown-item" type="button" lang="hu" data-home-language="hu">Magyar</button></li>
+                            <li><button class="dropdown-item" type="button" lang="ms" data-home-language="ms">Bahasa Melayu</button></li>
+                            <li><button class="dropdown-item" type="button" lang="sv" data-home-language="sv">Svenska</button></li>
                         </ul>
                     </div>
                 </div>
@@ -694,7 +702,7 @@
                     <p style="font-size:0.95rem; color:#fff; opacity:0.7; margin-top:1rem;">※旧ブランド名: takekapp1990</p>
                 </div>
                 <div class="content-en" id="hero-en">
-                    <p class="lead">Creating apps that make your daily life a little more enjoyable</p>
+                    <p class="lead" data-home-text="tagline">Creating apps that make your daily life a little more enjoyable</p>
                     <p style="font-size:0.95rem; color:#fff; opacity:0.7; margin-top:1rem;">*Former brand name:
                         takekapp1990</p>
                 </div>
@@ -714,12 +722,12 @@
                                 <div class="d-flex mb-3">
                                     <img src="/NemuCue/images/app_icon.png" class="app-icon me-3" alt="寝落ち防止" width="1024" height="1024" decoding="async">
                                     <div>
-                                        <h3 class="card-title"><a href="/NemuCue/" class="text-decoration-none text-primary">寝落ち防止</a></h3>
+                                        <h3 class="card-title"><a href="/NemuCue/ja/index.html" class="text-decoration-none text-primary">寝落ち防止 - 仮眠・寝かしつけのバイブアラーム</a></h3>
                                         <p class="card-text">変な振動で、起こします。仮眠や寝かしつけに使える振動アラーム。複数回のお知らせと、計算やタップの停止操作で起きるきっかけをつくります。</p>
                                     </div>
                                 </div>
                                 <div class="d-flex flex-column gap-2">
-                                    <a href="/NemuCue/" class="btn btn-primary">詳細を見る</a>
+                                    <a href="/NemuCue/ja/index.html" class="btn btn-primary">詳細を見る</a>
                                     <div class="store-buttons">
                                         <a href="https://play.google.com/store/apps/details?id=com.takekapp1990.nemucue&amp;hl=ja" target="_blank" rel="noopener noreferrer" class="app-store-badge" data-analytics-app="NemuCue" data-analytics-position="app_list_nemucue_ja"><img src="/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_Japanese.png" alt="Google Playで手に入れよう" height="40" decoding="async" loading="lazy"></a>
                                         <a href="https://apps.apple.com/jp/app/id6827425453" target="_blank" rel="noopener noreferrer" class="app-store-badge" data-analytics-app="NemuCue" data-analytics-position="app_list_nemucue_ja"><img src="/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_JP_RGB_blk_100317.svg" alt="App Storeからダウンロード" height="40" decoding="async" loading="lazy"></a>
@@ -737,7 +745,7 @@
                                 <div class="d-flex mb-3">
                                     <img src="/VersaMemo/images/app_icon.png" class="app-icon me-3" alt="VersaMemo" width="1024" height="1024" decoding="async">
                                     <div>
-                                        <h3 class="card-title"><a href="/VersaMemo/ja/" class="text-decoration-none text-primary">VersaMemo</a></h3>
+                                        <h3 class="card-title"><a href="/VersaMemo/ja/" class="text-decoration-none text-primary">VersaMemo - メモ帳・ノート</a></h3>
                                         <p class="card-text">自由自在に形を変える、高機能メモ。文章・画像・音声をひとつに残し、カード・階層・カレンダーで整理。基本無料・広告なし・アカウント不要。</p>
                                     </div>
                                 </div>
@@ -763,7 +771,7 @@
                                     <div>
                                         <h3 class="card-title">
                                             <a href="https://takekapp.com/Meiro25MojiQuiz/ja/landing_page_ja.html"
-                                                class="text-decoration-none text-primary">25文字めいろクイズ</a>
+                                                class="text-decoration-none text-primary">25文字めいろクイズ - なぞって解く一筆書き脳トレ</a>
                                         </h3>
                                         <p class="card-text">25文字のめいろを一筆書きでなぞって出たクイズに答えよう！毎日の頭の体操や隙間時間に最適な新感覚の脳トレパズルゲーム。</p>
                                     </div>
@@ -924,7 +932,7 @@
                                     <div>
                                         <h3 class="card-title">
                                             <a href="https://takekapp.com/AwaAwaPon/ja/landing_page_ja.html"
-                                                class="text-decoration-none text-primary">あわあわポン</a>
+                                                class="text-decoration-none text-primary">あわあわポン - 記憶力・集中力の脳トレゲーム</a>
                                         </h3>
                                         <p class="card-text">個性豊かなキャラと記憶・集中を使う短いゲーム！記録を振り返りながら、50種類のバッジやキャラ図鑑を集められます。</p>
                                     </div>
@@ -967,7 +975,7 @@
                                             <a href="https://takekapp.com/FunTopics/ja/landing_page_ja.html"
                                                 class="text-decoration-none text-primary">楽しい話題</a>
                                         </h3>
-                                        <p class="card-text">ランダムに楽しい話題・会話ネタを出してくれるアプリ</p>
+                                        <p class="card-text">会話に困ったら、ジャンルを選んで話題をランダムに表示。お気に入りに保存したり、自分の話題を追加したりできます。</p>
                                     </div>
                                 </div>
                                 <div class="d-flex flex-column gap-2">
@@ -1130,7 +1138,7 @@
                                     <div>
                                         <h3 class="card-title">
                                             <a href="https://takekapp.com/MyDreams100/ja/landing_page_ja.html"
-                                                class="text-decoration-none text-primary">やりたいこと100</a>
+                                                class="text-decoration-none text-primary">やりたいこと100 - バケットリスト</a>
                                         </h3>
                                         <p class="card-text">あなたの「やりたい」を100個書き出して、夢の実現をサポートするアプリ。目標設定から達成管理まで。</p>
                                     </div>
@@ -1212,7 +1220,7 @@
                                     <div>
                                         <h3 class="card-title">
                                             <a href="https://takekapp.com/PostDrafts/ja/landing_page_ja.html"
-                                                class="text-decoration-none text-primary">Post Drafts</a>
+                                                class="text-decoration-none text-primary">Post Drafts - SNS ポスト向けメモ</a>
                                         </h3>
                                         <p class="card-text">SNS投稿の下書き管理を効率化。文字数カウント、ハッシュタグ管理、OGP確認、翻訳機能で完璧な投稿を。</p>
                                     </div>
@@ -1294,7 +1302,7 @@
                                     <div>
                                         <h3 class="card-title">
                                             <a href="https://takekapp.com/FlagMemoryAwaAwaPon/ja/landing_page_ja.html"
-                                                class="text-decoration-none text-primary">国旗の暗記 あわあわポン</a>
+                                                class="text-decoration-none text-primary">国旗の暗記クイズ・あわあわポン</a>
                                         </h3>
                                         <p class="card-text">206の国・地域の国旗や首都を学べるアプリです。毎日の学習と復習、8種類のゲーム、世界の国図鑑を使えます。</p>
                                     </div>
@@ -1325,19 +1333,19 @@
                         </div>
                     </div>
 
-                    <!-- かけ算暗記 あわあわポン -->
+                    <!-- 計算上達！あわあわポン -->
                     <div class="col-lg-6 col-xl-4 mb-4">
                         <div class="card app-card h-100">
                             <div class="card-body">
                                 <div class="d-flex mb-3">
-                                    <img src="https://takekapp.com/TimesTablesMemoryAwaAwaPon/images/awaawapon_times_tables_app_icon_10241024_ios.png"
-                                        class="app-icon me-3" alt="かけ算暗記 あわあわポン - 楽しく学ぶかけ算記憶力ゲーム" decoding="async" loading="lazy" width="1024" height="1024">
+                                    <img src="/TimesTablesMemoryAwaAwaPon/lp/icon.png"
+                                        class="app-icon me-3" alt="計算上達！あわあわポン" decoding="async" loading="lazy" width="192" height="192">
                                     <div>
                                         <h3 class="card-title">
                                             <a href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/ja/landing_page_ja.html"
-                                                class="text-decoration-none text-primary">かけ算暗記 あわあわポン</a>
+                                                class="text-decoration-none text-primary">計算上達！あわあわポン</a>
                                         </h3>
-                                        <p class="card-text">かけ算を楽しく覚えよう！記憶力バトルゲームでかけ算の知識を身につけよう！</p>
+                                        <p class="card-text">四則をゲームで練習。答え合わせで暗算のコツを学べます。ブラウザで「くらべてバブル」を3問体験。</p>
                                     </div>
                                 </div>
                                 <div class="d-flex flex-column gap-2">
@@ -1375,7 +1383,7 @@
                                     <div>
                                         <h3 class="card-title">
                                             <a href="https://takekapp.com/AmidaMaker/ja/landing_page_ja.html"
-                                                class="text-decoration-none text-primary">あみだくじメーカー</a>
+                                                class="text-decoration-none text-primary">あみだくじメーカー：ルーレット・グループ分け</a>
                                         </h3>
                                         <p class="card-text">あみだくじで順番決め、ルーレットで候補選び、グループ分けでチーム作成。</p>
                                     </div>
@@ -1419,12 +1427,12 @@
                                 <div class="d-flex mb-3">
                                     <img src="/NemuCue/images/app_icon.png" class="app-icon me-3" alt="Nap &amp; Stay Awake" width="1024" height="1024" decoding="async">
                                     <div>
-                                        <h3 class="card-title"><a href="/NemuCue/" class="text-decoration-none text-primary">Nap &amp; Stay Awake</a></h3>
+                                        <h3 class="card-title"><a href="/NemuCue/en/index.html" class="text-decoration-none text-primary">Nap &amp; Stay Awake: Vibrations</a></h3>
                                         <p class="card-text">Wake up to unusual vibrations. An alarm app for naps and bedtime, with changing rhythms, multiple reminders, and math or tapping tasks.</p>
                                     </div>
                                 </div>
                                 <div class="d-flex flex-column gap-2">
-                                    <a href="/NemuCue/" class="btn btn-primary">Learn More</a>
+                                    <a href="/NemuCue/en/index.html" class="btn btn-primary">Learn More</a>
                                     <div class="store-buttons">
                                         <a href="https://play.google.com/store/apps/details?id=com.takekapp1990.nemucue&amp;hl=en" target="_blank" rel="noopener noreferrer" class="app-store-badge" data-analytics-app="NemuCue" data-analytics-position="app_list_nemucue_en"><img src="/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png" alt="Get it on Google Play" height="40" decoding="async" loading="lazy"></a>
                                         <a href="https://apps.apple.com/us/app/id6827425453" target="_blank" rel="noopener noreferrer" class="app-store-badge" data-analytics-app="NemuCue" data-analytics-position="app_list_nemucue_en"><img src="/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" height="40" decoding="async" loading="lazy"></a>
@@ -1442,7 +1450,7 @@
                                 <div class="d-flex mb-3">
                                     <img src="/VersaMemo/images/app_icon.png" class="app-icon me-3" alt="VersaMemo" width="1024" height="1024" decoding="async">
                                     <div>
-                                        <h3 class="card-title"><a href="/VersaMemo/en/" class="text-decoration-none text-primary">VersaMemo</a></h3>
+                                        <h3 class="card-title"><a href="/VersaMemo/en/" class="text-decoration-none text-primary">VersaMemo: Notes &amp; To-Do</a></h3>
                                         <p class="card-text">Powerful notes, shaped your way. Keep text, images, and audio together, then organize with cards, hierarchy, and calendars. Free to start, no ads, no account required.</p>
                                     </div>
                                 </div>
@@ -1549,7 +1557,7 @@
                             <div class="card-body">
                                 <div class="d-flex mb-3">
                                     <img src="https://takekapp.com/NumberPlaceHint/images/app_icon/number_place_hint_app_icon_10241024_ios.png"
-                                        class="app-icon me-3" alt="Sudoku Hint - Number Place Solver & Logic Teacher" decoding="async" loading="lazy" width="1024" height="1024">
+                                        class="app-icon me-3" alt="Sudoku Hint" decoding="async" loading="lazy" width="1024" height="1024">
                                     <div>
                                         <h3 class="card-title">
                                             <a href="https://takekapp.com/NumberPlaceHint/en/landing_page_en.html"
@@ -1595,7 +1603,7 @@
                                     <div>
                                         <h3 class="card-title">
                                             <a href="https://takekapp.com/AwaAwaPon/en/landing_page_en.html"
-                                                class="text-decoration-none text-primary">Awa Pop</a>
+                                                class="text-decoration-none text-primary">Awa Pop: Brain Training Games</a>
                                         </h3>
                                         <p class="card-text">Bite-sized memory and focus games with lovable characters. Review your records and collect 50 badges and favorite characters.</p>
                                     </div>
@@ -1638,8 +1646,7 @@
                                             <a href="https://takekapp.com/FunTopics/en/landing_page_en.html"
                                                 class="text-decoration-none text-primary">Fun Topics</a>
                                         </h3>
-                                        <p class="card-text">An application that randomly comes up with fun topics for
-                                            conversation.</p>
+                                        <p class="card-text">Pick a category and draw a random conversation topic for friends or family. Save favorites or add your own prompts.</p>
                                     </div>
                                 </div>
                                 <div class="d-flex flex-column gap-2">
@@ -1679,7 +1686,7 @@
                                     <div>
                                         <h3 class="card-title">
                                             <a href="https://takekapp.com/SharedDice/landing_pages/en/landing_page_en.html"
-                                                class="text-decoration-none text-primary">Smart Dice</a>
+                                                class="text-decoration-none text-primary">Smart Dice: Dice Roller</a>
                                         </h3>
                                         <p class="card-text">Dice application that allows communication and data to be
                                             viewed in a graph.</p>
@@ -1722,7 +1729,7 @@
                                     <div>
                                         <h3 class="card-title">
                                             <a href="https://takekapp.com/MyDreams100/en/landing_page_en.html"
-                                                class="text-decoration-none text-primary">My Dreams 100</a>
+                                                class="text-decoration-none text-primary">My Dreams 100: Bucket List</a>
                                         </h3>
                                         <p class="card-text">An app that helps you write down 100 things you want to do
                                             and supports your dream realization. From goal setting to achievement
@@ -1766,7 +1773,7 @@
                                     <div>
                                         <h3 class="card-title">
                                             <a href="https://takekapp.com/PostDrafts/en/landing_page_en.html"
-                                                class="text-decoration-none text-primary">Post Drafts</a>
+                                                class="text-decoration-none text-primary">Post Drafts - SNS posting memo</a>
                                         </h3>
                                         <p class="card-text">Streamline your SNS draft management. Character counting,
                                             hashtag management, OGP preview, and translation features for perfect posts.
@@ -1809,7 +1816,7 @@
                                     <div>
                                         <h3 class="card-title">
                                             <a href="https://takekapp.com/FlagMemoryAwaAwaPon/en/landing_page_en.html"
-                                                class="text-decoration-none text-primary">Flag Quiz Awa Pop</a>
+                                                class="text-decoration-none text-primary">Flag Quiz &amp; Memory: Awa Pop</a>
                                         </h3>
                                         <p class="card-text">Learn flags and capitals from 206 countries and territories with daily lessons, review, eight games and a country encyclopedia.</p>
                                     </div>
@@ -1840,22 +1847,20 @@
                         </div>
                     </div>
 
-                    <!-- Times Tables Memory Awa Pop -->
+                    <!-- Awa Pop: Mental Math -->
                     <div class="col-lg-6 col-xl-4 mb-4">
                         <div class="card app-card h-100">
                             <div class="card-body">
                                 <div class="d-flex mb-3">
-                                    <img src="https://takekapp.com/TimesTablesMemoryAwaAwaPon/images/awaawapon_times_tables_app_icon_10241024_ios.png"
+                                    <img src="/TimesTablesMemoryAwaAwaPon/lp/icon.png"
                                         class="app-icon me-3"
-                                        alt="Times Tables Memory Awa Pop - Fun Times Tables Memory Game" decoding="async" loading="lazy" width="1024" height="1024">
+                                        alt="Awa Pop: Mental Math" decoding="async" loading="lazy" width="192" height="192">
                                     <div>
                                         <h3 class="card-title">
                                             <a href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/en/landing_page_en.html"
-                                                class="text-decoration-none text-primary">Times Tables Memory Awa
-                                                Pop</a>
+                                                class="text-decoration-none text-primary">Awa Pop: Mental Math</a>
                                         </h3>
-                                        <p class="card-text">Learn times tables in a fun way! Memory battle game to
-                                            master multiplication.</p>
+                                        <p class="card-text">Practise arithmetic in quick games and learn mental math shortcuts as you check your answers. Play three questions of Compare Pop in your browser.</p>
                                     </div>
                                 </div>
                                 <div class="d-flex flex-column gap-2">
@@ -2005,7 +2010,7 @@
                 </div>
             </div>
             <div class="content-en" id="web-tools-en">
-                <h2 class="section-title">Web Tools</h2>
+                <h2 class="section-title" data-home-text="webTools">Web Tools</h2>
                 <div class="row justify-content-center">
                     <div class="col-lg-6 col-xl-4 mb-4">
                         <div class="card app-card h-100">
@@ -2020,13 +2025,13 @@
                                             <a href="https://handytools.takekapp.com" target="_blank"
                                                 class="text-decoration-none text-primary">Handy Tools</a>
                                         </h3>
-                                        <p class="card-text">A collection of handy web tools. Various tools to
+                                        <p class="card-text" data-home-text="webDescription">A collection of handy web tools. Various tools to
                                             streamline your daily tasks.</p>
                                     </div>
                                 </div>
                                 <div class="d-flex flex-column gap-2">
                                     <a href="https://handytools.takekapp.com" target="_blank" class="btn btn-primary">
-                                        <i class="bi bi-box-arrow-up-right me-2"></i>Open Web Tools
+                                        <i class="bi bi-box-arrow-up-right me-2"></i><span data-home-text="openTools">Open Web Tools</span>
                                     </a>
                                 </div>
                             </div>
@@ -2037,7 +2042,7 @@
         </section>
 
         <!-- アプリ・Webツールの紹介に続けて開発記事を案内 -->
-        <section id="guides" class="container py-5" aria-label="開発の実体験と便利なツール">
+        <section id="guides" class="container py-5" aria-label="開発の実体験と便利なツール" data-home-label="guides">
             <div class="content-ja" id="guides-ja">
                 <h2 class="section-title">開発の実体験と、毎日に使えるツール</h2>
                 <p class="text-center mb-4">アプリを作って試した過程と、うまくいかなかったことも公開しています。文章や画像を整理したいときは、ブラウザで使えるツールもご利用ください。</p>
@@ -2067,7 +2072,7 @@
                 <div class="text-center mt-4"><a href="/blog/" class="btn btn-outline-primary">開発日記をすべて読む</a></div>
             </div>
             <div class="content-en" id="guides-en" lang="en">
-                <h2 class="section-title">Lessons from building apps, and tools you can use</h2>
+                <h2 class="section-title" data-home-text="guides">Lessons from building apps, and tools you can use</h2>
                 <p class="text-center mb-4">Read what I learned from releasing and improving my own apps, including the things that did not work. Use the browser tools when you need to work with text, images or video.</p>
                 <div class="row g-4">
                     <article class="col-md-4">
@@ -2102,7 +2107,7 @@
                 <div class="content-ja" id="about-ja">
                     <div class="row align-items-center">
                         <div class="col-lg-8 mx-auto text-center">
-                            <h2 class="section-title">About TakeKApp</h2>
+                            <h2 class="section-title" data-home-text="about">About TakeKApp</h2>
                             <p class="lead mb-4">
                                 <strong>TakeKApp</strong>は、フリーランスAI/DXコンサル・ITエンジニアとして、統計学とアプリ開発を専門に活動しています。
                                 統計検定1級を保有し、Flutterをメインにしたモバイルアプリ開発を行っています。
@@ -2134,10 +2139,10 @@
                         </div>
                     </div>
                 </div>
-                <div class="content-en" id="about-en">
+                <div class="content-en" id="about-en" lang="en">
                     <div class="row align-items-center">
                         <div class="col-lg-8 mx-auto text-center">
-                            <h2 class="section-title">About TakeKApp</h2>
+                            <h2 class="section-title" data-home-text="about">About TakeKApp</h2>
                             <p class="lead mb-4">
                                 <strong>TakeKApp</strong> works as a freelance AI/DX consultant and IT engineer,
                                 specializing in data analysis and app development.
@@ -2147,8 +2152,8 @@
                             <p class="mb-4">
                                 With the philosophy of "creating apps that make your daily life a little more
                                 enjoyable,"
-                                I have released various apps including Fun Topics, Absolute Happiness Fortune Telling,
-                                Fun Statistics, Multi-functional Dice, My Dreams 100, and AwaAwaPon.
+                                I have released various apps including Fun Topics, Happy Daily Journal, Smart Dice,
+                                My Dreams 100, and Awa Pop.
                             </p>
                             <p class="mb-4">
                                 I share my development process, technical learnings, and daily insights through my
@@ -2181,51 +2186,38 @@
         <section class="py-5 bg-light">
             <div class="container">
                 <div class="content-ja" id="faq-ja">
-                    <h2 class="section-title text-center mb-5">よくある質問</h2>
+                    <h2 class="section-title text-center mb-5" data-home-text="faq">よくある質問</h2>
                     <div class="row">
                         <div class="col-lg-8 mx-auto">
                             <div class="accordion" id="faqAccordion">
                                 <div class="accordion-item">
                                     <h3 class="accordion-header" id="faq1">
                                         <button class="accordion-button" type="button" data-bs-toggle="collapse"
-                                            data-bs-target="#collapse1">
-                                            TakeKAppのアプリは無料ですか？
-                                        </button>
+                                            data-bs-target="#collapse1" data-home-text="priceQuestion">アプリは無料ですか？</button>
                                     </h3>
                                     <div id="collapse1" class="accordion-collapse collapse show"
                                         data-bs-parent="#faqAccordion">
-                                        <div class="accordion-body">
-                                            はい、すべてのアプリは無料でダウンロード・利用できます。一部のアプリには広告が含まれていますが、基本的な機能は無料でお楽しみいただけます。
-                                        </div>
+                                        <div class="accordion-body"><span data-home-text="priceAnswer">基本機能は無料で使えます。一部のアプリには広告やアプリ内購入があります。</span></div>
                                     </div>
                                 </div>
                                 <div class="accordion-item">
                                     <h3 class="accordion-header" id="faq2">
                                         <button class="accordion-button collapsed" type="button"
-                                            data-bs-toggle="collapse" data-bs-target="#collapse2">
-                                            アプリはどのプラットフォームで利用できますか？
-                                        </button>
+                                            data-bs-toggle="collapse" data-bs-target="#collapse2" data-home-text="storeQuestion">どこからダウンロードできますか？</button>
                                     </h3>
                                     <div id="collapse2" class="accordion-collapse collapse"
                                         data-bs-parent="#faqAccordion">
-                                        <div class="accordion-body">
-                                            アプリはAndroid（Google Play）とiOS（App
-                                            Store）の両方で利用できます。各アプリの詳細ページでダウンロードリンクをご確認ください。
-                                        </div>
+                                        <div class="accordion-body"><span data-home-text="storeAnswer">対応ストアはアプリによって異なります。各アプリの詳細ページでご確認ください。</span></div>
                                     </div>
                                 </div>
                                 <div class="accordion-item">
                                     <h3 class="accordion-header" id="faq3">
                                         <button class="accordion-button collapsed" type="button"
-                                            data-bs-toggle="collapse" data-bs-target="#collapse3">
-                                            サポートやお問い合わせはどうすればよいですか？
-                                        </button>
+                                            data-bs-toggle="collapse" data-bs-target="#collapse3" data-home-text="supportQuestion">サポートへの問い合わせ方法は？</button>
                                     </h3>
                                     <div id="collapse3" class="accordion-collapse collapse"
                                         data-bs-parent="#faqAccordion">
-                                        <div class="accordion-body">
-                                            お問い合わせはtakekapp1990@gmail.comまでメールでお送りください。アプリの不具合やご要望など、お気軽にご連絡ください。
-                                        </div>
+                                        <div class="accordion-body"><span data-home-text="supportAnswer">不具合やご要望は次のメールアドレスへお送りください。</span> <a href="mailto:takekapp1990@gmail.com">takekapp1990@gmail.com</a></div>
                                     </div>
                                 </div>
                             </div>
@@ -2234,53 +2226,38 @@
                 </div>
 
                 <div class="content-en" id="faq-en">
-                    <h2 class="section-title text-center mb-5">Frequently Asked Questions</h2>
+                    <h2 class="section-title text-center mb-5" data-home-text="faq">Frequently Asked Questions</h2>
                     <div class="row">
                         <div class="col-lg-8 mx-auto">
                             <div class="accordion" id="faqAccordionEn">
                                 <div class="accordion-item">
                                     <h3 class="accordion-header" id="faq1En">
                                         <button class="accordion-button" type="button" data-bs-toggle="collapse"
-                                            data-bs-target="#collapse1En">
-                                            Are TakeKApp apps free?
-                                        </button>
+                                            data-bs-target="#collapse1En" data-home-text="priceQuestion">Are the apps free?</button>
                                     </h3>
                                     <div id="collapse1En" class="accordion-collapse collapse show"
                                         data-bs-parent="#faqAccordionEn">
-                                        <div class="accordion-body">
-                                            Yes, all apps are free to download and use. Some apps may contain
-                                            advertisements, but basic features are available for free.
-                                        </div>
+                                        <div class="accordion-body"><span data-home-text="priceAnswer">Basic features are free. Some apps include ads or in-app purchases.</span></div>
                                     </div>
                                 </div>
                                 <div class="accordion-item">
                                     <h3 class="accordion-header" id="faq2En">
                                         <button class="accordion-button collapsed" type="button"
-                                            data-bs-toggle="collapse" data-bs-target="#collapse2En">
-                                            On which platforms are the apps available?
-                                        </button>
+                                            data-bs-toggle="collapse" data-bs-target="#collapse2En" data-home-text="storeQuestion">Where can I download the apps?</button>
                                     </h3>
                                     <div id="collapse2En" class="accordion-collapse collapse"
                                         data-bs-parent="#faqAccordionEn">
-                                        <div class="accordion-body">
-                                            Apps are available on both Android (Google Play) and iOS (App Store). Please
-                                            check the download links on each app's detail page.
-                                        </div>
+                                        <div class="accordion-body"><span data-home-text="storeAnswer">Availability varies by app. Check each app’s detail page for its store links.</span></div>
                                     </div>
                                 </div>
                                 <div class="accordion-item">
                                     <h3 class="accordion-header" id="faq3En">
                                         <button class="accordion-button collapsed" type="button"
-                                            data-bs-toggle="collapse" data-bs-target="#collapse3En">
-                                            How can I get support or contact you?
-                                        </button>
+                                            data-bs-toggle="collapse" data-bs-target="#collapse3En" data-home-text="supportQuestion">How can I get support?</button>
                                     </h3>
                                     <div id="collapse3En" class="accordion-collapse collapse"
                                         data-bs-parent="#faqAccordionEn">
-                                        <div class="accordion-body">
-                                            For inquiries, please email us at takekapp1990@gmail.com. Feel free to
-                                            contact us for app issues or feature requests.
-                                        </div>
+                                        <div class="accordion-body"><span data-home-text="supportAnswer">Send bug reports and feature requests to this email address.</span> <a href="mailto:takekapp1990@gmail.com">takekapp1990@gmail.com</a></div>
                                     </div>
                                 </div>
                             </div>
@@ -2300,8 +2277,7 @@
                             <p>ご質問やお仕事の依頼などがございましたら、以下までお気軽にお問い合わせください：</p>
                         </div>
                         <div class="content-en" id="contact-en">
-                            <h4>Contact Us</h4>
-                            <p>For any inquiries or work requests, please contact us at:</p>
+                            <h4 data-home-text="contact">Contact Us</h4>
                         </div>
                         <a href="mailto:takekapp1990@gmail.com" class="btn btn-outline-primary me-2">
                             <i class="bi bi-envelope"></i> takekapp1990@gmail.com
@@ -2316,7 +2292,7 @@
                             <h4>フォローする</h4>
                         </div>
                         <div class="content-en" id="follow-en">
-                            <h4>Follow Us</h4>
+                            <h4 data-home-text="follow">Follow Us</h4>
                         </div>
                         <div class="social-links">
                             <a href="https://github.com/takekapp1990" class="btn btn-outline-primary me-2">
@@ -2331,9 +2307,9 @@
                 <hr>
                 <div class="text-center">
                     <p>
-                        <a href="privacy_policy.html">プライバシーポリシー</a>
+                        <a href="privacy_policy.html" data-home-text="privacy">プライバシーポリシー</a>
                         &nbsp;|&nbsp;
-                        <a href="about.html">About</a>
+                        <a href="about.html" data-home-text="about">About</a>
                     </p>
                     <p>&copy; 2024–2026 TakeKApp（旧: takekapp1990）. All rights reserved.</p>
                 </div>
@@ -2342,166 +2318,27 @@
 
 
 
-        <!-- 言語自動切り替えスクリプト -->
-        <script>
-            // 言語設定を取得
-            function getPreferredLanguage() {
-                // Links from legal pages explicitly preserve their display language.
-                const requestedLang = new URLSearchParams(window.location.search).get('lang');
-                const supportedLangs = new Set([
-                    'ja', 'en', 'ar', 'bn', 'da', 'es', 'ko', 'zh_CN', 'zh_TW',
-                    'de', 'fr', 'id', 'nl', 'no', 'pl', 'th', 'pt', 'ru', 'sw',
-                    'tr', 'uk', 'vi', 'hi', 'it'
-                ]);
-                if (supportedLangs.has(requestedLang)) return requestedLang;
-
-                try {
-                    const savedLang = localStorage.getItem('preferred-language');
-                    if (supportedLangs.has(savedLang)) return savedLang;
-                } catch (error) {
-                    // Language selection also works when browser storage is disabled.
-                }
-
-                const browserLang = navigator.language || navigator.userLanguage;
-                if (browserLang.startsWith('ja')) {
-                    return 'ja';
-                } else {
-                    return 'en';
-                }
-            }
-
-            // 言語を切り替える
-            function switchLanguage(lang) {
-                // Determine if static (ja/en) or dynamic (others)
-                const isStatic = (lang === 'ja' || lang === 'en');
-
-                // 1. Hide everything first
-                document.querySelectorAll('.content-ja, .content-en').forEach(el => {
-                    el.classList.remove('active');
-                });
-                const dynamicContainer = document.getElementById('dynamic-app-container');
-                if (dynamicContainer) dynamicContainer.style.display = 'none';
-
-                // 2. Show appropriate content
-                if (isStatic) {
-                    document.querySelectorAll(`.content-${lang}`).forEach(el => {
-                        el.classList.add('active');
-                    });
-                } else {
-                    // For dynamic languages, we might want to show English static content for HERO/WebTools as fallback, 
-                    // OR we just hide them? 
-                    // Current implementation of 'content-ja/en' hides them. 
-                    // If we want a Hero, we need a dynamic one or fallback.
-                    // Let's fallback to English for text-based sections (Hero, WebTools) if we don't translate them.
-                    // For now, let's just SHOW English Hero/WebTools when using dynamic languages, 
-                    // OR we accept they are hidden.
-                    // User request: "create new content sections... displaying relevant apps".
-                    // It implies the Apps section is the main thing.
-                    // Let's use English as base for Hero/WebTools for now (add 'active' to content-en for those).
-
-                    // Actually, simpler: 
-                    // Show content-en for Hero and WebTools? 
-                    // No, `content-en` is a class used on multiple elements (Hero, Apps, WebTools).
-                    // If I add `active` to `.content-en`, it shows the English Apps list too!
-                    // I need to target specific IDs if I want to mix.
-
-                    // Allow modification:
-                    // Let's just HIDE static app lists, and SHOW dynamic app container.
-                    // But for Hero/WebTools, maybe show English?
-
-                    // Let's stick to the prompt's scope: "Create separate pages...". 
-                    // If I use `content-en` for Hero, it also shows `apps-en`.
-                    // I should probably separate the classes or IDs.
-                    // But avoiding huge refactor of CSS.
-
-                    // Hack: Hide `apps-en` specifically after showing `content-en`?
-                    // Better: `switchLanguage` handles `apps` section specifically.
-
-                    // Let's try to show English content generally, then hide specific English apps section if dynamic.
-                    document.querySelectorAll('.content-en').forEach(el => {
-                        el.classList.add('active');
-                    });
-
-                    // Hide static apps containers
-                    const appsEn = document.getElementById('apps-en');
-                    if (appsEn) appsEn.classList.remove('active'); // Force hide
-                    // apps-ja is already hidden because we didn't add active to content-ja
-
-                    // Show dynamic container
-                    if (dynamicContainer) {
-                        dynamicContainer.style.display = 'block';
-                        if (typeof renderApps === 'function') {
-                            renderApps(lang);
-                        }
-                    }
-                }
-
-                // 更新ドロップダウンテキスト (Optional: Update dropdown button text to selected language)
-                const langNames = {
-                    'ja': '日本語',
-                    'en': 'English',
-                    'ar': 'العربية',
-                    'bn': 'বাংলা',
-                    'da': 'Dansk',
-                    'es': 'Español',
-                    'ko': '한국어',
-                    'zh_CN': '简体中文',
-                    'zh_TW': '繁體中文',
-                    'de': 'Deutsch',
-                    'fr': 'Français',
-                    'id': 'Bahasa Indonesia',
-                    'nl': 'Nederlands',
-                    'no': 'Norsk',
-                    'pl': 'Polski',
-                    'th': 'ภาษาไทย',
-                    'pt': 'Português',
-                    'ru': 'Русский',
-                    'sw': 'Kiswahili',
-                    'tr': 'Türkçe',
-                    'uk': 'Українська',
-                    'vi': 'Tiếng Việt',
-                    'hi': 'हिन्दी',
-                    'it': 'Italiano'
-                };
-                const dropdownBtn = document.getElementById('languageDropdown');
-                if (dropdownBtn && langNames[lang]) {
-                    dropdownBtn.textContent = langNames[lang];
-                }
-
-                // 言語設定を保存
-                try {
-                    localStorage.setItem('preferred-language', lang);
-                } catch (error) {
-                    // Rendering does not depend on storage being available.
-                }
-
-                // HTMLのlang属性を更新
-                document.documentElement.lang = lang;
-            }
-
-            // ページ読み込み時に言語を設定
-            document.addEventListener('DOMContentLoaded', function () {
-                const preferredLang = getPreferredLanguage();
-                switchLanguage(preferredLang);
-            });
-        </script>
-
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-        <!-- Data and Renderer for Multilingual Support -->
+        <script src="js/home_locales.js"></script>
         <script src="js/apps_data.js"></script>
         <script src="js/app_renderer.js"></script>
+        <script src="js/home_language.js"></script>
+        <script src="js/app_store_analytics.js"></script>
 
         <!-- Google Analytics イベント追跡 -->
         <script>
             // 初回訪問を追跡
             (function () {
-                const hasVisited = localStorage.getItem('ga_has_visited');
-                if (!hasVisited) {
-                    gtag('event', 'first_visit', {
-                        'event_category': 'engagement',
-                        'event_label': 'first_visit'
-                    });
-                    localStorage.setItem('ga_has_visited', 'true');
+                try {
+                    if (!localStorage.getItem('ga_has_visited')) {
+                        gtag('event', 'first_visit', {
+                            'event_category': 'engagement',
+                            'event_label': 'first_visit'
+                        });
+                        localStorage.setItem('ga_has_visited', 'true');
+                    }
+                } catch (error) {
+                    // Outbound and scroll tracking do not require local storage.
                 }
             })();
 
@@ -2559,7 +2396,8 @@
                 }
 
                 function trackLinkClick(event) {
-                    const link = event.currentTarget;
+                    const link = event.target.closest?.('a[href]');
+                    if (!link) return;
                     const url = link.href;
 
                     if (isAppStoreLink(url)) {
@@ -2579,16 +2417,7 @@
                     }
                 }
 
-                // ページ読み込み後にリンクにイベントリスナーを追加
-                document.addEventListener('DOMContentLoaded', function () {
-                    const links = document.querySelectorAll('a[href]');
-                    links.forEach(link => {
-                        const url = link.getAttribute('href');
-                        if (isExternalLink(url) || isAppStoreLink(url)) {
-                            link.addEventListener('click', trackLinkClick);
-                        }
-                    });
-                });
+                document.addEventListener('click', trackLinkClick);
             })();
         </script>
     </body>

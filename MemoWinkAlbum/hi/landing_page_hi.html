@@ -4,22 +4,21 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MemoWink Album | हर स्पर्श पर जादू, बच्चों के लिए एक सुरक्षित फोटो ऐप</title>
+    <title>जादुई एल्बम | परिवार की फ़ोटो गैलरी, हर टैप पर मज़ेदार इफ़ेक्ट</title>
     <link rel="icon" href="../images/app_icon/favicon.ico">
     <link rel="apple-touch-icon" href="../images/app_icon/pop_photo_gallery_app_icon_ios.png">
-    <meta name="description"
-      content="स्क्रीन टैप के साथ मजेदार प्रभाव। बच्चों के लिए सुरक्षित एक फोटो ऐप। अपनी यादों को देखें और परिवार के साथ बिताए गए समय को और खास बनाएं।">
+    <meta name="description" content="परिवार के साथ फ़ोटो और वीडियो देखें और स्क्रीन पर टैप करके मज़ेदार इफ़ेक्ट आज़माएँ। आपकी फ़ोटो और वीडियो आपके डिवाइस पर ही रहते हैं।">
 
     <!-- OGP -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="MemoWink Album">
-    <meta property="og:description" content="स्क्रीन टैप के साथ मजेदार प्रभाव। A photo app safe for kids.">
+    <meta property="og:title" content="जादुई एल्बम | परिवार की फ़ोटो गैलरी, हर टैप पर मज़ेदार इफ़ेक्ट">
+    <meta property="og:description" content="परिवार के साथ फ़ोटो और वीडियो देखें और स्क्रीन पर टैप करके मज़ेदार इफ़ेक्ट आज़माएँ। आपकी फ़ोटो और वीडियो आपके डिवाइस पर ही रहते हैं।">
     <meta property="og:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/hi/ogp_image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="MemoWink Album">
-    <meta name="twitter:description" content="स्क्रीन टैप के साथ मजेदार प्रभाव। A photo app safe for kids.">
+    <meta name="twitter:title" content="जादुई एल्बम | परिवार की फ़ोटो गैलरी, हर टैप पर मज़ेदार इफ़ेक्ट">
+    <meta name="twitter:description" content="परिवार के साथ फ़ोटो और वीडियो देखें और स्क्रीन पर टैप करके मज़ेदार इफ़ेक्ट आज़माएँ। आपकी फ़ोटो और वीडियो आपके डिवाइस पर ही रहते हैं।">
     <meta name="twitter:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/hi/ogp_image.png">
 
     <!-- Fonts -->
@@ -337,7 +336,7 @@
 
       .solution-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: 32px;
         margin-top: 60px;
       }
@@ -484,6 +483,10 @@
 
       /* --- Responsive --- */
       @media (max-width: 768px) {
+        .container {
+          overflow-wrap: anywhere;
+        }
+
         .hero {
           padding: 80px 0 60px;
         }
@@ -494,9 +497,7 @@
 
         .feature-card {
           display: grid;
-          grid-template-areas:
-            "icon title"
-            "desc desc";
+          grid-template-areas: "icon title";
           grid-template-columns: auto 1fr;
           align-items: center;
           column-gap: 12px;
@@ -518,8 +519,8 @@
           font-size: 1.1rem;
         }
 
-        .feature-card p {
-          grid-area: desc;
+        .feature-card > p {
+          grid-column: 1 / -1;
           margin-top: 8px;
         }
 
@@ -543,9 +544,9 @@
 {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
-  "name": "MemoWink Album",
+  "name": "जादुई एल्बम",
   "url": "https://takekapp.com/MemoWinkAlbum/hi/landing_page_hi.html",
-  "description": "स्क्रीन टैप के साथ मजेदार प्रभाव। बच्चों के लिए सुरक्षित एक फोटो ऐप। अपनी यादों को देखें और परिवार के साथ बिताए गए समय को और खास बनाएं।",
+  "description": "परिवार के साथ फ़ोटो और वीडियो देखें और स्क्रीन पर टैप करके मज़ेदार इफ़ेक्ट आज़माएँ। आपकी फ़ोटो और वीडियो आपके डिवाइस पर ही रहते हैं।",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Android, iOS",
   "offers": {
@@ -569,6 +570,7 @@
         gtag('config', 'G-0VCS46ZTHC');
     </script>
     <script defer src="/js/app_store_analytics.js"></script>
+    <script defer src="/js/app_store_region.js"></script>
     <link rel="stylesheet" href="/css/site_navigation.css">
     <link rel="alternate" hreflang="ar" href="https://takekapp.com/MemoWinkAlbum/ar/landing_page_ar.html">
     <link rel="alternate" hreflang="bn" href="https://takekapp.com/MemoWinkAlbum/bn/landing_page_bn.html">
@@ -614,11 +616,11 @@
     <section class="hero">
       <div class="container">
         <div class="app-header fade-in-up">
-          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="MemoWink Album Icon" class="app-icon" decoding="async" width="1024" height="1024">
-          <span class="app-name">MemoWink Album</span>
+          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="" class="app-icon" decoding="async" width="1024" height="1024">
+          <span class="app-name">जादुई एल्बम</span>
         </div>
-        <div class="hero-badge fade-in-up">सिर्फ देखने के लिए और बच्चों के लिए सुरक्षित</div>
-        <h1 class="fade-in-up delay-100">स्क्रीन टैप के साथ मजेदार प्रभाव।<br>बच्चों के लिए सुरक्षित फोटो ऐप।</h1>
+        <div class="hero-badge fade-in-up">सिर्फ़ देखने के लिए</div>
+        <h1 class="fade-in-up delay-100">पूरे परिवार के लिए फ़ोटो गैलरी<br>हर टैप पर मज़ेदार इफ़ेक्ट</h1>
         <p class="fade-in-up delay-200">अपनी तस्वीरों को फिर से देखें और<br class="mobile-only">परिवार के साथ जुड़ाव बढ़ाएं।</p>
 
         <div class="cta-group fade-in-up delay-300">
@@ -664,7 +666,7 @@
     <!-- Solution Section -->
     <section class="section-solution">
       <div class="container">
-        <h2 class="section-title" style="text-align: center;">MemoWink Album उन्हें हल करता है<br>"जादू" के साथ!</h2>
+        <h2 class="section-title" style="text-align: center;">जादुई एल्बम उन्हें हल करता है<br>"जादू" के साथ!</h2>
 
         <div class="solution-grid">
           <div class="feature-card">
@@ -684,17 +686,20 @@
     <!-- Safety Section -->
     <section class="section-safety">
       <div class="container">
-        <h2 class="section-title" style="text-align: center;">MemoWink Album सुरक्षित और सेफ है!</h2>
+        <h2 class="section-title" style="text-align: center;">गोपनीयता और अभिभावकीय नियंत्रण</h2>
         <div class="solution-grid">
           <div class="feature-card">
             <div class="feature-icon">📱</div>
-            <div class="feature-title">ऑफलाइन और सुरक्षित</div>
-            <p>सब कुछ आपके डिवाइस पर ही रहता है। कोई डेटा बाहर नहीं भेजा जाता। गलती से फोटो डिलीट होने का कोई डर नहीं।</p>
+            <div class="feature-title">डिवाइस पर ही देखें</div>
+            <p>आपकी फ़ोटो और वीडियो आपके डिवाइस पर ही रहते हैं। ऐप उन्हें दिखाता है, हमारे सर्वर पर अपलोड नहीं करता और आपकी गैलरी से हटाता भी नहीं है।</p>
+            <p style="margin-top: 0.75em;">विश्लेषण के लिए ऐप के इस्तेमाल और डिवाइस की जानकारी इकट्ठा की जा सकती है।
+              <a href="../en/privacy_policy_en.html" hreflang="en">गोपनीयता नीति (अंग्रेज़ी में)</a>
+            </p>
           </div>
           <div class="feature-card">
             <div class="feature-icon">🔒</div>
-            <div class="feature-title">पैरेंटल गेट</div>
-            <p>सेटिंग्स और खरीदारी वाली स्क्रीन खोलने के लिए गणना (calculation) की आवश्यकता होती है। आपकी जानकारी के बिना कुछ भी बदलने की चिंता नहीं।</p>
+            <div class="feature-title">अभिभावक सत्यापन</div>
+            <p>अभिभावक सत्यापन से बच्चों के गलती से सेटिंग या खरीदारी की स्क्रीन खोलने की संभावना कम होती है।</p>
           </div>
         </div>
       </div>
@@ -707,7 +712,7 @@
         <div class="scene-list">
           <div class="scene-badge">🏠 परिवार के साथ पुरानी यादें ताज़ा करने के लिए</div>
           <div class="scene-badge">🚌 इंतज़ार के पलों या बाहर घूमने के दौरान</div>
-          <div class="scene-badge">🎁 बच्चों को सुरक्षित रूप से फोन देने के लिए</div>
+          <div class="scene-badge">🎁 बच्चों के साथ टैप के इफ़ेक्ट आज़माने के लिए</div>
           <div class="scene-badge">👴 दादा-दादी या नाना-नानी को फोटो दिखाने के लिए</div>
           <div class="scene-badge">😭 जब बच्चा चिड़चिड़ा हो रहा हो</div>
           <div class="scene-badge">☕️ आपके अपने ब्रेक टाइम के लिए</div>
@@ -720,9 +725,6 @@
       <div class="container">
         <div class="pricing-box">
           <h2 class="pricing-title">बेसिक फीचर्स फ्री हैं<br>कोई विज्ञापन नहीं</h2>
-          <p style="margin-bottom: 32px; font-weight: 500;">
-            विज्ञापनों पर गलती से टैप होने का कोई डर नहीं,<br>ताकि आप इसे सुरक्षित रूप से अपने बच्चे को दे सकें।
-          </p>
 
           <div
             style="background: rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.2);">
@@ -761,7 +763,7 @@
               alt="Get it on Google Play" style="height: 40px; width: auto;" decoding="async" loading="lazy" width="270" height="80">
           </a>
         </div>
-        <p class="footer-message">आइए MemoWink Album के साथ परिवार की यादों को<br>मज़ेदार बनाएं!</p>
+        <p class="footer-message">आइए जादुई एल्बम के साथ परिवार की यादों को<br>मज़ेदार बनाएं!</p>
         <p class="copyright">&copy; TakeKApp. All rights reserved.</p>
       </div>
     </footer>

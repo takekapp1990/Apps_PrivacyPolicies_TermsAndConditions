@@ -20,7 +20,8 @@
         }
     }
 
-    function getLinkPosition(link) {
+    function getLinkPosition(link, card) {
+        if (card) return 'app_list';
         if (link.dataset.analyticsPosition) return link.dataset.analyticsPosition;
 
         const section = link.closest('section[id]');
@@ -29,6 +30,15 @@
         if (link.closest('header')) return 'header';
         if (link.closest('footer')) return 'footer';
         return 'content';
+    }
+
+    function getAppName(link, pathParts, card) {
+        if (link.dataset.analyticsApp) return link.dataset.analyticsApp;
+        const appPage = card?.querySelector('.card-title a[href]');
+        if (appPage) {
+            return new URL(appPage.href).pathname.split('/').filter(Boolean)[0] || 'takekapp';
+        }
+        return pathParts[0] || 'takekapp';
     }
 
     function trackYahooStoreClick(storeName) {
@@ -67,13 +77,20 @@
         const pathParts = sourcePage.pathname.split('/').filter(Boolean);
 
         if (typeof window.gtag === 'function') {
-            window.gtag('event', 'app_store_click', {
+            const card = link.closest('#apps .app-card');
+            const payload = {
                 store_name: storeName,
-                app_name: link.dataset.analyticsApp || pathParts[0] || 'takekapp',
+                app_name: getAppName(link, pathParts, card),
+                lp_language: document.documentElement.lang,
                 lp_path: sourcePage.pathname,
                 link_url: destination.href,
-                link_position: getLinkPosition(link)
-            });
+                link_position: getLinkPosition(link, card)
+            };
+            const cardRow = card?.closest('.row');
+            if (cardRow) {
+                payload.card_position = [...cardRow.querySelectorAll('.app-card')].indexOf(card) + 1;
+            }
+            window.gtag('event', 'app_store_click', payload);
         }
 
         trackYahooStoreClick(storeName);

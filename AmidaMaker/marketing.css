@@ -11,6 +11,8 @@
 
 /* Shared official store badge assets, also used by the other app LPs. */
 .stores.shared-store-badges { align-items: center; gap: 14px; flex-wrap: wrap; }
+.store-availability, .closing > .store-availability { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+.closing > .store-availability { margin-inline: auto; }
 .shared-store-badges .store-badge,
 .jp-landing .stores.shared-store-badges .store-badge {
   display: block; min-width: 0; min-height: 0; padding: 0; border: 0;

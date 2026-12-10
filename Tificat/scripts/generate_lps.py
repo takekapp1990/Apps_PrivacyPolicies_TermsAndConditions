@@ -1,4 +1,9 @@
-import os
+import json
+import re
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
 
 translations = {
     'de': {
@@ -70,11 +75,11 @@ translations = {
         'link_privacy': 'Política de privacidad'
     },
     'fr': {
-        'title': 'Tificat - Des rappels basés sur l\'IA qui composent des messages pour vous',
-        'og_desc': 'Découvrez des rappels où l\'IA crée et envoie des messages personnalisés pour vos tâches. Une nouvelle façon de rester sur la bonne voie.',
+        'title': 'Tificat – Rappels personnalisés par IA',
+        'og_desc': 'Créez un rappel à la voix ou au clavier. Tificat rédige un message personnalisé pour chaque tâche et vous l’envoie au moment prévu.',
         'hero_label': 'Tificat',
-        'hero_h1': 'Des rappels qui <br><span>imaginent des messages</span> pour vous',
-        'hero_p': 'Découvrez des notifications que vous aurez hâte de recevoir. L\'IA crée des messages uniques et personnalisés adaptés à vos tâches.',
+        'hero_h1': 'Des rappels avec <span>un message personnalisé</span>',
+        'hero_p': 'Créez un rappel à la voix ou au clavier. Tificat rédige un message personnalisé pour chaque tâche et vous l’envoie au moment prévu.',
         'sec_title': 'Des notifications agréables à recevoir',
         'sec_p': 'Conçu pour briser le cycle des alarmes ignorées. Tificat transforme des rappels ennuyeux en actions engageantes.',
         'feat1_h3': 'Messages rédigés par l\'IA',
@@ -309,15 +314,7 @@ translations = {
     }
 }
 
-import codecs
-
-with codecs.open('en/landing_page_en.html', 'r', 'utf-8') as f:
-    template = f.read()
-
 replacements = [
-    ('Tificat - AI-Powered Reminders That Compose Messages for You', 'title'),
-    ('Experience reminders where AI crafts and sends personalized messages for your tasks. A new way to stay on track with messages designed just for you.', 'og_desc'),
-    ('Tificat', 'hero_label'),
     ('<h1>Reminders That <br><span>Think of Messages</span> For You</h1>', 'hero_h1'),
     ('Experience notifications you\'ll look forward to. AI crafts unique, personalized messages tailored to your tasks to keep you on track.', 'hero_p'),
     ('<h2>Notifications You’ll Look Forward To</h2>', 'sec_title'),
@@ -349,23 +346,64 @@ replacements = [
     ('Privacy Policy', 'link_privacy'),
 ]
 
-for lang, data in translations.items():
-    html_out = template
-    html_out = html_out.replace('lang="en"', f'lang="{lang}"')
-    
-    for en_text, key in replacements:
-        if key in data and en_text in html_out:
-            html_out = html_out.replace(en_text, data[key])
-            
-    html_out = html_out.replace('../images/screen_shots/en/', f'../images/screen_shots/{lang}/')
-    html_out = html_out.replace('data-lang="en"', f'data-lang="{lang}"')
-    
-    safe_lang = lang.replace("-", "_")
-    target_dir_name = lang
-    if not os.path.exists(target_dir_name):
-        os.makedirs(target_dir_name)
-    
-    with codecs.open(f'{target_dir_name}/landing_page_{safe_lang}.html', 'w', 'utf-8') as f:
-        f.write(html_out)
-        
-print("Successfully generated all localized landing pages!")
+SHOP_REGIONS = {
+    'de': 'de', 'es': 'es', 'id': 'id', 'ko': 'kr',
+    'pt-BR': 'br', 'pt-PT': 'pt', 'zh-Hans': 'hk', 'zh-Hant': 'tw',
+}
+IMAGE_LOCALES = {'pt-PT': 'pt', 'pt-BR': 'pt_BR', 'zh-Hans': 'zh_Hans', 'zh-Hant': 'zh_Hant'}
+
+
+def localize_metadata(source, lang, data):
+    path_locale = lang.replace('-', '_')
+    image_locale = IMAGE_LOCALES.get(lang, lang)
+    url = f'https://takekapp.com/Tificat/{lang}/landing_page_{path_locale}.html'
+    image = f'../images/ogp_images/{image_locale}/tificat_ogp_{image_locale}.png'
+    source = re.sub(r'(<title>).*?(</title>)', lambda m: m[1] + escape(data['title']) + m[2], source)
+    fields = {
+        'property="og:title"': data['title'],
+        'name="twitter:title"': data['title'],
+        'property="og:description"': data['og_desc'],
+        'name="twitter:description"': data['og_desc'],
+        'name="description"': data['hero_p'],
+        'property="og:image"': image,
+        'name="twitter:image"': image,
+    }
+    for attr, value in fields.items():
+        source = re.sub(r'(<meta ' + attr + r' content=")[^"]*', lambda m: m[1] + escape(value, quote=True), source)
+    source = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m[1] + url, source)
+
+    def schema(match):
+        payload = json.loads(match[2])
+        payload.update(url=url, description=data['hero_p'])
+        return match[1] + '\n' + json.dumps(payload, ensure_ascii=False, indent=2) + '\n' + match[3]
+
+    return re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', schema, source, count=1, flags=re.S)
+
+
+def render_landing(template, lang, data):
+    source = template.replace('<html lang="en">', f'<html lang="{lang}">')
+    for original, key in replacements:
+        # Text patterns for headings and paragraphs include their tags to avoid
+        # matching the same English sentence in another part of the page.
+        wrapper = re.fullmatch(r'(<(?:h[1-3]|p)\b[^>]*>).*?(</(?:h[1-3]|p)>)', original)
+        translated = data[key]
+        if wrapper:
+            translated = wrapper[1] + translated + wrapper[2]
+        source = source.replace(original, translated)
+    source = source.replace('../images/screen_shots/en/', f'../images/screen_shots/{lang}/')
+    source = source.replace('data-lang="en"', f'data-lang="{lang}"')
+    region = SHOP_REGIONS.get(lang)
+    shop_path = f'{region}/app' if region else 'app'
+    source = source.replace('apps.apple.com/us/app/', f'apps.apple.com/{shop_path}/')
+    source = source.replace('href="terms_and_conditions_en.html"', 'href="../en/terms_and_conditions_en.html"')
+    source = source.replace('href="privacy_policy_en.html"', 'href="../en/privacy_policy_en.html"')
+    return localize_metadata(source, lang, data)
+
+
+if __name__ == '__main__':
+    template = (ROOT / 'en/landing_page_en.html').read_text()
+    for lang, data in translations.items():
+        path = ROOT / lang / f"landing_page_{lang.replace('-', '_')}.html"
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(render_landing(template, lang, data))
+    print("Successfully generated all localized landing pages.")

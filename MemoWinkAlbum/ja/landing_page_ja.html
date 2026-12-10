@@ -4,21 +4,21 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>まほうアルバム | 画面タップで楽しいエフェクト。、子どもも安心の写真アプリ</title>
+    <title>まほうアルバム | 親子で楽しむタップ演出つき写真アプリ</title>
     <link rel="icon" href="../images/app_icon/favicon.ico">
     <link rel="apple-touch-icon" href="../images/app_icon/pop_photo_gallery_app_icon_ios.png">
-    <meta name="description" content="画面タップで楽しいエフェクト。子どもも安心の写真アプリ「まほうアルバム」。撮った写真を振り返って、家族とのふれあいをもっと増やそう。">
+    <meta name="description" content="画面をタップすると楽しい演出が広がる、親子向けの閲覧専用アプリ。写真や動画はお使いの端末に残ります。">
 
     <!-- OGP -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="まほうアルバム">
-    <meta property="og:description" content="画面タップで楽しいエフェクト。子どもも安心の写真アプリ。">
+    <meta property="og:title" content="まほうアルバム | 親子で楽しむタップ演出つき写真アプリ">
+    <meta property="og:description" content="画面をタップすると楽しい演出が広がる、親子向けの閲覧専用アプリ。写真や動画はお使いの端末に残ります。">
     <meta property="og:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/ja/ogp_image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="まほうアルバム">
-    <meta name="twitter:description" content="画面タップで楽しいエフェクト。子どもも安心の写真アプリ。">
+    <meta name="twitter:title" content="まほうアルバム | 親子で楽しむタップ演出つき写真アプリ">
+    <meta name="twitter:description" content="画面をタップすると楽しい演出が広がる、親子向けの閲覧専用アプリ。写真や動画はお使いの端末に残ります。">
     <meta name="twitter:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/ja/ogp_image.png">
 
     <!-- Fonts -->
@@ -341,7 +341,7 @@
 
       .solution-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: 32px;
         margin-top: 60px;
       }
@@ -488,6 +488,10 @@
 
       /* --- Responsive --- */
       @media (max-width: 768px) {
+        .container {
+          overflow-wrap: anywhere;
+        }
+
         .hero {
           padding: 80px 0 60px;
         }
@@ -498,9 +502,7 @@
 
         .feature-card {
           display: grid;
-          grid-template-areas:
-            "icon title"
-            "desc desc";
+          grid-template-areas: "icon title";
           grid-template-columns: auto 1fr;
           align-items: center;
           column-gap: 12px;
@@ -522,8 +524,8 @@
           font-size: 1.1rem;
         }
 
-        .feature-card p {
-          grid-area: desc;
+        .feature-card > p {
+          grid-column: 1 / -1;
           margin-top: 8px;
         }
 
@@ -553,7 +555,7 @@
   "@type": "MobileApplication",
   "name": "まほうアルバム",
   "url": "https://takekapp.com/MemoWinkAlbum/ja/landing_page_ja.html",
-  "description": "画面タップで楽しいエフェクト。子どもも安心の写真アプリ「まほうアルバム」。撮った写真を振り返って、家族とのふれあいをもっと増やそう。",
+  "description": "画面をタップすると楽しい演出が広がる、親子向けの閲覧専用アプリ。写真や動画はお使いの端末に残ります。",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Android, iOS",
   "offers": {
@@ -577,6 +579,7 @@
         gtag('config', 'G-0VCS46ZTHC');
     </script>
     <script defer src="/js/app_store_analytics.js"></script>
+    <script defer src="/js/app_store_region.js"></script>
     <link rel="stylesheet" href="/css/site_navigation.css">
     <link rel="alternate" hreflang="ar" href="https://takekapp.com/MemoWinkAlbum/ar/landing_page_ar.html">
     <link rel="alternate" hreflang="bn" href="https://takekapp.com/MemoWinkAlbum/bn/landing_page_bn.html">
@@ -622,12 +625,11 @@
     <section class="hero">
       <div class="container">
         <div class="app-header fade-in-up">
-          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="まほうアルバム Icon" class="app-icon" decoding="async" width="1024" height="1024">
+          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="" class="app-icon" decoding="async" width="1024" height="1024">
           <span class="app-name">まほうアルバム</span>
         </div>
-        <div class="hero-badge fade-in-up">閲覧専用・安心設計</div>
-        <h1 class="fade-in-up delay-100">画面タップで<br class="mobile-only">楽しいエフェクト。<br>子どもも安心の<br class="mobile-only">写真アプリ。
-        </h1>
+        <div class="hero-badge fade-in-up">閲覧専用</div>
+        <h1 class="fade-in-up delay-100">親子で楽しむ写真アプリ<br>画面をタップして楽しい演出を</h1>
         <p class="fade-in-up delay-200">撮った写真を振り返って、<br class="mobile-only">家族とのふれあいをもっと増やそう</p>
 
         <div class="cta-group fade-in-up delay-300">
@@ -692,17 +694,20 @@
     <!-- Safety Section -->
     <section class="section-safety">
       <div class="container">
-        <h2 class="section-title" style="text-align: center;">まほうアルバムは安心安全！</h2>
+        <h2 class="section-title" style="text-align: center;">写真・動画の取り扱いと保護者向け機能</h2>
         <div class="solution-grid">
           <div class="feature-card">
             <div class="feature-icon">📱</div>
-            <div class="feature-title">オフライン＆安全</div>
-            <p>データは端末内だけで完結。大切な写真が外部に送信されることはありません。誤って削除される機能もありません。</p>
+            <div class="feature-title">端末内の写真・動画を閲覧</div>
+            <p>写真や動画はお使いの端末に残ります。アプリは閲覧のために写真や動画にアクセスし、当社のサーバーへのアップロードや端末からの削除は行いません。</p>
+            <p style="margin-top: 0.75em;">アプリの改善に向けた分析のため、利用状況や端末情報を取得する場合があります。
+              <a href="privacy_policy_ja.html" hreflang="ja">プライバシーポリシー</a>
+            </p>
           </div>
           <div class="feature-card">
             <div class="feature-icon">🔒</div>
             <div class="feature-title">ペアレンタルゲート</div>
-            <p>設定や購入画面を開くには計算が必要。知らない間に変わってしまう心配はありません。</p>
+            <p>設定や購入画面を開く前に確認を挟み、お子さまの誤操作を防ぐための機能です。</p>
           </div>
         </div>
       </div>
@@ -715,7 +720,7 @@
         <div class="scene-list">
           <div class="scene-badge">🏠 家族団らんのひとときに</div>
           <div class="scene-badge">🚌 待ち時間や移動中の暇つぶしに</div>
-          <div class="scene-badge">🎁 子どもにスマホを少し預けたい時に</div>
+          <div class="scene-badge">🎁 お子さまとタップ演出を楽しむ時に</div>
           <div class="scene-badge">👴 おじいちゃんおばあちゃんと一緒に</div>
           <div class="scene-badge">😭 子どもがぐずった時に</div>
           <div class="scene-badge">☕️ 1人での休憩時間にも</div>
@@ -728,9 +733,6 @@
       <div class="container">
         <div class="pricing-box">
           <h2 class="pricing-title">基本はずっと無料<br>広告もありません</h2>
-          <p style="margin-bottom: 32px; font-weight: 500;">
-            誤って広告をタップする心配がないので、<br>お子様にも安心して渡せます。
-          </p>
 
           <div
             style="background: rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.2);">

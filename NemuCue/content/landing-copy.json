@@ -3,7 +3,7 @@
     "name": "寝落ち防止",
     "other": "English",
     "otherLang": "en",
-    "title": "寝落ち防止｜仮眠・寝かしつけ用の振動アラーム",
+    "title": "寝落ち防止 - 仮眠・寝かしつけのバイブアラーム",
     "description": "変な振動で、起こします。仮眠や寝かしつけの寝落ち対策に。変化する振動、複数回のお知らせ、計算やタップによる停止操作を備えたアプリです。",
     "skip": "本文へ",
     "nav": [
@@ -20,7 +20,7 @@
     "heroCta": "どんなアプリ？",
     "availability": "iPhone / Android",
     "freeNote": "基本無料・アプリ内課金あり",
-    "iosShort": "iPhoneの独自振動は、アプリを開いたまま使います。",
+    "iosShort": "iPhoneで独自の振動を使うには、ナイト画面を開いたまま、画面をロックせずに待機してください。",
     "heroCaption": "「何分後」か「時刻」でセット",
     "overview": [
       "変化する振動",
@@ -193,7 +193,7 @@
     "name": "Nap & Stay Awake",
     "other": "日本語",
     "otherLang": "ja",
-    "title": "Nap & Stay Awake | Vibration alarms for naps and bedtime",
+    "title": "Nap & Stay Awake: Vibrations | Alarms for naps and bedtime",
     "description": "Wake up to unusual vibrations. Changing vibration patterns, multiple reminders and math or tapping tasks for naps and getting back up after settling your child.",
     "skip": "Skip to content",
     "nav": [
@@ -210,7 +210,7 @@
     "heroCta": "Explore the app",
     "availability": "iPhone / Android",
     "freeNote": "Free basics · In-app purchases",
-    "iosShort": "On iPhone, keep the app open to use custom vibrations.",
+    "iosShort": "For custom vibrations on iPhone, keep Night Screen open and leave your iPhone unlocked.",
     "heroCaption": "Choose a duration or a wake-up time",
     "overview": [
       "Changing vibrations",
@@ -381,7 +381,7 @@
   },
   "zh-Hans": {
     "name": "防止睡着",
-    "title": "防止睡着 | 多次提醒与计算、点按，帮你清醒",
+    "title": "防止睡着 - 小睡与哄睡振动闹钟 | 多次提醒与计算、点按，帮你清醒",
     "description": "想小睡后起来，也想在哄睡后留些自己的时间。用变化的振动、多次提醒和计算、点按操作，创造醒来的契机。搭配夜间画面、放松音效和可调灯光，按自己的方式休息。",
     "skip": "跳至正文",
     "nav": [
@@ -450,6 +450,7 @@
         "起身后完成停止步骤，并结束剩余提醒。"
       ]
     ],
+    "iosShort": "在 iPhone 上使用应用的自定义振动时，请保持夜间画面打开，不要锁屏。",
     "iosTitle": "在iPhone上使用",
     "iosBody": "要使用应用自定义的振动节奏，请在设置闹钟后保持夜间画面打开。按侧边按钮锁屏或切换到其他应用后，振动将由iOS控制，所选的自定义节奏和强度不会生效。使用前请检查权限与设备振动设置，并进行运行测试。",
     "scheduleTitle": "每天，或指定的星期",
@@ -558,7 +559,7 @@
   },
   "zh-Hant": {
     "name": "防止睡著",
-    "title": "防止睡著 | 多次提醒與計算、點按，幫你清醒",
+    "title": "防止睡著 - 小睡與哄睡震動鬧鐘 | 多次提醒與計算、點按，幫你清醒",
     "description": "想小睡後起來，也想在哄睡後留些自己的時間。用變化的震動、多次提醒與計算、點按操作，創造醒來的契機。搭配夜間畫面、放鬆音效與可調燈光，用自己的方式休息。",
     "skip": "跳至正文",
     "nav": [
@@ -627,6 +628,7 @@
         "起身後完成停止步驟，並結束剩餘提醒。"
       ]
     ],
+    "iosShort": "在 iPhone 上使用應用程式的自訂震動時，請保持夜間畫面開啟，勿鎖定螢幕。",
     "iosTitle": "在iPhone上使用",
     "iosBody": "若要使用應用程式自訂的震動節奏，請在設定鬧鐘後保持夜間畫面開啟。按側邊按鈕鎖定螢幕或切換至其他應用程式後，震動將由iOS控制，所選的自訂節奏與強度不會套用。使用前請檢查權限與裝置震動設定，並進行運作測試。",
     "scheduleTitle": "每天，或指定的星期",
@@ -735,7 +737,7 @@
   },
   "ko": {
     "name": "졸음 방지",
-    "title": "졸음 방지 | 반복 알림과 계산·터치로 잠 깨기",
+    "title": "졸음 방지 - 낮잠 진동 알람 | 반복 알림과 계산·터치로 잠 깨기",
     "description": "잠깐 쉬었다 일어나고 싶을 때, 아이를 재운 뒤 다시 일어나고 싶을 때. 달라지는 진동과 반복 알림, 계산·터치 과제로 잠에서 깰 계기를 만드세요. 야간 화면과 편안한 소리도 함께.",
     "skip": "본문으로 이동",
     "nav": [
@@ -804,6 +806,7 @@
         "일어나면 해제 과제를 마치고 남은 세트를 종료하세요."
       ]
     ],
+    "iosShort": "iPhone에서 앱 고유의 진동을 사용하려면 야간 화면을 열어 둔 채 화면을 잠그지 마세요.",
     "iosTitle": "iPhone에서 사용할 때",
     "iosBody": "앱 고유의 진동 패턴을 사용하려면 알람 설정 후 야간 화면을 열어 두세요. 측면 버튼으로 화면을 잠그거나 다른 앱으로 전환하면 iOS가 진동을 제어하며 선택한 패턴과 세기는 적용되지 않습니다. 권한과 기기 진동 설정을 확인하고 사용 전에 작동 테스트를 해 주세요.",
     "scheduleTitle": "매일 또는 원하는 요일에",
@@ -912,7 +915,7 @@
   },
   "es": {
     "name": "Siesta y Alerta",
-    "title": "Siesta y Alerta | Avisos repetidos y retos",
+    "title": "Siesta y Alerta: Vibración | Avisos repetidos y retos",
     "description": "Una siesta o volver a levantarte tras dormir a tu peque. Vibraciones variadas, avisos repetidos y retos para despertar. Descansa con pantalla nocturna y sonidos.",
     "skip": "Ir al contenido",
     "nav": [
@@ -981,6 +984,7 @@
         "Completa la parada y termina el conjunto cuando te hayas levantado."
       ]
     ],
+    "iosShort": "Para usar la vibración personalizada en iPhone, deja abierta la pantalla nocturna y no bloquees el dispositivo.",
     "iosTitle": "Uso en iPhone",
     "iosBody": "Para utilizar los patrones de vibración propios de la app, deja abierta la pantalla nocturna tras configurar la alarma. Si bloqueas con el botón lateral o cambias de app, iOS controla la vibración y no se aplica tu patrón ni intensidad personalizados. Revisa los permisos y ajustes de vibración y realiza la prueba de funcionamiento antes de usarla.",
     "scheduleTitle": "Cada día o los días que elijas",
@@ -1089,7 +1093,7 @@
   },
   "pt-BR": {
     "name": "Não pegue no sono",
-    "title": "Não pegue no sono | Alertas repetidos e desafios",
+    "title": "Não pegue no sono: Vibração | Alertas repetidos e desafios",
     "description": "Cochile ou volte a se levantar depois de colocar seu filho para dormir. Vibrações variadas, vários alertas e tarefas ajudam a despertar. Relaxe com sons e tela noturna.",
     "skip": "Ir para o conteúdo",
     "nav": [
@@ -1158,6 +1162,7 @@
         "Complete os passos de parada e encerre o conjunto quando se levantar."
       ]
     ],
+    "iosShort": "Para usar as vibrações personalizadas no iPhone, mantenha a tela noturna aberta e não bloqueie o aparelho.",
     "iosTitle": "Uso no iPhone",
     "iosBody": "Para usar os padrões de vibração próprios do app, mantenha a tela noturna aberta após ativar o alarme. Ao bloquear pelo botão lateral ou mudar de app, a vibração passa ao controle do iOS e o padrão e a intensidade personalizados não se aplicam. Confira as permissões e os ajustes de vibração e faça o teste de funcionamento antes do uso.",
     "scheduleTitle": "Todos os dias ou nos dias escolhidos",
@@ -1266,7 +1271,7 @@
   },
   "fr": {
     "name": "Restez éveillé",
-    "title": "Restez éveillé | Rappels et défis pour se lever",
+    "title": "Restez éveillé: Réveil vibrant | Rappels et défis pour se lever",
     "description": "Une sieste ou se relever après avoir endormi son enfant : vibrations variées, rappels et petits défis vous aident à émerger. Reposez-vous avec sons et écran de nuit.",
     "skip": "Aller au contenu",
     "nav": [
@@ -1335,6 +1340,7 @@
         "Effectuez les étapes d’arrêt et terminez la série lorsque vous êtes levé."
       ]
     ],
+    "iosShort": "Pour utiliser les vibrations personnalisées sur iPhone, gardez l’écran de nuit ouvert sans verrouiller l’appareil.",
     "iosTitle": "Utilisation sur iPhone",
     "iosBody": "Pour utiliser les vibrations personnalisées de l’app, gardez l’écran de nuit ouvert après avoir réglé l’alarme. Le verrouillage par le bouton latéral ou le passage à une autre app confie la vibration à iOS : le rythme et l’intensité personnalisés ne s’appliquent plus. Vérifiez les autorisations et les réglages de vibration, puis lancez un test avant utilisation.",
     "scheduleTitle": "Chaque jour ou les jours choisis",
@@ -1512,6 +1518,7 @@
         "Erledige die Stoppschritte und beende die Serie, wenn du aufgestanden bist."
       ]
     ],
+    "iosShort": "Für eigene Vibrationsmuster auf dem iPhone lass den Nachtbildschirm geöffnet und sperre das Gerät nicht.",
     "iosTitle": "Verwendung auf dem iPhone",
     "iosBody": "Für eigene Vibrationsmuster muss der Nachtbildschirm nach dem Stellen geöffnet bleiben. Wenn du mit der Seitentaste sperrst oder die App wechselst, übernimmt iOS die Vibration; dein gewähltes Muster und die Stärke gelten dann nicht. Prüfe Berechtigungen und Vibrationseinstellungen und führe vor der Nutzung den Funktionstest aus.",
     "scheduleTitle": "Täglich oder an gewählten Wochentagen",
@@ -1620,7 +1627,7 @@
   },
   "it": {
     "name": "Resta sveglio",
-    "title": "Resta sveglio | Avvisi ripetuti e sfide",
+    "title": "Resta sveglio: Vibrazioni | Avvisi ripetuti e sfide",
     "description": "Un pisolino o rialzarsi dopo aver fatto addormentare tuo figlio: vibrazioni diverse, avvisi ripetuti e piccole prove. Riposa con suoni e schermo notturno.",
     "skip": "Vai al contenuto",
     "nav": [
@@ -1689,6 +1696,7 @@
         "Completa i passaggi di arresto e termina la serie quando ti alzi."
       ]
     ],
+    "iosShort": "Per usare le vibrazioni personalizzate su iPhone, lascia aperto lo schermo notturno e non bloccare il dispositivo.",
     "iosTitle": "Uso su iPhone",
     "iosBody": "Per usare le vibrazioni personalizzate dell’app, lascia aperto lo schermo notturno dopo aver impostato la sveglia. Se blocchi con il tasto laterale o passi a un’altra app, la vibrazione viene controllata da iOS e non si applicano ritmo e intensità personalizzati. Controlla permessi e impostazioni della vibrazione e fai una prova prima dell’uso.",
     "scheduleTitle": "Ogni giorno o nei giorni scelti",
@@ -1797,7 +1805,7 @@
   },
   "nl": {
     "name": "Blijf wakker",
-    "title": "Blijf wakker | Herhaalde meldingen en taken",
+    "title": "Blijf wakker: Trilwekker | Herhaalde meldingen en taken",
     "description": "Een dutje doen of weer opstaan nadat je kind slaapt: wisselende trillingen, herhaalde meldingen en taken helpen je op weg. Rust met nachtscherm en geluiden.",
     "skip": "Naar de inhoud",
     "nav": [
@@ -1866,6 +1874,7 @@
         "Voltooi de stopstappen en beëindig de reeks wanneer je opstaat."
       ]
     ],
+    "iosShort": "Houd voor aangepaste trillingen op je iPhone het nachtscherm open en vergrendel je toestel niet.",
     "iosTitle": "Gebruik op iPhone",
     "iosBody": "Houd na het instellen het nachtscherm open om de eigen trilpatronen van de app te gebruiken. Vergrendel je met de zijknop of wissel je van app, dan neemt iOS de trilling over en gelden je eigen patroon en sterkte niet. Controleer de toestemmingen en trilinstellingen en test de werking voor gebruik.",
     "scheduleTitle": "Elke dag of op gekozen weekdagen",
@@ -1974,7 +1983,7 @@
   },
   "ru": {
     "name": "Не усни",
-    "title": "Не усни | Повторные сигналы и задания",
+    "title": "Не усни: Вибробудильник | Повторные сигналы и задания",
     "description": "Вздремнуть или встать после укладывания ребёнка: меняющиеся вибрации, повторные сигналы и задания помогают проснуться. Отдыхайте с ночным экраном и звуками.",
     "skip": "К содержимому",
     "nav": [
@@ -2043,6 +2052,7 @@
         "Выполните шаги остановки и завершите серию, когда встанете."
       ]
     ],
+    "iosShort": "Чтобы использовать собственные вибрации приложения на iPhone, оставьте ночной экран открытым и не блокируйте устройство.",
     "iosTitle": "Использование на iPhone",
     "iosBody": "Для собственных вибраций приложения после настройки будильника оставьте ночной экран открытым. При блокировке боковой кнопкой или переходе в другое приложение вибрацией управляет iOS: выбранные ритм и сила не применяются. Проверьте разрешения, настройки вибрации и выполните проверку работы.",
     "scheduleTitle": "Каждый день или по дням недели",
@@ -2151,7 +2161,7 @@
   },
   "uk": {
     "name": "Не засинай",
-    "title": "Не засинай | Повторні сигнали й завдання",
+    "title": "Не засинай: Вібробудильник | Повторні сигнали й завдання",
     "description": "Подрімати чи встати після укладання дитини: мінливі вібрації, повторні сигнали та завдання допомагають прокинутися. Відпочивайте з нічним екраном і звуками.",
     "skip": "До вмісту",
     "nav": [
@@ -2220,6 +2230,7 @@
         "Виконайте кроки зупинки й завершіть серію, коли встанете."
       ]
     ],
+    "iosShort": "Щоб використовувати власні вібрації застосунку на iPhone, залиште нічний екран відкритим і не блокуйте пристрій.",
     "iosTitle": "Використання на iPhone",
     "iosBody": "Для власних вібрацій застосунку залиште нічний екран відкритим після налаштування будильника. Після блокування бічною кнопкою або переходу в інший застосунок вібрацією керує iOS: вибрані ритм і сила не застосовуються. Перевірте дозволи, налаштування вібрації та виконайте перевірку роботи.",
     "scheduleTitle": "Щодня чи у вибрані дні",
@@ -2328,7 +2339,7 @@
   },
   "pl": {
     "name": "Nie zaśnij",
-    "title": "Nie zaśnij | Powtórzenia i zadania",
+    "title": "Nie zaśnij: Budzik wibracyjny | Powtórzenia i zadania",
     "description": "Drzemka lub powrót do zajęć po uśpieniu dziecka: zmienne wibracje, powtarzane alerty i zadania pomagają się obudzić. Odpocznij z nocnym ekranem i dźwiękami.",
     "skip": "Przejdź do treści",
     "nav": [
@@ -2397,6 +2408,7 @@
         "Wykonaj kroki zatrzymania i zakończ serię, gdy wstaniesz."
       ]
     ],
+    "iosShort": "Aby używać własnych wibracji aplikacji na iPhonie, pozostaw otwarty nocny ekran i nie blokuj telefonu.",
     "iosTitle": "Korzystanie na iPhonie",
     "iosBody": "Aby używać własnych wibracji aplikacji, po ustawieniu alarmu pozostaw otwarty nocny ekran. Zablokowanie bocznym przyciskiem lub przejście do innej aplikacji przekazuje sterowanie wibracjami do iOS; wybrany rytm i siła nie są wtedy stosowane. Sprawdź uprawnienia i ustawienia wibracji oraz wykonaj próbę działania.",
     "scheduleTitle": "Codziennie lub w wybrane dni",
@@ -2505,7 +2517,7 @@
   },
   "tr": {
     "name": "Uyanık Kal",
-    "title": "Uyanık Kal | Tekrarlı uyarılar ve görevler",
+    "title": "Uyanık Kal: Titreşimli Alarm | Tekrarlı uyarılar ve görevler",
     "description": "Kısa bir uyku veya çocuğunu uyuttuktan sonra kalkmak için: değişen titreşimler, tekrarlı uyarılar ve görevler. Gece ekranı ve rahatlatıcı seslerle dinlen.",
     "skip": "İçeriğe geç",
     "nav": [
@@ -2574,6 +2586,7 @@
         "Durdurma adımlarını tamamla ve kalktığında diziyi bitir."
       ]
     ],
+    "iosShort": "iPhone’da özel titreşimleri kullanmak için gece ekranını açık tut ve telefonu kilitleme.",
     "iosTitle": "iPhone’da kullanım",
     "iosBody": "Uygulamanın özel titreşimlerini kullanmak için alarmı kurduktan sonra gece ekranını açık tut. Yan düğmeyle kilitler veya başka bir uygulamaya geçersen titreşimi iOS yönetir; seçtiğin özel ritim ve güç uygulanmaz. İzinleri ve cihaz titreşim ayarlarını kontrol edip kullanmadan önce çalışmasını dene.",
     "scheduleTitle": "Her gün veya seçtiğin günlerde",
@@ -2682,7 +2695,7 @@
   },
   "ar": {
     "name": "تنبيه الغفوة",
-    "title": "تنبيه الغفوة | تنبيهات متكررة ومهام للإيقاظ",
+    "title": "تنبيه الغفوة: منبه بالاهتزاز | تنبيهات متكررة ومهام للإيقاظ",
     "description": "لقيلولة قصيرة أو للنهوض بعد تنويم طفلك: اهتزازات متغيرة وتنبيهات متكررة ومهام تحرك الذهن واليدين. استرح مع الشاشة الليلية والأصوات الهادئة.",
     "skip": "انتقل إلى المحتوى",
     "nav": [
@@ -2751,6 +2764,7 @@
         "أكمل خطوات الإيقاف وأنهِ المجموعة عندما تنهض."
       ]
     ],
+    "iosShort": "لاستخدام الاهتزازات المخصصة على iPhone، اترك الشاشة الليلية مفتوحة ولا تقفل الهاتف.",
     "iosTitle": "الاستخدام على iPhone",
     "iosBody": "لاستخدام أنماط الاهتزاز الخاصة بالتطبيق، اترك الشاشة الليلية مفتوحة بعد ضبط المنبه. عند القفل بالزر الجانبي أو الانتقال لتطبيق آخر، يصبح الاهتزاز تحت تحكم iOS ولا يُطبّق النمط والقوة المخصصان. تحقق من الأذونات وإعدادات الاهتزاز، واختبر التشغيل قبل الاستخدام.",
     "scheduleTitle": "كل يوم أو في أيام محددة",
@@ -2859,7 +2873,7 @@
   },
   "hi": {
     "name": "झपकी से बचें",
-    "title": "झपकी से बचें | कई सूचनाएँ और जगाने वाले काम",
+    "title": "झपकी से बचें: कंपन अलार्म | कई सूचनाएँ और जगाने वाले काम",
     "description": "थोड़ा आराम करने या बच्चे को सुलाकर फिर उठने के लिए। बदलते कंपन, कई सूचनाएँ और छोटे काम जागने में मदद करते हैं। रात की स्क्रीन, शांत ध्वनियाँ और रोशनी भी।",
     "skip": "मुख्य सामग्री पर जाएँ",
     "nav": [
@@ -2928,6 +2942,7 @@
         "उठने पर रोकने के चरण पूरे करें और बाकी सेट समाप्त करें।"
       ]
     ],
+    "iosShort": "iPhone पर कस्टम कंपन के लिए रात की स्क्रीन खुली रखें और फ़ोन लॉक न करें।",
     "iosTitle": "iPhone पर उपयोग",
     "iosBody": "ऐप के अपने कंपन पैटर्न के लिए अलार्म लगाने के बाद रात की स्क्रीन खुली रखें। साइड बटन से लॉक करने या दूसरे ऐप पर जाने पर कंपन iOS के नियंत्रण में आता है; आपका चुना पैटर्न और तीव्रता लागू नहीं होते। अनुमतियाँ और कंपन सेटिंग देखें और उपयोग से पहले जाँच करें।",
     "scheduleTitle": "रोज़ या चुने हुए दिनों में",
@@ -3036,7 +3051,7 @@
   },
   "id": {
     "name": "Cegah Ketiduran",
-    "title": "Cegah Ketiduran | Pengingat berulang dan tugas",
+    "title": "Cegah Ketiduran: Alarm Getar | Pengingat berulang dan tugas",
     "description": "Tidur sejenak atau bangun lagi setelah menidurkan anak. Getaran bervariasi, beberapa pengingat dan tugas membantu bangun. Istirahat dengan layar malam dan suara.",
     "skip": "Ke konten",
     "nav": [
@@ -3105,6 +3120,7 @@
         "Selesaikan langkah berhenti dan akhiri rangkaian setelah bangun."
       ]
     ],
+    "iosShort": "Untuk memakai getaran khusus di iPhone, biarkan layar malam terbuka dan jangan kunci perangkat.",
     "iosTitle": "Penggunaan di iPhone",
     "iosBody": "Untuk pola getaran khusus aplikasi, biarkan layar malam terbuka setelah memasang alarm. Mengunci dengan tombol samping atau beralih aplikasi membuat getaran dikendalikan iOS; pola dan kekuatan pilihan tidak berlaku. Periksa izin dan pengaturan getaran perangkat, lalu uji sebelum digunakan.",
     "scheduleTitle": "Setiap hari atau hari pilihan",
@@ -3213,7 +3229,7 @@
   },
   "vi": {
     "name": "Đừng ngủ quên",
-    "title": "Đừng ngủ quên | Nhắc nhiều lần, làm bài để dậy",
+    "title": "Đừng ngủ quên: Báo thức rung | Nhắc nhiều lần, làm bài để dậy",
     "description": "Chợp mắt hoặc dậy sau khi ru con ngủ: nhịp rung thay đổi, nhiều lần nhắc và thao tác giúp bạn tỉnh dậy. Nghỉ với màn hình đêm, âm thanh và ánh sáng tùy chỉnh.",
     "skip": "Đến nội dung",
     "nav": [
@@ -3282,6 +3298,7 @@
         "Hoàn thành các bước dừng và kết thúc loạt khi đã dậy."
       ]
     ],
+    "iosShort": "Để dùng nhịp rung riêng trên iPhone, hãy giữ màn hình đêm mở và không khóa máy.",
     "iosTitle": "Sử dụng trên iPhone",
     "iosBody": "Để dùng nhịp rung riêng của ứng dụng, hãy giữ màn hình đêm mở sau khi đặt báo thức. Khóa bằng nút sườn hoặc chuyển ứng dụng sẽ để iOS điều khiển rung; nhịp và cường độ đã chọn không được áp dụng. Kiểm tra quyền và cài đặt rung rồi chạy thử trước khi dùng.",
     "scheduleTitle": "Hằng ngày hoặc ngày đã chọn",
@@ -3390,7 +3407,7 @@
   },
   "th": {
     "name": "กันเผลอหลับ",
-    "title": "กันเผลอหลับ | เตือนซ้ำและภารกิจปลุกให้ตื่น",
+    "title": "กันเผลอหลับ: นาฬิกาปลุกสั่น | เตือนซ้ำและภารกิจปลุกให้ตื่น",
     "description": "งีบสั้น ๆ หรือลุกอีกครั้งหลังกล่อมลูกนอน จังหวะสั่นที่เปลี่ยนไป การเตือนซ้ำ และภารกิจช่วยให้ตื่น พักกับหน้าจอกลางคืน เสียงผ่อนคลาย และแสงที่ปรับได้",
     "skip": "ข้ามไปยังเนื้อหา",
     "nav": [
@@ -3459,6 +3476,7 @@
         "ทำขั้นตอนหยุดและจบชุดที่เหลือเมื่อลุกแล้ว"
       ]
     ],
+    "iosShort": "หากต้องการใช้รูปแบบสั่นเฉพาะของแอปบน iPhone ให้เปิดหน้าจอกลางคืนค้างไว้และอย่าล็อกเครื่อง",
     "iosTitle": "การใช้บน iPhone",
     "iosBody": "หากต้องการใช้รูปแบบสั่นเฉพาะของแอป ให้เปิดหน้าจอกลางคืนค้างไว้หลังตั้งปลุก เมื่อล็อกด้วยปุ่มด้านข้างหรือสลับไปแอปอื่น iOS จะควบคุมการสั่น ทำให้รูปแบบและความแรงที่เลือกไม่ถูกนำมาใช้ ตรวจสอบสิทธิ์และการตั้งค่าสั่น แล้วทดสอบก่อนใช้งาน",
     "scheduleTitle": "ทุกวันหรือวันที่เลือก",

@@ -1,4 +1,4 @@
-# 国旗の暗記 あわあわポン — LP
+# 国旗の暗記クイズ・あわあわポン — LP
 
 2026-11-02に、現在のアプリの学習・復習・8ゲーム・世界の国図鑑・世界の国だより・学習プラスに合わせて更新。
 
@@ -45,6 +45,6 @@ KVとページ末尾にApp Store・Google Playの公式バッジを表示しま�
 
 見出しは機能や使い方がわかる言葉にします。短いキャッチコピーを句点で並べたり、「〜を、〜に」のように読点で演出したりしません。本文は必要な情報を自然な文で説明します。翻訳でもこの方針を守り、各言語の文法に必要な句読点は使います。原稿を変えたときはHTMLだけでなく共有画像とアプリ一覧の紹介文も合わせて更新します。
 
-App Storeのリンクは`build_flag_memory_landing.py`の`APP_STORE_COUNTRIES`で管理し、KVと末尾の両方に反映します。対応はja→jp、en→us、es→es、de→de、ko→kr、th→th、id→id、fr→be（`?l=fr-FR`）、pt-BR→br、zh-Hant→tw。検証スクリプトで言語とリンク先の一致も確認します。
+App Storeのリンクは`build_flag_memory_landing.py`の`APP_STORE_COUNTRIES`と`APP_STORE_LANGUAGES`で管理し、KVと末尾の両方に反映します。対応はja→jp、en→us、es→es、de→de、ko→kr、th→th（`?l=th`）、id→id（`?l=id`）、fr→be（`?l=fr-FR`）、pt-BR→br、zh-Hant→tw。検証スクリプトで言語とリンク先の一致も確認します。
 
 フランス向け`/fr/`は2026-11-02の確認で404。フランス語版は正常に開けるベルギーのフランス語ストアを指定しています。フランスでの公開状況が変わった場合はリンク先を再確認してください。

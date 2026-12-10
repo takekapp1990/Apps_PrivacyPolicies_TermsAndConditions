@@ -1,7 +1,7 @@
 {
   "name": "Flaggen lernen: Awa Pop",
   "shortName": "Awa Pop",
-  "title": "Flaggen und Hauptstädte lernen | Awa Pop",
+  "title": "Flaggen lernen: Awa Pop | Flaggen und Hauptstädte lernen",
   "description": "Lerne Flaggen und Hauptstädte von 206 Ländern und Gebieten mit täglichen Lerneinheiten, Wiederholungen, acht Spielen und einem Länderlexikon. Kostenlos für iPhone und Android mit In-App-Käufen.",
   "skip": "Zum Inhalt",
   "navLearn": "So lernst du",
@@ -54,20 +54,18 @@
     "Fortschrittsansicht mit Beispieldaten",
     "Spielauswahl mit 8 Spielen"
   ],
-  "compareTitle": "Ähnliche Flaggen unterscheiden",
-  "compareLead": "Vergleiche Farben und Muster, um die Unterschiede zu erkennen. Probiere es mit den Flaggen von Frankreich und Italien.",
-  "demoLabel": "Interaktives Beispiel für diese Website zum Unterscheiden von Flaggen. Die Darstellung weicht von der App ab.",
+  "demoLabel": "Webbeispiel mit einem Flaggenpaar aus der App",
   "demoQuestion": "Welche Flagge gehört zu Frankreich?",
   "demoChoices": [
-    "Linke Flagge wählen",
-    "Rechte Flagge wählen"
+    "A — Senkrechte blaue, weiße und rote Streifen",
+    "B — Waagerechte rote, weiße und blaue Streifen"
   ],
   "demoReveal": "Antwort und Unterschied ansehen",
   "demoReset": "Noch einmal",
-  "demoInitial": "Schau dir die Reihenfolge der Farben genau an.",
+  "demoInitial": "Vergleiche die Flaggen und wähle eine aus.",
   "demoCorrect": "Richtig! Links ist Frankreich.",
-  "demoWrong": "Fast! Frankreich ist links.",
-  "demoExplanation": "Frankreich: Blau, Weiß, Rot. Rechts ist Italien mit Grün, Weiß, Rot. Die Farbe auf der linken Seite macht den Unterschied.",
+  "demoWrong": "Die französische Flagge ist links.",
+  "demoExplanation": "Frankreich hat senkrechte Streifen, die Niederlande waagerechte. Beide Flaggen verwenden Blau, Weiß und Rot.",
   "countries": [
     "Frankreich",
     "Italien"
@@ -168,7 +166,7 @@
       "Vor dem Senden stimmst du den Beitragsregeln, der Übersetzung und der Veröffentlichung zu. Beiträge erscheinen nach Übersetzung und Prüfung. Ein Spitzname ist freiwillig. Du kannst eigene Beiträge löschen und Beiträge melden oder ausblenden."
     ]
   ],
-  "closingTitle": "Flaggen lernen mit Awa Pop",
+  "closingTitle": "Flaggen lernen: Awa Pop",
   "closingLead": "Probiere die täglichen Lerneinheiten und acht Spiele in der App aus.",
   "privacy": "Datenschutz",
   "terms": "Nutzungsbedingungen",
@@ -176,6 +174,5 @@
   "allApps": "Weitere Apps von TakeKApp",
   "footerNote": "Die Auswahl und Darstellung von Flaggen richtet sich nach den Lerninhalten der App.",
   "menuLabel": "Seitenmenü",
-  "demoStatusLabel": "Erklärung zum Beispiel",
   "screenLabel": "App-Ansicht auswählen"
 }

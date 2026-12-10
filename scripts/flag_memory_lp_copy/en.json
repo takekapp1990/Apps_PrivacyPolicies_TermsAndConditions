@@ -1,7 +1,7 @@
 {
-  "name": "Flag Quiz Awa Pop",
+  "name": "Flag Quiz & Memory: Awa Pop",
   "shortName": "Awa Pop",
-  "title": "Learn flags and capitals | Flag Quiz Awa Pop",
+  "title": "Flag Quiz & Memory: Awa Pop | Learn flags and capitals",
   "description": "Learn flags and capitals from 206 countries and territories with daily lessons, review, eight games and a country encyclopedia. Free on iPhone and Android with in-app purchases.",
   "skip": "Skip to content",
   "navLearn": "How you learn",
@@ -12,7 +12,7 @@
   "appStore": "Download on the App Store",
   "googlePlay": "Get it on Google Play",
   "storeNote": "iPhone & Android / Free download with in-app purchases",
-  "heroEyebrow": "Flag Quiz Awa Pop",
+  "heroEyebrow": "Flag Quiz & Memory: Awa Pop",
   "heroTitle": [
     "Learn world flags",
     "Practise with quizzes"
@@ -54,20 +54,18 @@
     "A learning records screen with sample data",
     "The game selection screen with eight types of games"
   ],
-  "compareTitle": "How to tell similar flags apart",
-  "compareLead": "Compare colours and patterns to learn the differences. Try this example with the flags of France and Italy.",
-  "demoLabel": "A sample made for this website to demonstrate flag recognition. It looks different from the app.",
+  "demoLabel": "Web sample based on a pair from the app",
   "demoQuestion": "Which one is the flag of France?",
   "demoChoices": [
-    "Choose the flag on the left",
-    "Choose the flag on the right"
+    "A — Vertical blue, white and red stripes",
+    "B — Horizontal red, white and blue stripes"
   ],
   "demoReveal": "Show the answer & the difference",
   "demoReset": "Try again",
-  "demoInitial": "Look closely at the order of the colors.",
+  "demoInitial": "Compare the flags and pick one.",
   "demoCorrect": "Correct. France is on the left.",
-  "demoWrong": "France is on the left. Italy is on the right.",
-  "demoExplanation": "France uses blue, white and red. Italy, on the right, uses green, white and red. The left-hand stripe is your clue.",
+  "demoWrong": "France is on the left.",
+  "demoExplanation": "France has vertical stripes and the Netherlands has horizontal stripes. Both use blue, white and red.",
   "countries": [
     "France",
     "Italy"
@@ -168,7 +166,7 @@
       "Posts are submitted after agreement to the posting, translation and publication rules, then translated and reviewed before publication. Nicknames are optional. You can delete your own post, report posts and hide them."
     ]
   ],
-  "closingTitle": "Flag Quiz Awa Pop",
+  "closingTitle": "Flag Quiz & Memory: Awa Pop",
   "closingLead": "Try the daily lessons and eight games in the app.",
   "privacy": "Privacy policy",
   "terms": "Terms of use",
@@ -176,6 +174,5 @@
   "allApps": "More apps by TakeKApp",
   "footerNote": "Flag designs and included countries and territories are part of the learning content.",
   "menuLabel": "On this page",
-  "demoStatusLabel": "Sample explanation",
   "screenLabel": "Choose an app screen"
 }

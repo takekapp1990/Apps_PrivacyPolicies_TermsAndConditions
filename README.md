@@ -282,6 +282,12 @@ A collection of handy web tools. Various tools to streamline your daily tasks.
 
 * [Open Web Tools / Webツールを開く](https://handytools.takekapp.com)
 
+## App Storeの国・地域
+
+トップのアプリ一覧と対象LPの末尾で「App Storeの国・地域」を選べます。「フランス」では、App Store Connectでフランスを配信対象外と確認したアプリのiOSバッジを非表示にします。選択は同じブラウザ内で保存します。URLに `?app-store-region=FR` または `?app-store-region=other` を付けても確認できます。
+
+配信設定を見直した際は、App Store Connectの国・地域別設定を照合し、`js/app_store_region.js` の対象App Store IDを更新してください。対象アプリのLPを追加・再生成する場合も同じスクリプトを読み込みます。
+
 ## 規約ページの共通ナビゲーション・他アプリ紹介
 
 既存の利用規約・プライバシーポリシーに、ホームへの案内と他アプリの紹介カードを静的HTMLで追加しています。規約本文は翻訳せず、日英・韓国語・簡体字・繁体字の既存ページを対象にします。転送専用ページ、legacy文書、公開前のPartyAmidaは対象外です。

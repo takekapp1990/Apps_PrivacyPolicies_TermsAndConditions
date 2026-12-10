@@ -28,18 +28,35 @@
     const reset = sample.querySelector('[data-reset]');
     const initial = status.textContent;
     function answer(index) {
-      choices.forEach((choice, n) => { choice.setAttribute('aria-pressed', String(n === index)); choice.dataset.wrong = String(n === index && n !== 0); });
-      status.replaceChildren();
+      choices.forEach((choice, n) => {
+        choice.setAttribute('aria-pressed', String(n === index));
+        choice.dataset.wrong = String(n === index && n !== 0);
+      });
       const heading = document.createElement('strong');
-      heading.textContent = index === 1 ? sample.dataset.wrong : sample.dataset.correct;
+      heading.textContent = index === 0 ? sample.dataset.correct : sample.dataset.wrong;
       const explanation = document.createElement('p');
       explanation.textContent = sample.dataset.explanation;
-      status.append(heading, explanation);
-      reset.hidden = false; reveal.hidden = true;
+      status.replaceChildren(heading, explanation);
+      reset.hidden = false;
+      reveal.hidden = true;
+      if (index === undefined) reset.focus();
     }
-    choices.forEach((choice, index) => choice.addEventListener('click', () => answer(index)));
-    reveal.addEventListener('click', () => answer(0));
-    reset.addEventListener('click', () => { choices.forEach(choice => { choice.setAttribute('aria-pressed', 'false'); delete choice.dataset.wrong; }); status.textContent = initial; reset.hidden = true; reveal.hidden = false; choices[0].focus(); });
+    choices.forEach((choice, index) => {
+      choice.disabled = false;
+      choice.addEventListener('click', () => answer(index));
+    });
+    reveal.hidden = false;
+    reveal.addEventListener('click', () => answer());
+    reset.addEventListener('click', () => {
+      choices.forEach(choice => {
+        choice.setAttribute('aria-pressed', 'false');
+        delete choice.dataset.wrong;
+      });
+      status.textContent = initial;
+      reset.hidden = true;
+      reveal.hidden = false;
+      choices[0].focus();
+    });
   }
   const menu = document.querySelector('.language-menu');
   if (menu) {

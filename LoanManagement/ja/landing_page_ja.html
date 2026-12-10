@@ -8,6 +8,7 @@
   <meta name="format-detection" content="telephone=no">
   <meta name="theme-color" content="#1f4f8a">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="わたしの住宅ローン管理">
   <meta property="og:description" content="住宅ローンからカードローン・リボまで、残高・金利・返済予定と将来の判断材料をまとめて整理できるアプリです。">
   <meta property="og:url" content="https://takekapp.com/LoanManagement/ja/landing_page_ja.html">
@@ -876,6 +877,7 @@
     .columns-copy h2 { margin: 7px 0 8px; font-size: clamp(1.45rem, 2.5vw, 2rem); }
     .columns-copy p { margin: 0; color: var(--muted); line-height: 1.75; }
     .columns-panel .button { flex: 0 0 auto; }
+    .columns-links { display: flex; flex-wrap: wrap; gap: 10px; }
     @media (max-width: 860px) {
       .supporting-feature-grid { grid-template-columns: 1fr; gap: 20px; }
       .supporting-features { margin-top: 24px; padding-top: 22px; }
@@ -1237,11 +1239,13 @@
     <section id="columns" class="columns-section">
       <div class="container panel columns-panel">
         <div class="columns-copy">
-          <span class="eyebrow">返済中の方へ</span>
-          <h2>ローン返済コラム</h2>
-          <p>変動金利の5年ルールや繰上返済、残債管理など、返済中に気になるテーマを取り上げています。</p>
+          <h2>ローン返済コラム・用語集</h2>
+          <p>ボーナス返済や繰上返済の試算例を読み、5年ルールや残債など、返済明細に出てくる用語を確認できます。</p>
         </div>
-        <a class="button secondary" href="./columns/">コラム一覧を見る</a>
+        <div class="columns-links">
+          <a class="button secondary" href="./columns/">コラム一覧を見る</a>
+          <a class="button secondary" href="./glossary/">用語集を見る</a>
+        </div>
       </div>
     </section>
 

@@ -45,8 +45,7 @@ h3{font-size:17px}
 .text-link{font-size:13px;font-weight:650;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:4px}
 .text-link:hover{color:var(--orange);border-color:var(--orange)}
 .availability{font-size:11px;color:var(--muted);margin-top:15px;line-height:1.9}
-.ios-short{font-size:11px;color:var(--muted);margin-top:18px;max-width:390px;line-height:1.9}
-.ios-short a{white-space:nowrap}
+.ios-short{font-size:13px;color:var(--muted);margin-top:8px;max-width:390px;line-height:1.6}
 .hero-visual{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;padding:8px 0 0}
 .hero-stage{position:relative;isolation:isolate;width:100%;display:flex;justify-content:center}
 .hero-backdrop{position:absolute;z-index:-1;inset:36px -9px 18px 25px;border-radius:48% 48% 8px 8px;background:#ead6ba}
@@ -175,12 +174,13 @@ td:last-child,thead th:last-child{background:#eee4d699}
 .download-content>img{margin:0 auto 22px;border-radius:17px}
 .download-content .section-label{justify-content:center;margin-bottom:10px;color:#74512e}
 .download-content h2{font-size:34px}
-.download-content>p:not(.section-label){margin-top:15px;font-size:14px}
+.download-content>p:not(.section-label,.ios-short){margin-top:15px;font-size:14px}
 .store-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px}
 .store-badge{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .store-badge img{height:44px;width:auto;max-width:none}
 .store-badge:hover{opacity:.8}
 .download-content .store-links{justify-content:center}
+.download-content>.ios-short{margin-inline:auto}
 .download-content>.download-note{font-size:11px!important;margin-top:12px!important}
 .download-content>.requirements{font-size:11px!important;color:#675541;margin-top:22px!important;line-height:2}
 .footer{display:flex;align-items:center;gap:28px;min-height:108px;flex-wrap:wrap;padding-block:26px}
@@ -203,7 +203,7 @@ html[lang=en] .brand{font-size:17px}
  .hero{grid-template-columns:1fr;padding:35px 0 37px;gap:30px}
  .hero-copy{max-width:550px}.category{font-size:11px}.hero h1{font-size:clamp(42px,10vw,59px);margin-top:19px;margin-bottom:20px;line-height:1.32}
  .audience{font-size:17px}.hero-description{font-size:13px;line-height:1.95;margin-top:13px}.desktop-break{display:none}html[lang=ja] .audience .desktop-break{display:initial}.hero-description br{display:none}
- .actions{margin-top:13px;gap:22px}.button{min-height:49px;font-size:13px;padding:10px 19px;gap:25px}.text-link{font-size:12px}.availability{font-size:10px;margin-top:12px}.ios-short{font-size:10px;margin-top:13px;max-width:100%}
+ .actions{margin-top:13px;gap:22px}.button{min-height:49px;font-size:13px;padding:10px 19px;gap:25px}.text-link{font-size:12px}.availability{font-size:10px;margin-top:12px}
  .hero-visual{max-width:430px;width:100%;margin:auto;padding:7px 0 0}.hero-visual .phone{width:220px}.hero-backdrop{inset:28px 9px 14px 20px}.hero-visual figcaption{font-size:15px;margin-top:22px}
  .overview{grid-template-columns:1fr}.overview a{font-size:13px;padding:15px 4px}.overview a+ a{border-left:0;border-top:1px solid var(--line)}.overview span{width:22px}
  .feature-section{grid-template-columns:1fr;gap:32px;padding-block:53px}.feature-copy{max-width:none}.section-label{font-size:11px;margin-bottom:14px}h2{font-size:29px;line-height:1.5}.feature-copy>p:not(.section-label){font-size:14px;margin-top:18px}.feature-copy>.feature-foot{font-size:11px!important}.feature-image:before{inset:35px 10px}.feature-image .phone{width:218px}
@@ -214,7 +214,7 @@ html[lang=en] .brand{font-size:17px}
  .iphone-note{grid-template-columns:1fr;gap:12px;padding-block:24px;margin-top:30px}.iphone-note h3{font-size:16px}.iphone-note p{font-size:11px}.schedule-note{margin-top:26px}.feature-copy>p.feature-benefit{font-size:16px}.relax-details h3{font-size:16px}.relax-details{margin-top:23px}
  .pricing{padding-block:54px}.section-heading>p:not(.section-label){font-size:13px;margin-top:13px}table{margin-top:26px;font-size:11px}th,td{padding:15px 10px}th:first-child{width:36%}thead th{font-size:12px}.price-foot{font-size:11px;line-height:2;margin-top:18px}
  .faq{padding-block:49px 52px}.faq-list summary{font-size:13px;padding:20px 0;gap:15px}.faq-list summary span{font-size:20px}.faq-list details>p{font-size:12px;padding-right:15px}.faq-list{margin-top:24px}
- .download-band{padding-block:45px}.download-content h2{font-size:29px}.download-content>p:not(.section-label){font-size:13px}.store-links{gap:12px;margin-top:22px}.store-badge img{height:40px}.requirements br{display:none}
+ .download-band{padding-block:45px}.download-content h2{font-size:29px}.download-content>p:not(.section-label,.ios-short){font-size:13px}.store-links{gap:12px;margin-top:22px}.store-badge img{height:40px}.requirements br{display:none}
  .footer{gap:15px;padding-block:25px}.footer .brand{width:100%;font-size:15px}.footer>div{margin-left:0;font-size:10px;gap:16px}.footer small{order:4;width:100%;font-size:9px}.back-top{margin-left:auto;width:32px;height:32px}
  html[lang=en] .hero h1{font-size:clamp(37px,9vw,56px)}html[lang=en] h2{font-size:28px}html[lang=en] .audience{font-size:15px}html[lang=en] .rhythm-row>span{width:92px}
 }

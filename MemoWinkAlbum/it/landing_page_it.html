@@ -4,22 +4,21 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MemoWink Album | Magia ad ogni tocco, un'app per foto sicura per bambini</title>
+    <title>Album Magico | Galleria fotografica per famiglie con effetti al tocco</title>
     <link rel="icon" href="../images/app_icon/favicon.ico">
     <link rel="apple-touch-icon" href="../images/app_icon/pop_photo_gallery_app_icon_ios.png">
-    <meta name="description"
-      content="Effetti divertenti toccando lo schermo. Un'app sicura per i bambini. Riguarda le tue foto e aumenta il tempo di legame familiare.">
+    <meta name="description" content="Riguarda foto e video in famiglia e tocca lo schermo per attivare effetti divertenti. Le foto e i video restano sul tuo dispositivo.">
 
     <!-- OGP -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="MemoWink Album">
-    <meta property="og:description" content="Effetti divertenti toccando lo schermo. A photo app safe for kids.">
+    <meta property="og:title" content="Album Magico | Galleria fotografica per famiglie con effetti al tocco">
+    <meta property="og:description" content="Riguarda foto e video in famiglia e tocca lo schermo per attivare effetti divertenti. Le foto e i video restano sul tuo dispositivo.">
     <meta property="og:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/it/ogp_image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="MemoWink Album">
-    <meta name="twitter:description" content="Effetti divertenti toccando lo schermo. A photo app safe for kids.">
+    <meta name="twitter:title" content="Album Magico | Galleria fotografica per famiglie con effetti al tocco">
+    <meta name="twitter:description" content="Riguarda foto e video in famiglia e tocca lo schermo per attivare effetti divertenti. Le foto e i video restano sul tuo dispositivo.">
     <meta name="twitter:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/it/ogp_image.png">
 
     <!-- Fonts -->
@@ -337,7 +336,7 @@
 
       .solution-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: 32px;
         margin-top: 60px;
       }
@@ -484,6 +483,10 @@
 
       /* --- Responsive --- */
       @media (max-width: 768px) {
+        .container {
+          overflow-wrap: anywhere;
+        }
+
         .hero {
           padding: 80px 0 60px;
         }
@@ -494,9 +497,7 @@
 
         .feature-card {
           display: grid;
-          grid-template-areas:
-            "icon title"
-            "desc desc";
+          grid-template-areas: "icon title";
           grid-template-columns: auto 1fr;
           align-items: center;
           column-gap: 12px;
@@ -518,8 +519,8 @@
           font-size: 1.1rem;
         }
 
-        .feature-card p {
-          grid-area: desc;
+        .feature-card > p {
+          grid-column: 1 / -1;
           margin-top: 8px;
         }
 
@@ -543,9 +544,9 @@
 {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
-  "name": "MemoWink Album",
+  "name": "Album Magico",
   "url": "https://takekapp.com/MemoWinkAlbum/it/landing_page_it.html",
-  "description": "Effetti divertenti toccando lo schermo. Un",
+  "description": "Riguarda foto e video in famiglia e tocca lo schermo per attivare effetti divertenti. Le foto e i video restano sul tuo dispositivo.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Android, iOS",
   "offers": {
@@ -569,6 +570,7 @@
         gtag('config', 'G-0VCS46ZTHC');
     </script>
     <script defer src="/js/app_store_analytics.js"></script>
+    <script defer src="/js/app_store_region.js"></script>
     <link rel="stylesheet" href="/css/site_navigation.css">
     <link rel="alternate" hreflang="ar" href="https://takekapp.com/MemoWinkAlbum/ar/landing_page_ar.html">
     <link rel="alternate" hreflang="bn" href="https://takekapp.com/MemoWinkAlbum/bn/landing_page_bn.html">
@@ -614,11 +616,11 @@
     <section class="hero">
       <div class="container">
         <div class="app-header fade-in-up">
-          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="MemoWink Album Icon" class="app-icon" decoding="async" width="1024" height="1024">
-          <span class="app-name">MemoWink Album</span>
+          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="" class="app-icon" decoding="async" width="1024" height="1024">
+          <span class="app-name">Album Magico</span>
         </div>
-        <div class="hero-badge fade-in-up">Solo spettatore e sicuro per i bambini</div>
-        <h1 class="fade-in-up delay-100">Effetti divertenti toccando lo schermo.<br>Un'app sicura per i bambini.</h1>
+        <div class="hero-badge fade-in-up">Galleria di sola visualizzazione</div>
+        <h1 class="fade-in-up delay-100">Una galleria di foto per tutta la famiglia<br>Effetti divertenti a ogni tocco</h1>
         <p class="fade-in-up delay-200">Riguarda le tue foto e<br class="mobile-only">aumenta il tempo di legame familiare.</p>
 
         <div class="cta-group fade-in-up delay-300">
@@ -664,7 +666,7 @@
     <!-- Solution Section -->
     <section class="section-solution">
       <div class="container">
-        <h2 class="section-title" style="text-align: center;">MemoWink Album le risolve<br>con la "Magia"!</h2>
+        <h2 class="section-title" style="text-align: center;">Album Magico le risolve<br>con la "Magia"!</h2>
 
         <div class="solution-grid">
           <div class="feature-card">
@@ -684,17 +686,20 @@
     <!-- Safety Section -->
     <section class="section-safety">
       <div class="container">
-        <h2 class="section-title" style="text-align: center;">MemoWink Album è Sicuro!</h2>
+        <h2 class="section-title" style="text-align: center;">Privacy e controllo genitori</h2>
         <div class="solution-grid">
           <div class="feature-card">
             <div class="feature-icon">📱</div>
-            <div class="feature-title">Offline e Sicuro</div>
-            <p>Tutto rimane sul tuo dispositivo. Nessun dato viene inviato. Nessuna funzione per eliminare foto accidentalmente.</p>
+            <div class="feature-title">Visualizzazione sul dispositivo</div>
+            <p>Le foto e i video restano sul tuo dispositivo. L’app li visualizza senza caricarli sui nostri server né eliminarli dalla tua libreria.</p>
+            <p style="margin-top: 0.75em;">L’app può raccogliere informazioni sull’utilizzo e sul dispositivo a fini di analisi.
+              <a href="../en/privacy_policy_en.html" hreflang="en">Informativa sulla privacy (in inglese)</a>
+            </p>
           </div>
           <div class="feature-card">
             <div class="feature-icon">🔒</div>
-            <div class="feature-title">Filtro Famiglia</div>
-            <p>È richiesto un calcolo per aprire le impostazioni. Nessuna preoccupazione che vengano cambiate a tua insaputa.</p>
+            <div class="feature-title">Controllo genitori</div>
+            <p>Una verifica per i genitori aiuta a evitare che i bambini aprano per errore le impostazioni o le schermate di acquisto.</p>
           </div>
         </div>
       </div>
@@ -707,7 +712,7 @@
         <div class="scene-list">
           <div class="scene-badge">🏠 Tempo in famiglia riguardando le foto</div>
           <div class="scene-badge">🚌 Tempi di attesa o gite</div>
-          <div class="scene-badge">🎁 Dare il telefono ai bambini in sicurezza</div>
+          <div class="scene-badge">🎁 Per provare gli effetti con i bambini</div>
           <div class="scene-badge">👴 Mostrare le foto ai nonni</div>
           <div class="scene-badge">😭 Quando il bambino è irrequieto</div>
           <div class="scene-badge">☕️ Per la tua pausa relax</div>
@@ -720,9 +725,6 @@
       <div class="container">
         <div class="pricing-box">
           <h2 class="pricing-title">Le funzioni base sono gratuite<br>Senza pubblicità</h2>
-          <p style="margin-bottom: 32px; font-weight: 500;">
-            Nessuna preoccupazione per i tocchi sugli annunci,<br>così puoi darlo in mano al tuo bambino.
-          </p>
 
           <div
             style="background: rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.2);">
@@ -761,7 +763,7 @@
               alt="Get it on Google Play" style="height: 40px; width: auto;" decoding="async" loading="lazy" width="270" height="80">
           </a>
         </div>
-        <p class="footer-message">Rendiamo divertente guardare le foto<br>con MemoWink Album!</p>
+        <p class="footer-message">Rendiamo divertente guardare le foto<br>con Album Magico!</p>
         <p class="copyright">&copy; TakeKApp. All rights reserved.</p>
       </div>
     </footer>

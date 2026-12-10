@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlparse,unquote
 import json
 ROOT=Path(__file__).resolve().parents[1]
+SITE_ROOT=ROOT.parent
 LOCALES=json.loads((ROOT/'content/locales.json').read_text())
 class Page(HTMLParser):
  def __init__(self,path):
@@ -22,7 +23,9 @@ class Page(HTMLParser):
   for value in self.refs:
    u=urlparse(value)
    if u.scheme or u.netloc:continue
-   dest=self.path.parent/unquote(u.path) if u.path else self.path
+   path=unquote(u.path)
+   dest=SITE_ROOT/path.lstrip('/') if path.startswith('/') else self.path.parent/path
+   if not path:dest=self.path
    if dest.is_dir():dest=dest/'index.html'
    assert dest.is_file(),(self.path,value)
    if u.fragment:

@@ -9,7 +9,9 @@
     "play": "de",
     "currency": "EUR",
     "language": "Sprache",
-    "name": "My Dreams 100"
+    "name": "My Dreams 100",
+    "store_name": "My Dreams 100: Bucket List",
+    "title_suffix": "Deine persönliche Wunschliste"
   },
   {
     "code": "en",
@@ -21,7 +23,9 @@
     "play": "en",
     "currency": "USD",
     "language": "Language",
-    "name": "My Dreams 100"
+    "name": "My Dreams 100",
+    "store_name": "My Dreams 100: Bucket List",
+    "title_suffix": "Save wishes on your favorite cards"
   },
   {
     "code": "es",
@@ -33,7 +37,9 @@
     "play": "es",
     "currency": "EUR",
     "language": "Idioma",
-    "name": "My Dreams 100"
+    "name": "My Dreams 100",
+    "store_name": "My Dreams 100: Sueños",
+    "title_suffix": "Tu lista de cosas por hacer"
   },
   {
     "code": "it",
@@ -45,7 +51,9 @@
     "play": "it",
     "currency": "EUR",
     "language": "Lingua",
-    "name": "My Dreams 100"
+    "name": "My Dreams 100",
+    "store_name": "My Dreams 100: Desideri",
+    "title_suffix": "La tua lista delle cose da fare"
   },
   {
     "code": "ja",
@@ -57,7 +65,9 @@
     "play": "ja",
     "currency": "JPY",
     "language": "言語",
-    "name": "やりたいこと100"
+    "name": "やりたいこと100",
+    "store_name": "やりたいこと100 - バケットリスト",
+    "title_suffix": "好きなカードに、やりたいことを記録"
   },
   {
     "code": "ko",
@@ -69,7 +79,9 @@
     "play": "ko",
     "currency": "KRW",
     "language": "언어",
-    "name": "My Dreams 100"
+    "name": "My Dreams 100",
+    "store_name": "My Dreams 100 - 버킷리스트",
+    "title_suffix": "좋아하는 카드에 하고 싶은 일을 기록하세요"
   },
   {
     "code": "pt",
@@ -81,7 +93,9 @@
     "play": "pt_PT",
     "currency": "EUR",
     "language": "Idioma",
-    "name": "My Dreams 100"
+    "name": "My Dreams 100",
+    "store_name": "My Dreams 100: Sonhos",
+    "title_suffix": "Uma lista de desejos à tua maneira"
   },
   {
     "code": "pt_BR",
@@ -93,7 +107,9 @@
     "play": "pt_BR",
     "currency": "BRL",
     "language": "Idioma",
-    "name": "My Dreams 100"
+    "name": "My Dreams 100",
+    "store_name": "My Dreams 100: Sonhos",
+    "title_suffix": "Uma lista de desejos com a sua cara"
   },
   {
     "code": "zh",
@@ -105,6 +121,8 @@
     "play": "zh_TW",
     "currency": "TWD",
     "language": "語言",
-    "name": "我的100個心願"
+    "name": "我的100個心願",
+    "store_name": "我的100個心願 - 人生清單",
+    "title_suffix": "用喜歡的卡片記下想做的事"
   }
 ]

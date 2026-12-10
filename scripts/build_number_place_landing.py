@@ -13,6 +13,21 @@ ROOT=Path(__file__).resolve().parents[1]
 LANGS=['ja','en','ar','da','de','es','fr','hi','id','it','ko','nl','pl','pt','ru','sv','th','tr','uk','vi','zh_CN','zh_TW']
 TAGS={c:{'zh_CN':'zh-Hans','zh_TW':'zh-Hant'}.get(c,c) for c in LANGS}
 STORE={c:{'en':'en-US','de':'de-DE','es':'es-ES','fr':'fr-FR','pt':'pt-BR','zh_CN':'zh-Hans','zh_TW':'zh-Hant'}.get(c,c) for c in LANGS}
+# The German storefront uses a different name from the app's UI locale.
+LP_NAMES={'de':'Sudoku-Hilfeis'}
+LP_TITLE_SUBTITLES={
+ 'es':'Escanea y aprende a resolver sudokus',
+ 'ko':'스캔하고 풀이 방법 배우기',
+ 'de':'Sudokus scannen und lösen lernen',
+ 'id':'Pindai dan pelajari cara menyelesaikan Sudoku',
+ 'fr':'Scanner une grille et apprendre à la résoudre',
+ 'it':'Scansiona una griglia e impara a risolverla',
+ 'pt':'Escaneie e aprenda a resolver sudokus',
+ 'ru':'Сканируйте и учитесь решать судоку',
+ 'hi':'सुडोकू स्कैन करें और हल करना सीखें',
+ 'zh_CN':'扫描题目，学习数独解法',
+ 'zh_TW':'掃描題目，學習數獨解法',
+}
 SOURCE=json.loads((ROOT/'scripts/number_place_lp_ja.json').read_text())
 PUZZLE='530070000600195000098000060800060003400803001700020006060000280000419005000080079'
 esc=lambda s:html.escape(str(s),quote=True)
@@ -105,7 +120,8 @@ def head(code,title,description,image,brand):
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(description)}"><meta name="twitter:image" content="{esc(image)}"><meta name="twitter:site" content="@takekapp">
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VCS46ZTHC"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-0VCS46ZTHC');</script>
-<script defer src="/js/app_store_analytics.js"></script><link rel="stylesheet" href="../language_switcher.css">{('<link rel="stylesheet" href="../fonts/fonts.css">' if code=='ja' else '')}<link rel="stylesheet" href="../ja/landing-page.css?v=20261023-centered-carousel"><script defer src="../ja/landing-page.js?v=20261023"></script></head>
+<script defer src="/js/app_store_analytics.js"></script>
+<script defer src="/js/app_store_region.js"></script><link rel="stylesheet" href="../language_switcher.css">{('<link rel="stylesheet" href="../fonts/fonts.css">' if code=='ja' else '')}<link rel="stylesheet" href="../ja/landing-page.css?v=20261107"><script defer src="../ja/landing-page.js?v=20261023"></script></head>
 '''
 
 
@@ -123,8 +139,12 @@ def build(app_root):
   title=html.unescape(re.search(r'<title>(.*?)</title>',old,re.S).group(1))
   image=re.search(r'<meta property="og:image" content="([^"]+)"',old).group(1)
   app=json.loads((app_root/f'lib/l10n/app_{code}.arb').read_text())
+  app['appName']=LP_NAMES.get(code,app['appName'])
+  if code in LP_TITLE_SUBTITLES:
+   title=app['appName']+' – '+LP_TITLE_SUBTITLES[code]
   if code=='ja':
-   rendered=body;messages=ja_messages();description=SOURCE['10']+' '+SOURCE['11']
+   rendered=body;messages=ja_messages()
+   description=html.unescape(re.search(r'<meta name="description" content="([^"]+)"',source).group(1))
   else:
    copy,m,messages=common(code,app)
    previous_images=re.findall(r'<img[^>]*src="([^\"]*screen_shots/[^\"]+)"',old)

@@ -1,7 +1,7 @@
 {
   "name": "Kuis Bendera: Awa Pop",
   "shortName": "Awa Pop",
-  "title": "Belajar bendera dan ibu kota | Awa Pop",
+  "title": "Kuis Bendera: Awa Pop | Belajar bendera dan ibu kota",
   "description": "Pelajari bendera dan ibu kota 206 negara dan wilayah melalui pelajaran harian, ulasan, delapan permainan, dan ensiklopedia negara. Gratis di iPhone dan Android dengan pembelian dalam aplikasi.",
   "skip": "Langsung ke konten",
   "navLearn": "Cara belajar",
@@ -54,20 +54,18 @@
     "Contoh layar catatan belajar",
     "Layar untuk memilih dari 8 jenis permainan"
   ],
-  "compareTitle": "Membedakan bendera yang mirip",
-  "compareLead": "Bandingkan warna dan pola untuk mempelajari perbedaannya. Coba contoh dengan bendera Prancis dan Italia.",
-  "demoLabel": "Contoh di web untuk mencoba membedakan bendera. Tampilannya berbeda dari aplikasi.",
+  "demoLabel": "Contoh web memakai pasangan bendera dari aplikasi",
   "demoQuestion": "Mana bendera Prancis?",
   "demoChoices": [
-    "Pilih bendera kiri",
-    "Pilih bendera kanan"
+    "A — Garis vertikal biru, putih, dan merah",
+    "B — Garis horizontal merah, putih, dan biru"
   ],
   "demoReveal": "Lihat jawaban dan cara membedakan",
   "demoReset": "Coba lagi",
-  "demoInitial": "Perhatikan urutan warna bendera kiri dan kanan.",
+  "demoInitial": "Bandingkan kedua bendera lalu pilih satu.",
   "demoCorrect": "Benar! Prancis ada di kiri.",
-  "demoWrong": "Hampir! Bendera Prancis ada di kiri.",
-  "demoExplanation": "Prancis: biru, putih, merah. Italia di kanan: hijau, putih, merah. Warna di sisi kiri jadi petunjuknya.",
+  "demoWrong": "Bendera Prancis ada di sebelah kiri.",
+  "demoExplanation": "Garis pada bendera Prancis tegak, sedangkan pada bendera Belanda mendatar. Keduanya memakai warna biru, putih, dan merah.",
   "countries": [
     "Prancis",
     "Italia"
@@ -176,6 +174,5 @@
   "allApps": "Aplikasi TakeKApp lainnya",
   "footerNote": "Tampilan bendera dan cakupan negara mengikuti materi pembelajaran.",
   "menuLabel": "Menu halaman",
-  "demoStatusLabel": "Penjelasan contoh",
   "screenLabel": "Pilih layar aplikasi yang ditampilkan"
 }

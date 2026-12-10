@@ -1,7 +1,7 @@
 {
   "name": "Quiz de drapeaux : Awa Pop",
   "shortName": "Awa Pop",
-  "title": "Apprendre les drapeaux et les capitales | Awa Pop",
+  "title": "Quiz de drapeaux : Awa Pop | Apprendre les drapeaux et les capitales",
   "description": "Apprends les drapeaux et capitales de 206 pays et territoires avec des leçons quotidiennes, des révisions, huit jeux et une encyclopédie des pays. Gratuit sur iPhone et Android avec achats intégrés.",
   "skip": "Aller au contenu",
   "navLearn": "Comment apprendre",
@@ -54,20 +54,18 @@
     "Écran de progression avec des données d’exemple",
     "Écran de sélection parmi 8 jeux"
   ],
-  "compareTitle": "Distinguer les drapeaux similaires",
-  "compareLead": "Compare les couleurs et les motifs pour repérer les différences. Essaie avec les drapeaux de la France et de l’Italie.",
-  "demoLabel": "Exemple interactif conçu pour ce site afin de distinguer les drapeaux. Sa présentation diffère de celle de l’app.",
+  "demoLabel": "Exemple web avec une paire de drapeaux de l’app",
   "demoQuestion": "Quel est le drapeau de la France ?",
   "demoChoices": [
-    "Choisir le drapeau de gauche",
-    "Choisir le drapeau de droite"
+    "A — Bandes verticales bleue, blanche et rouge",
+    "B — Bandes horizontales rouge, blanche et bleue"
   ],
   "demoReveal": "Voir la réponse et la différence",
   "demoReset": "Réessayer",
-  "demoInitial": "Observe bien l’ordre des couleurs à gauche et à droite.",
+  "demoInitial": "Comparez les deux drapeaux et choisissez-en un.",
   "demoCorrect": "Bravo ! La France est à gauche.",
-  "demoWrong": "Presque ! La France est à gauche.",
-  "demoExplanation": "France : bleu, blanc, rouge. À droite, l’Italie : vert, blanc, rouge. La couleur de gauche permet de les distinguer.",
+  "demoWrong": "Le drapeau français est à gauche.",
+  "demoExplanation": "Les bandes sont verticales sur le drapeau français et horizontales sur celui des Pays-Bas. Les deux utilisent le bleu, le blanc et le rouge.",
   "countries": [
     "France",
     "Italie"
@@ -176,6 +174,5 @@
   "allApps": "Les autres apps TakeKApp",
   "footerNote": "La sélection et la présentation des drapeaux suivent le contenu pédagogique de l’app.",
   "menuLabel": "Menu de la page",
-  "demoStatusLabel": "Explication de l’exemple",
   "screenLabel": "Choisir un écran de l’app"
 }

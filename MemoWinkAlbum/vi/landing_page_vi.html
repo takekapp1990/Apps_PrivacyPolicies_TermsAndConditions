@@ -4,22 +4,21 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MemoWink Album | Hiệu ứng vui nhộn khi chạm màn hình., ứng dụng ảnh an toàn cho trẻ</title>
+    <title>Album Diệu Kỳ | Thư viện ảnh gia đình với hiệu ứng chạm</title>
     <link rel="icon" href="../images/app_icon/favicon.ico">
     <link rel="apple-touch-icon" href="../images/app_icon/pop_photo_gallery_app_icon_ios.png">
-    <meta name="description"
-      content="Phép thuật xảy ra trong mỗi lần chạm. Ứng dụng ảnh an toàn cho trẻ. Xem lại những kỷ niệm và tăng thời gian gắn kết gia đình.">
+    <meta name="description" content="Xem ảnh và video cùng cả nhà, rồi chạm vào màn hình để tạo hiệu ứng vui nhộn. Ảnh và video vẫn nằm trên thiết bị của bạn.">
 
     <!-- OGP -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="MemoWink Album">
-    <meta property="og:description" content="Hiệu ứng vui nhộn khi chạm màn hình. A photo app safe for kids.">
+    <meta property="og:title" content="Album Diệu Kỳ | Thư viện ảnh gia đình với hiệu ứng chạm">
+    <meta property="og:description" content="Xem ảnh và video cùng cả nhà, rồi chạm vào màn hình để tạo hiệu ứng vui nhộn. Ảnh và video vẫn nằm trên thiết bị của bạn.">
     <meta property="og:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/vi/ogp_image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="MemoWink Album">
-    <meta name="twitter:description" content="Hiệu ứng vui nhộn khi chạm màn hình. A photo app safe for kids.">
+    <meta name="twitter:title" content="Album Diệu Kỳ | Thư viện ảnh gia đình với hiệu ứng chạm">
+    <meta name="twitter:description" content="Xem ảnh và video cùng cả nhà, rồi chạm vào màn hình để tạo hiệu ứng vui nhộn. Ảnh và video vẫn nằm trên thiết bị của bạn.">
     <meta name="twitter:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/vi/ogp_image.png">
 
     <!-- Fonts -->
@@ -337,7 +336,7 @@
 
       .solution-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: 32px;
         margin-top: 60px;
       }
@@ -484,6 +483,10 @@
 
       /* --- Responsive --- */
       @media (max-width: 768px) {
+        .container {
+          overflow-wrap: anywhere;
+        }
+
         .hero {
           padding: 80px 0 60px;
         }
@@ -494,9 +497,7 @@
 
         .feature-card {
           display: grid;
-          grid-template-areas:
-            "icon title"
-            "desc desc";
+          grid-template-areas: "icon title";
           grid-template-columns: auto 1fr;
           align-items: center;
           column-gap: 12px;
@@ -518,8 +519,8 @@
           font-size: 1.1rem;
         }
 
-        .feature-card p {
-          grid-area: desc;
+        .feature-card > p {
+          grid-column: 1 / -1;
           margin-top: 8px;
         }
 
@@ -543,9 +544,9 @@
 {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
-  "name": "MemoWink Album",
+  "name": "Album Diệu Kỳ",
   "url": "https://takekapp.com/MemoWinkAlbum/vi/landing_page_vi.html",
-  "description": "Phép thuật xảy ra trong mỗi lần chạm. Ứng dụng ảnh an toàn cho trẻ. Xem lại những kỷ niệm và tăng thời gian gắn kết gia đình.",
+  "description": "Xem ảnh và video cùng cả nhà, rồi chạm vào màn hình để tạo hiệu ứng vui nhộn. Ảnh và video vẫn nằm trên thiết bị của bạn.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Android, iOS",
   "offers": {
@@ -569,6 +570,7 @@
         gtag('config', 'G-0VCS46ZTHC');
     </script>
     <script defer src="/js/app_store_analytics.js"></script>
+    <script defer src="/js/app_store_region.js"></script>
     <link rel="stylesheet" href="/css/site_navigation.css">
     <link rel="alternate" hreflang="ar" href="https://takekapp.com/MemoWinkAlbum/ar/landing_page_ar.html">
     <link rel="alternate" hreflang="bn" href="https://takekapp.com/MemoWinkAlbum/bn/landing_page_bn.html">
@@ -614,11 +616,11 @@
     <section class="hero">
       <div class="container">
         <div class="app-header fade-in-up">
-          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="MemoWink Album Icon" class="app-icon" decoding="async" width="1024" height="1024">
-          <span class="app-name">MemoWink Album</span>
+          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="" class="app-icon" decoding="async" width="1024" height="1024">
+          <span class="app-name">Album Diệu Kỳ</span>
         </div>
-        <div class="hero-badge fade-in-up">Chỉ xem & An toàn cho trẻ</div>
-        <h1 class="fade-in-up delay-100">Hiệu ứng vui nhộn khi chạm màn hình.<br>Ứng dụng ảnh an toàn cho trẻ em.</h1>
+        <div class="hero-badge fade-in-up">Thư viện chỉ để xem</div>
+        <h1 class="fade-in-up delay-100">Thư viện ảnh cho cả gia đình<br>Hiệu ứng vui nhộn mỗi lần chạm</h1>
         <p class="fade-in-up delay-200">Xem lại các bức ảnh và<br class="mobile-only">tăng thời gian gắn kết gia đình.</p>
 
         <div class="cta-group fade-in-up delay-300">
@@ -664,7 +666,7 @@
     <!-- Solution Section -->
     <section class="section-solution">
       <div class="container">
-        <h2 class="section-title" style="text-align: center;">MemoWink Album giải quyết chúng<br>bằng "Phép thuật"!</h2>
+        <h2 class="section-title" style="text-align: center;">Album Diệu Kỳ giải quyết chúng<br>bằng "Phép thuật"!</h2>
 
         <div class="solution-grid">
           <div class="feature-card">
@@ -684,17 +686,20 @@
     <!-- Safety Section -->
     <section class="section-safety">
       <div class="container">
-        <h2 class="section-title" style="text-align: center;">MemoWink Album An toàn & Bảo mật!</h2>
+        <h2 class="section-title" style="text-align: center;">Quyền riêng tư và kiểm soát của phụ huynh</h2>
         <div class="solution-grid">
           <div class="feature-card">
             <div class="feature-icon">📱</div>
-            <div class="feature-title">Ngoại tuyến & An toàn</div>
-            <p>Mọi thứ ở trên thiết bị của bạn. Không gửi dữ liệu ra ngoài. Không có tính năng xóa ảnh vô ý.</p>
+            <div class="feature-title">Xem trực tiếp trên thiết bị</div>
+            <p>Ảnh và video vẫn nằm trên thiết bị của bạn. Ứng dụng hiển thị chúng mà không tải lên máy chủ của chúng tôi hay xóa khỏi thư viện của bạn.</p>
+            <p style="margin-top: 0.75em;">Ứng dụng có thể thu thập thông tin về cách sử dụng và thiết bị để phân tích.
+              <a href="../en/privacy_policy_en.html" hreflang="en">Chính sách quyền riêng tư (tiếng Anh)</a>
+            </p>
           </div>
           <div class="feature-card">
             <div class="feature-icon">🔒</div>
-            <div class="feature-title">Cổng bảo vệ cha mẹ</div>
-            <p>Cần làm phép tính để mở cài đặt. Không lo trẻ thay đổi cài đặt mà bạn không biết.</p>
+            <div class="feature-title">Xác minh của phụ huynh</div>
+            <p>Bước xác minh của phụ huynh giúp tránh việc trẻ vô tình mở phần cài đặt hoặc màn hình mua hàng.</p>
           </div>
         </div>
       </div>
@@ -707,7 +712,7 @@
         <div class="scene-list">
           <div class="scene-badge">🏠 Thời gian gia đình xem lại ảnh</div>
           <div class="scene-badge">🚌 Những lúc chờ đợi hoặc đi chơi</div>
-          <div class="scene-badge">🎁 Đưa điện thoại cho trẻ một cách an toàn</div>
+          <div class="scene-badge">🎁 Thử các hiệu ứng cùng trẻ</div>
           <div class="scene-badge">👴 Cho ông bà xem ảnh</div>
           <div class="scene-badge">😭 Khi bé đang quấy khóc</div>
           <div class="scene-badge">☕️ Dành cho thời gian nghỉ ngơi của bạn</div>
@@ -720,9 +725,6 @@
       <div class="container">
         <div class="pricing-box">
           <h2 class="pricing-title">Các tính năng cơ bản miễn phí<br>Không có quảng cáo</h2>
-          <p style="margin-bottom: 32px; font-weight: 500;">
-            Không lo bé bấm nhầm vào quảng cáo,<br>bạn có thể yên tâm đưa máy cho bé.
-          </p>
 
           <div
             style="background: rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.2);">
@@ -761,7 +763,7 @@
               alt="Get it on Google Play" style="height: 40px; width: auto;" decoding="async" loading="lazy" width="270" height="80">
           </a>
         </div>
-        <p class="footer-message">Hãy biến việc xem lại kỷ niệm gia đình<br>thành niềm vui cùng MemoWink Album!</p>
+        <p class="footer-message">Hãy biến việc xem lại kỷ niệm gia đình<br>thành niềm vui cùng Album Diệu Kỳ!</p>
         <p class="copyright">&copy; TakeKApp. All rights reserved.</p>
       </div>
     </footer>

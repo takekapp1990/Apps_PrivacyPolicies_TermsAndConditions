@@ -4,13 +4,13 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Smart Tärning - Enkel och kraftfull virtuell tärningsapp</title>
+        <title>Kasta tärningar online | Smart Tärning: Tärningskast</title>
         <link rel="icon" href="../../favicon.ico">
         <!-- OGP & Twitter Card -->
         <meta property="og:type" content="website">
-        <meta property="og:title" content="Smart Tärning - Enkel och kraftfull virtuell tärningsapp">
+        <meta property="og:title" content="Kasta tärningar online | Smart Tärning: Tärningskast">
         <meta property="og:description"
-            content="Funktionsrik tärningsapp med lite reklam. Realtids multiplayer, anpassningsbara inställningar och detaljerad analys. Ladda ner nu!">
+            content="Kasta 1–6 tärningar direkt i webbläsaren. Välj hur många tärningar och sidor du vill ha. Skapa privata rum i appen och se vännernas tärningskast i realtid.">
         <meta property="og:image" content="https://takekapp.com/SharedDice/images/ogp/sv.jpg">
         <meta property="og:image:type" content="image/jpeg">
         <meta property="og:image:width" content="1200">
@@ -18,9 +18,9 @@
         <meta property="og:image:alt" content="Smart Tärning">
         <meta property="og:url" content="https://takekapp.com/SharedDice/landing_pages/sv/landing_page_sv.html">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="Smart Tärning - Enkel och kraftfull virtuell tärningsapp">
+        <meta name="twitter:title" content="Kasta tärningar online | Smart Tärning: Tärningskast">
         <meta name="twitter:description"
-            content="Funktionsrik tärningsapp med lite reklam. Realtids multiplayer, anpassningsbara inställningar och detaljerad analys. Ladda ner nu!">
+            content="Kasta 1–6 tärningar direkt i webbläsaren. Välj hur många tärningar och sidor du vill ha. Skapa privata rum i appen och se vännernas tärningskast i realtid.">
         <meta name="twitter:image" content="https://takekapp.com/SharedDice/images/ogp/sv.jpg">
         <meta name="twitter:image:alt" content="Smart Tärning">
         <!-- Favicon -->
@@ -200,13 +200,13 @@
             }
         </style>
         <link rel="stylesheet" href="../../css/sharedDiceLanguageSwitcher.css">
-    <meta name="description" content="Enkel och kraftfull virtuell tärningsapp Realtids multiplayer, anpassningsbara inställningar och detaljerad analys">
+    <meta name="description" content="Kasta 1–6 tärningar direkt i webbläsaren. Välj hur många tärningar och sidor du vill ha. Skapa privata rum i appen och se vännernas tärningskast i realtid.">
     <link rel="canonical" href="https://takekapp.com/SharedDice/landing_pages/sv/landing_page_sv.html">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
-  "name": "Smart Tärning",
+  "name": "Smart Tärning: Tärningskast",
   "url": "https://takekapp.com/SharedDice/landing_pages/sv/landing_page_sv.html",
   "description": "Enkel och kraftfull virtuell tärningsapp Realtids multiplayer, anpassningsbara inställningar och detaljerad analys",
   "applicationCategory": "UtilitiesApplication",
@@ -224,6 +224,7 @@
 }
     </script>
     <script defer src="/js/app_store_analytics.js"></script>
+    <script defer src="/js/app_store_region.js"></script>
     <link rel="stylesheet" href="/css/site_navigation.css">
     <link rel="alternate" hreflang="ar" href="https://takekapp.com/SharedDice/landing_pages/ar/landing_page_ar.html">
     <link rel="alternate" hreflang="cs" href="https://takekapp.com/SharedDice/landing_pages/cs/landing_page_cs.html">
@@ -253,6 +254,8 @@
     <link rel="alternate" hreflang="zh-Hans" href="https://takekapp.com/SharedDice/landing_pages/zh_CN/landing_page_zh_CN.html">
     <link rel="alternate" hreflang="zh-Hant" href="https://takekapp.com/SharedDice/landing_pages/zh_TW/landing_page_zh_TW.html">
     <link rel="alternate" hreflang="x-default" href="https://takekapp.com/SharedDice/landing_pages/en/landing_page_en.html">
+    <link rel="stylesheet" href="../../css/dice-roller.css">
+    <script defer src="../../js/dice-roller.js"></script>
 </head>
 
     <body>
@@ -267,32 +270,59 @@
         </div>
 
         <!-- Hero sektion -->
-        <section class="hero-section">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-6 text-center text-lg-start">
-                        <img src="https://takekapp.com/SharedDice/images/launcher_icon_10240124_7_android.png"
-                            alt="Smart Tärning" class="app-icon-large mb-4" decoding="async" width="1024" height="1024">
-                        <h1 class="display-4 fw-bold mb-3">Smart Tärning</h1>
-                        <p class="lead mb-4">Enkel och kraftfull virtuell tärningsapp<br>
-                            Realtids multiplayer, anpassningsbara inställningar och detaljerad analys</p>
-                        <div
-                            class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3">
-                            <a href="https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod"
-                                target="_blank" class="store-badge">
-                                <img src="https://takekapp.com/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png"
-                                    alt="Ladda ner från Google Play" height="60" decoding="async" loading="lazy">
-                            </a>
-                            <a href="https://apps.apple.com/app/id1583535228" target="_blank" class="store-badge">
-                                <img src="https://takekapp.com/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"
-                                    alt="Ladda ner från App Store" height="60" decoding="async" loading="lazy">
-                            </a>
+        <section class="hero-section dice-hero" aria-labelledby="dice-heading">
+            <div class="dice-hero__layout">
+                <div class="dice-hero__intro">
+                    <h1 id="dice-heading">Kasta tärningar online</h1>
+                    <p>Kasta 1–6 tärningar direkt i webbläsaren. Välj hur många tärningar och sidor du vill ha.</p>
+                </div>
+                <div class="dice-roller" data-dice-roller data-announcement="Kast {roll}. Tärningarna visar {faces}. Summan är {total}." hidden>
+                    <div class="dice-roller__settings">
+                        <div class="dice-roller__setting">
+                            <label for="dice-count">Antal tärningar</label>
+                            <select id="dice-count" data-count>
+                                <option value="1" selected>1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                            </select>
+                        </div>
+                        <div class="dice-roller__setting">
+                            <label for="dice-sides">Sidor per tärning</label>
+                            <select id="dice-sides" data-sides>
+                                <option value="4">4</option>
+                                <option value="6" selected>6</option>
+                                <option value="8">8</option>
+                                <option value="10">10</option>
+                                <option value="12">12</option>
+                                <option value="20">20</option>
+                                <option value="100">100</option>
+                            </select>
                         </div>
                     </div>
-                    <div class="col-lg-6 text-center">
-                        <img src="https://takekapp.com/SharedDice/images/screen_shots/sv/nexus_5X/Screenshot_1753418422.png"
-                            alt="Smart Tärning huvudskärm" class="img-fluid rounded-3 shadow-lg"
-                            style="max-width: 300px;" decoding="async" loading="lazy" width="1080" height="1920">
+                    <p class="dice-roller__total" aria-hidden="true">Summa <strong data-total>—</strong></p>
+                    <button type="button" class="dice-roller__roll" data-roll>
+                        <span class="dice-roller__stage" data-dice aria-hidden="true"></span>
+                        <span class="dice-roller__roll-label">Kasta tärningarna</span>
+                    </button>
+                    <div class="dice-roller__status" role="status" aria-atomic="true"></div>
+                </div>
+                <noscript><p>Aktivera JavaScript för att kasta tärningar i webbläsaren.</p></noscript>
+                <div class="dice-hero__app">
+                    <h2 class="dice-hero__app-name">
+                        <img src="../../images/icon_512512_app_store.png" width="34" height="34" alt="" decoding="async">
+                        Smart Tärning: Tärningskast
+                    </h2>
+                    <p>Skapa privata rum i appen och se vännernas tärningskast i realtid.</p>
+                    <div class="dice-hero__stores">
+                        <a href="https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod" target="_blank" rel="noopener" data-analytics-position="hero">
+                            <img src="/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png" alt="Ladda ner från Google Play (Smart Tärning: Tärningskast)" height="40" decoding="async">
+                        </a>
+                        <a href="https://apps.apple.com/app/id1583535228" target="_blank" rel="noopener" data-analytics-position="hero">
+                            <img src="/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Ladda ner från App Store (Smart Tärning: Tärningskast)" height="40" decoding="async">
+                        </a>
                     </div>
                 </div>
             </div>
@@ -445,7 +475,7 @@
         </section>
 
         <!-- Nedladdning sektion -->
-        <section class="download-section">
+        <section class="download-section" id="download">
             <div class="container text-center">
                 <h2 class="display-4 fw-bold mb-4">Ladda Ner Nu</h2>
                 <p class="lead mb-5">Smart Tärning är inte bara en tärningsapp — det är ett nödvändigt verktyg för kul,

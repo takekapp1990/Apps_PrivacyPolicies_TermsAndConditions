@@ -4,13 +4,13 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Smart Terning - Enkel og kraftig virtuell terning app</title>
+        <title>Kast terninger på nett | Smart Terning: Terningkast</title>
         <link rel="icon" href="../../favicon.ico">
         <!-- OGP & Twitter Card -->
         <meta property="og:type" content="website">
-        <meta property="og:title" content="Smart Terning - Enkel og kraftig virtuell terning app">
+        <meta property="og:title" content="Kast terninger på nett | Smart Terning: Terningkast">
         <meta property="og:description"
-            content="Funksjonsrik terning app med lite reklame. Sanntid multiplayer, tilpassede innstillinger og detaljert analyse. Last ned nå!">
+            content="Kast 1–6 terninger i nettleseren. Velg antall terninger og hvor mange sider de skal ha. Opprett private rom i appen, og se hva vennene dine kaster i sanntid.">
         <meta property="og:image" content="https://takekapp.com/SharedDice/images/ogp/no.jpg">
         <meta property="og:image:type" content="image/jpeg">
         <meta property="og:image:width" content="1200">
@@ -18,9 +18,9 @@
         <meta property="og:image:alt" content="Smart Terning">
         <meta property="og:url" content="https://takekapp.com/SharedDice/landing_pages/no/landing_page_no.html">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="Smart Terning - Enkel og kraftig virtuell terning app">
+        <meta name="twitter:title" content="Kast terninger på nett | Smart Terning: Terningkast">
         <meta name="twitter:description"
-            content="Funksjonsrik terning app med lite reklame. Sanntid multiplayer, tilpassede innstillinger og detaljert analyse. Last ned nå!">
+            content="Kast 1–6 terninger i nettleseren. Velg antall terninger og hvor mange sider de skal ha. Opprett private rom i appen, og se hva vennene dine kaster i sanntid.">
         <meta name="twitter:image" content="https://takekapp.com/SharedDice/images/ogp/no.jpg">
         <meta name="twitter:image:alt" content="Smart Terning">
         <!-- Favicon -->
@@ -200,13 +200,13 @@
             }
         </style>
         <link rel="stylesheet" href="../../css/sharedDiceLanguageSwitcher.css">
-    <meta name="description" content="Enkel og kraftig virtuell terning app Sanntid multiplayer, tilpassede innstillinger og detaljert analyse">
+    <meta name="description" content="Kast 1–6 terninger i nettleseren. Velg antall terninger og hvor mange sider de skal ha. Opprett private rom i appen, og se hva vennene dine kaster i sanntid.">
     <link rel="canonical" href="https://takekapp.com/SharedDice/landing_pages/no/landing_page_no.html">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
-  "name": "Smart Terning",
+  "name": "Smart Terning: Terningkast",
   "url": "https://takekapp.com/SharedDice/landing_pages/no/landing_page_no.html",
   "description": "Enkel og kraftig virtuell terning app Sanntid multiplayer, tilpassede innstillinger og detaljert analyse",
   "applicationCategory": "UtilitiesApplication",
@@ -224,6 +224,7 @@
 }
     </script>
     <script defer src="/js/app_store_analytics.js"></script>
+    <script defer src="/js/app_store_region.js"></script>
     <link rel="stylesheet" href="/css/site_navigation.css">
     <link rel="alternate" hreflang="ar" href="https://takekapp.com/SharedDice/landing_pages/ar/landing_page_ar.html">
     <link rel="alternate" hreflang="cs" href="https://takekapp.com/SharedDice/landing_pages/cs/landing_page_cs.html">
@@ -253,6 +254,8 @@
     <link rel="alternate" hreflang="zh-Hans" href="https://takekapp.com/SharedDice/landing_pages/zh_CN/landing_page_zh_CN.html">
     <link rel="alternate" hreflang="zh-Hant" href="https://takekapp.com/SharedDice/landing_pages/zh_TW/landing_page_zh_TW.html">
     <link rel="alternate" hreflang="x-default" href="https://takekapp.com/SharedDice/landing_pages/en/landing_page_en.html">
+    <link rel="stylesheet" href="../../css/dice-roller.css">
+    <script defer src="../../js/dice-roller.js"></script>
 </head>
 
     <body>
@@ -267,32 +270,59 @@
         </div>
 
         <!-- Hero seksjon -->
-        <section class="hero-section">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-6 text-center text-lg-start">
-                        <img src="https://takekapp.com/SharedDice/images/launcher_icon_10240124_7_android.png"
-                            alt="Smart Terning" class="app-icon-large mb-4" decoding="async" width="1024" height="1024">
-                        <h1 class="display-4 fw-bold mb-3">Smart Terning</h1>
-                        <p class="lead mb-4">Enkel og kraftig virtuell terning app<br>
-                            Sanntid multiplayer, tilpassede innstillinger og detaljert analyse</p>
-                        <div
-                            class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3">
-                            <a href="https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod"
-                                target="_blank" class="store-badge">
-                                <img src="https://takekapp.com/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png"
-                                    alt="Last ned fra Google Play" height="60" decoding="async" loading="lazy">
-                            </a>
-                            <a href="https://apps.apple.com/app/id1583535228" target="_blank" class="store-badge">
-                                <img src="https://takekapp.com/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"
-                                    alt="Last ned fra App Store" height="60" decoding="async" loading="lazy">
-                            </a>
+        <section class="hero-section dice-hero" aria-labelledby="dice-heading">
+            <div class="dice-hero__layout">
+                <div class="dice-hero__intro">
+                    <h1 id="dice-heading">Kast terninger på nett</h1>
+                    <p>Kast 1–6 terninger i nettleseren. Velg antall terninger og hvor mange sider de skal ha.</p>
+                </div>
+                <div class="dice-roller" data-dice-roller data-announcement="Kast {roll}. Terningene viser {faces}. Summen er {total}." hidden>
+                    <div class="dice-roller__settings">
+                        <div class="dice-roller__setting">
+                            <label for="dice-count">Antall terninger</label>
+                            <select id="dice-count" data-count>
+                                <option value="1" selected>1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                            </select>
+                        </div>
+                        <div class="dice-roller__setting">
+                            <label for="dice-sides">Sider per terning</label>
+                            <select id="dice-sides" data-sides>
+                                <option value="4">4</option>
+                                <option value="6" selected>6</option>
+                                <option value="8">8</option>
+                                <option value="10">10</option>
+                                <option value="12">12</option>
+                                <option value="20">20</option>
+                                <option value="100">100</option>
+                            </select>
                         </div>
                     </div>
-                    <div class="col-lg-6 text-center">
-                        <img src="https://takekapp.com/SharedDice/images/screen_shots/no/nexus_5X/Screenshot_1753418168.png"
-                            alt="Smart Terning hovedskjerm" class="img-fluid rounded-3 shadow-lg"
-                            style="max-width: 300px;" decoding="async" loading="lazy" width="1080" height="1920">
+                    <p class="dice-roller__total" aria-hidden="true">Sum <strong data-total>—</strong></p>
+                    <button type="button" class="dice-roller__roll" data-roll>
+                        <span class="dice-roller__stage" data-dice aria-hidden="true"></span>
+                        <span class="dice-roller__roll-label">Kast terningene</span>
+                    </button>
+                    <div class="dice-roller__status" role="status" aria-atomic="true"></div>
+                </div>
+                <noscript><p>Slå på JavaScript for å kaste terninger i nettleseren.</p></noscript>
+                <div class="dice-hero__app">
+                    <h2 class="dice-hero__app-name">
+                        <img src="../../images/icon_512512_app_store.png" width="34" height="34" alt="" decoding="async">
+                        Smart Terning: Terningkast
+                    </h2>
+                    <p>Opprett private rom i appen, og se hva vennene dine kaster i sanntid.</p>
+                    <div class="dice-hero__stores">
+                        <a href="https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod" target="_blank" rel="noopener" data-analytics-position="hero">
+                            <img src="/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png" alt="Last ned fra Google Play (Smart Terning: Terningkast)" height="40" decoding="async">
+                        </a>
+                        <a href="https://apps.apple.com/app/id1583535228" target="_blank" rel="noopener" data-analytics-position="hero">
+                            <img src="/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Last ned fra App Store (Smart Terning: Terningkast)" height="40" decoding="async">
+                        </a>
                     </div>
                 </div>
             </div>
@@ -446,7 +476,7 @@
         </section>
 
         <!-- Nedlasting seksjon -->
-        <section class="download-section">
+        <section class="download-section" id="download">
             <div class="container text-center">
                 <h2 class="display-4 fw-bold mb-4">Last Ned Nå</h2>
                 <p class="lead mb-5">Smart Terning er ikke bare en terning app — det er et nødvendig verktøy for moro,

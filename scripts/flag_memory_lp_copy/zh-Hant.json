@@ -1,7 +1,7 @@
 {
   "name": "國旗記憶測驗・Awa Pop",
   "shortName": "Awa Pop",
-  "title": "學習國旗與首都的App｜國旗記憶測驗・Awa Pop",
+  "title": "國旗記憶測驗・Awa Pop｜學習國旗與首都的 App",
   "description": "免費學習206個國家與地區的國旗與首都。提供每日學習、複習、8種遊戲與世界國家圖鑑，支援iPhone與Android，含App內購買。",
   "skip": "跳至主要內容",
   "navLearn": "如何學習",
@@ -54,20 +54,18 @@
     "學習紀錄範例畫面",
     "從8種遊戲中選擇的畫面"
   ],
-  "compareTitle": "分辨相似的國旗",
-  "compareLead": "比較顏色與圖案，記住國旗的差異。先用法國與義大利的國旗試試看。",
-  "demoLabel": "這是體驗國旗辨識的網頁例題，呈現方式與App不同。",
+  "demoLabel": "使用 App 收錄組合的網頁例題",
   "demoQuestion": "哪一面是法國國旗？",
   "demoChoices": [
-    "選左邊的國旗",
-    "選右邊的國旗"
+    "A — 藍、白、紅的直向色帶",
+    "B — 紅、白、藍的橫向色帶"
   ],
   "demoReveal": "查看答案與辨識方式",
   "demoReset": "再試一次",
-  "demoInitial": "比較左右國旗的顏色後選擇。",
+  "demoInitial": "比一比兩面旗，選出你的答案。",
   "demoCorrect": "答對了！左邊是法國。",
-  "demoWrong": "差一點！法國在左邊。",
-  "demoExplanation": "法國是藍、白、紅；右邊的義大利是綠、白、紅。最左側的顏色，就是辨識線索。",
+  "demoWrong": "左邊是法國國旗。",
+  "demoExplanation": "法國國旗的色帶是直向的，荷蘭國旗的色帶是橫向的。兩面旗都使用藍、白、紅三色。",
   "countries": [
     "法國",
     "義大利"
@@ -176,6 +174,5 @@
   "allApps": "其他TakeKApp應用程式",
   "footerNote": "國旗的呈現方式與收錄範圍依學習內容而定。",
   "menuLabel": "頁面選單",
-  "demoStatusLabel": "例題說明",
   "screenLabel": "選擇要顯示的App畫面"
 }

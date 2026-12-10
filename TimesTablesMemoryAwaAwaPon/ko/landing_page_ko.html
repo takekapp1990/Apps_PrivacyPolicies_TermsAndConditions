@@ -1,411 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>구구단 암기 Awa Pop - 재미있는 구구단 기억력 게임</title>
-        <link rel="icon" href="../favicon.ico">
-        <!-- OGP & Twitter Card -->
-        <meta property="og:type" content="website">
-        <meta property="og:title" content="구구단 암기 Awa Pop - 재미있는 구구단 기억력 게임">
-        <meta property="og:description" content="재미있게 구구단을 배우세요! 곱셈을 마스터하는 기억력 배틀 게임. 지금 다운로드하세요!">
-        <meta property="og:image"
-            content="https://takekapp.com/TimesTablesMemoryAwaAwaPon/images/ogp/ko.jpg">
-        <meta property="og:image:type" content="image/jpeg">
-        <meta property="og:image:width" content="1200">
-        <meta property="og:image:height" content="630">
-        <meta property="og:image:alt" content="구구단 암기 Awa Pop">
-        <meta property="og:url" content="https://takekapp.com/TimesTablesMemoryAwaAwaPon/ko/landing_page_ko.html">
-        <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="구구단 암기 Awa Pop - 재미있는 구구단 기억력 게임">
-        <meta name="twitter:description" content="재미있게 구구단을 배우세요! 곱셈을 마스터하는 기억력 배틀 게임. 지금 다운로드하세요!">
-        <meta name="twitter:image"
-            content="https://takekapp.com/TimesTablesMemoryAwaAwaPon/images/ogp/ko.jpg">
-        <meta name="twitter:image:alt" content="구구단 암기 Awa Pop">
-        <meta name="twitter:site" content="@takekapp">
-        <!-- Favicon -->
-        <link rel="icon" type="image/png"
-            href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/images/awaawapon_times_tables_app_icon_10241024_ios.png">
-        <link rel="apple-touch-icon"
-            href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/images/awaawapon_times_tables_app_icon_10241024_ios.png">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-        <!-- Google tag (gtag.js) -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VCS46ZTHC"></script>
-        <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag() { dataLayer.push(arguments); }
-            gtag('js', new Date());
-            gtag('config', 'G-0VCS46ZTHC');
-        </script>
-        <style>
-            :root {
-                --primary-color: #FF6B9D;
-                --secondary-color: #4ECDC4;
-                --accent-color: #FFE66D;
-                --dark-color: #2C3E50;
-                --light-color: #F8F9FA;
-            }
-
-            body {
-                font-family: 'Helvetica Neue', Arial, sans-serif;
-                line-height: 1.6;
-                color: var(--dark-color);
-            }
-
-            .hero-section {
-                background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-                color: white;
-                padding: 5rem 0 4rem 0;
-                position: relative;
-                overflow: hidden;
-                z-index: 1;
-            }
-
-            .hero-section::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
-                animation: float 6s ease-in-out infinite;
-                z-index: 0;
-                pointer-events: none;
-            }
-
-            @keyframes float {
-
-                0%,
-                100% {
-                    transform: translateY(0px);
-                }
-
-                50% {
-                    transform: translateY(-20px);
-                }
-            }
-
-            .app-icon-large {
-                width: 120px;
-                height: 120px;
-                border-radius: 25px;
-                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-            }
-
-            .feature-card {
-                background: white;
-                border-radius: 20px;
-                padding: 2rem;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-                transition: transform 0.3s ease;
-                margin-bottom: 2rem;
-            }
-
-            .feature-card:hover {
-                transform: translateY(-5px);
-            }
-
-            .feature-icon {
-                width: 60px;
-                height: 60px;
-                background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-                border-radius: 50%;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color: white;
-                font-size: 1.5rem;
-                margin-bottom: 1rem;
-            }
-
-            .cta-section {
-                background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
-                padding: 4rem 0;
-                color: white;
-            }
-
-            .store-badge {
-                height: 50px;
-                margin: 0.5rem;
-                transition: transform 0.3s ease;
-            }
-
-            .store-badge:hover {
-                transform: scale(1.05);
-            }
-
-            .navbar {
-                background-color: rgba(255, 255, 255, 0.95);
-                backdrop-filter: blur(10px);
-            }
-
-            .btn-primary {
-                background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-                border: none;
-                padding: 0.75rem 2rem;
-                border-radius: 25px;
-                font-weight: 600;
-                transition: transform 0.3s ease;
-            }
-
-            .btn-primary:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            }
-
-            .navbar-icon {
-                height: 30px;
-                border-radius: 6px;
-            }
-
-            @media (max-width: 768px) {
-                .store-links-container {
-                    gap: 0.5rem !important;
-                }
-            }
-
-            .rules-section {
-                background: var(--light-color);
-                padding: 4rem 0;
-            }
-
-            .screenshots-container {
-                overflow-x: auto;
-                overflow-y: hidden;
-                padding: 1rem 0;
-                margin: 2rem 0;
-                -webkit-overflow-scrolling: touch;
-                scrollbar-width: thin;
-                scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
-            }
-
-            .screenshots-container::-webkit-scrollbar {
-                height: 8px;
-            }
-
-            .screenshots-container::-webkit-scrollbar-track {
-                background: transparent;
-            }
-
-            .screenshots-container::-webkit-scrollbar-thumb {
-                background-color: rgba(0, 0, 0, 0.3);
-                border-radius: 4px;
-            }
-
-            .screenshots-wrapper {
-                display: flex;
-                gap: 1rem;
-                padding: 0.5rem;
-            }
-
-            .screenshot-item {
-                flex: 0 0 auto;
-                width: 300px;
-                border-radius: 15px;
-                overflow: hidden;
-                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-                transition: transform 0.3s ease;
-            }
-
-            .screenshot-item:hover {
-                transform: scale(1.05);
-            }
-
-            .screenshot-item img {
-                width: 100%;
-                height: auto;
-                display: block;
-            }
-
-            @media (max-width: 768px) {
-                .screenshot-item {
-                    width: 250px;
-                }
-            }
-
-            .recommend-card {
-                background: white;
-                border-radius: 15px;
-                padding: 1.5rem;
-                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-                transition: transform 0.3s ease, box-shadow 0.3s ease;
-                height: 100%;
-                text-align: center;
-            }
-
-            .recommend-card:hover {
-                transform: translateY(-5px);
-                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-            }
-
-            .recommend-icon {
-                font-size: 2.5rem;
-                margin-bottom: 1rem;
-                color: var(--primary-color);
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                gap: 0.5rem;
-            }
-
-            .scene-card {
-                background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(78, 205, 196, 0.1));
-                border-radius: 20px;
-                padding: 2rem;
-                text-align: center;
-                transition: transform 0.3s ease;
-                height: 100%;
-                border: 2px solid transparent;
-            }
-
-            .scene-card:hover {
-                transform: translateY(-5px);
-                border-color: var(--primary-color);
-            }
-
-            .scene-icon-inline {
-                font-size: 2rem;
-                margin-right: 0.5rem;
-                vertical-align: middle;
-            }
-
-            .faq-section {
-                background: var(--light-color);
-                padding: 4rem 0;
-            }
-
-            .accordion-item {
-                border: none;
-                margin-bottom: 1rem;
-                border-radius: 15px;
-                overflow: hidden;
-                box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-            }
-
-            .accordion-button {
-                background: white;
-                color: var(--primary-color);
-                font-weight: 600;
-                border: none;
-                box-shadow: none;
-            }
-
-            .accordion-button:not(.collapsed) {
-                background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(78, 205, 196, 0.1));
-                color: var(--primary-color);
-            }
-
-            .accordion-button:focus {
-                box-shadow: none;
-                border-color: transparent;
-            }
-
-            @media (max-width: 768px) {
-                .py-5 {
-                    padding-top: 2rem !important;
-                    padding-bottom: 2rem !important;
-                }
-
-                .rules-section {
-                    padding: 2rem 0 !important;
-                }
-
-                .faq-section {
-                    padding: 2rem 0 !important;
-                }
-
-                .cta-section {
-                    padding: 2rem 0 !important;
-                }
-
-                .hero-section {
-                    padding: 5rem 0 2rem 0 !important;
-                }
-
-                .store-badge {
-                    display: block !important;
-                }
-
-                .display-5 {
-                    font-size: 1.8rem !important;
-                }
-
-                .lead {
-                    font-size: 1rem !important;
-                }
-
-                .recommend-card {
-                    padding: 1rem !important;
-                }
-
-                .recommend-icon {
-                    font-size: 2rem !important;
-                }
-
-                #recommend .col-md-6.col-lg-4 {
-                    width: 50% !important;
-                    flex: 0 0 50% !important;
-                }
-
-                #features {
-                    display: none !important;
-                }
-
-                .recommend-card h5 {
-                    font-size: 0.9rem !important;
-                }
-
-                .recommend-card-mobile-hide {
-                    display: none !important;
-                }
-
-                #usage-scenes .row.g-4>.col-md-6.col-lg-4:nth-child(n+4) {
-                    display: none !important;
-                }
-
-                .scene-card {
-                    padding: 1rem !important;
-                }
-
-                .scene-header-mobile {
-                    margin-bottom: 0.3rem !important;
-                }
-
-                .scene-header-mobile h4 {
-                    margin-bottom: 0 !important;
-                    font-size: 1rem !important;
-                    line-height: 1.4;
-                }
-
-                .scene-icon-inline {
-                    font-size: 1.5rem !important;
-                    margin-right: 0.3rem !important;
-                }
-
-                .scene-card p {
-                    font-size: 0.9rem !important;
-                    margin-bottom: 0 !important;
-                    margin-top: 0 !important;
-                    padding-top: 0.3rem !important;
-                }
-
-                #usage-scenes h2.mb-5 {
-                    margin-bottom: 2rem !important;
-                }
-            }
-        </style>
-    <meta name="description" content="재미있게 구구단을 배우세요! 곱셈을 마스터하는 기억력 배틀 게임.">
-    <link rel="canonical" href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/ko/landing_page_ko.html">
-    <script type="application/ld+json">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf0">
+  <title>아와팝: 암산 연습 | 암산 게임과 계산 요령</title>
+  <meta name="description" content="짧은 게임으로 사칙연산을 연습하고, 답을 확인하며 암산 요령을 배워요. 브라우저에서 세 문제를 풀어 보세요.">
+  <link rel="canonical" href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/ko/landing_page_ko.html">
+  <link rel="alternate" hreflang="ja" href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/ja/landing_page_ja.html">
+  <link rel="alternate" hreflang="en" href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/en/landing_page_en.html">
+  <link rel="alternate" hreflang="de" href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/de/landing_page_de.html">
+  <link rel="alternate" hreflang="es" href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/es/landing_page_es.html">
+  <link rel="alternate" hreflang="id" href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/id/landing_page_id.html">
+  <link rel="alternate" hreflang="ko" href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/ko/landing_page_ko.html">
+  <link rel="alternate" hreflang="th" href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/th/landing_page_th.html">
+  <link rel="alternate" hreflang="x-default" href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/en/landing_page_en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="아와팝: 암산 연습">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:url" content="https://takekapp.com/TimesTablesMemoryAwaAwaPon/ko/landing_page_ko.html">
+  <meta property="og:title" content="아와팝: 암산 연습 | 암산 게임과 계산 요령">
+  <meta property="og:description" content="짧은 게임으로 사칙연산을 연습하고, 답을 확인하며 암산 요령을 배워요. 브라우저에서 세 문제를 풀어 보세요.">
+  <meta property="og:image" content="https://takekapp.com/TimesTablesMemoryAwaAwaPon/lp/ogp/ko.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="아와팝: 암산 연습 · 게임으로 배우는 암산 요령">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="아와팝: 암산 연습 | 암산 게임과 계산 요령">
+  <meta name="twitter:description" content="짧은 게임으로 사칙연산을 연습하고, 답을 확인하며 암산 요령을 배워요. 브라우저에서 세 문제를 풀어 보세요.">
+  <meta name="twitter:image" content="https://takekapp.com/TimesTablesMemoryAwaAwaPon/lp/ogp/ko.jpg">
+  <meta name="twitter:image:alt" content="아와팝: 암산 연습 · 게임으로 배우는 암산 요령">
+  <link rel="icon" href="../lp/icon.png" type="image/png">
+  <link rel="stylesheet" href="../lp/landing.css">
+  <script defer src="../lp/rounds.js"></script>
+  <script defer src="../lp/play.js"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VCS46ZTHC"></script>
+  <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-0VCS46ZTHC');
+  </script>
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
-  "name": "구구단 암기 Awa Pop",
+  "name": "아와팝: 암산 연습",
   "url": "https://takekapp.com/TimesTablesMemoryAwaAwaPon/ko/landing_page_ko.html",
-  "description": "재미있게 구구단을 배우세요! 곱셈을 마스터하는 기억력 배틀 게임.",
+  "description": "짧은 게임으로 사칙연산을 연습하고, 답을 확인하며 암산 요령을 배워요. 브라우저에서 세 문제를 풀어 보세요.",
   "applicationCategory": "GameApplication",
   "operatingSystem": "Android, iOS",
   "offers": {
@@ -419,453 +69,128 @@
     "url": "https://takekapp.com/"
   }
 }
-    </script>
-    <script defer src="/js/app_store_analytics.js"></script>
-    <link rel="stylesheet" href="/css/site_navigation.css">
-    <link rel="alternate" hreflang="de" href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/de/landing_page_de.html">
-    <link rel="alternate" hreflang="en" href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/en/landing_page_en.html">
-    <link rel="alternate" hreflang="es" href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/es/landing_page_es.html">
-    <link rel="alternate" hreflang="id" href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/id/landing_page_id.html">
-    <link rel="alternate" hreflang="ja" href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/ja/landing_page_ja.html">
-    <link rel="alternate" hreflang="ko" href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/ko/landing_page_ko.html">
-    <link rel="alternate" hreflang="th" href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/th/landing_page_th.html">
-    <link rel="alternate" hreflang="x-default" href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/en/landing_page_en.html">
+  </script>
+  <script defer src="/js/app_store_analytics.js"></script>
+  <script defer src="/js/app_store_region.js"></script>
+  <script defer src="../lp/analytics.js"></script>
 </head>
-
-    <body>
-        <!-- ナビゲーションバー -->
-        <nav class="navbar navbar-expand-lg navbar-light fixed-top">
-            <div class="container">
-                <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
-                    <img src="https://takekapp.com/TimesTablesMemoryAwaAwaPon/images/awaawapon_times_tables_app_icon_10241024_ios.png"
-                        alt="구구단 암기 Awa Pop 아이콘" class="navbar-icon me-2" decoding="async" width="1024" height="1024">
-                    구구단 암기 Awa Pop
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item">
-                            <a class="nav-link" href="#features">특징</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#recommend">추천 대상</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#download">다운로드</a>
-                        </li>
-                    </ul>
-                </div>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#main"><img src="../lp/icon.png" width="44" height="44" alt="">아와팝: 암산 연습</a>
+      <nav class="header-nav">
+        <a class="gallery-link" href="#app">앱 둘러보기</a>
+        <details class="languages">
+          <summary><span class="language-label">언어 선택 <span aria-hidden="true">⌄</span></span></summary>
+          <ul>
+            <li><a lang="ja" hreflang="ja" href="../ja/landing_page_ja.html">日本語</a></li>
+            <li><a lang="en" hreflang="en" href="../en/landing_page_en.html">English</a></li>
+            <li><a lang="de" hreflang="de" href="../de/landing_page_de.html">Deutsch</a></li>
+            <li><a lang="es" hreflang="es" href="../es/landing_page_es.html">Español</a></li>
+            <li><a lang="id" hreflang="id" href="../id/landing_page_id.html">Bahasa Indonesia</a></li>
+            <li><a lang="ko" hreflang="ko" href="../ko/landing_page_ko.html" aria-current="page">한국어</a></li>
+            <li><a lang="th" hreflang="th" href="../th/landing_page_th.html">ภาษาไทย</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="hero wrap">
+      <div class="hero-copy">
+        <h1><span>숫자로 놀면서</span>
+<span class="accent">암산 요령을 배워요.</span></h1>
+        <p class="intro">정답 거품을 톡! 짧은 게임으로 사칙연산을 연습하고, 답을 확인하며 더 쉽게 계산하는 방법을 배워요.</p>
+        <div class="actions">
+          <a class="button primary" id="hero-play" href="#play">브라우저에서 플레이 <span aria-hidden="true">▸</span></a>
+          <a class="button secondary" href="#get-app">앱 다운로드 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <section class="stage" id="play" aria-labelledby="game-title">
+        <div class="stage-art" aria-hidden="true">
+          <span class="decoration bubble-one"></span>
+          <span class="decoration bubble-two"></span>
+          <span class="decoration bubble-three"></span>
+          <span class="decoration sparkle">✦</span>
+          <img src="../lp/mascot.png" alt="" width="300" height="300" fetchpriority="high">
+        </div>
+        <div class="game-panel">
+          <div class="game-heading">
+            <p class="preview-label">브라우저 체험</p>
+            <h2 id="game-title">비교 방울</h2>
+          </div>
+          <div id="start-screen">
+            <p class="game-prompt">답이 가장 큰 식을 눌러요.</p>
+            <div class="choices" id="opening-choices" role="group" aria-label="답이 가장 큰 식을 눌러요.">
+              <button type="button" disabled>5 × 3</button><button type="button" disabled>5 × 5</button>
             </div>
-        </nav>
-
-        <!-- ヒーローセクション -->
-        <section class="hero-section">
-            <div class="container text-center">
-                <img src="https://takekapp.com/TimesTablesMemoryAwaAwaPon/images/awaawapon_times_tables_app_icon_10241024_ios.png"
-                    class="app-icon-large mb-4" alt="구구단 암기 Awa Pop" decoding="async" loading="lazy" width="1024" height="1024">
-                <h1 class="display-4 fw-bold mb-3">구구단 암기 Awa Pop</h1>
-                <h2 class="h3 mb-4">구구단을 배우세요!<br>기억력 게임</h2>
-                <p class="lead mb-4">재미있게 구구단을 배우세요! 곱셈을 마스터하는 기억력 배틀 게임.</p>
-                <div class="d-flex justify-content-center gap-3 flex-wrap store-links-container mb-3">
-                    <a href="https://play.google.com/store/apps/details?id=com.TimesTablesAwaPop.takekapp1990.prod"
-                        target="_blank" class="store-badge" id="android-badge">
-                        <img src="https://takekapp.com/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png"
-                            alt="Get it on Google Play" height="50" decoding="async" loading="lazy">
-                    </a>
-                    <a href="https://apps.apple.com/us/app/times-tables-memory-awa-pop/id6757520572" target="_blank"
-                        class="store-badge" id="ios-badge">
-                        <img src="https://takekapp.com/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"
-                            alt="Download on the App Store" height="50" decoding="async" loading="lazy">
-                    </a>
-                </div>
+            <button class="button game-button" id="start-round" type="button" hidden>3문제 도전</button>
+            <noscript><p>브라우저에서 게임을 하려면 JavaScript를 켜 주세요.</p></noscript>
+          </div>
+          <div id="round" hidden>
+            <div class="progress-row"><progress id="progress" max="3" value="1" aria-label="비교 방울"></progress><span id="progress-label" aria-hidden="true"></span></div>
+            <h3 class="game-prompt" id="prompt" tabindex="-1">답이 가장 큰 식을 눌러요.</h3>
+            <div class="choices" id="choices" role="group" aria-labelledby="prompt">
+              <button type="button"></button><button type="button"></button>
             </div>
-        </section>
-
-        <!-- ルール説明セクション -->
-        <section class="rules-section">
-            <div class="container">
-                <div class="text-center mb-4">
-                    <h2 class="display-5 fw-bold mb-3">간단한 규칙!</h2>
-                    <p class="lead fs-4">나오는 곱셈 문제를 그 자리에서 기억하고 정확하게 답하세요!</p>
-                </div>
-                <div class="row justify-content-center mb-4">
-                    <div class="col-lg-12">
-                        <div class="screenshots-container">
-                            <div class="screenshots-wrapper">
-                                <div class="screenshot-item">
-                                    <img src="https://takekapp.com/TimesTablesMemoryAwaAwaPon/images/screen_shots/ko/Screenshot_1767771980.png"
-                                        alt="구구단 암기 Awa Pop 스크린샷 1" decoding="async" loading="lazy" width="1080" height="1920">
-                                </div>
-                                <div class="screenshot-item">
-                                    <img src="https://takekapp.com/TimesTablesMemoryAwaAwaPon/images/screen_shots/ko/Screenshot_1767771984.png"
-                                        alt="구구단 암기 Awa Pop 스크린샷 2" decoding="async" loading="lazy" width="1080" height="1920">
-                                </div>
-                                <div class="screenshot-item">
-                                    <img src="https://takekapp.com/TimesTablesMemoryAwaAwaPon/images/screen_shots/ko/Screenshot_1767771991.png"
-                                        alt="구구단 암기 Awa Pop 스크린샷 3" decoding="async" loading="lazy" width="1080" height="1920">
-                                </div>
-                                <div class="screenshot-item">
-                                    <img src="https://takekapp.com/TimesTablesMemoryAwaAwaPon/images/screen_shots/ko/Screenshot_1767771997.png"
-                                        alt="구구단 암기 Awa Pop 스크린샷 4" decoding="async" loading="lazy" width="1080" height="1920">
-                                </div>
-                                <div class="screenshot-item">
-                                    <img src="https://takekapp.com/TimesTablesMemoryAwaAwaPon/images/screen_shots/ko/Screenshot_1767772017.png"
-                                        alt="구구단 암기 Awa Pop 스크린샷 5" decoding="async" loading="lazy" width="1080" height="1920">
-                                </div>
-                                <div class="screenshot-item">
-                                    <img src="https://takekapp.com/TimesTablesMemoryAwaAwaPon/images/screen_shots/ko/Screenshot_1767772019.png"
-                                        alt="구구단 암기 Awa Pop 스크린샷 6" decoding="async" loading="lazy" width="1080" height="1920">
-                                </div>
-                                <div class="screenshot-item">
-                                    <img src="https://takekapp.com/TimesTablesMemoryAwaAwaPon/images/screen_shots/ko/Screenshot_1767772043.png"
-                                        alt="구구단 암기 Awa Pop 스크린샷 7" decoding="async" loading="lazy" width="1080" height="1920">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="feedback" id="feedback" hidden>
+              <h3 id="verdict" tabindex="-1"></h3>
+              <p id="equations-label">각 식의 답</p>
+              <ul class="equations" id="equations" aria-labelledby="equations-label"><li></li><li></li></ul>
+              <p class="tip" id="tip"></p>
+              <button class="button game-button" type="button" id="next-question">다음 문제</button>
             </div>
-        </section>
+          </div>
+          <div id="end-screen" hidden>
+            <h3 id="round-done" tabindex="-1">라운드 완료!</h3>
+            <p class="score" id="score"></p>
+            <button class="button game-button" type="button" id="restart">다시 플레이</button>
+          </div>
+          <p class="round-note">기초 · 두 가지 선택지 · 체험 3문제(앱은 5문제)</p>
+        </div>
+        <script id="game-copy" type="application/json">{"correct": "정답!", "incorrect": "아쉬워요!", "tipAddition": "같은 수에 더할 때는 더하는 수가 클수록 합도 커져요.", "tipMultiplication": "같은 양수를 곱할 때는 다른 쪽 수가 클수록 곱도 커져요.", "finish": "결과 보기", "next": "다음 문제", "score": "3문제 중 {solved}문제 정답"}</script>
+      </section>
+    </div>
+    <section class="gallery" id="app" aria-labelledby="app-title">
+      <div class="wrap">
+        <h2 id="app-title">앱 둘러보기</h2>
+        <p class="section-intro">더 많은 숫자 게임을 만나 보세요. 암산 요령을 찾아보고 오늘의 8문제와 곱셈표로 연습을 이어 가요.</p>
+        <div class="screen-grid">
+          <figure class="screen-card">
+            <img src="../lp/screens/ko-02.jpg" alt="재미있는 게임이 가득해요!" width="540" height="960" loading="lazy">
+            <figcaption>다양한 숫자 퍼즐</figcaption>
+          </figure>
+          <figure class="screen-card">
+            <img src="../lp/screens/ko-04.jpg" alt="예산에 딱 맞게 살 수 있을까?" width="540" height="960" loading="lazy">
+            <figcaption>예산에 가깝게 장보기</figcaption>
+          </figure>
+          <figure class="screen-card">
+            <img src="../lp/screens/ko-06.jpg" alt="계산 요령이 가득해요!" width="540" height="960" loading="lazy">
+            <figcaption>10을 만들어 더하는 방법</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="wrap install" id="get-app" aria-labelledby="get-title">
+      <img src="../lp/icon.png" width="72" height="72" alt="" loading="lazy">
+      <div>
+        <h2 id="get-title">앱 다운로드</h2>
+        <p>아와팝: 암산 연습</p>
+      </div>
+      <div class="actions store-links">
+        <a class="button game-button" data-app-store-link data-analytics-position="download" href="https://apps.apple.com/us/app/times-tables-memory-awa-pop/id6757520572">App Store <span aria-hidden="true">↗</span></a>
+        <a class="button game-button" data-analytics-position="download" href="https://play.google.com/store/apps/details?id=com.TimesTablesAwaPop.takekapp1990.prod&amp;hl=ko">Google Play <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>© TakeKApp</span>
+    <a href="/">TakeKApp Apps</a>
+    <a href="/blog/">Development Blog</a>
+    <a href="terms_and_conditions_ko.html">이용약관</a>
+    <a href="privacy_policy_ko.html">개인정보처리방침</a>
 
-        <!-- こんな人におすすめ！ -->
-        <section id="recommend" class="py-5 bg-light">
-            <div class="container">
-                <h2 class="text-center mb-5">추천 대상</h2>
-                <div class="row g-4">
-                    <div class="col-md-6 col-lg-4">
-                        <div class="recommend-card">
-                            <div class="recommend-icon">
-                                <i class="bi bi-mortarboard-fill"></i>
-                            </div>
-                            <h5 class="fw-bold mb-2">구구단을 배우는 초등학생 및 중학생</h5>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4 recommend-card-mobile-hide">
-                        <div class="recommend-card">
-                            <div class="recommend-icon">
-                                <i class="bi bi-calculator"></i>
-                            </div>
-                            <h5 class="fw-bold mb-2">계산력을 향상시키고 싶은 사람</h5>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="recommend-card">
-                            <div class="recommend-icon">
-                                <i class="bi bi-heart-pulse-fill"></i>
-                            </div>
-                            <h5 class="fw-bold mb-2">재미있게 기억력을 훈련하고 싶은 사람</h5>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="recommend-card">
-                            <div class="recommend-icon">
-                                <i class="bi bi-people-fill"></i>
-                            </div>
-                            <h5 class="fw-bold mb-2">가족과 친구들과 함께 배우고 싶은 사람</h5>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4 recommend-card-mobile-hide">
-                        <div class="recommend-card">
-                            <div class="recommend-icon">
-                                <i class="bi bi-trophy-fill"></i>
-                            </div>
-                            <h5 class="fw-bold mb-2">랭킹에서 경쟁하고 싶은 사람</h5>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="recommend-card">
-                            <div class="recommend-icon">
-                                <i class="bi bi-emoji-laughing-fill"></i>
-                            </div>
-                            <h5 class="fw-bold mb-2">게임을 통해 배우고 싶은 사람</h5>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 特徴セクション -->
-        <section id="features" class="py-5">
-            <div class="container">
-                <h2 class="text-center mb-5">게임 특징</h2>
-                <div class="row">
-                    <div class="col-lg-4">
-                        <div class="feature-card text-center">
-                            <div class="feature-icon mx-auto">
-                                <i class="bi bi-calculator-fill"></i>
-                            </div>
-                            <h4>구구단 학습</h4>
-                            <p>다양한 곱셈 범위(예: 1-9×1-9, 10-19×10-19 등)에서 선택하여 재미있게 배울 수 있습니다.</p>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="feature-card text-center">
-                            <div class="feature-icon mx-auto">
-                                <i class="bi bi-brain"></i>
-                            </div>
-                            <h4>기억력 훈련</h4>
-                            <p>간단한 규칙: 나오는 곱셈 문제를 그 자리에서 기억하고 정확하게 답하세요. 재미있게 기억력을 훈련할 수 있습니다.</p>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="feature-card text-center">
-                            <div class="feature-icon mx-auto">
-                                <i class="bi bi-trophy"></i>
-                            </div>
-                            <h4>랭킹 시스템</h4>
-                            <p>월간 온라인 리더보드에서 전국 플레이어와 경쟁하세요. 개인 최고 점수를 추적하세요!</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 利用シーン -->
-        <section id="usage-scenes" class="py-5">
-            <div class="container">
-                <h2 class="text-center mb-5">어떻게 플레이하시겠어요?</h2>
-                <div class="row g-4">
-                    <div class="col-md-6 col-lg-4">
-                        <div class="scene-card">
-                            <div class="scene-header-mobile">
-                                <h4 class="fw-bold mb-3"><span class="scene-icon-inline">📱</span>3분 통근 시간에</h4>
-                            </div>
-                            <p class="mb-0">지하철이나 버스에서 빠르게 구구단 연습. 짧은 휴식 시간에 학습하기에 완벽합니다.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="scene-card">
-                            <div class="scene-header-mobile">
-                                <h4 class="fw-bold mb-3"><span class="scene-icon-inline">🏠</span>가족과 함께하는 시간</h4>
-                            </div>
-                            <p class="mb-0">가족과 함께 구구단을 배우거나 퀴즈 형식을 즐기세요. 세대를 연결하는 학습 도구입니다.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="scene-card">
-                            <div class="scene-header-mobile">
-                                <h4 class="fw-bold mb-3"><span class="scene-icon-inline">📚</span>공부 사이사이</h4>
-                            </div>
-                            <p class="mb-0">공부 휴식 시간에 새롭게 하세요. 게임을 통해 곱셈 지식을 배우세요.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Q&A セクション -->
-        <section class="faq-section">
-            <div class="container">
-                <h2 class="text-center mb-5">자주 묻는 질문</h2>
-                <div class="row justify-content-center">
-                    <div class="col-lg-8">
-                        <div class="accordion" id="faqAccordion">
-                            <div class="accordion-item">
-                                <h3 class="accordion-header">
-                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#faq1">
-                                        <i class="bi bi-question-circle-fill me-2"></i>무료로 플레이할 수 있나요?
-                                    </button>
-                                </h3>
-                                <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                    <div class="accordion-body">
-                                        네, 모든 기본 기능은 완전히 무료입니다. 광고가 표시되지만 모든 기본 기능은 무료로 이용할 수 있습니다.
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="accordion-item">
-                                <h3 class="accordion-header">
-                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#faq2">
-                                        <i class="bi bi-question-circle-fill me-2"></i>어떤 연령에 적합한가요?
-                                    </button>
-                                </h3>
-                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                    <div class="accordion-body">
-                                        간단한 규칙으로 어린이부터 노인까지 모든 연령대가 즐길 수 있습니다. 가족 놀이에 완벽합니다.
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="accordion-item">
-                                <h3 class="accordion-header">
-                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#faq3">
-                                        <i class="bi bi-question-circle-fill me-2"></i>얼마나 많은 곱셈 문제가 포함되어 있나요?
-                                    </button>
-                                </h3>
-                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                    <div class="accordion-body">
-                                        다양한 곱셈 범위(예: 1-9×1-9, 10-19×10-19 등)에서 선택하여 자신의 속도로 학습할 수 있습니다.
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ダウンロードセクション（CTA） -->
-        <section id="download" class="cta-section">
-            <div class="container text-center">
-                <h2 class="mb-4">지금 구구단 암기 Awa Pop을 다운로드하고 곱셈을 마스터하세요!</h2>
-                <p class="lead mb-4">재미있게 배우고 구구단 마스터가 되세요!</p>
-                <div class="d-flex justify-content-center gap-3 flex-wrap">
-                    <a href="https://play.google.com/store/apps/details?id=com.TimesTablesAwaPop.takekapp1990.prod"
-                        target="_blank" class="store-badge" id="android-badge-cta">
-                        <img src="https://takekapp.com/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png"
-                            alt="Get it on Google Play" height="60" decoding="async" loading="lazy">
-                    </a>
-                    <a href="https://apps.apple.com/us/app/times-tables-memory-awa-pop/id6757520572" target="_blank"
-                        class="store-badge" id="ios-badge-cta">
-                        <img src="https://takekapp.com/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"
-                            alt="Download on the App Store" height="60" decoding="async" loading="lazy">
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- フッター -->
-        <footer class="bg-dark text-white py-4">
-            <div class="container text-center">
-                <p>&copy; 2025 takekapp1990. All rights reserved.</p>
-                <div class="mt-3">
-                    <a href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/en/terms_and_conditions_en.html"
-                        class="text-white me-3">이용약관</a>
-                    <a href="https://takekapp.com/TimesTablesMemoryAwaAwaPon/en/privacy_policy_en.html"
-                        class="text-white">개인정보처리방침</a>
-                </div>
-            </div>
-        </footer>
-
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-        <!-- OS検出スクリプト -->
-        <script>
-            (function () {
-                function detectOS() {
-                    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
-                    if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
-                        return 'ios';
-                    }
-                    if (/android/i.test(userAgent)) {
-                        return 'android';
-                    }
-                    return 'other';
-                }
-
-                const os = detectOS();
-                const androidBadge = document.getElementById('android-badge');
-                const iosBadge = document.getElementById('ios-badge');
-                const androidBadgeCta = document.getElementById('android-badge-cta');
-                const iosBadgeCta = document.getElementById('ios-badge-cta');
-
-                // モバイル表示では両方のバッジを表示（OS検出による非表示は行わない）
-                // デスクトップ表示では両方のバッジを表示
-            })();
-        </script>
-
-        <!-- Google Analytics イベント追跡 -->
-        <script>
-            (function () {
-                const hasVisited = localStorage.getItem('ga_has_visited');
-                if (!hasVisited) {
-                    gtag('event', 'first_visit', {
-                        'event_category': 'engagement',
-                        'event_label': 'first_visit'
-                    });
-                    localStorage.setItem('ga_has_visited', 'true');
-                }
-            })();
-
-            (function () {
-                const scrollThresholds = [25, 50, 75, 100];
-                const trackedThresholds = new Set();
-
-                function trackScrollDepth() {
-                    const windowHeight = window.innerHeight;
-                    const documentHeight = document.documentElement.scrollHeight;
-                    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-                    const scrollPercent = Math.round((scrollTop / (documentHeight - windowHeight)) * 100);
-
-                    scrollThresholds.forEach(threshold => {
-                        if (scrollPercent >= threshold && !trackedThresholds.has(threshold)) {
-                            trackedThresholds.add(threshold);
-                            gtag('event', 'scroll', {
-                                'event_category': 'engagement',
-                                'event_label': 'scroll_depth_' + threshold + 'percent',
-                                'value': threshold
-                            });
-                        }
-                    });
-                }
-
-                let scrollTimeout;
-                window.addEventListener('scroll', function () {
-                    if (scrollTimeout) {
-                        clearTimeout(scrollTimeout);
-                    }
-                    scrollTimeout = setTimeout(trackScrollDepth, 100);
-                }, { passive: true });
-            })();
-
-            (function () {
-                function isExternalLink(url) {
-                    if (!url) return false;
-                    try {
-                        const linkUrl = new URL(url, window.location.origin);
-                        return linkUrl.hostname !== window.location.hostname;
-                    } catch (e) {
-                        return false;
-                    }
-                }
-
-                function isAppStoreLink(url) {
-                    if (!url) return false;
-                    return url.includes('apps.apple.com') ||
-                        url.includes('play.google.com') ||
-                        url.includes('app-store') ||
-                        url.includes('google-play');
-                }
-
-                function trackLinkClick(event) {
-                    const link = event.currentTarget;
-                    const url = link.href;
-
-                    if (isAppStoreLink(url)) {
-                        gtag('event', 'click', {
-                            'event_category': 'outbound',
-                            'event_label': 'app_store_link',
-                            'link_url': url,
-                            'link_text': link.textContent.trim() || link.title || 'App Store Link'
-                        });
-                    } else if (isExternalLink(url)) {
-                        gtag('event', 'click', {
-                            'event_category': 'outbound',
-                            'event_label': 'external_link',
-                            'link_url': url,
-                            'link_text': link.textContent.trim() || link.title || 'External Link'
-                        });
-                    }
-                }
-
-                document.addEventListener('DOMContentLoaded', function () {
-                    const links = document.querySelectorAll('a[href]');
-                    links.forEach(link => {
-                        const url = link.getAttribute('href');
-                        if (isExternalLink(url) || isAppStoreLink(url)) {
-                            link.addEventListener('click', trackLinkClick);
-                        }
-                    });
-                });
-            })();
-        </script>
-    <nav class="takekapp-site-nav" data-takekapp-site-nav aria-label="TakeKApp">
-        <a href="/">TakeKApp Apps</a>
-        <a href="/blog/">Development Blog</a>
-    </nav>
+  </footer>
 </body>
-
 </html>

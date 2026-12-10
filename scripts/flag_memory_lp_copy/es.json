@@ -1,7 +1,7 @@
 {
   "name": "Banderas: aprende con Awa Pop",
   "shortName": "Awa Pop",
-  "title": "Aprende banderas y capitales | Awa Pop",
+  "title": "Banderas: aprende con Awa Pop | Aprende banderas y capitales",
   "description": "Aprende las banderas y capitales de 206 países y territorios con lecciones diarias, repasos, ocho juegos y una enciclopedia de países. Gratis en iPhone y Android con compras en la app.",
   "skip": "Ir al contenido",
   "navLearn": "Cómo aprender",
@@ -54,20 +54,18 @@
     "Pantalla de progreso con datos de ejemplo",
     "Pantalla para elegir entre 8 juegos"
   ],
-  "compareTitle": "Cómo distinguir banderas parecidas",
-  "compareLead": "Compara colores y diseños para reconocer las diferencias. Prueba con las banderas de Francia e Italia.",
-  "demoLabel": "Ejemplo interactivo para esta web sobre cómo distinguir banderas. Su presentación es distinta a la de la app.",
+  "demoLabel": "Ejemplo web con dos banderas de la app",
   "demoQuestion": "¿Cuál es la bandera de Francia?",
   "demoChoices": [
-    "Elegir la bandera de la izquierda",
-    "Elegir la bandera de la derecha"
+    "A — Franjas verticales azules, blancas y rojas",
+    "B — Franjas horizontales rojas, blancas y azules"
   ],
   "demoReveal": "Ver la respuesta y la diferencia",
   "demoReset": "Volver a intentar",
-  "demoInitial": "Fíjate en el orden de los colores de cada bandera.",
+  "demoInitial": "Compara las banderas y elige una.",
   "demoCorrect": "¡Correcto! Francia está a la izquierda.",
-  "demoWrong": "¡Casi! Francia está a la izquierda.",
-  "demoExplanation": "Francia: azul, blanco y rojo. Italia, a la derecha: verde, blanco y rojo. El color de la izquierda es la clave.",
+  "demoWrong": "La bandera francesa está a la izquierda.",
+  "demoExplanation": "Francia tiene franjas verticales y los Países Bajos, horizontales. Las dos banderas usan azul, blanco y rojo.",
   "countries": [
     "Francia",
     "Italia"
@@ -176,6 +174,5 @@
   "allApps": "Más apps de TakeKApp",
   "footerNote": "Las banderas y los territorios incluidos responden al contenido educativo de la app.",
   "menuLabel": "Menú de la página",
-  "demoStatusLabel": "Explicación del ejemplo",
   "screenLabel": "Elegir una pantalla de la app"
 }

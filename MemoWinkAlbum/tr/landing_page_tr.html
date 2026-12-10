@@ -4,22 +4,21 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MemoWink Album | Her dokunuşta sihir, çocuklar için güvenli fotoğraf uygulaması</title>
+    <title>Sihirli Albüm | Dokunma efektleriyle aile fotoğraf galerisi</title>
     <link rel="icon" href="../images/app_icon/favicon.ico">
     <link rel="apple-touch-icon" href="../images/app_icon/pop_photo_gallery_app_icon_ios.png">
-    <meta name="description"
-      content="Ekran dokunuşlarıyla eğlenceli efektler. Çocuklar için güvenli bir uygulama. Fotoğraflarınıza geri dönün ve aile bağlarınızı güçlendirin.">
+    <meta name="description" content="Ailece fotoğraf ve videolara bakın, ekrana dokununca eğlenceli efektleri görün. Fotoğraf ve videolarınız cihazınızda kalır.">
 
     <!-- OGP -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="MemoWink Album">
-    <meta property="og:description" content="Ekran dokunuşlarıyla eğlenceli efektler. A photo app safe for kids.">
+    <meta property="og:title" content="Sihirli Albüm | Dokunma efektleriyle aile fotoğraf galerisi">
+    <meta property="og:description" content="Ailece fotoğraf ve videolara bakın, ekrana dokununca eğlenceli efektleri görün. Fotoğraf ve videolarınız cihazınızda kalır.">
     <meta property="og:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/tr/ogp_image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="MemoWink Album">
-    <meta name="twitter:description" content="Ekran dokunuşlarıyla eğlenceli efektler. A photo app safe for kids.">
+    <meta name="twitter:title" content="Sihirli Albüm | Dokunma efektleriyle aile fotoğraf galerisi">
+    <meta name="twitter:description" content="Ailece fotoğraf ve videolara bakın, ekrana dokununca eğlenceli efektleri görün. Fotoğraf ve videolarınız cihazınızda kalır.">
     <meta name="twitter:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/tr/ogp_image.png">
 
     <!-- Fonts -->
@@ -337,7 +336,7 @@
 
       .solution-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: 32px;
         margin-top: 60px;
       }
@@ -484,6 +483,10 @@
 
       /* --- Responsive --- */
       @media (max-width: 768px) {
+        .container {
+          overflow-wrap: anywhere;
+        }
+
         .hero {
           padding: 80px 0 60px;
         }
@@ -494,9 +497,7 @@
 
         .feature-card {
           display: grid;
-          grid-template-areas:
-            "icon title"
-            "desc desc";
+          grid-template-areas: "icon title";
           grid-template-columns: auto 1fr;
           align-items: center;
           column-gap: 12px;
@@ -518,8 +519,8 @@
           font-size: 1.1rem;
         }
 
-        .feature-card p {
-          grid-area: desc;
+        .feature-card > p {
+          grid-column: 1 / -1;
           margin-top: 8px;
         }
 
@@ -543,9 +544,9 @@
 {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
-  "name": "MemoWink Album",
+  "name": "Sihirli Albüm",
   "url": "https://takekapp.com/MemoWinkAlbum/tr/landing_page_tr.html",
-  "description": "Ekran dokunuşlarıyla eğlenceli efektler. Çocuklar için güvenli bir uygulama. Fotoğraflarınıza geri dönün ve aile bağlarınızı güçlendirin.",
+  "description": "Ailece fotoğraf ve videolara bakın, ekrana dokununca eğlenceli efektleri görün. Fotoğraf ve videolarınız cihazınızda kalır.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Android, iOS",
   "offers": {
@@ -569,6 +570,7 @@
         gtag('config', 'G-0VCS46ZTHC');
     </script>
     <script defer src="/js/app_store_analytics.js"></script>
+    <script defer src="/js/app_store_region.js"></script>
     <link rel="stylesheet" href="/css/site_navigation.css">
     <link rel="alternate" hreflang="ar" href="https://takekapp.com/MemoWinkAlbum/ar/landing_page_ar.html">
     <link rel="alternate" hreflang="bn" href="https://takekapp.com/MemoWinkAlbum/bn/landing_page_bn.html">
@@ -614,11 +616,11 @@
     <section class="hero">
       <div class="container">
         <div class="app-header fade-in-up">
-          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="MemoWink Album Icon" class="app-icon" decoding="async" width="1024" height="1024">
-          <span class="app-name">MemoWink Album</span>
+          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="" class="app-icon" decoding="async" width="1024" height="1024">
+          <span class="app-name">Sihirli Albüm</span>
         </div>
-        <div class="hero-badge fade-in-up">Sadece İzleme ve Çocuk Güvenli</div>
-        <h1 class="fade-in-up delay-100">Ekran dokunuşlarıyla eğlenceli efektler.<br>Çocuklar için güvenli bir uygulama.</h1>
+        <div class="hero-badge fade-in-up">Yalnızca görüntüleme</div>
+        <h1 class="fade-in-up delay-100">Tüm aile için bir fotoğraf galerisi<br>Her dokunuşta eğlenceli efektler</h1>
         <p class="fade-in-up delay-200">Fotoğraflarınıza geri dönün ve<br class="mobile-only">ailece güzel vakit geçirin.</p>
 
         <div class="cta-group fade-in-up delay-300">
@@ -664,7 +666,7 @@
     <!-- Solution Section -->
     <section class="section-solution">
       <div class="container">
-        <h2 class="section-title" style="text-align: center;">MemoWink Album bunları<br>"Sihir" ile çözer!</h2>
+        <h2 class="section-title" style="text-align: center;">Sihirli Albüm bunları<br>"Sihir" ile çözer!</h2>
 
         <div class="solution-grid">
           <div class="feature-card">
@@ -684,17 +686,20 @@
     <!-- Safety Section -->
     <section class="section-safety">
       <div class="container">
-        <h2 class="section-title" style="text-align: center;">MemoWink Album Güvenlidir!</h2>
+        <h2 class="section-title" style="text-align: center;">Gizlilik ve ebeveyn denetimi</h2>
         <div class="solution-grid">
           <div class="feature-card">
             <div class="feature-icon">📱</div>
-            <div class="feature-title">Çevrimdışı ve Güvenli</div>
-            <p>Her şey cihazınızda kalır. Verileriniz dışarı aktarılmaz. Yanlışlıkla silme özelliği yoktur.</p>
+            <div class="feature-title">Cihazda görüntüleme</div>
+            <p>Fotoğraf ve videolarınız cihazınızda kalır. Uygulama bunları sunucularımıza yüklemeden veya arşivinizden silmeden görüntüler.</p>
+            <p style="margin-top: 0.75em;">Uygulama, analiz için kullanım ve cihaz bilgilerini toplayabilir.
+              <a href="../en/privacy_policy_en.html" hreflang="en">Gizlilik politikası (İngilizce)</a>
+            </p>
           </div>
           <div class="feature-card">
             <div class="feature-icon">🔒</div>
-            <div class="feature-title">Ebeveyn Kilidi</div>
-            <p>Ayarları açmak için bir işlem yapılması gerekir. Çocukların ayarları değiştirmesi engellenir.</p>
+            <div class="feature-title">Ebeveyn denetimi</div>
+            <p>Ebeveyn doğrulaması, çocukların ayarları veya satın alma ekranlarını yanlışlıkla açmasını önlemeye yardımcı olur.</p>
           </div>
         </div>
       </div>
@@ -707,7 +712,7 @@
         <div class="scene-list">
           <div class="scene-badge">🏠 Fotoğraflara bakılan aile zamanları</div>
           <div class="scene-badge">🚌 Bekleme anları veya geziler</div>
-          <div class="scene-badge">🎁 Telefonu çocuğa güvenle vermek</div>
+          <div class="scene-badge">🎁 Çocuklarla birlikte efektleri denemek için</div>
           <div class="scene-badge">👴 Büyükanne ve babalara fotoğraf göstermek</div>
           <div class="scene-badge">😭 Çocuğunuz huzursuz olduğunda</div>
           <div class="scene-badge">☕️ Sizin mola zamanlarınız için</div>
@@ -720,9 +725,6 @@
       <div class="container">
         <div class="pricing-box">
           <h2 class="pricing-title">Temel özellikler ücretsizdir<br>Reklam içermez</h2>
-          <p style="margin-bottom: 32px; font-weight: 500;">
-            Reklamlara yanlış dokunma riski yoktur,<br>çocuğunuza güvenle verebilirsiniz.
-          </p>
 
           <div
             style="background: rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.2);">
@@ -761,7 +763,7 @@
               alt="Get it on Google Play" style="height: 40px; width: auto;" decoding="async" loading="lazy" width="270" height="80">
           </a>
         </div>
-        <p class="footer-message">Aile anılarına bakmayı<br>MemoWink Album ile eğlenceli hale getirin!</p>
+        <p class="footer-message">Aile anılarına bakmayı<br>Sihirli Albüm ile eğlenceli hale getirin!</p>
         <p class="copyright">&copy; TakeKApp. All rights reserved.</p>
       </div>
     </footer>

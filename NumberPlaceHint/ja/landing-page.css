@@ -111,6 +111,7 @@ section[id], [id="lp-demo"] { scroll-margin-top: 24px; }
 .demo-copy h3 { font-size: 1.6rem; }
 .demo-copy p { color: var(--muted); margin-top: 16px; font-size: .95rem; }
 .text-link { display: inline-flex; align-items: center; gap: 15px; color: var(--blue); text-decoration: none; font-size: .9rem; padding-block: 10px; font-weight: 500; }
+.hero .text-link { color: #fff; text-decoration: underline; min-height: 44px; }
 .closing-section { padding-block: 48px; background: linear-gradient(115deg, #283e86, #3f61b3); text-align: center; color: white; }
 .closing-section .eyebrow { color: #d2e1ff; }
 .closing-section h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; }

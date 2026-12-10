@@ -4,22 +4,21 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MemoWink Album | Magi ved hver berøring, en barnesikker foto-app</title>
+    <title>Magisk Album | Fotogalleri for familien med morsomme effekter</title>
     <link rel="icon" href="../images/app_icon/favicon.ico">
     <link rel="apple-touch-icon" href="../images/app_icon/pop_photo_gallery_app_icon_ios.png">
-    <meta name="description"
-      content="Morsomme effekter med trykk på skjermen. En trygg foto-app for barn. Se tilbake på bildene dine og øk familietiden.">
+    <meta name="description" content="Se på bilder og videoer sammen, og trykk på skjermen for å få morsomme effekter. Bildene og videoene dine blir på enheten din.">
 
     <!-- OGP -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="MemoWink Album">
-    <meta property="og:description" content="Morsomme effekter med trykk på skjermen. A photo app safe for kids.">
+    <meta property="og:title" content="Magisk Album | Fotogalleri for familien med morsomme effekter">
+    <meta property="og:description" content="Se på bilder og videoer sammen, og trykk på skjermen for å få morsomme effekter. Bildene og videoene dine blir på enheten din.">
     <meta property="og:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/no/ogp_image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="MemoWink Album">
-    <meta name="twitter:description" content="Morsomme effekter med trykk på skjermen. A photo app safe for kids.">
+    <meta name="twitter:title" content="Magisk Album | Fotogalleri for familien med morsomme effekter">
+    <meta name="twitter:description" content="Se på bilder og videoer sammen, og trykk på skjermen for å få morsomme effekter. Bildene og videoene dine blir på enheten din.">
     <meta name="twitter:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/no/ogp_image.png">
 
     <!-- Fonts -->
@@ -337,7 +336,7 @@
 
       .solution-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: 32px;
         margin-top: 60px;
       }
@@ -484,6 +483,10 @@
 
       /* --- Responsive --- */
       @media (max-width: 768px) {
+        .container {
+          overflow-wrap: anywhere;
+        }
+
         .hero {
           padding: 80px 0 60px;
         }
@@ -494,9 +497,7 @@
 
         .feature-card {
           display: grid;
-          grid-template-areas:
-            "icon title"
-            "desc desc";
+          grid-template-areas: "icon title";
           grid-template-columns: auto 1fr;
           align-items: center;
           column-gap: 12px;
@@ -518,8 +519,8 @@
           font-size: 1.1rem;
         }
 
-        .feature-card p {
-          grid-area: desc;
+        .feature-card > p {
+          grid-column: 1 / -1;
           margin-top: 8px;
         }
 
@@ -543,9 +544,9 @@
 {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
-  "name": "MemoWink Album",
+  "name": "Magisk Album",
   "url": "https://takekapp.com/MemoWinkAlbum/no/landing_page_no.html",
-  "description": "Morsomme effekter med trykk på skjermen. En trygg foto-app for barn. Se tilbake på bildene dine og øk familietiden.",
+  "description": "Se på bilder og videoer sammen, og trykk på skjermen for å få morsomme effekter. Bildene og videoene dine blir på enheten din.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Android, iOS",
   "offers": {
@@ -569,6 +570,7 @@
         gtag('config', 'G-0VCS46ZTHC');
     </script>
     <script defer src="/js/app_store_analytics.js"></script>
+    <script defer src="/js/app_store_region.js"></script>
     <link rel="stylesheet" href="/css/site_navigation.css">
     <link rel="alternate" hreflang="ar" href="https://takekapp.com/MemoWinkAlbum/ar/landing_page_ar.html">
     <link rel="alternate" hreflang="bn" href="https://takekapp.com/MemoWinkAlbum/bn/landing_page_bn.html">
@@ -614,11 +616,11 @@
     <section class="hero">
       <div class="container">
         <div class="app-header fade-in-up">
-          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="MemoWink Album Icon" class="app-icon" decoding="async" width="1024" height="1024">
-          <span class="app-name">MemoWink Album</span>
+          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="" class="app-icon" decoding="async" width="1024" height="1024">
+          <span class="app-name">Magisk Album</span>
         </div>
-        <div class="hero-badge fade-in-up">Kun visning & Barnesikker</div>
-        <h1 class="fade-in-up delay-100">Morsomme effekter med trykk på skjermen.<br>En trygg foto-app for barn.</h1>
+        <div class="hero-badge fade-in-up">Galleri for visning</div>
+        <h1 class="fade-in-up delay-100">Et fotogalleri for hele familien<br>Morsomme effekter med hvert trykk</h1>
         <p class="fade-in-up delay-200">Se tilbake på bildene dine og<br class="mobile-only">øk familietiden.</p>
 
         <div class="cta-group fade-in-up delay-300">
@@ -664,7 +666,7 @@
     <!-- Solution Section -->
     <section class="section-solution">
       <div class="container">
-        <h2 class="section-title" style="text-align: center;">MemoWink Album løser dem<br>med "Magi"!</h2>
+        <h2 class="section-title" style="text-align: center;">Magisk Album løser dem<br>med "Magi"!</h2>
 
         <div class="solution-grid">
           <div class="feature-card">
@@ -684,17 +686,20 @@
     <!-- Safety Section -->
     <section class="section-safety">
       <div class="container">
-        <h2 class="section-title" style="text-align: center;">MemoWink Album er Trygg & Sikker!</h2>
+        <h2 class="section-title" style="text-align: center;">Personvern og foreldrekontroll</h2>
         <div class="solution-grid">
           <div class="feature-card">
             <div class="feature-icon">📱</div>
-            <div class="feature-title">Frakoblet & Trygg</div>
-            <p>Alt blir på enheten din. Ingen data sendes ut. Ingen mulighet for å slette bilder ved et uhell.</p>
+            <div class="feature-title">Visning på enheten</div>
+            <p>Bildene og videoene dine blir på enheten din. Appen viser dem uten å laste dem opp til serverne våre eller slette dem fra biblioteket ditt.</p>
+            <p style="margin-top: 0.75em;">Appen kan samle inn bruks- og enhetsopplysninger til analyse.
+              <a href="../en/privacy_policy_en.html" hreflang="en">Personvernerklæring (på engelsk)</a>
+            </p>
           </div>
           <div class="feature-card">
             <div class="feature-icon">🔒</div>
-            <div class="feature-title">Foreldreport</div>
-            <p>Det kreves regning for å åpne innstillinger. Ingen grunn til bekymring for uønskede endringer.</p>
+            <div class="feature-title">Foreldrekontroll</div>
+            <p>En foreldresjekk bidrar til å hindre at barn åpner innstillinger eller kjøpsskjermer ved et uhell.</p>
           </div>
         </div>
       </div>
@@ -707,7 +712,7 @@
         <div class="scene-list">
           <div class="scene-badge">🏠 Familietid når man ser på bilder</div>
           <div class="scene-badge">🚌 Ventetid eller utflukter</div>
-          <div class="scene-badge">🎁 Å gi mobilen til barn på en trygg måte</div>
+          <div class="scene-badge">🎁 Når barna vil prøve effektene</div>
           <div class="scene-badge">👴 Vise bilder til besteforeldre</div>
           <div class="scene-badge">😭 Når barnet er urolig</div>
           <div class="scene-badge">☕️ Din egen pausetid</div>
@@ -720,9 +725,6 @@
       <div class="container">
         <div class="pricing-box">
           <h2 class="pricing-title">Basisfunksjoner er gratis<br>Uten reklame</h2>
-          <p style="margin-bottom: 32px; font-weight: 500;">
-            Ingen bekymring for trykk på reklamer,<br>så du trygt kan gi den til barnet.
-          </p>
 
           <div
             style="background: rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.2);">
@@ -761,7 +763,7 @@
               alt="Get it on Google Play" style="height: 40px; width: auto;" decoding="async" loading="lazy" width="270" height="80">
           </a>
         </div>
-        <p class="footer-message">Gjør det morsomt å se på familieminner<br>med MemoWink Album!</p>
+        <p class="footer-message">Gjør det morsomt å se på familieminner<br>med Magisk Album!</p>
         <p class="copyright">&copy; TakeKApp. All rights reserved.</p>
       </div>
     </footer>

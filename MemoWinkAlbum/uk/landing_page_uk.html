@@ -4,22 +4,21 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MemoWink Album | Веселі ефекти при торканні екрана., безпечний фотододаток для дітей</title>
+    <title>Чарівний Альбом | Сімейна фотогалерея з ефектами від дотиків</title>
     <link rel="icon" href="../images/app_icon/favicon.ico">
     <link rel="apple-touch-icon" href="../images/app_icon/pop_photo_gallery_app_icon_ios.png">
-    <meta name="description"
-      content="Магія трапляється з кожним дотиком. Безпечний додаток для дітей. Переглядайте ваші фото та проводьте більше часу з сім'єю.">
+    <meta name="description" content="Переглядайте фото й відео всією родиною та торкайтеся екрана, щоб побачити веселі ефекти. Фото й відео залишаються на вашому пристрої.">
 
     <!-- OGP -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="MemoWink Album">
-    <meta property="og:description" content="Веселі ефекти при торканні екрана. A photo app safe for kids.">
+    <meta property="og:title" content="Чарівний Альбом | Сімейна фотогалерея з ефектами від дотиків">
+    <meta property="og:description" content="Переглядайте фото й відео всією родиною та торкайтеся екрана, щоб побачити веселі ефекти. Фото й відео залишаються на вашому пристрої.">
     <meta property="og:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/uk/ogp_image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="MemoWink Album">
-    <meta name="twitter:description" content="Веселі ефекти при торканні екрана. A photo app safe for kids.">
+    <meta name="twitter:title" content="Чарівний Альбом | Сімейна фотогалерея з ефектами від дотиків">
+    <meta name="twitter:description" content="Переглядайте фото й відео всією родиною та торкайтеся екрана, щоб побачити веселі ефекти. Фото й відео залишаються на вашому пристрої.">
     <meta name="twitter:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/uk/ogp_image.png">
 
     <!-- Fonts -->
@@ -337,7 +336,7 @@
 
       .solution-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: 32px;
         margin-top: 60px;
       }
@@ -484,6 +483,10 @@
 
       /* --- Responsive --- */
       @media (max-width: 768px) {
+        .container {
+          overflow-wrap: anywhere;
+        }
+
         .hero {
           padding: 80px 0 60px;
         }
@@ -494,9 +497,7 @@
 
         .feature-card {
           display: grid;
-          grid-template-areas:
-            "icon title"
-            "desc desc";
+          grid-template-areas: "icon title";
           grid-template-columns: auto 1fr;
           align-items: center;
           column-gap: 12px;
@@ -518,8 +519,8 @@
           font-size: 1.1rem;
         }
 
-        .feature-card p {
-          grid-area: desc;
+        .feature-card > p {
+          grid-column: 1 / -1;
           margin-top: 8px;
         }
 
@@ -543,9 +544,9 @@
 {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
-  "name": "MemoWink Album",
+  "name": "Чарівний Альбом",
   "url": "https://takekapp.com/MemoWinkAlbum/uk/landing_page_uk.html",
-  "description": "Магія трапляється з кожним дотиком. Безпечний додаток для дітей. Переглядайте ваші фото та проводьте більше часу з сім",
+  "description": "Переглядайте фото й відео всією родиною та торкайтеся екрана, щоб побачити веселі ефекти. Фото й відео залишаються на вашому пристрої.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Android, iOS",
   "offers": {
@@ -569,6 +570,7 @@
         gtag('config', 'G-0VCS46ZTHC');
     </script>
     <script defer src="/js/app_store_analytics.js"></script>
+    <script defer src="/js/app_store_region.js"></script>
     <link rel="stylesheet" href="/css/site_navigation.css">
     <link rel="alternate" hreflang="ar" href="https://takekapp.com/MemoWinkAlbum/ar/landing_page_ar.html">
     <link rel="alternate" hreflang="bn" href="https://takekapp.com/MemoWinkAlbum/bn/landing_page_bn.html">
@@ -614,11 +616,11 @@
     <section class="hero">
       <div class="container">
         <div class="app-header fade-in-up">
-          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="MemoWink Album Icon" class="app-icon" decoding="async" width="1024" height="1024">
-          <span class="app-name">MemoWink Album</span>
+          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="" class="app-icon" decoding="async" width="1024" height="1024">
+          <span class="app-name">Чарівний Альбом</span>
         </div>
-        <div class="hero-badge fade-in-up">Тільки перегляд і безпека для дітей</div>
-        <h1 class="fade-in-up delay-100">Веселі ефекти при торканні екрана.<br>Безпечний додаток для дітей.</h1>
+        <div class="hero-badge fade-in-up">Галерея лише для перегляду</div>
+        <h1 class="fade-in-up delay-100">Фотогалерея для всієї родини<br>Веселі ефекти від кожного дотику</h1>
         <p class="fade-in-up delay-200">Переглядайте свої фото та<br class="mobile-only">ставайте ще ближчими з родиною.</p>
 
         <div class="cta-group fade-in-up delay-300">
@@ -664,7 +666,7 @@
     <!-- Solution Section -->
     <section class="section-solution">
       <div class="container">
-        <h2 class="section-title" style="text-align: center;">MemoWink Album вирішує це<br>за допомогою «Магії»!</h2>
+        <h2 class="section-title" style="text-align: center;">Чарівний Альбом вирішує це<br>за допомогою «Магії»!</h2>
 
         <div class="solution-grid">
           <div class="feature-card">
@@ -684,17 +686,20 @@
     <!-- Safety Section -->
     <section class="section-safety">
       <div class="container">
-        <h2 class="section-title" style="text-align: center;">MemoWink Album — це надійно та безпечно!</h2>
+        <h2 class="section-title" style="text-align: center;">Конфіденційність і батьківський контроль</h2>
         <div class="solution-grid">
           <div class="feature-card">
             <div class="feature-icon">📱</div>
-            <div class="feature-title">Офлайн та безпека</div>
-            <p>Все залишається на вашому пристрої. Дані не передаються. Немає функції випадкового видалення фото.</p>
+            <div class="feature-title">Перегляд на пристрої</div>
+            <p>Ваші фото й відео залишаються на пристрої. Застосунок показує їх, не завантажуючи на наші сервери й не видаляючи з вашої медіатеки.</p>
+            <p style="margin-top: 0.75em;">Застосунок може збирати відомості про використання та пристрій для аналізу.
+              <a href="../en/privacy_policy_en.html" hreflang="en">Політика конфіденційності (англійською)</a>
+            </p>
           </div>
           <div class="feature-card">
             <div class="feature-icon">🔒</div>
             <div class="feature-title">Батьківський контроль</div>
-            <p>Для доступу до налаштувань потрібно розв'язати приклад. Не хвилюйтеся, діти нічого не змінять.</p>
+            <p>Перевірка для батьків допомагає уникнути випадкового відкриття дітьми налаштувань або екранів покупок.</p>
           </div>
         </div>
       </div>
@@ -707,7 +712,7 @@
         <div class="scene-list">
           <div class="scene-badge">🏠 Сімейного перегляду фото</div>
           <div class="scene-badge">🚌 Хвилин очікування або прогулянок</div>
-          <div class="scene-badge">🎁 Безпечної передачі телефона дітям</div>
+          <div class="scene-badge">🎁 Спробувати ефекти разом із дітьми</div>
           <div class="scene-badge">👴 Показу фото бабусям і дідусям</div>
           <div class="scene-badge">😭 Коли дитина капризує</div>
           <div class="scene-badge">☕️ Вашого особистого часу на відпочинок</div>
@@ -720,9 +725,6 @@
       <div class="container">
         <div class="pricing-box">
           <h2 class="pricing-title">Базові функції безкоштовні<br>Без реклами</h2>
-          <p style="margin-bottom: 32px; font-weight: 500;">
-            Не хвилюйтеся про натискання на рекламу,<br>можна спокійно давати телефон дитині.
-          </p>
 
           <div
             style="background: rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.2);">
@@ -761,7 +763,7 @@
               alt="Get it on Google Play" style="height: 40px; width: auto;" decoding="async" loading="lazy" width="270" height="80">
           </a>
         </div>
-        <p class="footer-message">Зробіть перегляд сімейних архівів<br>захопливим із MemoWink Album!</p>
+        <p class="footer-message">Зробіть перегляд сімейних архівів<br>захопливим із Чарівний Альбом!</p>
         <p class="copyright">&copy; TakeKApp. All rights reserved.</p>
       </div>
     </footer>

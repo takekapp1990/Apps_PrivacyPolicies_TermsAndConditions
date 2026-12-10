@@ -4,22 +4,21 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Album Magique | Des effets amusants en touchant l'écran., une appli sûre</title>
+    <title>Album Magique | Galerie photo familiale avec effets tactiles</title>
     <link rel="icon" href="../images/app_icon/favicon.ico">
     <link rel="apple-touch-icon" href="../images/app_icon/pop_photo_gallery_app_icon_ios.png">
-    <meta name="description"
-      content="Des effets amusants en touchant l'écran. Une appli photo sûre pour les enfants. Regardez vos photos et renforcez les liens familiaux.">
+    <meta name="description" content="Retrouvez vos photos et vidéos en famille et déclenchez des effets en touchant l’écran. Vos photos et vidéos restent sur votre appareil.">
 
     <!-- OGP -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Album Magique">
-    <meta property="og:description" content="Des effets amusants en touchant l'écran. Une appli photo sûre pour les enfants.">
+    <meta property="og:title" content="Album Magique | Galerie photo familiale avec effets tactiles">
+    <meta property="og:description" content="Retrouvez vos photos et vidéos en famille et déclenchez des effets en touchant l’écran. Vos photos et vidéos restent sur votre appareil.">
     <meta property="og:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/fr/ogp_image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Album Magique">
-    <meta name="twitter:description" content="Des effets amusants en touchant l'écran. Une appli photo sûre pour les enfants.">
+    <meta name="twitter:title" content="Album Magique | Galerie photo familiale avec effets tactiles">
+    <meta name="twitter:description" content="Retrouvez vos photos et vidéos en famille et déclenchez des effets en touchant l’écran. Vos photos et vidéos restent sur votre appareil.">
     <meta name="twitter:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/fr/ogp_image.png">
 
     <!-- Fonts -->
@@ -337,7 +336,7 @@
 
       .solution-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: 32px;
         margin-top: 60px;
       }
@@ -484,6 +483,10 @@
 
       /* --- Responsive --- */
       @media (max-width: 768px) {
+        .container {
+          overflow-wrap: anywhere;
+        }
+
         .hero {
           padding: 80px 0 60px;
         }
@@ -494,9 +497,7 @@
 
         .feature-card {
           display: grid;
-          grid-template-areas:
-            "icon title"
-            "desc desc";
+          grid-template-areas: "icon title";
           grid-template-columns: auto 1fr;
           align-items: center;
           column-gap: 12px;
@@ -518,8 +519,8 @@
           font-size: 1.1rem;
         }
 
-        .feature-card p {
-          grid-area: desc;
+        .feature-card > p {
+          grid-column: 1 / -1;
           margin-top: 8px;
         }
 
@@ -545,7 +546,7 @@
   "@type": "MobileApplication",
   "name": "Album Magique",
   "url": "https://takekapp.com/MemoWinkAlbum/fr/landing_page_fr.html",
-  "description": "Des effets amusants en touchant l",
+  "description": "Retrouvez vos photos et vidéos en famille et déclenchez des effets en touchant l’écran. Vos photos et vidéos restent sur votre appareil.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Android, iOS",
   "offers": {
@@ -569,6 +570,7 @@
         gtag('config', 'G-0VCS46ZTHC');
     </script>
     <script defer src="/js/app_store_analytics.js"></script>
+    <script defer src="/js/app_store_region.js"></script>
     <link rel="stylesheet" href="/css/site_navigation.css">
     <link rel="alternate" hreflang="ar" href="https://takekapp.com/MemoWinkAlbum/ar/landing_page_ar.html">
     <link rel="alternate" hreflang="bn" href="https://takekapp.com/MemoWinkAlbum/bn/landing_page_bn.html">
@@ -613,8 +615,12 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="container">
-        <div class="hero-badge fade-in-up">Lecture seule & Sécurisé</div>
-        <h1 class="fade-in-up delay-100">Des effets amusants en touchant l'écran.<br>Une appli sûre pour les enfants.</h1>
+        <div class="app-header fade-in-up">
+          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="" class="app-icon" decoding="async" width="1024" height="1024">
+          <span class="app-name">Album Magique</span>
+        </div>
+        <div class="hero-badge fade-in-up">Galerie en lecture seule</div>
+        <h1 class="fade-in-up delay-100">Une galerie photo pour toute la famille<br>Des effets amusants à chaque toucher</h1>
         <p class="fade-in-up delay-200">Regardez vos photos et renforcez<br class="mobile-only">les liens familiaux.</p>
 
         <div class="cta-group fade-in-up delay-300">
@@ -681,18 +687,20 @@
     <!-- Safety Section -->
     <section class="section-safety">
       <div class="container">
-        <h2 class="section-title" style="text-align: center;">Album Magique est sûr et sécurisé !</h2>
+        <h2 class="section-title" style="text-align: center;">Confidentialité et contrôle parental</h2>
         <div class="solution-grid">
           <div class="feature-card">
             <div class="feature-icon">📱</div>
-            <div class="feature-title">Hors ligne & Sûr</div>
-            <p>Tout reste sur votre appareil. Aucune transmission de données, aucun risque de suppression.</p>
+            <div class="feature-title">Affichage sur votre appareil</div>
+            <p>Vos photos et vidéos restent sur votre appareil. L’app les affiche sans les envoyer vers nos serveurs ni les supprimer de votre photothèque.</p>
+            <p style="margin-top: 0.75em;">L’app peut recueillir des informations sur son utilisation et sur votre appareil à des fins d’analyse.
+              <a href="../en/privacy_policy_en.html" hreflang="en">Politique de confidentialité (en anglais)</a>
+            </p>
           </div>
           <div class="feature-card">
             <div class="feature-icon">🔒</div>
-            <div class="feature-title">Porte Parentale</div>
-            <p>Un calcul est requis pour ouvrir les paramètres et les écrans d'achat. Pas d'inquiétude qu'ils changent à
-              votre insu.</p>
+            <div class="feature-title">Contrôle parental</div>
+            <p>Une vérification parentale aide à éviter que les enfants ouvrent par erreur les réglages ou les écrans d’achat.</p>
           </div>
         </div>
       </div>
@@ -705,7 +713,7 @@
         <div class="scene-list">
           <div class="scene-badge">🏠 Regarder des photos en famille</div>
           <div class="scene-badge">🚌 Occuper les enfants en attendant</div>
-          <div class="scene-badge">🎁 Prêter le téléphone en toute tranquillité</div>
+          <div class="scene-badge">🎁 Pour essayer les effets avec les enfants</div>
           <div class="scene-badge">👴 Montrer des photos aux grands-parents</div>
           <div class="scene-badge">😭 Quand l'enfant est agité</div>
           <div class="scene-badge">☕️ Pour votre propre pause</div>
@@ -718,9 +726,6 @@
       <div class="container">
         <div class="pricing-box">
           <h2 class="pricing-title">Fonctions de base gratuites<br>Pas de pub</h2>
-          <p style="margin-bottom: 32px; font-weight: 500;">
-            Pas de pub signifie pas de clics accidentels.<br>Sûr pour les enfants.
-          </p>
 
           <div
             style="background: rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.2);">

@@ -1,7 +1,7 @@
 {
   "name": "Quiz de Bandeiras: Awa Pop",
   "shortName": "Awa Pop",
-  "title": "Aprenda bandeiras e capitais | Awa Pop",
+  "title": "Quiz de Bandeiras: Awa Pop | Aprenda bandeiras e capitais",
   "description": "Aprenda bandeiras e capitais de 206 países e territórios com lições diárias, revisão, oito jogos e uma enciclopédia de países. Grátis para iPhone e Android com compras no app.",
   "skip": "Ir para o conteúdo",
   "navLearn": "Como aprender",
@@ -54,20 +54,18 @@
     "Tela de progresso com dados de exemplo",
     "Tela de seleção entre 8 jogos"
   ],
-  "compareTitle": "Como distinguir bandeiras parecidas",
-  "compareLead": "Compare cores e desenhos para reconhecer as diferenças. Experimente com as bandeiras da França e da Itália.",
-  "demoLabel": "Exemplo interativo criado para este site sobre como diferenciar bandeiras. A apresentação é diferente da do app.",
+  "demoLabel": "Exemplo na web com um par de bandeiras do app",
   "demoQuestion": "Qual é a bandeira da França?",
   "demoChoices": [
-    "Escolher a bandeira da esquerda",
-    "Escolher a bandeira da direita"
+    "A — Faixas verticais azul, branca e vermelha",
+    "B — Faixas horizontais vermelha, branca e azul"
   ],
   "demoReveal": "Ver a resposta e a diferença",
   "demoReset": "Tentar de novo",
-  "demoInitial": "Observe com atenção a ordem das cores de cada lado.",
+  "demoInitial": "Compare as bandeiras e escolha uma.",
   "demoCorrect": "Acertou! A França está à esquerda.",
-  "demoWrong": "Quase! A França está à esquerda.",
-  "demoExplanation": "França: azul, branco e vermelho. À direita, a Itália: verde, branco e vermelho. A cor do lado esquerdo é a pista.",
+  "demoWrong": "A bandeira da França está à esquerda.",
+  "demoExplanation": "A bandeira da França tem faixas verticais. A dos Países Baixos tem faixas horizontais. As duas usam azul, branco e vermelho.",
   "countries": [
     "França",
     "Itália"
@@ -176,6 +174,5 @@
   "allApps": "Mais apps da TakeKApp",
   "footerNote": "A seleção e a apresentação das bandeiras seguem o conteúdo educativo do app.",
   "menuLabel": "Menu da página",
-  "demoStatusLabel": "Explicação do exemplo",
   "screenLabel": "Escolher uma tela do app"
 }

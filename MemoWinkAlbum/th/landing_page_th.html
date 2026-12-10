@@ -4,22 +4,21 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MemoWink Album | เวทมนตร์ในทุกสัมผัส แอปรูปภาพที่ปลอดภัยสำหรับเด็ก</title>
+    <title>อัลบั้มวิเศษ | แกลเลอรีรูปภาพสำหรับครอบครัวพร้อมเอฟเฟกต์เมื่อแตะ</title>
     <link rel="icon" href="../images/app_icon/favicon.ico">
     <link rel="apple-touch-icon" href="../images/app_icon/pop_photo_gallery_app_icon_ios.png">
-    <meta name="description"
-      content="ความมหัศจรรย์เกิดขึ้นในทุกสัมผัส แอปรูปภาพที่ปลอดภัยสำหรับเด็ก ย้อนดูความทรงจำและเพิ่มเวลาความผูกพันในครอบครัว">
+    <meta name="description" content="ดูรูปและวิดีโอพร้อมหน้ากันทั้งครอบครัว แล้วแตะหน้าจอเพื่อเล่นเอฟเฟกต์สนุก ๆ รูปและวิดีโอจะยังอยู่บนอุปกรณ์ของคุณ">
 
     <!-- OGP -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="MemoWink Album">
-    <meta property="og:description" content="เอฟเฟกต์สนุกๆ เมื่อแตะหน้าจอ A photo app safe for kids.">
+    <meta property="og:title" content="อัลบั้มวิเศษ | แกลเลอรีรูปภาพสำหรับครอบครัวพร้อมเอฟเฟกต์เมื่อแตะ">
+    <meta property="og:description" content="ดูรูปและวิดีโอพร้อมหน้ากันทั้งครอบครัว แล้วแตะหน้าจอเพื่อเล่นเอฟเฟกต์สนุก ๆ รูปและวิดีโอจะยังอยู่บนอุปกรณ์ของคุณ">
     <meta property="og:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/th/ogp_image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="MemoWink Album">
-    <meta name="twitter:description" content="เอฟเฟกต์สนุกๆ เมื่อแตะหน้าจอ A photo app safe for kids.">
+    <meta name="twitter:title" content="อัลบั้มวิเศษ | แกลเลอรีรูปภาพสำหรับครอบครัวพร้อมเอฟเฟกต์เมื่อแตะ">
+    <meta name="twitter:description" content="ดูรูปและวิดีโอพร้อมหน้ากันทั้งครอบครัว แล้วแตะหน้าจอเพื่อเล่นเอฟเฟกต์สนุก ๆ รูปและวิดีโอจะยังอยู่บนอุปกรณ์ของคุณ">
     <meta name="twitter:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/th/ogp_image.png">
 
     <!-- Fonts -->
@@ -337,7 +336,7 @@
 
       .solution-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: 32px;
         margin-top: 60px;
       }
@@ -484,6 +483,10 @@
 
       /* --- Responsive --- */
       @media (max-width: 768px) {
+        .container {
+          overflow-wrap: anywhere;
+        }
+
         .hero {
           padding: 80px 0 60px;
         }
@@ -494,9 +497,7 @@
 
         .feature-card {
           display: grid;
-          grid-template-areas:
-            "icon title"
-            "desc desc";
+          grid-template-areas: "icon title";
           grid-template-columns: auto 1fr;
           align-items: center;
           column-gap: 12px;
@@ -518,8 +519,8 @@
           font-size: 1.1rem;
         }
 
-        .feature-card p {
-          grid-area: desc;
+        .feature-card > p {
+          grid-column: 1 / -1;
           margin-top: 8px;
         }
 
@@ -543,9 +544,9 @@
 {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
-  "name": "MemoWink Album",
+  "name": "อัลบั้มวิเศษ",
   "url": "https://takekapp.com/MemoWinkAlbum/th/landing_page_th.html",
-  "description": "ความมหัศจรรย์เกิดขึ้นในทุกสัมผัส แอปรูปภาพที่ปลอดภัยสำหรับเด็ก ย้อนดูความทรงจำและเพิ่มเวลาความผูกพันในครอบครัว",
+  "description": "ดูรูปและวิดีโอพร้อมหน้ากันทั้งครอบครัว แล้วแตะหน้าจอเพื่อเล่นเอฟเฟกต์สนุก ๆ รูปและวิดีโอจะยังอยู่บนอุปกรณ์ของคุณ",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Android, iOS",
   "offers": {
@@ -569,6 +570,7 @@
         gtag('config', 'G-0VCS46ZTHC');
     </script>
     <script defer src="/js/app_store_analytics.js"></script>
+    <script defer src="/js/app_store_region.js"></script>
     <link rel="stylesheet" href="/css/site_navigation.css">
     <link rel="alternate" hreflang="ar" href="https://takekapp.com/MemoWinkAlbum/ar/landing_page_ar.html">
     <link rel="alternate" hreflang="bn" href="https://takekapp.com/MemoWinkAlbum/bn/landing_page_bn.html">
@@ -614,11 +616,11 @@
     <section class="hero">
       <div class="container">
         <div class="app-header fade-in-up">
-          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="MemoWink Album Icon" class="app-icon" decoding="async" width="1024" height="1024">
-          <span class="app-name">MemoWink Album</span>
+          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="" class="app-icon" decoding="async" width="1024" height="1024">
+          <span class="app-name">อัลบั้มวิเศษ</span>
         </div>
-        <div class="hero-badge fade-in-up">ดูได้อย่างเดียวและปลอดภัยสำหรับเด็ก</div>
-        <h1 class="fade-in-up delay-100">เอฟเฟกต์สนุกๆ เมื่อแตะหน้าจอ<br>แอปรูปภาพที่ปลอดภัยสำหรับเด็ก</h1>
+        <div class="hero-badge fade-in-up">แกลเลอรีสำหรับดูเท่านั้น</div>
+        <h1 class="fade-in-up delay-100">แกลเลอรีรูปภาพสำหรับทั้งครอบครัว<br>เอฟเฟกต์สนุก ๆ ทุกครั้งที่แตะ</h1>
         <p class="fade-in-up delay-200">ย้อนกลับไปดูรูปภาพของคุณและ<br class="mobile-only">เพิ่มเวลาความผูกพันในครอบครัว</p>
 
         <div class="cta-group fade-in-up delay-300">
@@ -664,7 +666,7 @@
     <!-- Solution Section -->
     <section class="section-solution">
       <div class="container">
-        <h2 class="section-title" style="text-align: center;">MemoWink Album ช่วยแก้ปัญหาได้<br>ด้วย "เวทมนตร์"!</h2>
+        <h2 class="section-title" style="text-align: center;">อัลบั้มวิเศษ ช่วยแก้ปัญหาได้<br>ด้วย "เวทมนตร์"!</h2>
 
         <div class="solution-grid">
           <div class="feature-card">
@@ -684,17 +686,20 @@
     <!-- Safety Section -->
     <section class="section-safety">
       <div class="container">
-        <h2 class="section-title" style="text-align: center;">MemoWink Album ปลอดภัยและมั่นใจได้!</h2>
+        <h2 class="section-title" style="text-align: center;">ความเป็นส่วนตัวและการควบคุมโดยผู้ปกครอง</h2>
         <div class="solution-grid">
           <div class="feature-card">
             <div class="feature-icon">📱</div>
-            <div class="feature-title">ทำงานแบบออฟไลน์และปลอดภัย</div>
-            <p>ทุกอย่างเก็บอยู่ในเครื่อง ไม่มีการส่งข้อมูลออกไป และไม่มีฟีเจอร์ลบรูปโดยไม่ตั้งใจ</p>
+            <div class="feature-title">ดูรูปและวิดีโอบนอุปกรณ์</div>
+            <p>รูปและวิดีโอจะยังอยู่บนอุปกรณ์ของคุณ แอปแสดงรูปและวิดีโอโดยไม่อัปโหลดไปยังเซิร์ฟเวอร์ของเราหรือลบออกจากคลังของคุณ</p>
+            <p style="margin-top: 0.75em;">แอปอาจเก็บข้อมูลการใช้งานและข้อมูลอุปกรณ์เพื่อการวิเคราะห์
+              <a href="../en/privacy_policy_en.html" hreflang="en">นโยบายความเป็นส่วนตัว (ภาษาอังกฤษ)</a>
+            </p>
           </div>
           <div class="feature-card">
             <div class="feature-icon">🔒</div>
-            <div class="feature-title">ระบบป้องกันสำหรับผู้ปกครอง</div>
-            <p>ต้องคำนวณเลขก่อนเข้าหน้าตั้งค่าหรือซื้อของ หมดกังวลเรื่องเด็กๆ ไปเปลี่ยนอะไรโดยที่คุณไม่รู้</p>
+            <div class="feature-title">การยืนยันโดยผู้ปกครอง</div>
+            <p>ขั้นตอนยืนยันช่วยลดโอกาสที่เด็กจะเผลอเปิดหน้าการตั้งค่าหรือหน้าซื้อสินค้า</p>
           </div>
         </div>
       </div>
@@ -707,7 +712,7 @@
         <div class="scene-list">
           <div class="scene-badge">🏠 เวลาครอบครัวในการย้อนดูรูปภาพ</div>
           <div class="scene-badge">🚌 ช่วงเวลาที่ต้องรอหรือเวลาออกไปข้างนอก</div>
-          <div class="scene-badge">🎁 การยื่นโทรศัพท์ให้ลูกเล่นได้อย่างมั่นใจ</div>
+          <div class="scene-badge">🎁 ลองเล่นเอฟเฟกต์กับลูก</div>
           <div class="scene-badge">👴 เปิดรูปภาพให้คุณปู่คุณย่าดู</div>
           <div class="scene-badge">😭 เมื่อลูกเริ่มงอแง</div>
           <div class="scene-badge">☕️ สำหรับช่วงเวลาพักผ่อนของคุณแม่คุณพ่อ</div>
@@ -720,9 +725,6 @@
       <div class="container">
         <div class="pricing-box">
           <h2 class="pricing-title">ฟีเจอร์หลักใช้งานฟรี<br>ไม่มีโฆษณา</h2>
-          <p style="margin-bottom: 32px; font-weight: 500;">
-            หมดกังวลเรื่องการเผลอไปกดโฆษณา<br>คุณจึงยื่นให้ลูกเล่นได้อย่างสบายใจ
-          </p>
 
           <div
             style="background: rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.2);">
@@ -761,7 +763,7 @@
               alt="Get it on Google Play" style="height: 40px; width: auto;" decoding="async" loading="lazy" width="270" height="80">
           </a>
         </div>
-        <p class="footer-message">มาทำให้การย้อนดูความทรงจำในครอบครัว<br>เป็นเรื่องสนุกด้วย MemoWink Album!</p>
+        <p class="footer-message">มาทำให้การย้อนดูความทรงจำในครอบครัว<br>เป็นเรื่องสนุกด้วย อัลบั้มวิเศษ!</p>
         <p class="copyright">&copy; TakeKApp. All rights reserved.</p>
       </div>
     </footer>

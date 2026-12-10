@@ -9,6 +9,7 @@ COPY = Path(__file__).parent / 'flag_memory_lp_copy'
 LANGUAGES = {'ja': '日本語', 'en': 'English', 'es': 'Español', 'de': 'Deutsch', 'ko': '한국어', 'th': 'ไทย', 'id': 'Bahasa Indonesia', 'fr': 'Français', 'pt-BR': 'Português (Brasil)', 'zh-Hant': '繁體中文（台灣）'}
 # Each LP opens the storefront corresponding to its language/region.
 APP_STORE_COUNTRIES = {'ja': 'jp', 'en': 'us', 'es': 'es', 'de': 'de', 'ko': 'kr', 'th': 'th', 'id': 'id', 'fr': 'be', 'pt-BR': 'br', 'zh-Hant': 'tw'}
+APP_STORE_LANGUAGES = {'th': 'th', 'id': 'id', 'fr': 'fr-FR'}
 BASE = 'https://takekapp.com/FlagMemoryAwaAwaPon'
 ASSET = '../images/lp'
 
@@ -40,8 +41,9 @@ def language_menu(lang, d):
 
 def app_store_url(lang):
     # France returned 404 on 2026-11-02; Belgium offers the French listing.
-    language = '?l=fr-FR' if lang == 'fr' else ''
-    return f'https://apps.apple.com/{APP_STORE_COUNTRIES[lang]}/app/id6757128485{language}'
+    language = APP_STORE_LANGUAGES.get(lang)
+    localized = f'?l={language}' if language else ''
+    return f'https://apps.apple.com/{APP_STORE_COUNTRIES[lang]}/app/id6757128485{localized}'
 
 def stores(lang, d, position):
     ja = lang == 'ja'
@@ -53,6 +55,21 @@ def stores(lang, d, position):
 
 def screen(lang, d, number, cls='', eager=False):
     return f'<div class="phone {cls}"><img src="{ASSET}/{lang}/screen-{number:02}.webp" alt="{e(d["screenshotAlt"][number-1])}" width="820" height="1777" decoding="async"'+(' fetchpriority="high"' if eager else ' loading="lazy"')+'></div>'
+
+def flag_demo(d):
+    # FR_NL in the app's assets/data/similar_flag_pairs.json.
+    choices = ''.join(
+        f'<button class="flag-option" type="button" data-choice disabled aria-pressed="false" aria-label="{e(label)}"><img src="{ASSET}/flags/{flag}.svg" alt="" width="90" height="60"><span aria-hidden="true">{letter}</span></button>'
+        for letter, flag, label in zip('AB', ('fr', 'nl'), d['demoChoices'])
+    )
+    return f'''<section class="sample" data-demo aria-labelledby="flag-demo-title" data-correct="{e(d['demoCorrect'])}" data-wrong="{e(d['demoWrong'])}" data-explanation="{e(d['demoExplanation'])}">
+<h2 id="flag-demo-title">{e(d['demoQuestion'])}</h2>
+<div class="flag-options">{choices}</div>
+<div class="demo-answer" data-demo-answer role="status" aria-atomic="true">{e(d['demoInitial'])}</div>
+<div class="demo-actions"><button class="demo-reveal" data-reveal type="button" hidden>{e(d['demoReveal'])}</button><button class="demo-reset" data-reset type="button" hidden>{e(d['demoReset'])}</button></div>
+<noscript><p>{e(d['demoExplanation'])}</p></noscript>
+<p class="sample-note">{e(d['demoLabel'])}</p>
+</section>'''
 
 def build(lang):
     d = json.loads((COPY / f'{lang}.json').read_text())
@@ -78,16 +95,16 @@ def build(lang):
 <meta property="og:type" content="website"><meta property="og:site_name" content="{e(d['name'])}"><meta property="og:title" content="{e(d['title'])}"><meta property="og:description" content="{e(d['description'])}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{BASE}/images/lp/og/{lang}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(d['name'])}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/images/lp/og/{lang}.png"><meta name="twitter:title" content="{e(d['title'])}"><meta name="twitter:description" content="{e(d['description'])}"><meta name="apple-itunes-app" content="app-id=6757128485">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False).replace('</', '<\\/')}</script>
 <script type="application/ld+json">{json.dumps(faq_schema, ensure_ascii=False).replace('</', '<\\/')}</script>
-<link rel="stylesheet" href="../landing.css?v=20261102b"><script defer src="../landing.js?v=20261102b"></script>
+<link rel="stylesheet" href="../landing.css?v=20261210"><script defer src="../landing.js?v=20261210"></script>
 <script>if(location.hostname==='takekapp.com'){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag('js',new Date());gtag('config','G-0VCS46ZTHC');var analytics=document.createElement('script');analytics.async=true;analytics.src='https://www.googletagmanager.com/gtag/js?id=G-0VCS46ZTHC';document.head.append(analytics);}}</script><script defer src="/js/app_store_analytics.js"></script>
+<script defer src="/js/app_store_region.js"></script>
 </head><body>
 <a class="skip" href="#main">{e(d['skip'])}</a>
 <header class="site-header"><div class="shell header-inner"><a class="brand" href="landing_page_{lang}.html"><img src="{ASSET}/app-icon.webp" alt="" width="41" height="41"><span>{e(d['name'])}</span></a><nav class="header-nav" aria-label="{e(d['menuLabel'])}"><a href="#learn">{e(d['navLearn'])}</a><a href="#games">{e(d['navGames'])}</a><a href="#plans">{e(d['navPlans'])}</a></nav><div class="header-actions">{language_menu(lang,d)}<a class="button button-small" href="#download">{e(d['download'])}<span aria-hidden="true">↗</span></a></div></div></header>
 <main id="main">
-<section class="hero shell" aria-labelledby="hero-title"><div class="hero-copy reveal"><p class="hero-kicker">{e(d['heroEyebrow'])}</p><h1 id="hero-title">{h}</h1><p class="hero-lead">{lines(d['heroLead'])}</p><div class="hero-download">{stores(lang,d,'hero')}<p class="store-note">{e(d['storeNote'])}</p></div><a class="text-link hero-secondary" href="#learn">{e(d['heroSecondary'])}<span aria-hidden="true">↓</span></a></div><div class="hero-art reveal"><div class="orbit" aria-hidden="true"><div class="orbit-grid"></div></div>{screen(lang,d,1,'hero-phone-main',True)}{screen(lang,d,3,'hero-phone-secondary',True)}<div class="flag-postcard" aria-hidden="true"><img src="{ASSET}/flags/jp.svg" alt="" width="90" height="60"></div><div class="hero-seal">{e(d['heroSticker'])}</div><p class="art-caption">{e(d['heroCaption'])}</p></div></section>
+<section class="hero shell" aria-labelledby="hero-title"><div class="hero-copy reveal"><p class="hero-kicker">{e(d['heroEyebrow'])}</p><h1 id="hero-title">{h}</h1><p class="hero-lead">{lines(d['heroLead'])}</p><div class="hero-download">{stores(lang,d,'hero')}<p class="store-note">{e(d['storeNote'])}</p></div>{flag_demo(d)}<a class="text-link hero-secondary" href="#learn">{e(d['heroSecondary'])}<span aria-hidden="true">↓</span></a></div><div class="hero-art reveal"><div class="orbit" aria-hidden="true"><div class="orbit-grid"></div></div>{screen(lang,d,1,'hero-phone-main',True)}{screen(lang,d,3,'hero-phone-secondary',True)}<div class="flag-postcard" aria-hidden="true"><img src="{ASSET}/flags/jp.svg" alt="" width="90" height="60"></div><div class="hero-seal">{e(d['heroSticker'])}</div><p class="art-caption">{e(d['heroCaption'])}</p></div></section>
 <div class="shell facts">{facts}</div>
 <section class="section shell" id="learn" aria-labelledby="learn-title"><div class="section-intro"><div><h2 id="learn-title">{lines(d['learnTitle'])}</h2></div><p class="lead">{e(d['learnLead'])}</p></div><div class="learning-layout"><div><div class="learning-display" id="learning-screen" role="tabpanel" aria-labelledby="learning-tab-0"><div class="phone"><img data-learning-image src="{ASSET}/{lang}/screen-01.webp" alt="{e(d['screenshotAlt'][0])}" width="820" height="1777" loading="lazy" decoding="async"></div></div><p class="record-note" data-record-note hidden>{e(d['recordNote'])}</p></div><div class="step-tabs" role="tablist" aria-label="{e(d['screenLabel'])}" aria-orientation="vertical">{tabs}</div></div></section>
-<section class="section compare-section" aria-labelledby="compare-title"><div class="shell compare-layout"><div class="compare-copy"><h2 id="compare-title">{lines(d['compareTitle'])}</h2><p class="lead">{e(d['compareLead'])}</p></div><div class="sample" data-demo data-correct="{e(d['demoCorrect'])}" data-wrong="{e(d['demoWrong'])}" data-explanation="{e(d['demoExplanation'])}"><h3>{e(d['demoQuestion'])}</h3><div class="flag-options"><button class="flag-option" type="button" data-choice aria-pressed="false" aria-label="{e(d['demoChoices'][0])}"><img src="{ASSET}/flags/fr.svg" alt="" width="90" height="60"><span aria-hidden="true">A</span></button><button class="flag-option" type="button" data-choice aria-pressed="false" aria-label="{e(d['demoChoices'][1])}"><img src="{ASSET}/flags/it.svg" alt="" width="90" height="60"><span aria-hidden="true">B</span></button></div><div class="demo-answer" data-demo-answer aria-live="polite" aria-atomic="true" aria-label="{e(d['demoStatusLabel'])}">{e(d['demoInitial'])}</div><button class="demo-reveal" data-reveal type="button">{e(d['demoReveal'])}</button><button class="demo-reset" data-reset type="button" hidden>{e(d['demoReset'])}</button><p class="sample-note">{e(d['demoLabel'])}</p></div></div></section>
 <section class="section shell" id="games" aria-labelledby="games-title"><div class="section-intro games-heading"><div><h2 id="games-title">{lines(d['gamesTitle'])}</h2></div><p class="lead">{e(d['gamesLead'])}</p></div><div class="game-grid">{games}</div></section>
 <section class="section world-section" aria-labelledby="world-title"><div class="shell world-layout"><div class="world-gallery">{screen(lang,d,4)}{screen(lang,d,6)}</div><div class="world-copy"><h2 id="world-title">{lines(d['worldTitle'])}</h2>{world}<p class="small-note">{e(d['worldNote'])}</p></div></div></section>
 <section class="section shell" id="plans" aria-labelledby="plans-title"><div class="plans-heading"><h2 id="plans-title">{lines(d['plansTitle'])}</h2></div><div class="plans"><article class="plan"><p class="plan-badge">{e(d['freeBadge'])}</p><h3>{e(d['freeTitle'])}</h3><ul>{''.join(f'<li>{e(t)}</li>' for t in d['freeItems'])}</ul><p class="plan-note">{e(d['freeNote'])}</p></article><article class="plan plan-plus"><p class="plan-badge">{e(d['plusBadge'])}</p><h3>{e(d['plusTitle'])}</h3><ul>{''.join(f'<li>{e(t)}</li>' for t in d['plusItems'])}</ul><p class="period">{e(d['planPeriod'])}</p><p class="trial">{e(d['trialNote'])}</p></article></div><p class="price-note">{e(d['priceNote'])}</p></section>

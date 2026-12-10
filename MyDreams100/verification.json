@@ -1,0 +1,860 @@
+{
+  "checks": [
+    {
+      "locale": "en",
+      "images": 14,
+      "store_links": 4,
+      "anchors": 17,
+      "seo_and_assets": "passed"
+    },
+    {
+      "locale": "es",
+      "images": 14,
+      "store_links": 4,
+      "anchors": 17,
+      "seo_and_assets": "passed"
+    },
+    {
+      "locale": "ja",
+      "images": 14,
+      "store_links": 4,
+      "anchors": 17,
+      "seo_and_assets": "passed"
+    },
+    {
+      "locale": "ko",
+      "images": 14,
+      "store_links": 4,
+      "anchors": 17,
+      "seo_and_assets": "passed"
+    },
+    {
+      "locale": "pt",
+      "images": 14,
+      "store_links": 4,
+      "anchors": 17,
+      "seo_and_assets": "passed"
+    },
+    {
+      "locale": "pt_BR",
+      "images": 14,
+      "store_links": 4,
+      "anchors": 17,
+      "seo_and_assets": "passed"
+    },
+    {
+      "locale": "zh",
+      "images": 14,
+      "store_links": 4,
+      "anchors": 17,
+      "seo_and_assets": "passed"
+    }
+  ],
+  "responsive_derivatives_verified": 20,
+  "original_capture_hashes_verified": 10,
+  "optimization": {
+    "format": "JPEG",
+    "reason": "Local WebP encoder unavailable; native JPEG encoding requires no install.",
+    "original_bytes_10_captures": 13879876,
+    "derived_bytes_780": 2052311,
+    "derived_bytes_390": 705445,
+    "originals_preserved": true,
+    "responsive_widths": [
+      780,
+      390
+    ],
+    "original_duplicate_pngs_removed_from_lp": [
+      "images/screens/home-ja.png",
+      "images/screens/questions-ja.png",
+      "images/screens/future-ja.png",
+      "images/screens/album-ja.png",
+      "images/screens/community-ja.png",
+      "images/screens/home-en.png",
+      "images/screens/questions-en.png",
+      "images/screens/future-en.png",
+      "images/screens/album-en.png",
+      "images/screens/community-en.png"
+    ]
+  },
+  "browser_visual_review": {
+    "date_jst": "2026-11-17",
+    "browser": "ChatGPT in-app browser",
+    "result": "passed for checks listed below",
+    "responsive": [
+      {
+        "imageErrors": 0,
+        "lang": "en",
+        "overflow": 0,
+        "width": 320
+      },
+      {
+        "imageErrors": 0,
+        "lang": "en",
+        "overflow": 0,
+        "width": 390
+      },
+      {
+        "imageErrors": 0,
+        "lang": "en",
+        "overflow": 0,
+        "width": 430
+      },
+      {
+        "imageErrors": 0,
+        "lang": "en",
+        "overflow": 0,
+        "width": 768
+      },
+      {
+        "imageErrors": 0,
+        "lang": "en",
+        "overflow": 0,
+        "width": 1440
+      },
+      {
+        "imageErrors": 0,
+        "lang": "es",
+        "overflow": 0,
+        "width": 320
+      },
+      {
+        "imageErrors": 0,
+        "lang": "es",
+        "overflow": 0,
+        "width": 390
+      },
+      {
+        "imageErrors": 0,
+        "lang": "es",
+        "overflow": 0,
+        "width": 430
+      },
+      {
+        "imageErrors": 0,
+        "lang": "es",
+        "overflow": 0,
+        "width": 768
+      },
+      {
+        "imageErrors": 0,
+        "lang": "es",
+        "overflow": 0,
+        "width": 1440
+      },
+      {
+        "imageErrors": 0,
+        "lang": "ja",
+        "overflow": 0,
+        "width": 320
+      },
+      {
+        "imageErrors": 0,
+        "lang": "ja",
+        "overflow": 0,
+        "width": 390
+      },
+      {
+        "imageErrors": 0,
+        "lang": "ja",
+        "overflow": 0,
+        "width": 430
+      },
+      {
+        "imageErrors": 0,
+        "lang": "ja",
+        "overflow": 0,
+        "width": 768
+      },
+      {
+        "imageErrors": 0,
+        "lang": "ja",
+        "overflow": 0,
+        "width": 1440
+      },
+      {
+        "imageErrors": 0,
+        "lang": "ko",
+        "overflow": 0,
+        "width": 320
+      },
+      {
+        "imageErrors": 0,
+        "lang": "ko",
+        "overflow": 0,
+        "width": 390
+      },
+      {
+        "imageErrors": 0,
+        "lang": "ko",
+        "overflow": 0,
+        "width": 430
+      },
+      {
+        "imageErrors": 0,
+        "lang": "ko",
+        "overflow": 0,
+        "width": 768
+      },
+      {
+        "imageErrors": 0,
+        "lang": "ko",
+        "overflow": 0,
+        "width": 1440
+      },
+      {
+        "imageErrors": 0,
+        "lang": "pt-PT",
+        "overflow": 0,
+        "width": 320
+      },
+      {
+        "imageErrors": 0,
+        "lang": "pt-PT",
+        "overflow": 0,
+        "width": 390
+      },
+      {
+        "imageErrors": 0,
+        "lang": "pt-PT",
+        "overflow": 0,
+        "width": 430
+      },
+      {
+        "imageErrors": 0,
+        "lang": "pt-PT",
+        "overflow": 0,
+        "width": 768
+      },
+      {
+        "imageErrors": 0,
+        "lang": "pt-PT",
+        "overflow": 0,
+        "width": 1440
+      },
+      {
+        "imageErrors": 0,
+        "lang": "pt-BR",
+        "overflow": 0,
+        "width": 320
+      },
+      {
+        "imageErrors": 0,
+        "lang": "pt-BR",
+        "overflow": 0,
+        "width": 390
+      },
+      {
+        "imageErrors": 0,
+        "lang": "pt-BR",
+        "overflow": 0,
+        "width": 430
+      },
+      {
+        "imageErrors": 0,
+        "lang": "pt-BR",
+        "overflow": 0,
+        "width": 768
+      },
+      {
+        "imageErrors": 0,
+        "lang": "pt-BR",
+        "overflow": 0,
+        "width": 1440
+      },
+      {
+        "imageErrors": 0,
+        "lang": "zh-Hant",
+        "overflow": 0,
+        "width": 320
+      },
+      {
+        "imageErrors": 0,
+        "lang": "zh-Hant",
+        "overflow": 0,
+        "width": 390
+      },
+      {
+        "imageErrors": 0,
+        "lang": "zh-Hant",
+        "overflow": 0,
+        "width": 430
+      },
+      {
+        "imageErrors": 0,
+        "lang": "zh-Hant",
+        "overflow": 0,
+        "width": 768
+      },
+      {
+        "imageErrors": 0,
+        "lang": "zh-Hant",
+        "overflow": 0,
+        "width": 1440
+      }
+    ],
+    "visual_screens": [
+      "Japanese hero",
+      "Spanish hero",
+      "Korean hero",
+      "Portugal Portuguese hero",
+      "Brazilian Portuguese hero, mobile and desktop",
+      "Traditional Chinese hero",
+      "Seven-language native menu"
+    ],
+    "interaction_checks": [
+      "Native menu opens with Enter, then Spanish → Brazilian Portuguese performs normal page navigation",
+      "Preview menu Japanese → Spanish loads correct locale",
+      "New-language FAQ expansion for es/ko/pt/pt_BR/zh",
+      "Ten footer App Store/Google Play clicks on added locales show correct app_store_click path, URL and download position"
+    ],
+    "store_clicks": [
+      {
+        "locale": "es",
+        "result": "{ \"destination\": \"https://apps.apple.com/es/app/id6751042472\", \"event\": [ \"event\", \"app_store_click\", { \"store_name\": \"app_store\", \"app_name\": \"MyDreams100\", \"lp_path\": \"/MyDreams100/es/landing_page_es.html\", \"link_url\": \"https://apps.apple.com/es/app/id6751042472\", \"link_position\": \"download\" } ] }"
+      },
+      {
+        "locale": "es",
+        "result": "{ \"destination\": \"https://play.google.com/store/apps/details?id=com.mydreams100.takekapp1990.prod&hl=es\", \"event\": [ \"event\", \"app_store_click\", { \"store_name\": \"google_play\", \"app_name\": \"MyDreams100\", \"lp_path\": \"/MyDreams100/es/landing_page_es.html\", \"link_url\": \"https://play.google.com/store/apps/details?id=com.mydreams100.takekapp1990.prod&hl=es\", \"link_position\": \"download\" } ] }"
+      },
+      {
+        "locale": "ko",
+        "result": "{ \"destination\": \"https://apps.apple.com/kr/app/id6751042472\", \"event\": [ \"event\", \"app_store_click\", { \"store_name\": \"app_store\", \"app_name\": \"MyDreams100\", \"lp_path\": \"/MyDreams100/ko/landing_page_ko.html\", \"link_url\": \"https://apps.apple.com/kr/app/id6751042472\", \"link_position\": \"download\" } ] }"
+      },
+      {
+        "locale": "ko",
+        "result": "{ \"destination\": \"https://play.google.com/store/apps/details?id=com.mydreams100.takekapp1990.prod&hl=ko\", \"event\": [ \"event\", \"app_store_click\", { \"store_name\": \"google_play\", \"app_name\": \"MyDreams100\", \"lp_path\": \"/MyDreams100/ko/landing_page_ko.html\", \"link_url\": \"https://play.google.com/store/apps/details?id=com.mydreams100.takekapp1990.prod&hl=ko\", \"link_position\": \"download\" } ] }"
+      },
+      {
+        "locale": "pt",
+        "result": "{ \"destination\": \"https://apps.apple.com/pt/app/id6751042472\", \"event\": [ \"event\", \"app_store_click\", { \"store_name\": \"app_store\", \"app_name\": \"MyDreams100\", \"lp_path\": \"/MyDreams100/pt/landing_page_pt.html\", \"link_url\": \"https://apps.apple.com/pt/app/id6751042472\", \"link_position\": \"download\" } ] }"
+      },
+      {
+        "locale": "pt",
+        "result": "{ \"destination\": \"https://play.google.com/store/apps/details?id=com.mydreams100.takekapp1990.prod&hl=pt_PT\", \"event\": [ \"event\", \"app_store_click\", { \"store_name\": \"google_play\", \"app_name\": \"MyDreams100\", \"lp_path\": \"/MyDreams100/pt/landing_page_pt.html\", \"link_url\": \"https://play.google.com/store/apps/details?id=com.mydreams100.takekapp1990.prod&hl=pt_PT\", \"link_position\": \"download\" } ] }"
+      },
+      {
+        "locale": "pt_BR",
+        "result": "{ \"destination\": \"https://apps.apple.com/br/app/id6751042472\", \"event\": [ \"event\", \"app_store_click\", { \"store_name\": \"app_store\", \"app_name\": \"MyDreams100\", \"lp_path\": \"/MyDreams100/pt_BR/landing_page_pt_BR.html\", \"link_url\": \"https://apps.apple.com/br/app/id6751042472\", \"link_position\": \"download\" } ] }"
+      },
+      {
+        "locale": "pt_BR",
+        "result": "{ \"destination\": \"https://play.google.com/store/apps/details?id=com.mydreams100.takekapp1990.prod&hl=pt_BR\", \"event\": [ \"event\", \"app_store_click\", { \"store_name\": \"google_play\", \"app_name\": \"MyDreams100\", \"lp_path\": \"/MyDreams100/pt_BR/landing_page_pt_BR.html\", \"link_url\": \"https://play.google.com/store/apps/details?id=com.mydreams100.takekapp1990.prod&hl=pt_BR\", \"link_position\": \"download\" } ] }"
+      },
+      {
+        "locale": "zh",
+        "result": "{ \"destination\": \"https://apps.apple.com/tw/app/id6751042472\", \"event\": [ \"event\", \"app_store_click\", { \"store_name\": \"app_store\", \"app_name\": \"MyDreams100\", \"lp_path\": \"/MyDreams100/zh/landing_page_zh.html\", \"link_url\": \"https://apps.apple.com/tw/app/id6751042472\", \"link_position\": \"download\" } ] }"
+      },
+      {
+        "locale": "zh",
+        "result": "{ \"destination\": \"https://play.google.com/store/apps/details?id=com.mydreams100.takekapp1990.prod&hl=zh_TW\", \"event\": [ \"event\", \"app_store_click\", { \"store_name\": \"google_play\", \"app_name\": \"MyDreams100\", \"lp_path\": \"/MyDreams100/zh/landing_page_zh.html\", \"link_url\": \"https://play.google.com/store/apps/details?id=com.mydreams100.takekapp1990.prod&hl=zh_TW\", \"link_position\": \"download\" } ] }"
+      }
+    ],
+    "live_analytics_sent": false,
+    "screenshot": "/tmp/mydreams-lp-review/7languages-desktop.jpg"
+  },
+  "published": true,
+  "date_jst": "2026-11-17",
+  "scope": [
+    "MyDreams100/ja/landing_page_ja.html",
+    "MyDreams100/en/landing_page_en.html",
+    "MyDreams100/landing.css",
+    "MyDreams100/images",
+    "MyDreams100/fonts"
+  ],
+  "analytics": {
+    "method": "Node VM with simulated nested DOM link clicks; no live GA request or browser interaction",
+    "results": [
+      {
+        "locale": "en",
+        "store_clicks": 4,
+        "canonical_source_path": true,
+        "positions": [
+          "hero",
+          "download"
+        ],
+        "duplicate_initialization_guard": true,
+        "unrelated_links_ignored": true,
+        "no_gtag_safe": true,
+        "result": "passed"
+      },
+      {
+        "locale": "es",
+        "store_clicks": 4,
+        "canonical_source_path": true,
+        "positions": [
+          "hero",
+          "download"
+        ],
+        "duplicate_initialization_guard": true,
+        "unrelated_links_ignored": true,
+        "no_gtag_safe": true,
+        "result": "passed"
+      },
+      {
+        "locale": "ja",
+        "store_clicks": 4,
+        "canonical_source_path": true,
+        "positions": [
+          "hero",
+          "download"
+        ],
+        "duplicate_initialization_guard": true,
+        "unrelated_links_ignored": true,
+        "no_gtag_safe": true,
+        "result": "passed"
+      },
+      {
+        "locale": "ko",
+        "store_clicks": 4,
+        "canonical_source_path": true,
+        "positions": [
+          "hero",
+          "download"
+        ],
+        "duplicate_initialization_guard": true,
+        "unrelated_links_ignored": true,
+        "no_gtag_safe": true,
+        "result": "passed"
+      },
+      {
+        "locale": "pt",
+        "store_clicks": 4,
+        "canonical_source_path": true,
+        "positions": [
+          "hero",
+          "download"
+        ],
+        "duplicate_initialization_guard": true,
+        "unrelated_links_ignored": true,
+        "no_gtag_safe": true,
+        "result": "passed"
+      },
+      {
+        "locale": "pt_BR",
+        "store_clicks": 4,
+        "canonical_source_path": true,
+        "positions": [
+          "hero",
+          "download"
+        ],
+        "duplicate_initialization_guard": true,
+        "unrelated_links_ignored": true,
+        "no_gtag_safe": true,
+        "result": "passed"
+      },
+      {
+        "locale": "zh",
+        "store_clicks": 4,
+        "canonical_source_path": true,
+        "positions": [
+          "hero",
+          "download"
+        ],
+        "duplicate_initialization_guard": true,
+        "unrelated_links_ignored": true,
+        "no_gtag_safe": true,
+        "result": "passed"
+      }
+    ]
+  },
+  "http": {
+    "result": "passed",
+    "local_urls_checked": 53,
+    "status": 200,
+    "preview_ga_network_disabled": true
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8765/__mydreams_review__/",
+    "direct_ja": "http://127.0.0.1:8765/MyDreams100/ja/landing_page_ja.html",
+    "direct_en": "http://127.0.0.1:8765/MyDreams100/en/landing_page_en.html",
+    "width_choices": [
+      320,
+      390,
+      430,
+      768,
+      1440
+    ],
+    "server_script": "/tmp/mydreams-lp-review/serve.py",
+    "browser_open": "Opened and inspected in connected in-app browser",
+    "visual_qa": "Seven locales at five actual viewport widths each: 35 combinations, zero horizontal overflow and zero image errors. Representative new-language hero layouts and native menu inspected.",
+    "language_choices": [
+      "en",
+      "es",
+      "ja",
+      "ko",
+      "pt",
+      "pt_BR",
+      "zh"
+    ],
+    "production_url": "https://takekapp.com/MyDreams100/ja/landing_page_ja.html"
+  },
+  "release": {
+    "published": true,
+    "pushed": true,
+    "app_version": "2.0.0",
+    "app_release_status": "App Store visible version 2.0.0 verified; user confirms released",
+    "before_publication": [],
+    "commit": "40e8a7bf5d0e4ea8ab2e47735a69b27fbaa38cf0",
+    "published_date_jst": "2026-11-18",
+    "deployment_result": "success",
+    "pages_run_url": "https://github.com/takekapp1990/Apps_PrivacyPolicies_TermsAndConditions/actions/runs/44243059260"
+  },
+  "implementation_evidence": {
+    "purchase_ranges": [
+      "lib/models/purchase_pack.dart",
+      "lib/utilities/premium_utility.dart",
+      "lib/widgets/purchase/utils/feature_data.dart"
+    ],
+    "free_card_styles": [
+      "classic",
+      "adventure",
+      "sticker"
+    ],
+    "paid_design_examples": [
+      "flower_letters",
+      "forest_journal",
+      "cafe_notebook"
+    ]
+  },
+  "published_baseline": {
+    "ja": {
+      "sha256": "aae07d5563ef79bfdde576cae156dc05d792aa50a982cf971a3f0c54797e7275",
+      "old_icon": true,
+      "new_bouquet": false,
+      "checked_via": "fresh HTTPS GET on 2026-11-17 JST"
+    },
+    "en": {
+      "sha256": "403d145ee4fbd546e8df5f928efa9b4247df14d3c7340d99b579b4d547aaa644",
+      "old_icon": true,
+      "new_bouquet": false,
+      "checked_via": "fresh HTTPS GET on 2026-11-17 JST"
+    }
+  },
+  "source_hashes": {
+    "MyDreams100/landing.css": "86f12556eb45d5f9baaf52fd3a38181c599f7852d8c8de535ed48bd8d6295a2d",
+    "MyDreams100/build_localized_landing.py": "3ecd42352b1a4b7e05e00c76dad2d2860b34348f76af55ffb78981d0490c50a1",
+    "MyDreams100/translations.json": "4d6751e34a71ae36107e12a2061363c37f183e86f676efe344a86ff3dc257222",
+    "MyDreams100/locales.json": "4b78e41fd4585232bfd0b1d43fff7bbf5a3b90f5156dfecf1d2f698136a0f553",
+    "MyDreams100/en/landing_page_en.html": "6944c5468b4aad3c017ba9a84bb8374559e5d12530f2aee58c4ee038fe61500d",
+    "MyDreams100/es/landing_page_es.html": "6143809dabc703ce341e18a250dba61caff8d0bdacbcb92d0ca32981228354c7",
+    "MyDreams100/ja/landing_page_ja.html": "852608b56ffb8d66daabd0f050642b7d5860f788ef46429a89c5b6a219bb7189",
+    "MyDreams100/ko/landing_page_ko.html": "ab7afdd70cc0c138b3ff3e0f4be839b1ad97c48e67ad6cfeaca19653f6431941",
+    "MyDreams100/pt/landing_page_pt.html": "4fa12932d1af0719b845024245fd4f43ee7bdc8080cc56ed1f0b68901373a16c",
+    "MyDreams100/pt_BR/landing_page_pt_BR.html": "763fa6b0101171fc40051eefb6a8cf085a4994047f8c5ff5f971533d8bdc3f0f",
+    "MyDreams100/zh/landing_page_zh.html": "8e6e061ca285b6691e6fcdbaa67f5306349e8ab9b95889897e322a1a7557e424"
+  },
+  "layout_source_checks": {
+    "badges": "Official badges have no transparent padding. CSS uses equal heights (46px or 40px on narrow screens), auto width and no negative margins.",
+    "narrow_badge_combined_width_px": {
+      "ja": 250,
+      "en": 261
+    },
+    "browser_render_verified": true
+  },
+  "copy_revision": {
+    "premium_heading": {
+      "ja": "もっと楽しみたいときに",
+      "en": "More ways to make it yours"
+    },
+    "hero_device_and_free_line_removed": [
+      "ja",
+      "en"
+    ],
+    "hero_lead_ja": "いつか行きたい場所も、ふだんの小さな楽しみも。好きなカードに残して、ワクワクしよう。"
+  },
+  "other_lp_comparison": {
+    "read_only_sources": [
+      "NemuCue/ja/index.html",
+      "MemoWinkAlbum/ja/landing_page_ja.html",
+      "NumberPlaceHint/ja/landing_page_ja.html",
+      "KanjiAwaAwaPon/ja/landing_page_ja.html"
+    ],
+    "patterns_reviewed": [
+      "Small interactive demos",
+      "Screen carousels",
+      "Step-by-step explanations",
+      "FAQ and final download links"
+    ],
+    "conclusion": "Existing real screens, three design examples, short steps, FAQ and closing store links are appropriate. A small design-switching preview could fit in the future; no additional interactions or visual redesign applied in this revision."
+  },
+  "localization": {
+    "locales": [
+      {
+        "code": "en",
+        "tag": "en",
+        "label": "English",
+        "short": "EN",
+        "og": "en_US",
+        "country": "us",
+        "play": "en",
+        "currency": "USD",
+        "language": "Language",
+        "name": "My Dreams 100"
+      },
+      {
+        "code": "es",
+        "tag": "es",
+        "label": "Español",
+        "short": "ES",
+        "og": "es_ES",
+        "country": "es",
+        "play": "es",
+        "currency": "EUR",
+        "language": "Idioma",
+        "name": "My Dreams 100"
+      },
+      {
+        "code": "ja",
+        "tag": "ja",
+        "label": "日本語",
+        "short": "日本語",
+        "og": "ja_JP",
+        "country": "jp",
+        "play": "ja",
+        "currency": "JPY",
+        "language": "言語",
+        "name": "やりたいこと100"
+      },
+      {
+        "code": "ko",
+        "tag": "ko",
+        "label": "한국어",
+        "short": "한국어",
+        "og": "ko_KR",
+        "country": "kr",
+        "play": "ko",
+        "currency": "KRW",
+        "language": "언어",
+        "name": "My Dreams 100"
+      },
+      {
+        "code": "pt",
+        "tag": "pt-PT",
+        "label": "Português (Portugal)",
+        "short": "PT",
+        "og": "pt_PT",
+        "country": "pt",
+        "play": "pt_PT",
+        "currency": "EUR",
+        "language": "Idioma",
+        "name": "My Dreams 100"
+      },
+      {
+        "code": "pt_BR",
+        "tag": "pt-BR",
+        "label": "Português (Brasil)",
+        "short": "PT-BR",
+        "og": "pt_BR",
+        "country": "br",
+        "play": "pt_BR",
+        "currency": "BRL",
+        "language": "Idioma",
+        "name": "My Dreams 100"
+      },
+      {
+        "code": "zh",
+        "tag": "zh-Hant",
+        "label": "繁體中文",
+        "short": "繁體中文",
+        "og": "zh_TW",
+        "country": "tw",
+        "play": "zh_TW",
+        "currency": "TWD",
+        "language": "語言",
+        "name": "我的100個心願"
+      }
+    ],
+    "app_supported_locales_source": "lib/l10n/app_localizations.dart",
+    "chinese_script": "Traditional, aligned with current app_zh.arb",
+    "screenshots": "English native app screenshots are reused on es/ko/pt/pt_BR/zh pages; localized disclosure below hero screen. No synthetic localized screenshots were created.",
+    "legal_links": "Existing English terms and privacy policy, explicitly labeled as English on added locales.",
+    "badges": "10 new official localized Apple/Google badges; Portuguese Google Play artwork shared between Portugal and Brazil.",
+    "screenshot_translation_status": "not produced in this LP task",
+    "reproducible_build": "passed: seven HTML files unchanged after a second generation"
+  },
+  "publication_result": "/Users/takekei0913/Develop/gitHubPagesForAppInfo/PrivacyPolicies_TermsAndConditions/_private_docs/mydreams100-publication-20261118/publication-result.json",
+  "live_http_audit": {
+    "result": "passed",
+    "urls_checked": 59,
+    "normal_urls_without_cache_buster": true,
+    "sitemap_language_entries": 7
+  },
+  "production_browser_checks": {
+    "date_jst": "2026-11-18",
+    "checks": [
+      {
+        "imageErrors": 0,
+        "lang": "ja",
+        "overflow": 0,
+        "width": 320
+      },
+      {
+        "imageErrors": 0,
+        "lang": "ja",
+        "overflow": 0,
+        "width": 390
+      },
+      {
+        "imageErrors": 0,
+        "lang": "ja",
+        "overflow": 0,
+        "width": 1440
+      },
+      {
+        "imageErrors": 0,
+        "lang": "en",
+        "overflow": 0,
+        "width": 390
+      }
+    ],
+    "faq": "Japanese FAQ expanded successfully",
+    "language_navigation": "Japanese → English",
+    "store_urls": [
+      {
+        "href": "https://apps.apple.com/us/app/id6751042472",
+        "position": "hero"
+      },
+      {
+        "href": "https://play.google.com/store/apps/details?id=com.mydreams100.takekapp1990.prod",
+        "position": "hero"
+      },
+      {
+        "href": "https://apps.apple.com/us/app/id6751042472",
+        "position": "download"
+      },
+      {
+        "href": "https://play.google.com/store/apps/details?id=com.mydreams100.takekapp1990.prod",
+        "position": "download"
+      }
+    ]
+  },
+  "publication_checkout": "/tmp/mydreams100-lp-release-20261118",
+  "caption_revision": {
+    "date_jst": "2026-11-18",
+    "removed": "Sample-content disclaimer from all public LP captions and SNS assets",
+    "retained": [
+      "Paid-design notice",
+      "Screenshot language notice on added locales"
+    ],
+    "captions": {
+      "en": "Some designs shown require a purchase.",
+      "es": "Las pantallas muestran la interfaz en inglés.<br>Algunos diseños requieren una compra. La app también está disponible en español.",
+      "ja": "一部に有料デザインを使用しています。",
+      "ko": "화면 속 언어는 영어입니다.<br>일부 디자인은 유료입니다. 앱은 한국어로도 사용할 수 있습니다.",
+      "pt": "Os ecrãs mostram a interface em inglês.<br>Alguns designs são pagos. A aplicação também está disponível em português.",
+      "pt_BR": "As telas mostram a interface em inglês.<br>Alguns designs são pagos. O app também está disponível em português do Brasil.",
+      "zh": "畫面中的介面語言為英文。<br>部分設計需付費。應用也提供繁體中文介面。"
+    },
+    "commit": "40e8a7bf5d0e4ea8ab2e47735a69b27fbaa38cf0",
+    "deployment": "success",
+    "pages_run_url": "https://github.com/takekapp1990/Apps_PrivacyPolicies_TermsAndConditions/actions/runs/44243059260",
+    "live_urls_checked": 59,
+    "browser_visual_check_this_revision": "Not performed: browser view attach timed out. Live HTML and all 59 runtime URL hashes matched the checked source."
+  },
+  "latest_publication_result": "_private_docs/mydreams100-publication-20261118/remove-sample-note/publication-result.json",
+  "filled_card_examples": {
+    "date_jst": "2026-12-10",
+    "scope": "Local MyDreams100 landing pages",
+    "public_baseline": {
+      "site_origin_main": "685aaf1",
+      "html_exact_matches": 9,
+      "local_generator_reconciled_locales": [
+        "de",
+        "it"
+      ]
+    },
+    "app_source": {
+      "revision": "1565b52d89f069372d7097bbe7a5a40786c08ffe",
+      "native_widget_frame_capture": "passed",
+      "bundled_artwork_hashes_verified": 3,
+      "original_app_screenshot_hashes_verified": 10,
+      "localized_style_labels_matching_app": 36,
+      "sample_wishes_distinct_from_app_preset_text": 36,
+      "app_wish_length_limit": 40
+    },
+    "local_pages": {
+      "locales": [
+        "de",
+        "en",
+        "es",
+        "it",
+        "ja",
+        "ko",
+        "pt",
+        "pt_BR",
+        "zh"
+      ],
+      "sample_count": 36,
+      "max_length_by_locale": {
+        "de": 34,
+        "en": 36,
+        "es": 34,
+        "it": 37,
+        "ja": 14,
+        "ko": 15,
+        "pt": 34,
+        "pt_BR": 37,
+        "zh": 9
+      },
+      "static_validation": "passed",
+      "generator_idempotence": "passed"
+    },
+    "published_store_titles": {
+      "app_store_product_headings_verified": 9,
+      "google_play_listing_titles_verified": 9,
+      "ios_android_listing_names_match": true,
+      "fastlane_metadata_matches": true,
+      "adoption": "Shared official store name plus localized SEO suffix for the HTML, Open Graph and Twitter titles, with the official name in structured data."
+    },
+    "browser": {
+      "browser_version": "Chrome/158.0.8127.108",
+      "cases": 117,
+      "viewport_widths_css_px": [
+        320,
+        390,
+        430,
+        481,
+        650,
+        651,
+        768,
+        901,
+        1000,
+        1001,
+        1440
+      ],
+      "additional_cases": {
+        "root_text_scale": 1.5,
+        "viewport_widths_css_px": [
+          320,
+          390
+        ]
+      },
+      "page_or_section_overflows": 0,
+      "broken_images": 0,
+      "clipped_card_wishes": 0,
+      "max_visible_lines_at_default_text_scale": 2,
+      "visual_review": [
+        {
+          "locale": "ja",
+          "widths_css_px": [
+            390,
+            1440
+          ]
+        },
+        {
+          "locale": "de",
+          "widths_css_px": [
+            481
+          ]
+        },
+        {
+          "locale": "zh",
+          "widths_css_px": [
+            481
+          ]
+        }
+      ]
+    },
+    "published": false
+  }
+}

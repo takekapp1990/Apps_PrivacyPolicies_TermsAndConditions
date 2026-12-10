@@ -4,22 +4,21 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MemoWink Album | Efek menyenangkan dengan ketukan layar., aplikasi foto ramah anak</title>
+    <title>MemoWink Album | Galeri foto keluarga dengan efek sentuhan</title>
     <link rel="icon" href="../images/app_icon/favicon.ico">
     <link rel="apple-touch-icon" href="../images/app_icon/pop_photo_gallery_app_icon_ios.png">
-    <meta name="description"
-      content="Efek menyenangkan dengan ketukan layar. Aplikasi foto yang aman untuk anak-anak. Lihat kembali foto-foto Anda dan tingkatkan waktu berkualitas bersama keluarga.">
+    <meta name="description" content="Lihat foto dan video bersama keluarga. Ketuk layar untuk memunculkan efek seru. Foto dan video tetap di perangkat Anda.">
 
     <!-- OGP -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="MemoWink Album">
-    <meta property="og:description" content="Efek menyenangkan dengan ketukan layar. A photo app safe for kids.">
+    <meta property="og:title" content="MemoWink Album | Galeri foto keluarga dengan efek sentuhan">
+    <meta property="og:description" content="Lihat foto dan video bersama keluarga. Ketuk layar untuk memunculkan efek seru. Foto dan video tetap di perangkat Anda.">
     <meta property="og:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/id/ogp_image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="MemoWink Album">
-    <meta name="twitter:description" content="Efek menyenangkan dengan ketukan layar. A photo app safe for kids.">
+    <meta name="twitter:title" content="MemoWink Album | Galeri foto keluarga dengan efek sentuhan">
+    <meta name="twitter:description" content="Lihat foto dan video bersama keluarga. Ketuk layar untuk memunculkan efek seru. Foto dan video tetap di perangkat Anda.">
     <meta name="twitter:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/id/ogp_image.png">
 
     <!-- Fonts -->
@@ -337,7 +336,7 @@
 
       .solution-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: 32px;
         margin-top: 60px;
       }
@@ -484,6 +483,10 @@
 
       /* --- Responsive --- */
       @media (max-width: 768px) {
+        .container {
+          overflow-wrap: anywhere;
+        }
+
         .hero {
           padding: 80px 0 60px;
         }
@@ -494,9 +497,7 @@
 
         .feature-card {
           display: grid;
-          grid-template-areas:
-            "icon title"
-            "desc desc";
+          grid-template-areas: "icon title";
           grid-template-columns: auto 1fr;
           align-items: center;
           column-gap: 12px;
@@ -518,8 +519,8 @@
           font-size: 1.1rem;
         }
 
-        .feature-card p {
-          grid-area: desc;
+        .feature-card > p {
+          grid-column: 1 / -1;
           margin-top: 8px;
         }
 
@@ -545,7 +546,7 @@
   "@type": "MobileApplication",
   "name": "MemoWink Album",
   "url": "https://takekapp.com/MemoWinkAlbum/id/landing_page_id.html",
-  "description": "Efek menyenangkan dengan ketukan layar. Aplikasi foto yang aman untuk anak-anak. Lihat kembali foto-foto Anda dan tingkatkan waktu berkualitas bersama keluarga.",
+  "description": "Lihat foto dan video bersama keluarga. Ketuk layar untuk memunculkan efek seru. Foto dan video tetap di perangkat Anda.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Android, iOS",
   "offers": {
@@ -569,6 +570,7 @@
         gtag('config', 'G-0VCS46ZTHC');
     </script>
     <script defer src="/js/app_store_analytics.js"></script>
+    <script defer src="/js/app_store_region.js"></script>
     <link rel="stylesheet" href="/css/site_navigation.css">
     <link rel="alternate" hreflang="ar" href="https://takekapp.com/MemoWinkAlbum/ar/landing_page_ar.html">
     <link rel="alternate" hreflang="bn" href="https://takekapp.com/MemoWinkAlbum/bn/landing_page_bn.html">
@@ -614,11 +616,11 @@
     <section class="hero">
       <div class="container">
         <div class="app-header fade-in-up">
-          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="MemoWink Album Icon" class="app-icon" decoding="async" width="1024" height="1024">
+          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="" class="app-icon" decoding="async" width="1024" height="1024">
           <span class="app-name">MemoWink Album</span>
         </div>
-        <div class="hero-badge fade-in-up">Hanya Penampil & Aman untuk Anak</div>
-        <h1 class="fade-in-up delay-100">Efek menyenangkan dengan ketukan layar.<br>Aplikasi foto aman untuk anak-anak.</h1>
+        <div class="hero-badge fade-in-up">Galeri khusus untuk melihat</div>
+        <h1 class="fade-in-up delay-100">Galeri foto untuk seluruh keluarga<br>Efek seru setiap kali layar diketuk</h1>
         <p class="fade-in-up delay-200">Lihat kembali foto-foto Anda dan<br class="mobile-only">tingkatkan kedekatan keluarga.</p>
 
         <div class="cta-group fade-in-up delay-300">
@@ -684,17 +686,20 @@
     <!-- Safety Section -->
     <section class="section-safety">
       <div class="container">
-        <h2 class="section-title" style="text-align: center;">MemoWink Album Aman & Terlindungi!</h2>
+        <h2 class="section-title" style="text-align: center;">Privasi dan kontrol orang tua</h2>
         <div class="solution-grid">
           <div class="feature-card">
             <div class="feature-icon">📱</div>
-            <div class="feature-title">Offline & Aman</div>
-            <p>Semuanya tetap di perangkat Anda. Tidak ada data yang dikirim. Tidak ada fitur hapus foto yang tidak disengaja.</p>
+            <div class="feature-title">Melihat langsung di perangkat</div>
+            <p>Foto dan video tetap di perangkat Anda. Aplikasi menampilkannya tanpa mengunggahnya ke server kami atau menghapusnya dari galeri Anda.</p>
+            <p style="margin-top: 0.75em;">Aplikasi dapat mengumpulkan informasi penggunaan dan perangkat untuk analisis.
+              <a href="../en/privacy_policy_en.html" hreflang="en">Kebijakan privasi (dalam bahasa Inggris)</a>
+            </p>
           </div>
           <div class="feature-card">
             <div class="feature-icon">🔒</div>
-            <div class="feature-title">Gerbang Orang Tua</div>
-            <p>Diperlukan perhitungan matematika untuk membuka pengaturan dan pembelian. Tidak perlu khawatir pengaturan berubah.</p>
+            <div class="feature-title">Kontrol orang tua</div>
+            <p>Verifikasi orang tua membantu mencegah anak membuka pengaturan atau layar pembelian secara tidak sengaja.</p>
           </div>
         </div>
       </div>
@@ -707,7 +712,7 @@
         <div class="scene-list">
           <div class="scene-badge">🏠 Waktu keluarga melihat foto kenangan</div>
           <div class="scene-badge">🚌 Saat menunggu atau sedang bepergian</div>
-          <div class="scene-badge">🎁 Memberikan ponsel ke anak dengan aman</div>
+          <div class="scene-badge">🎁 Mencoba efek sentuhan bersama anak</div>
           <div class="scene-badge">👴 Menunjukkan foto ke kakek-nenek</div>
           <div class="scene-badge">😭 Saat anak sedang rewel</div>
           <div class="scene-badge">☕️ Untuk waktu istirahat Anda sendiri</div>
@@ -720,9 +725,6 @@
       <div class="container">
         <div class="pricing-box">
           <h2 class="pricing-title">Fitur dasar gratis<br>Tanpa iklan</h2>
-          <p style="margin-bottom: 32px; font-weight: 500;">
-            Tidak perlu khawatir iklan terketuk,<br>Anda bisa memberikannya ke anak dengan aman.
-          </p>
 
           <div
             style="background: rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.2);">

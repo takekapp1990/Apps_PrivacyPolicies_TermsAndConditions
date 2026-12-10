@@ -25,7 +25,7 @@ COPY_INSET = {
 }
 for locale in json.loads((root/'content/locales.json').read_text()):
  lang=locale['tag'];s=(root/lang/'index.html').read_text()
- s=re.sub(r'<script src="[^"]+" defer></script>','',s)
+ s=re.sub(r'<script\b[^>]*>.*?</script>', '', s, flags=re.S)
  offset = -COPY_INSET[lang] if locale['direction'] == 'rtl' else COPY_INSET[lang]
  adjustment = f'.hero .hero-copy{{transform:translateX({offset}px)}}'
  s=s.replace('</head>',f'<style>{css}{adjustment}</style></head>')

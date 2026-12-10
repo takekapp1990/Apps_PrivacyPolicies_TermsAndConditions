@@ -4,22 +4,21 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تطبيق MemoWink Album | تأثيرات ممتعة مع نقرات الشاشة.، تطبيق صور آمن للأطفال</title>
+    <title>ألبوم سحري | معرض صور عائلي بتأثيرات تفاعلية</title>
     <link rel="icon" href="../images/app_icon/favicon.ico">
     <link rel="apple-touch-icon" href="../images/app_icon/pop_photo_gallery_app_icon_ios.png">
-    <meta name="description"
-      content="تأثيرات ممتعة مع نقرات الشاشة. تطبيق صور آمن للأطفال. استمتع بمناظر صورك وزد من وقت الترابط الأسري.">
+    <meta name="description" content="معرض صور وفيديو للعائلة مع تأثيرات مرحة عند لمس الشاشة. تبقى صورك ومقاطع الفيديو على جهازك.">
 
     <!-- OGP -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="MemoWink Album">
-    <meta property="og:description" content="تأثيرات ممتعة مع نقرات الشاشة. A photo app safe for kids.">
+    <meta property="og:title" content="ألبوم سحري | معرض صور عائلي بتأثيرات تفاعلية">
+    <meta property="og:description" content="معرض صور وفيديو للعائلة مع تأثيرات مرحة عند لمس الشاشة. تبقى صورك ومقاطع الفيديو على جهازك.">
     <meta property="og:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/ar/ogp_image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="MemoWink Album">
-    <meta name="twitter:description" content="تأثيرات ممتعة مع نقرات الشاشة. A photo app safe for kids.">
+    <meta name="twitter:title" content="ألبوم سحري | معرض صور عائلي بتأثيرات تفاعلية">
+    <meta name="twitter:description" content="معرض صور وفيديو للعائلة مع تأثيرات مرحة عند لمس الشاشة. تبقى صورك ومقاطع الفيديو على جهازك.">
     <meta name="twitter:image" content="https://takekapp.com/MemoWinkAlbum/images/ogp_images/ar/ogp_image.png">
 
     <!-- Fonts -->
@@ -337,7 +336,7 @@
 
       .solution-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: 32px;
         margin-top: 60px;
       }
@@ -484,6 +483,10 @@
 
       /* --- Responsive --- */
       @media (max-width: 768px) {
+        .container {
+          overflow-wrap: anywhere;
+        }
+
         .hero {
           padding: 80px 0 60px;
         }
@@ -494,9 +497,7 @@
 
         .feature-card {
           display: grid;
-          grid-template-areas:
-            "icon title"
-            "desc desc";
+          grid-template-areas: "icon title";
           grid-template-columns: auto 1fr;
           align-items: center;
           column-gap: 12px;
@@ -518,8 +519,8 @@
           font-size: 1.1rem;
         }
 
-        .feature-card p {
-          grid-area: desc;
+        .feature-card > p {
+          grid-column: 1 / -1;
           margin-top: 8px;
         }
 
@@ -543,9 +544,9 @@
 {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
-  "name": "تطبيق MemoWink Album",
+  "name": "ألبوم سحري",
   "url": "https://takekapp.com/MemoWinkAlbum/ar/landing_page_ar.html",
-  "description": "تأثيرات ممتعة مع نقرات الشاشة. تطبيق صور آمن للأطفال. استمتع بمناظر صورك وزد من وقت الترابط الأسري.",
+  "description": "معرض صور وفيديو للعائلة مع تأثيرات مرحة عند لمس الشاشة. تبقى صورك ومقاطع الفيديو على جهازك.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Android, iOS",
   "offers": {
@@ -569,6 +570,7 @@
         gtag('config', 'G-0VCS46ZTHC');
     </script>
     <script defer src="/js/app_store_analytics.js"></script>
+    <script defer src="/js/app_store_region.js"></script>
     <link rel="stylesheet" href="/css/site_navigation.css">
     <link rel="alternate" hreflang="ar" href="https://takekapp.com/MemoWinkAlbum/ar/landing_page_ar.html">
     <link rel="alternate" hreflang="bn" href="https://takekapp.com/MemoWinkAlbum/bn/landing_page_bn.html">
@@ -614,11 +616,11 @@
     <section class="hero">
       <div class="container">
         <div class="app-header fade-in-up">
-          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="MemoWink Album Icon" class="app-icon" decoding="async" width="1024" height="1024">
-          <span class="app-name">MemoWink Album</span>
+          <img src="../images/app_icon/pop_photo_gallery_app_icon_ios.png" alt="" class="app-icon" decoding="async" width="1024" height="1024">
+          <span class="app-name">ألبوم سحري</span>
         </div>
-        <div class="hero-badge fade-in-up">للمشاهدة فقط وآمن للأطفال</div>
-        <h1 class="fade-in-up delay-100">تأثيرات ممتعة مع نقرات الشاشة.<br>تطبيق صور آمن للأطفال.</h1>
+        <div class="hero-badge fade-in-up">معرض للعرض فقط</div>
+        <h1 class="fade-in-up delay-100">معرض صور لكل العائلة<br>تأثيرات مرحة مع كل لمسة</h1>
         <p class="fade-in-up delay-200">استرجع صورك و<br class="mobile-only">زد من وقت الترابط الأسري.</p>
 
         <div class="cta-group fade-in-up delay-300">
@@ -664,7 +666,7 @@
     <!-- Solution Section -->
     <section class="section-solution">
       <div class="container">
-        <h2 class="section-title" style="text-align: center;">تطبيق MemoWink Album يحلها<br>بـ "السحر"!</h2>
+        <h2 class="section-title" style="text-align: center;">تطبيق ألبوم سحري يحلها<br>بـ "السحر"!</h2>
 
         <div class="solution-grid">
           <div class="feature-card">
@@ -684,17 +686,20 @@
     <!-- Safety Section -->
     <section class="section-safety">
       <div class="container">
-        <h2 class="section-title" style="text-align: center;">تطبيق MemoWink Album آمن ومحمي!</h2>
+        <h2 class="section-title" style="text-align: center;">الخصوصية والرقابة الأبوية</h2>
         <div class="solution-grid">
           <div class="feature-card">
             <div class="feature-icon">📱</div>
-            <div class="feature-title">بدون إنترنت وآمن</div>
-            <p>كل شيء يبقى على جهازك. لا يتم إرسال أي بيانات. ل ا توجد ميزة لحذف الصور بالخطأ.</p>
+            <div class="feature-title">العرض على الجهاز</div>
+            <p>تبقى صورك ومقاطع الفيديو على جهازك. يعرضها التطبيق دون رفعها إلى خوادمنا أو حذفها من مكتبتك.</p>
+            <p style="margin-top: 0.75em;">قد يجمع التطبيق معلومات عن الاستخدام والجهاز لأغراض التحليل.
+              <a href="../en/privacy_policy_en.html" hreflang="en">سياسة الخصوصية (بالإنجليزية)</a>
+            </p>
           </div>
           <div class="feature-card">
             <div class="feature-icon">🔒</div>
-            <div class="feature-title">بوابة الوالدين</div>
-            <p>تتطلب الإعدادات وشاشات الشراء عملية حسابية لفتحها. لا داعي للقلق بشأن تغييرها دون علمك.</p>
+            <div class="feature-title">التحقق الأبوي</div>
+            <p>يساعد التحقق الأبوي على منع الأطفال من فتح الإعدادات أو شاشات الشراء عن طريق الخطأ.</p>
           </div>
         </div>
       </div>
@@ -707,7 +712,7 @@
         <div class="scene-list">
           <div class="scene-badge">🏠 وقت العائلة لمشاهدة الصور القديمة</div>
           <div class="scene-badge">🚌 أوقات الانتظار أو النزهات</div>
-          <div class="scene-badge">🎁 تسليم الهاتف للأطفال بأمان</div>
+          <div class="scene-badge">🎁 لتجربة التأثيرات مع الأطفال</div>
           <div class="scene-badge">👴 عرض الصور للأجداد</div>
           <div class="scene-badge">😭 عندما يكون طفلك منزعجاً</div>
           <div class="scene-badge">☕️ لأوقات راحتك الخاصة</div>
@@ -720,9 +725,6 @@
       <div class="container">
         <div class="pricing-box">
           <h2 class="pricing-title">الميزات الأساسية مجانية<br>لا توجد إعلانات</h2>
-          <p style="margin-bottom: 32px; font-weight: 500;">
-            لا قلق من النقر بالخطأ على الإعلانات،<br>لذا يمكنك تسليم الهاتف لطفلك بأمان.
-          </p>
 
           <div
             style="background: rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.2);">
@@ -761,7 +763,7 @@
               alt="Get it on Google Play" style="height: 40px; width: auto;" decoding="async" loading="lazy" width="270" height="80">
           </a>
         </div>
-        <p class="footer-message">اجعل استعادة ذكريات العائلة<br>ممتعة مع MemoWink Album!</p>
+        <p class="footer-message">اجعل استعادة ذكريات العائلة<br>ممتعة مع ألبوم سحري!</p>
         <p class="copyright">&copy; TakeKApp. All rights reserved.</p>
       </div>
     </footer>
