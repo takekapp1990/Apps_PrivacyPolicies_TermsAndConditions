@@ -22,59 +22,17 @@ function getPreferredLanguage() {
     return browserLanguages.map(matchHomeLanguage).find(Boolean) || 'en';
 }
 
-function switchLanguage(lang, manual = true) {
-    if (!Object.hasOwn(homeLocales, lang)) return;
-    const text = getHomeText(lang);
-    const tag = homeLanguageTag(lang);
-    const staticLanguage = lang === 'ja' || lang === 'en';
-    const contentLanguage = lang === 'ja' ? 'ja' : 'en';
-
-    for (const element of document.querySelectorAll('.content-ja, .content-en')) {
-        element.classList.toggle('active', element.classList.contains('content-' + contentLanguage) &&
-            (staticLanguage || element.id !== 'apps-en'));
-    }
-
-    const dynamicContainer = document.getElementById('dynamic-app-container');
-    dynamicContainer.style.display = staticLanguage ? 'none' : 'block';
-    if (!staticLanguage) renderApps(lang, text);
-
-    document.documentElement.lang = tag;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.title = 'TakeKApp · ' + text.apps;
-    document.getElementById('hero-title-en').textContent = document.title;
-    document.getElementById('languageDropdown').textContent = text.language;
-
-    for (const element of document.querySelectorAll('[data-home-text]')) {
-        element.textContent = text[element.dataset.homeText];
-        element.lang = tag;
-    }
-    for (const element of document.querySelectorAll('[data-home-label]')) {
-        element.setAttribute('aria-label', text[element.dataset.homeLabel]);
-    }
-    for (const button of document.querySelectorAll('[data-home-language]')) {
-        if (button.dataset.homeLanguage === lang) button.setAttribute('aria-current', 'true');
-        else button.removeAttribute('aria-current');
-    }
-
-    if (!manual) return;
+function switchLanguage(language) {
+    if (!Object.hasOwn(homeLocales, language) || lang === language) return;
+    const selected = slides[current]?.id;
+    lang = language;
+    setParam('lang', language);
+    setParam('slide', selected && homePitches[selected][lang] ? selected : null);
     try {
         localStorage.setItem('preferred-language', lang);
-    } catch (error) {
-        // The URL can still remember the selection.
+    } catch {
+        // The URL still reflects the selected language.
     }
-    try {
-        const url = new URL(window.location.href);
-        url.searchParams.set('lang', lang);
-        window.history.replaceState(window.history.state, '', url);
-    } catch (error) {
-        // The selected language is already visible.
-    }
+    render();
+    $('.language select').focus({ preventScroll: true });
 }
-
-document.addEventListener('DOMContentLoaded', () => {
-    document.querySelector('.language-switcher').addEventListener('click', event => {
-        const button = event.target.closest('[data-home-language]');
-        if (button) switchLanguage(button.dataset.homeLanguage);
-    });
-    switchLanguage(getPreferredLanguage(), false);
-});

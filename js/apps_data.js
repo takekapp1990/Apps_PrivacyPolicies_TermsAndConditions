@@ -1,6 +1,37 @@
 
 const appsData = [
     {
+        "id": "VersaMemo",
+        "icon": "/VersaMemo/images/app_icon.png",
+        "android": "https://play.google.com/store/apps/details?id=com.takekapp.versamemo.prod",
+        "ios": "https://apps.apple.com/jp/app/id6813485758",
+        "locales": {
+            "ja": {
+                "title": "VersaMemo - メモ帳・ノート",
+                "description": "自由自在に形を変える、高機能メモ。文章・画像・音声をひとつに残し、カード・階層・カレンダーで整理。基本無料・広告なし・アカウント不要。",
+                "lp": "/VersaMemo/ja/"
+            },
+            "en": {
+                "title": "VersaMemo: Notes & To-Do",
+                "description": "Powerful notes, shaped your way. Keep text, images, and audio together, then organize with cards, hierarchy, and calendars. Free to start, no ads, no account required.",
+                "lp": "/VersaMemo/en/"
+            }
+        }
+    },
+    {
+        "id": "LoanManagement",
+        "icon": "/LoanManagement/images/app_icon/icon_loan_management_1024_1024_ios.png",
+        "android": "https://play.google.com/store/apps/details?id=com.takekapp1990.myloanmanagement.prod",
+        "ios": "https://apps.apple.com/jp/app/id6789951919",
+        "locales": {
+            "ja": {
+                "title": "わたしの住宅ローン管理",
+                "description": "残債、金利上昇、繰上返済の判断材料をまとめて見返せる住宅ローン管理アプリ。",
+                "lp": "/LoanManagement/ja/landing_page_ja.html"
+            }
+        }
+    },
+    {
         "id": "NemuCue",
         "icon": "/NemuCue/images/app_icon.png",
         "android": "https://play.google.com/store/apps/details?id=com.takekapp1990.nemucue",
