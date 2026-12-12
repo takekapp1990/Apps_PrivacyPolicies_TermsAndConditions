@@ -1,0 +1,147 @@
+<body id="top">
+    <header>
+        <div class="wrap nav">
+            $brand_link
+            <a class="by" href="/">by TakeKApp</a>
+            <nav aria-label="$brand">
+                <a href="#dice-heading">$try</a>
+                <a href="#features">$features</a>
+                <a href="#screens">$screens</a>
+                <a href="#faq">$faq</a>
+            </nav>
+            <details class="language">
+                <summary>$globe<span>$language</span>$down</summary>
+                <div class="language-menu">
+                    $languages
+                </div>
+            </details>
+        </div>
+    </header>
+    <main>
+        <section class="hero" aria-labelledby="app-title">
+            <div class="wrap lead">
+                <div class="text">
+                    <h1 id="app-title">$line1<br><em>$line2</em></h1>
+                    <p>$lead</p>
+                </div>
+                <div class="get">
+                    $hero_badges
+                    <p>$price</p>
+                </div>
+                <div class="visual">
+                    <div class="composition">
+                        $scenery
+                        $graph_screen
+                        $main_screen
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="wrap strip">
+            <section id="dice-heading" aria-labelledby="try-label" class="trial" data-dice-roller
+                     data-announcement="$announcement" hidden>
+                <div class="trial-head">
+                    <h2 id="try-label">$window$try</h2>
+                    <span class="limit">$limit</span>
+                    <button class="expand" type="button" aria-haspopup="dialog" aria-label="$expand" hidden>
+                        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg>
+                        <span>$expand</span>
+                    </button>
+                    <button class="collapse" type="button" aria-label="$close" hidden>$close_icon<span>$close</span></button>
+                </div>
+                <button type="button" id="stage" aria-label="$roll">
+                    <span class="tray" data-dice aria-hidden="true"></span>
+                    <span class="sum" aria-hidden="true">
+                        <span data-sample>$sample</span>
+                        <span data-sum hidden>$total</span><strong data-total hidden></strong>
+                    </span>
+                </button>
+                <div class="config">
+                    <div class="setting">
+                        <label for="dice-count">$count</label>
+                        <div class="stepper">
+                            <button type="button" data-step="-1" aria-label="$count −1">$minus</button>
+                            <select id="dice-count" data-count>
+                                $count_options
+                            </select>
+                            <button type="button" data-step="1" aria-label="$count +1">$plus</button>
+                        </div>
+                    </div>
+                    <div class="setting">
+                        <label for="dice-sides">$side_count</label>
+                        <div class="select-box">
+                            <select id="dice-sides" data-sides>
+                                $side_options
+                            </select>
+                            $down
+                        </div>
+                    </div>
+                </div>
+                <button type="button" id="roll" data-roll>$dice<span>$roll</span></button>
+                <div class="sr" role="status" aria-atomic="true"></div>
+                <button type="button" class="recap" data-share aria-haspopup="dialog">$share$next</button>
+            </section>
+            <dialog class="table-view" aria-labelledby="try-label"></dialog>
+            <noscript><p>$noscript</p></noscript>
+        </div>
+
+        <section id="features" class="wrap block">
+            <h2>$feature_heading</h2>
+            <div class="benefits">
+                $cards
+            </div>
+        </section>
+
+        <section id="screens" class="block">
+            <div class="wrap">
+                <h2>$screen_heading</h2>
+                <div class="gallery">
+                    $gallery
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="wrap block">
+            <h2>$faq_heading</h2>
+            $questions
+        </section>
+
+        <section class="end" id="download" aria-label="$brand">
+            $brand_link
+            $download_badges
+        </section>
+    </main>
+    <footer class="wrap" data-takekapp-site-nav>
+        <a href="/">© TakeKApp</a>
+        <a href="/blog/">$blog</a>
+        <a href="../../$legal_lang/terms_and_conditions_${legal_lang}.html">$terms</a>
+        <a href="../../$legal_lang/privacy_policy_${legal_lang}.html">$privacy</a>
+    </footer>
+
+    <dialog id="screen-view" aria-labelledby="screen-title">
+        <div class="dialog-top">
+            <h2 id="screen-title"></h2>
+            <form method="dialog"><button class="close" autofocus aria-label="$close">$close_icon</button></form>
+        </div>
+        <div class="dialog-content"><img alt="" data-zoom></div>
+    </dialog>
+    <dialog class="sharing" aria-labelledby="share-title">
+        <div class="dialog-top">
+            <h2 id="share-title">$share_title</h2>
+            <form method="dialog"><button class="close" autofocus aria-label="$close">$close_icon</button></form>
+        </div>
+        <div class="dialog-content">
+            <div class="mirror">
+                <div><b>$you</b><div class="mini" aria-hidden="true"></div><span>$total <strong></strong></span></div>
+                $next
+                <div><b>$friend</b><div class="mini" aria-hidden="true"></div><span>$total <strong></strong></span></div>
+            </div>
+            <small data-example>$example</small>
+            <small data-after hidden>$after</small>
+            $steps
+        </div>
+        $share_badges
+    </dialog>
+</body>
+</html>

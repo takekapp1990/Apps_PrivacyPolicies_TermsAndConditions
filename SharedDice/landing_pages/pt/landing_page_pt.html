@@ -4,13 +4,13 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Role dados on-line | Dado Inteligente: Rolar dados</title>
+        <title>Dado Inteligente: Rolar dados | Role dados on-line</title>
         <link rel="icon" href="../../favicon.ico">
         <!-- OGP & Twitter Card -->
         <meta property="og:type" content="website">
-        <meta property="og:title" content="Role dados on-line | Dado Inteligente: Rolar dados">
+        <meta property="og:title" content="Dado Inteligente: Rolar dados | Role dados on-line">
         <meta property="og:description"
-            content="Role de 1 a 6 dados no navegador. Escolha quantos dados rolar e quantas faces cada um terá. Crie salas privadas no app e veja as rolagens dos seus amigos em tempo real.">
+            content="Crie salas privadas no app e veja as rolagens dos seus amigos em tempo real. Role de 1 a 6 dados no navegador. Escolha quantos dados rolar e quantas faces cada um terá.">
         <meta property="og:image" content="https://takekapp.com/SharedDice/images/ogp/pt.jpg">
         <meta property="og:image:type" content="image/jpeg">
         <meta property="og:image:width" content="1200">
@@ -18,16 +18,14 @@
         <meta property="og:image:alt" content="Dado Inteligente">
         <meta property="og:url" content="https://takekapp.com/SharedDice/landing_pages/pt/landing_page_pt.html">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="Role dados on-line | Dado Inteligente: Rolar dados">
+        <meta name="twitter:title" content="Dado Inteligente: Rolar dados | Role dados on-line">
         <meta name="twitter:description"
-            content="Role de 1 a 6 dados no navegador. Escolha quantos dados rolar e quantas faces cada um terá. Crie salas privadas no app e veja as rolagens dos seus amigos em tempo real.">
+            content="Crie salas privadas no app e veja as rolagens dos seus amigos em tempo real. Role de 1 a 6 dados no navegador. Escolha quantos dados rolar e quantas faces cada um terá.">
         <meta name="twitter:image" content="https://takekapp.com/SharedDice/images/ogp/pt.jpg">
         <meta name="twitter:image:alt" content="Dado Inteligente">
         <!-- Favicon -->
-        <link rel="icon" type="image/png" href="https://takekapp.com/SharedDice/images/icon_512512_app_store.png">
-        <link rel="apple-touch-icon" href="https://takekapp.com/SharedDice/images/icon_512512_app_store.png">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+        <link rel="icon" type="image/png" href="../../images/icon_512512_app_store.png">
+        <link rel="apple-touch-icon" href="../../images/icon_512512_app_store.png">
         <!-- Google tag (gtag.js) -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VCS46ZTHC"></script>
         <script>
@@ -37,208 +35,8 @@
 
             gtag('config', 'G-0VCS46ZTHC');
         </script>
-        <style>
-            :root {
-                --primary-color: #1E3A8A;
-                --secondary-color: #F59E0B;
-                --accent-color: #3B82F6;
-                --dark-color: #1F2937;
-                --light-color: #F8FAFC;
-                --success-color: #10B981;
-            }
-
-            body {
-                font-family: 'Helvetica Neue', Arial, sans-serif;
-                line-height: 1.6;
-                color: var(--dark-color);
-            }
-
-            /* Padrão de fundo estilo dados */
-            .dice-pattern {
-                background-image:
-                    radial-gradient(circle at 25% 25%, rgba(30, 58, 138, 0.1) 2px, transparent 2px),
-                    radial-gradient(circle at 75% 75%, rgba(245, 158, 11, 0.1) 2px, transparent 2px);
-                background-size: 50px 50px;
-            }
-
-            .hero-section {
-                background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-                color: white;
-                padding: 4rem 0;
-                position: relative;
-                overflow: hidden;
-                z-index: 1;
-            }
-
-            .hero-section::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="20" y="20" width="10" height="10" fill="rgba(255,255,255,0.1)" rx="2"/><rect x="70" y="40" width="10" height="10" fill="rgba(255,255,255,0.1)" rx="2"/><rect x="40" y="70" width="10" height="10" fill="rgba(255,255,255,0.1)" rx="2"/></svg>');
-                animation: float 6s ease-in-out infinite;
-                z-index: 0;
-                pointer-events: none;
-            }
-
-            @keyframes float {
-
-                0%,
-                100% {
-                    transform: translateY(0px) rotate(0deg);
-                }
-
-                50% {
-                    transform: translateY(-20px) rotate(180deg);
-                }
-            }
-
-            .app-icon-large {
-                width: 120px;
-                height: 120px;
-                border-radius: 25px;
-                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-                border: 3px solid var(--secondary-color);
-            }
-
-            .feature-card {
-                background: white;
-                border-radius: 20px;
-                padding: 2rem;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-                transition: transform 0.3s ease, box-shadow 0.3s ease;
-                margin-bottom: 2rem;
-                border-left: 4px solid var(--secondary-color);
-            }
-
-            .feature-card:hover {
-                transform: translateY(-5px);
-                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-            }
-
-            .feature-icon {
-                width: 60px;
-                height: 60px;
-                background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-                border-radius: 12px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color: white;
-                font-size: 1.5rem;
-                margin-bottom: 1rem;
-                position: relative;
-            }
-
-            .feature-icon::after {
-                content: '';
-                position: absolute;
-                top: -2px;
-                left: -2px;
-                right: -2px;
-                bottom: -2px;
-                background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
-                border-radius: 14px;
-                z-index: -1;
-            }
-
-            .screenshot-section {
-                background: var(--light-color);
-                padding: 4rem 0;
-            }
-
-            .screenshot-container {
-                position: relative;
-                border-radius: 20px;
-                overflow: hidden;
-                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
-                margin: 1rem 0;
-            }
-
-            .screenshot-container img {
-                width: 100%;
-                height: auto;
-                transition: transform 0.3s ease;
-            }
-
-            .screenshot-container:hover img {
-                transform: scale(1.05);
-            }
-
-            .download-section {
-                background: linear-gradient(135deg, var(--dark-color), var(--primary-color));
-                color: white;
-                padding: 4rem 0;
-            }
-
-            .store-badge {
-                transition: transform 0.3s ease;
-                margin: 0.5rem;
-            }
-
-            .store-badge:hover {
-                transform: translateY(-3px);
-            }
-
-            /* Botões de mudança de idioma - 共通CSSに移行済み */
-
-            .cta-button {
-                background: linear-gradient(135deg, var(--secondary-color), #F97316);
-                border: none;
-                color: white;
-                padding: 1rem 2rem;
-                border-radius: 50px;
-                font-size: 1.1rem;
-                font-weight: bold;
-                transition: all 0.3s ease;
-                text-decoration: none;
-                display: inline-block;
-            }
-
-            .cta-button:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
-                color: white;
-            }
-
-            .stats-card {
-                background: white;
-                border-radius: 15px;
-                padding: 1.5rem;
-                text-align: center;
-                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-                margin: 1rem 0;
-            }
-
-            .stats-number {
-                font-size: 2.5rem;
-                font-weight: bold;
-                color: var(--primary-color);
-            }
-
-            .stats-label {
-                color: var(--dark-color);
-                font-size: 0.9rem;
-                margin-top: 0.5rem;
-            }
-
-            @media (max-width: 768px) {
-                .hero-section {
-                    padding: 2rem 0;
-                }
-
-                .app-icon-large {
-                    width: 100px;
-                    height: 100px;
-                }
-
-                /* 言語切り替えレスポンシブ - 共通CSSに移行済み */
-            }
-        </style>
         <link rel="stylesheet" href="../../css/sharedDiceLanguageSwitcher.css">
-    <meta name="description" content="Role de 1 a 6 dados no navegador. Escolha quantos dados rolar e quantas faces cada um terá. Crie salas privadas no app e veja as rolagens dos seus amigos em tempo real.">
+    <meta name="description" content="Crie salas privadas no app e veja as rolagens dos seus amigos em tempo real. Role de 1 a 6 dados no navegador. Escolha quantos dados rolar e quantas faces cada um terá.">
     <link rel="canonical" href="https://takekapp.com/SharedDice/landing_pages/pt/landing_page_pt.html">
     <script type="application/ld+json">
 {
@@ -293,42 +91,130 @@
     <link rel="alternate" hreflang="zh-Hant" href="https://takekapp.com/SharedDice/landing_pages/zh_TW/landing_page_zh_TW.html">
     <link rel="alternate" hreflang="x-default" href="https://takekapp.com/SharedDice/landing_pages/en/landing_page_en.html">
     <link rel="stylesheet" href="../../css/dice-roller.css">
+    <script defer src="../../js/sharedDiceLanguageSwitcher.js"></script>
     <script defer src="../../js/dice-roller.js"></script>
 </head>
-
-    <body>
-        <!-- Seletor de idioma dropdown -->
-        <div class="language-switcher" data-current-lang="pt">
-            <div class="dropdown">
-                <button class="btn dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown"
-                    aria-expanded="false">
-                    🇵🇹 Português
-                </button>
-            </div>
-        </div>
-
-        <!-- Seção hero -->
-        <section class="hero-section dice-hero" aria-labelledby="dice-heading">
-            <div class="dice-hero__layout">
-                <div class="dice-hero__intro">
-                    <h1 id="dice-heading">Role dados on-line</h1>
-                    <p>Role de 1 a 6 dados no navegador. Escolha quantos dados rolar e quantas faces cada um terá.</p>
+<body id="top">
+    <header>
+        <div class="wrap nav">
+            <a class="brand" href="#top"><img src="../../images/icon_512512_app_store.png" width="44" height="44" alt="">Dado Inteligente</a>
+            <a class="by" href="/">by TakeKApp</a>
+            <nav aria-label="Dado Inteligente">
+                <a href="#dice-heading">Testar online</a>
+                <a href="#features">Funções</a>
+                <a href="#screens">Ecrãs</a>
+                <a href="#faq">Perguntas</a>
+            </nav>
+            <details class="language">
+                <summary><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>Português</span><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <div class="language-menu">
+                    <a lang="ja" dir="auto" href="../ja/landing_page_ja.html">日本語</a>
+                    <a lang="en" dir="auto" href="../en/landing_page_en.html">English</a>
+                    <a lang="ar" dir="auto" href="../ar/landing_page_ar.html">العربية</a>
+                    <a lang="cs" dir="auto" href="../cs/landing_page_cs.html">Čeština</a>
+                    <a lang="da" dir="auto" href="../da/landing_page_da.html">Dansk</a>
+                    <a lang="de" dir="auto" href="../de/landing_page_de.html">Deutsch</a>
+                    <a lang="el" dir="auto" href="../el/landing_page_el.html">Ελληνικά</a>
+                    <a lang="es" dir="auto" href="../es/landing_page_es.html">Español</a>
+                    <a lang="fi" dir="auto" href="../fi/landing_page_fi.html">Suomi</a>
+                    <a lang="fr" dir="auto" href="../fr/landing_page_fr.html">Français</a>
+                    <a lang="hi" dir="auto" href="../hi/landing_page_hi.html">हिन्दी</a>
+                    <a lang="hu" dir="auto" href="../hu/landing_page_hu.html">Magyar</a>
+                    <a lang="id" dir="auto" href="../id/landing_page_id.html">Bahasa Indonesia</a>
+                    <a lang="it" dir="auto" href="../it/landing_page_it.html">Italiano</a>
+                    <a lang="ko" dir="auto" href="../ko/landing_page_ko.html">한국어</a>
+                    <a lang="nl" dir="auto" href="../nl/landing_page_nl.html">Nederlands</a>
+                    <a lang="no" dir="auto" href="../no/landing_page_no.html">Norsk</a>
+                    <a lang="pl" dir="auto" href="../pl/landing_page_pl.html">Polski</a>
+                    <a lang="pt" dir="auto" href="../pt/landing_page_pt.html" aria-current="page">Português</a>
+                    <a lang="ru" dir="auto" href="../ru/landing_page_ru.html">Русский</a>
+                    <a lang="sv" dir="auto" href="../sv/landing_page_sv.html">Svenska</a>
+                    <a lang="th" dir="auto" href="../th/landing_page_th.html">ไทย</a>
+                    <a lang="tr" dir="auto" href="../tr/landing_page_tr.html">Türkçe</a>
+                    <a lang="uk" dir="auto" href="../uk/landing_page_uk.html">Українська</a>
+                    <a lang="vi" dir="auto" href="../vi/landing_page_vi.html">Tiếng Việt</a>
+                    <a lang="zh-CN" dir="auto" href="../zh_CN/landing_page_zh_CN.html">简体中文</a>
+                    <a lang="zh-TW" dir="auto" href="../zh_TW/landing_page_zh_TW.html">繁體中文</a>
                 </div>
-                <div class="dice-roller" data-dice-roller data-announcement="Rolagem {roll}. Resultados: {faces}. Total {total}." hidden>
-                    <div class="dice-roller__settings">
-                        <div class="dice-roller__setting">
-                            <label for="dice-count">Número de dados</label>
+            </details>
+        </div>
+    </header>
+    <main>
+        <section class="hero" aria-labelledby="app-title">
+            <div class="wrap lead">
+                <div class="text">
+                    <h1 id="app-title">Role os dados.<br><em>Partilhe o resultado.</em></h1>
+                    <p>Os amigos na sala veem cada lançamento em tempo real. Role até 100 dados e consulte o histórico e os gráficos.</p>
+                </div>
+                <div class="get">
+                    <div class="stores"><a href="https://apps.apple.com/app/id1583535228" target="_blank" rel="noopener" data-analytics-position="hero"><img src="/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" height="44" alt="Baixar na App Store (Dado Inteligente: Rolar dados)"></a><a href="https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod" target="_blank" rel="noopener" data-analytics-position="hero"><img src="/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png" height="44" alt="Disponível no Google Play (Dado Inteligente: Rolar dados)"></a></div>
+                    <p>Grátis com anúncios e compras na aplicação</p>
+                </div>
+                <div class="visual">
+                    <div class="composition">
+                        <div class="decor" aria-hidden="true"><div class="halo"></div>
+ <svg viewBox="0 0 570 460" fill="none" class="orbit"><path d="M-19 281C-75 197 198 67 391 64C602 60 558 182 442 275C265 409 4 446 48 342" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 10"/>
+ <g fill="currentColor"><circle cx="40" cy="189" r="5"/><circle cx="484" cy="46" r="4"/><circle cx="481" cy="363" r="6"/><circle cx="86" cy="405" r="3"/></g></svg>
+ <i class="star s1"><svg class="spark" aria-hidden="true" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0Q21.5 18.5 40 20Q21.5 21.5 20 40Q18.5 21.5 0 20Q18.5 18.5 20 0Z"/></svg></i><i class="star s2"><svg class="spark" aria-hidden="true" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0Q21.5 18.5 40 20Q21.5 21.5 20 40Q18.5 21.5 0 20Q18.5 18.5 20 0Z"/></svg></i><i class="star s3"><svg class="spark" aria-hidden="true" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0Q21.5 18.5 40 20Q21.5 21.5 20 40Q18.5 21.5 0 20Q18.5 18.5 20 0Z"/></svg></i><i class="star s4"><svg class="spark" aria-hidden="true" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0Q21.5 18.5 40 20Q21.5 21.5 20 40Q18.5 21.5 0 20Q18.5 18.5 20 0Z"/></svg></i>
+ <i class="cube near"><svg viewBox="0 0 114 120" aria-hidden="true"><path fill="#f3800e" d="M6 33Q6 26 15 22L49 6Q57 2 65 6L100 22Q108 26 108 34V82Q108 90 100 94L65 114Q57 118 49 114L14 95Q6 91 6 83Z"/>
+ <path fill="#ffcc65" d="M9 27Q10 24 15 22L49 6Q57 2 65 6L100 22Q105 24 106 27L58 55Z"/>
+ <path d="M7 31Q7 25 13 28L53 49Q58 52 58 59V111Q58 118 50 114L14 94Q6 90 6 82Z" fill="#ffab22"/>
+ <path d="m11 27 40 21q7 3 13 0l39-21M57 51v57" stroke="#ffdd8c" stroke-width="2" fill="none"/>
+ <ellipse cx="57" cy="26" rx="10" ry="6" fill="#fffdf7" transform="rotate(0 57 26)"/>
+ <ellipse cx="19" cy="49" rx="6.2" ry="8" fill="#fffdf7" transform="rotate(-22 19 49)"/><ellipse cx="32" cy="71" rx="6.2" ry="8" fill="#fffdf7" transform="rotate(-22 32 71)"/><ellipse cx="46" cy="94" rx="6.2" ry="8" fill="#fffdf7" transform="rotate(-22 46 94)"/>
+ <ellipse cx="71" cy="60" rx="5.9" ry="8.3" fill="#fffdf7" transform="rotate(22 71 60)"/><ellipse cx="95" cy="47" rx="5.9" ry="8.3" fill="#fffdf7" transform="rotate(22 95 47)"/><ellipse cx="71" cy="96" rx="5.9" ry="8.3" fill="#fffdf7" transform="rotate(22 71 96)"/><ellipse cx="95" cy="83" rx="5.9" ry="8.3" fill="#fffdf7" transform="rotate(22 95 83)"/><ellipse cx="83" cy="72" rx="5.9" ry="8.3" fill="#fffdf7" transform="rotate(22 83 72)"/></svg></i><i class="cube far"><svg viewBox="0 0 114 120" aria-hidden="true"><path fill="#e3770d" d="M6 33Q6 26 15 22L49 6Q57 2 65 6L100 22Q108 26 108 34V82Q108 90 100 94L65 114Q57 118 49 114L14 95Q6 91 6 83Z"/>
+ <path fill="#ffcc65" d="M9 27Q10 24 15 22L49 6Q57 2 65 6L100 22Q105 24 106 27L58 55Z"/>
+ <path d="M7 31Q7 25 13 28L53 49Q58 52 58 59V111Q58 118 50 114L14 94Q6 90 6 82Z" fill="#ffaf2d"/>
+ <path d="m11 27 40 21q7 3 13 0l39-21M57 51v57" stroke="#ffdd8c" stroke-width="2" fill="none"/>
+ <ellipse cx="36" cy="26" rx="6.4" ry="3.7" fill="#fffdf7" transform="rotate(0 36 26)"/><ellipse cx="78" cy="26" rx="6.4" ry="3.7" fill="#fffdf7" transform="rotate(0 78 26)"/><ellipse cx="57" cy="16" rx="6.4" ry="3.7" fill="#fffdf7" transform="rotate(0 57 16)"/><ellipse cx="57" cy="37" rx="6.4" ry="3.7" fill="#fffdf7" transform="rotate(0 57 37)"/>
+ <ellipse cx="31" cy="70" rx="10" ry="14" fill="#fffdf7" transform="rotate(-22 31 70)"/>
+ <ellipse cx="73" cy="91" rx="5.9" ry="8.3" fill="#fffdf7" transform="rotate(22 73 91)"/><ellipse cx="94" cy="51" rx="5.9" ry="8.3" fill="#fffdf7" transform="rotate(22 94 51)"/></svg></i>
+ </div>
+                        <a class="phone back" data-shot="graph" aria-haspopup="dialog" href="../../images/screen_shots/pt/iphone_16plus/Simulator%20Screenshot%20-%20iPhone%2016%20Plus%20-%202025-07-25%20at%2015.50.03.png"><img src="../../images/screen_shots/pt/iphone_16plus/Simulator%20Screenshot%20-%20iPhone%2016%20Plus%20-%202025-07-25%20at%2015.50.03.png" width="1290" height="2796" loading="lazy" alt="Gráfico"></a>
+                        <a class="phone front" data-shot="two" aria-haspopup="dialog" href="../../images/screen_shots/pt/iphone_16plus/Simulator%20Screenshot%20-%20iPhone%2016%20Plus%20-%202025-07-25%20at%2015.50.01.png"><img src="../../images/screen_shots/pt/iphone_16plus/Simulator%20Screenshot%20-%20iPhone%2016%20Plus%20-%202025-07-25%20at%2015.50.01.png" width="1290" height="2796" fetchpriority="high" alt="Rolar dados"></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="wrap strip">
+            <section id="dice-heading" aria-labelledby="try-label" class="trial" data-dice-roller
+                     data-announcement="Rolagem {roll}. Resultados: {faces}. Total {total}." hidden>
+                <div class="trial-head">
+                    <h2 id="try-label"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3.5" width="20" height="16" rx="2.5"/><path d="M2 8h20M6 5.8h.2M9 5.8h.2M7 12h9M7 15h5"/></svg>Testar online</h2>
+                    <span class="limit">Até 6 dados</span>
+                    <button class="expand" type="button" aria-haspopup="dialog" aria-label="Ampliar" hidden>
+                        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg>
+                        <span>Ampliar</span>
+                    </button>
+                    <button class="collapse" type="button" aria-label="Fechar" hidden><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg><span>Fechar</span></button>
+                </div>
+                <button type="button" id="stage" aria-label="Rolar dados">
+                    <span class="tray" data-dice aria-hidden="true"></span>
+                    <span class="sum" aria-hidden="true">
+                        <span data-sample>Exemplo</span>
+                        <span data-sum hidden>Total</span><strong data-total hidden></strong>
+                    </span>
+                </button>
+                <div class="config">
+                    <div class="setting">
+                        <label for="dice-count">Número de dados</label>
+                        <div class="stepper">
+                            <button type="button" data-step="-1" aria-label="Número de dados −1"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
                             <select id="dice-count" data-count>
-                                <option value="1" selected>1</option>
-                                <option value="2">2</option>
+                                <option value="1">1</option>
+                                <option value="2" selected>2</option>
                                 <option value="3">3</option>
                                 <option value="4">4</option>
                                 <option value="5">5</option>
                                 <option value="6">6</option>
                             </select>
+                            <button type="button" data-step="1" aria-label="Número de dados +1"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7v14"/></svg></button>
                         </div>
-                        <div class="dice-roller__setting">
-                            <label for="dice-sides">Faces por dado</label>
+                    </div>
+                    <div class="setting">
+                        <label for="dice-sides">Faces por dado</label>
+                        <div class="select-box">
                             <select id="dice-sides" data-sides>
                                 <option value="4">4</option>
                                 <option value="6" selected>6</option>
@@ -338,218 +224,97 @@
                                 <option value="20">20</option>
                                 <option value="100">100</option>
                             </select>
+                            <svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                         </div>
                     </div>
-                    <p class="dice-roller__total" aria-hidden="true">Total <strong data-total>—</strong></p>
-                    <button type="button" class="dice-roller__roll" data-roll>
-                        <span class="dice-roller__stage" data-dice aria-hidden="true"></span>
-                        <span class="dice-roller__roll-label">Rolar dados</span>
-                    </button>
-                    <div class="dice-roller__status" role="status" aria-atomic="true"></div>
                 </div>
-                <noscript><p>Ative o JavaScript para rolar dados no navegador.</p></noscript>
-                <div class="dice-hero__app">
-                    <h2 class="dice-hero__app-name">
-                        <img src="../../images/icon_512512_app_store.png" width="34" height="34" alt="" decoding="async">
-                        Dado Inteligente: Rolar dados
-                    </h2>
-                    <p>Crie salas privadas no app e veja as rolagens dos seus amigos em tempo real.</p>
-                    <div class="dice-hero__stores">
-                        <a href="https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod" target="_blank" rel="noopener" data-analytics-position="hero">
-                            <img src="/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png" alt="Disponível no Google Play (Dado Inteligente: Rolar dados)" height="40" decoding="async">
-                        </a>
-                        <a href="https://apps.apple.com/app/id1583535228" target="_blank" rel="noopener" data-analytics-position="hero">
-                            <img src="/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Baixar na App Store (Dado Inteligente: Rolar dados)" height="40" decoding="async">
-                        </a>
-                    </div>
+                <button type="button" id="roll" data-roll><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5" transform="rotate(12 12 12)"/><path d="m9 7 .1.1M12 12l.1.1M15 17l.1.1" stroke-width="3"/></svg><span>Rolar dados</span></button>
+                <div class="sr" role="status" aria-atomic="true"></div>
+                <button type="button" class="recap" data-share aria-haspopup="dialog">Partilha na aplicação<svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+            </section>
+            <dialog class="table-view" aria-labelledby="try-label"></dialog>
+            <noscript><p>Ative o JavaScript para rolar dados no navegador.</p></noscript>
+        </div>
+
+        <section id="features" class="wrap block">
+            <h2>Funções</h2>
+            <div class="benefits">
+                <article>
+                    <div class="pic pic0" aria-hidden="true"><div class="bubble one"><span><span class="die"><i style="grid-area:1/1"></i><i style="grid-area:3/3"></i></span><span class="die"><i style="grid-area:1/1"></i><i style="grid-area:1/3"></i><i style="grid-area:3/1"></i><i style="grid-area:3/3"></i></span></span></div><div class="bubble two"><span><span class="die"><i style="grid-area:1/1"></i><i style="grid-area:3/3"></i></span><span class="die"><i style="grid-area:1/1"></i><i style="grid-area:1/3"></i><i style="grid-area:3/1"></i><i style="grid-area:3/3"></i></span></span></div><svg class="spark" aria-hidden="true" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0Q21.5 18.5 40 20Q21.5 21.5 20 40Q18.5 21.5 0 20Q18.5 18.5 20 0Z"/></svg><svg class="spark" aria-hidden="true" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0Q21.5 18.5 40 20Q21.5 21.5 20 40Q18.5 21.5 0 20Q18.5 18.5 20 0Z"/></svg></div>
+                    <h3>Multijogador em Tempo Real</h3>
+                    <p>Crie ou entre em salas privadas e role dados juntos. Veja os resultados de todos instantaneamente.</p>
+                    <button type="button" class="textlink" data-share aria-haspopup="dialog" hidden>Partilha na aplicação<svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+                </article>
+                <article>
+                    <div class="pic pic1" aria-hidden="true"><div class="multi"><span class="die"><i style="grid-area:1/1"></i><i style="grid-area:1/3"></i><i style="grid-area:3/1"></i><i style="grid-area:3/3"></i></span><span class="die"><i style="grid-area:1/1"></i><i style="grid-area:2/2"></i><i style="grid-area:3/3"></i></span><span class="poly"><svg viewBox="0 0 90 90"><path fill="#3571c9" d="M45 2 83 23 86 63 45 88 5 66 7 23Z"/><path fill="#529ae9" d="M45 2 7 23 45 18 83 23Z"/><path fill="#244987" d="m45 88 26-27 15 2Zm-40-22 14-5 26 27"/><path d="m7 23 38-5 38 5-12 38-26 27-26-27L7 23l64 38H19l64-38M45 2v16l26 43 15 2M45 18 19 61 5 66" fill="none" stroke="#cce5ff" stroke-width="1.5"/><path fill="#3571c9" d="M45 20 21 60H69Z"/></svg><b>20</b></span></div><svg class="spark" aria-hidden="true" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0Q21.5 18.5 40 20Q21.5 21.5 20 40Q18.5 21.5 0 20Q18.5 18.5 20 0Z"/></svg><svg class="spark" aria-hidden="true" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0Q21.5 18.5 40 20Q21.5 21.5 20 40Q18.5 21.5 0 20Q18.5 18.5 20 0Z"/></svg></div>
+                    <h3>Configurações Personalizadas</h3>
+                    <p>Role até 100 dados de uma vez. Escolha tipos de dados, reinicie com um toque.</p>
+                    <button type="button" class="textlink" data-shot="settings" aria-haspopup="dialog" hidden>Definições<svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+                </article>
+                <article>
+                    <div class="pic pic2" aria-hidden="true"><div class="bars"><i style="--h:19%"></i><i style="--h:36%"></i><i style="--h:51%"></i><i style="--h:68%"></i><i style="--h:47%"></i><i style="--h:32%"></i><i style="--h:22%"></i></div><svg class="spark" aria-hidden="true" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0Q21.5 18.5 40 20Q21.5 21.5 20 40Q18.5 21.5 0 20Q18.5 18.5 20 0Z"/></svg><svg class="spark" aria-hidden="true" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0Q21.5 18.5 40 20Q21.5 21.5 20 40Q18.5 21.5 0 20Q18.5 18.5 20 0Z"/></svg></div>
+                    <h3>Análise Detalhada</h3>
+                    <p>Acompanhe suas jogadas de dados ao longo do tempo. Veja gráficos de barras e logs para analisar padrões.</p>
+                    <button type="button" class="textlink" data-shot="graph" aria-haspopup="dialog" hidden>Gráfico<svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+                </article>
+            </div>
+        </section>
+
+        <section id="screens" class="block">
+            <div class="wrap">
+                <h2>Ecrãs</h2>
+                <div class="gallery">
+                    <figure><a class="phone" data-shot="two" aria-haspopup="dialog" href="../../images/screen_shots/pt/iphone_16plus/Simulator%20Screenshot%20-%20iPhone%2016%20Plus%20-%202025-07-25%20at%2015.50.01.png"><img src="../../images/screen_shots/pt/iphone_16plus/Simulator%20Screenshot%20-%20iPhone%2016%20Plus%20-%202025-07-25%20at%2015.50.01.png" width="1290" height="2796" loading="lazy" alt="Rolar dados"></a><figcaption>Rolar dados <svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></figcaption></figure>
+                    <figure><a class="phone" data-shot="many" aria-haspopup="dialog" href="../../images/screen_shots/pt/pixel_6/Screenshot_1753369804.png"><img src="../../images/screen_shots/pt/pixel_6/Screenshot_1753369804.png" width="1080" height="2400" loading="lazy" alt="Vários dados"></a><figcaption>Vários dados <svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></figcaption></figure>
+                    <figure><a class="phone" data-shot="settings" aria-haspopup="dialog" href="../../images/screen_shots/pt/iphone_16plus/Simulator%20Screenshot%20-%20iPhone%2016%20Plus%20-%202025-07-25%20at%2015.50.06.png"><img src="../../images/screen_shots/pt/iphone_16plus/Simulator%20Screenshot%20-%20iPhone%2016%20Plus%20-%202025-07-25%20at%2015.50.06.png" width="1290" height="2796" loading="lazy" alt="Definições"></a><figcaption>Definições <svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></figcaption></figure>
+                    <figure><a class="phone" data-shot="graph" aria-haspopup="dialog" href="../../images/screen_shots/pt/iphone_16plus/Simulator%20Screenshot%20-%20iPhone%2016%20Plus%20-%202025-07-25%20at%2015.50.03.png"><img src="../../images/screen_shots/pt/iphone_16plus/Simulator%20Screenshot%20-%20iPhone%2016%20Plus%20-%202025-07-25%20at%2015.50.03.png" width="1290" height="2796" loading="lazy" alt="Gráfico"></a><figcaption>Gráfico <svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></figcaption></figure>
+                    <figure><a class="phone" data-shot="dark" aria-haspopup="dialog" href="../../images/screen_shots/pt/nexus_5X/Screenshot_1753418265.png"><img src="../../images/screen_shots/pt/nexus_5X/Screenshot_1753418265.png" width="1080" height="1920" loading="lazy" alt="Modo escuro"></a><figcaption>Modo escuro <svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></figcaption></figure>
                 </div>
             </div>
         </section>
 
-        <!-- Seção de recursos -->
-        <section class="py-5">
-            <div class="container">
-                <div class="text-center mb-5">
-                    <h2 class="display-5 fw-bold text-primary">Por que Dado Inteligente?</h2>
-                    <p class="lead text-muted">Recursos perfeitos para jogos de tabuleiro, RPG e experimentos de
-                        probabilidade</p>
-                </div>
-
-                <div class="row">
-                    <div class="col-lg-4 col-md-6">
-                        <div class="feature-card">
-                            <div class="feature-icon">
-                                <i class="bi bi-people-fill"></i>
-                            </div>
-                            <h4>Multijogador em Tempo Real</h4>
-                            <p>Crie ou entre em salas privadas e role dados juntos. Veja os resultados de todos
-                                instantaneamente.</p>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-4 col-md-6">
-                        <div class="feature-card">
-                            <div class="feature-icon">
-                                <i class="bi bi-gear-fill"></i>
-                            </div>
-                            <h4>Configurações Personalizadas</h4>
-                            <p>Role até 100 dados de uma vez. Escolha tipos de dados, reinicie com um toque.</p>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-4 col-md-6">
-                        <div class="feature-card">
-                            <div class="feature-icon">
-                                <i class="bi bi-graph-up"></i>
-                            </div>
-                            <h4>Análise Detalhada</h4>
-                            <p>Acompanhe suas jogadas de dados ao longo do tempo. Veja gráficos de barras e logs para
-                                analisar padrões.</p>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-4 col-md-6">
-                        <div class="feature-card">
-                            <div class="feature-icon">
-                                <i class="bi bi-wifi-off"></i>
-                            </div>
-                            <h4>Suporte Offline</h4>
-                            <p>Role dados mesmo sem internet. Funciona suavemente em todos os dispositivos.</p>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-4 col-md-6">
-                        <div class="feature-card">
-                            <div class="feature-icon">
-                                <i class="bi bi-controller"></i>
-                            </div>
-                            <h4>Otimizado para Jogos</h4>
-                            <p>De jogos de festa a estudos de probabilidade, Dado Inteligente é a solução completa.</p>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-4 col-md-6">
-                        <div class="feature-card">
-                            <div class="feature-icon">
-                                <i class="bi bi-layout-text-window"></i>
-                            </div>
-                            <h4>Interface Intuitiva</h4>
-                            <p>Sem confusão. Sem curva de aprendizado. Apenas toque para rolar. Design limpo e fácil de
-                                usar.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <section id="faq" class="wrap block">
+            <h2>Perguntas</h2>
+            <details><summary>Quantos dados posso lançar?<svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7v14"/></svg></summary><p>No navegador, pode lançar de 1 a 6 dados com o mesmo número de faces. Na aplicação, pode combinar vários tipos e lançar até 100 dados de uma só vez.</p></details>
+            <details><summary>Como jogo com amigos?<svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7v14"/></svg></summary><p>Crie uma sala e dê o PIN aos seus amigos. Todos verão cada lançamento.</p></details>
+            <details><summary>Posso jogar offline?<svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7v14"/></svg></summary><p>Sim, a solo. A partilha requer ligação à Internet.</p></details>
         </section>
 
-        <!-- Seção de capturas de tela -->
-        <section class="screenshot-section">
-            <div class="container">
-                <div class="text-center mb-5">
-                    <h2 class="display-5 fw-bold text-primary">Capturas de Tela</h2>
-                    <p class="lead text-muted">Veja o aplicativo em ação</p>
-                </div>
-
-                <div class="row">
-                    <div class="col-lg-3 col-md-6">
-                        <div class="screenshot-container">
-                            <img src="https://takekapp.com/SharedDice/images/screen_shots/pt/nexus_5X/Screenshot_1753418257.png"
-                                alt="Tela Principal" class="img-fluid" decoding="async" loading="lazy" width="1080" height="1920">
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <div class="screenshot-container">
-                            <img src="https://takekapp.com/SharedDice/images/screen_shots/pt/nexus_5X/Screenshot_1753418260.png"
-                                alt="Tela de Configurações" class="img-fluid" decoding="async" loading="lazy" width="1080" height="1920">
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <div class="screenshot-container">
-                            <img src="https://takekapp.com/SharedDice/images/screen_shots/pt/nexus_5X/Screenshot_1753418262.png"
-                                alt="Tela de Análise" class="img-fluid" decoding="async" loading="lazy" width="1080" height="1920">
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <div class="screenshot-container">
-                            <img src="https://takekapp.com/SharedDice/images/screen_shots/pt/nexus_5X/Screenshot_1753418265.png"
-                                alt="Tela Multijogador" class="img-fluid" decoding="async" loading="lazy" width="1080" height="1920">
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <section class="end" id="download" aria-label="Dado Inteligente">
+            <a class="brand" href="#top"><img src="../../images/icon_512512_app_store.png" width="44" height="44" alt="">Dado Inteligente</a>
+            <div class="stores"><a href="https://apps.apple.com/app/id1583535228" target="_blank" rel="noopener" data-analytics-position="download"><img src="/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" height="44" alt="Baixar na App Store (Dado Inteligente: Rolar dados)"></a><a href="https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod" target="_blank" rel="noopener" data-analytics-position="download"><img src="/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png" height="44" alt="Disponível no Google Play (Dado Inteligente: Rolar dados)"></a></div>
         </section>
+    </main>
+    <footer class="wrap" data-takekapp-site-nav>
+        <a href="/">© TakeKApp</a>
+        <a href="/blog/">Blog</a>
+        <a href="../../en/terms_and_conditions_en.html">Termos de Uso</a>
+        <a href="../../en/privacy_policy_en.html">Política de Privacidade</a>
+    </footer>
 
-        <!-- Seção de estatísticas -->
-        <section class="py-5">
-            <div class="container">
-                <div class="row text-center">
-                    <div class="col-md-3">
-                        <div class="stats-card">
-                            <div class="stats-number">100</div>
-                            <div class="stats-label">Dados Máximos</div>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="stats-card">
-                            <div class="stats-number">∞</div>
-                            <div class="stats-label">Jogadores</div>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="stats-card">
-                            <div class="stats-number">24/7</div>
-                            <div class="stats-label">Disponível</div>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="stats-card">
-                            <div class="stats-number">0</div>
-                            <div class="stats-label">Custo de Aprendizado</div>
-                        </div>
-                    </div>
-                </div>
+    <dialog id="screen-view" aria-labelledby="screen-title">
+        <div class="dialog-top">
+            <h2 id="screen-title"></h2>
+            <form method="dialog"><button class="close" autofocus aria-label="Fechar"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <div class="dialog-content"><img alt="" data-zoom></div>
+    </dialog>
+    <dialog class="sharing" aria-labelledby="share-title">
+        <div class="dialog-top">
+            <h2 id="share-title">Partilha na aplicação</h2>
+            <form method="dialog"><button class="close" autofocus aria-label="Fechar"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <div class="dialog-content">
+            <div class="mirror">
+                <div><b>Você</b><div class="mini" aria-hidden="true"></div><span>Total <strong></strong></span></div>
+                <svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                <div><b>Amigo</b><div class="mini" aria-hidden="true"></div><span>Total <strong></strong></span></div>
             </div>
-        </section>
-
-        <!-- Seção de download -->
-        <section class="download-section" id="download">
-            <div class="container text-center">
-                <h2 class="display-4 fw-bold mb-4">Baixe Agora</h2>
-                <p class="lead mb-5">Dado Inteligente é mais que um aplicativo de dados — é sua ferramenta essencial
-                    para diversão, foco e flexibilidade.</p>
-
-                <div class="d-flex flex-column flex-sm-row justify-content-center gap-4 mb-4">
-                    <a href="https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod"
-                        target="_blank" class="store-badge">
-                        <img src="https://takekapp.com/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png"
-                            alt="Disponível no Google Play" height="80" decoding="async" loading="lazy">
-                    </a>
-                    <a href="https://apps.apple.com/app/id1583535228" target="_blank" class="store-badge">
-                        <img src="https://takekapp.com/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"
-                            alt="Baixar na App Store" height="80" decoding="async" loading="lazy">
-                    </a>
-                </div>
-
-                <div class="mt-4">
-                    <a href="../../en/terms_and_conditions_en.html" class="text-light me-4">Termos de Uso</a>
-                    <a href="../../en/privacy_policy_en.html" class="text-light">Política de Privacidade</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Rodapé -->
-        <footer class="bg-dark text-light py-4">
-            <div class="container text-center">
-                <p>&copy; 2024 takekapp1990. All rights reserved.</p>
-            </div>
-        </footer>
-
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-        <script src="../../js/sharedDiceLanguageSwitcher.js"></script>
-    <nav class="takekapp-site-nav" data-takekapp-site-nav aria-label="TakeKApp">
-        <a href="/">TakeKApp Apps</a>
-        <a href="/blog/">Development Blog</a>
-    </nav>
+            <small data-example>Apenas um exemplo. Nada foi enviado.</small>
+            <small data-after hidden>Apenas um exemplo. Nada foi enviado.</small>
+            <p>Crie uma sala e dê o PIN aos seus amigos. Todos verão cada lançamento.</p>
+        </div>
+        <div class="stores"><a href="https://apps.apple.com/app/id1583535228" target="_blank" rel="noopener" data-analytics-position="share_example"><img src="/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" height="44" alt="Baixar na App Store (Dado Inteligente: Rolar dados)"></a><a href="https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod" target="_blank" rel="noopener" data-analytics-position="share_example"><img src="/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png" height="44" alt="Disponível no Google Play (Dado Inteligente: Rolar dados)"></a></div>
+    </dialog>
 </body>
-
 </html>

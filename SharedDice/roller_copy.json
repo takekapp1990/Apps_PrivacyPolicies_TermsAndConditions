@@ -9,7 +9,91 @@
     "total": "المجموع",
     "roll": "ارمِ النرد",
     "announcement": "الرمية رقم {roll}. النتائج: {faces}. المجموع {total}.",
-    "noscript": "فعّل JavaScript لرمي النرد في متصفحك."
+    "noscript": "فعّل JavaScript لرمي النرد في متصفحك.",
+    "landing": {
+      "language": "العربية",
+      "brand": "النرد الذكي",
+      "line1": "ارمِ النرد.",
+      "line2": "شارك النتيجة.",
+      "lead": "يرى أصدقاؤك النتيجة فورًا في الغرفة نفسها. ارمِ حتى ١٠٠ حجر وتابع النتائج في السجل والرسوم البيانية.",
+      "price": "مجاني مع إعلانات ومشتريات داخل التطبيق",
+      "try": "جرّب في المتصفح",
+      "limit": "حتى ٦ أحجار",
+      "sample": "مثال",
+      "share": "المشاركة في التطبيق",
+      "you": "أنت",
+      "friend": "صديقك",
+      "example": "مثال فقط، لم تُرسل أي نتيجة.",
+      "features": "الميزات",
+      "screens": "الشاشات",
+      "faq": "الأسئلة الشائعة",
+      "close": "إغلاق",
+      "steps": [
+        "أنشئ غرفة وشارك رمز PIN مع أصدقائك. تظهر كل رمية للجميع."
+      ],
+      "questions": [
+        [
+          "كم حجرًا يمكنني رميه؟",
+          "في المتصفح يمكنك رمي من حجر واحد إلى ٦ أحجار لها عدد الأوجه نفسه. في التطبيق يمكنك الجمع بين أنواع مختلفة ورمي ما يصل إلى ١٠٠ حجر معًا."
+        ],
+        [
+          "كيف ألعب مع أصدقائي؟",
+          "أنشئ غرفة وشارك رمز PIN مع أصدقائك. تظهر كل رمية للجميع."
+        ],
+        [
+          "هل يمكنني اللعب دون إنترنت؟",
+          "نعم للعب الفردي. تتطلب المشاركة اتصالاً بالإنترنت."
+        ]
+      ],
+      "cards": [
+        [
+          "لعبة متعددة اللاعبين في الوقت الفعلي",
+          "أنشئ أو انضم إلى غرف خاصة وارم النرد معاً. شاهد نتائج الجميع فوراً.",
+          "المشاركة في التطبيق"
+        ],
+        [
+          "إعدادات مخصصة",
+          "ارم حتى 100 نرد في المرة الواحدة. اختر أنواع النرد، أعد التعيين بلمسة واحدة.",
+          "الإعدادات"
+        ],
+        [
+          "تحليل مفصل",
+          "تتبع رميات النرد الخاصة بك مع مرور الوقت. شاهد الرسوم البيانية والسجلات لتحليل الأنماط.",
+          "الرسم البياني"
+        ]
+      ],
+      "captions": {
+        "two": "ارمِ النرد",
+        "many": "عدة أحجار",
+        "settings": "الإعدادات",
+        "graph": "الرسم البياني",
+        "dark": "الوضع الداكن"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.40.07.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.40.10.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.40.13.png",
+        "many": "pixel_6/Screenshot_1753363781.png",
+        "dark": "nexus_5X/Screenshot_1753417046.png"
+      },
+      "legal": [
+        "شروط الاستخدام",
+        "سياسة الخصوصية"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "متوفر على Google Play (النرد الذكي: رمي النرد)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "حمل من App Store (النرد الذكي: رمي النرد)"
+        }
+      },
+      "expand": "تكبير"
+    }
   },
   "cs": {
     "app_name": "Chytrá Kostka: Hod kostkou",
@@ -21,7 +105,91 @@
     "total": "Součet",
     "roll": "Hodit kostkami",
     "announcement": "Hod číslo {roll}. Padlo: {faces}. Součet {total}.",
-    "noscript": "Chcete-li házet kostkami v prohlížeči, povolte JavaScript."
+    "noscript": "Chcete-li házet kostkami v prohlížeči, povolte JavaScript.",
+    "landing": {
+      "language": "Čeština",
+      "brand": "Chytrá Kostka",
+      "line1": "Hoďte kostkami.",
+      "line2": "Sdílejte výsledek.",
+      "lead": "Přátelé v místnosti hned vidí každý hod. Hoďte až 100 kostkami a prohlédněte si historii a grafy.",
+      "price": "Zdarma s reklamami a nákupy v aplikaci",
+      "try": "Zkusit online",
+      "limit": "Až 6 kostek",
+      "sample": "Ukázka",
+      "share": "Sdílení v aplikaci",
+      "you": "Vy",
+      "friend": "Spoluhráč",
+      "example": "Jen ukázka. Nic se neodesílá.",
+      "features": "Funkce",
+      "screens": "Obrazovky",
+      "faq": "Časté dotazy",
+      "close": "Zavřít",
+      "steps": [
+        "Vytvořte místnost a sdělte přátelům PIN. Každý uvidí všechny hody."
+      ],
+      "questions": [
+        [
+          "Kolika kostkami mohu hodit?",
+          "V prohlížeči můžete hodit 1 až 6 kostkami se stejným počtem stěn. V aplikaci můžete kombinovat různé typy a hodit až 100 kostkami najednou."
+        ],
+        [
+          "Jak hrát s přáteli?",
+          "Vytvořte místnost a sdělte přátelům PIN. Každý uvidí všechny hody."
+        ],
+        [
+          "Mohu hrát offline?",
+          "Sami ano. Sdílení vyžaduje připojení k internetu."
+        ]
+      ],
+      "cards": [
+        [
+          "Multiplayer v Reálném Čase",
+          "Vytvářejte nebo se připojujte k soukromým místnostem pro házení kostkami společně. Okamžitě uvidíte výsledky všech a hrajte jako byste byli u stejného stolu.",
+          "Sdílení v aplikaci"
+        ],
+        [
+          "Vlastní Nastavení Kostek",
+          "Hoďte až 100 kostkami najednou. Vyberte typ kostky, resetujte jedním dotykem a přizpůsobte vše pro vaši hru.",
+          "Nastavení"
+        ],
+        [
+          "Detailní Analýza Kostek",
+          "Sledujte výsledky kostek v průběhu času. Zobrazujte sloupcové grafy a logy pro analýzu vzorů nebo se prostě bavte.",
+          "Graf"
+        ]
+      ],
+      "captions": {
+        "two": "Hodit kostkami",
+        "many": "Více kostek",
+        "settings": "Nastavení",
+        "graph": "Graf",
+        "dark": "Tmavý režim"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.41.02.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.41.04.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.41.06.png",
+        "many": "pixel_6/Screenshot_1753363911.png",
+        "dark": "nexus_5X/Screenshot_1753417132.png"
+      },
+      "legal": [
+        "Podmínky Použití",
+        "Zásady Ochrany Soukromí"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Stáhnout z Google Play (Chytrá Kostka: Hod kostkou)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "Stáhnout z App Store (Chytrá Kostka: Hod kostkou)"
+        }
+      },
+      "expand": "Zvětšit"
+    }
   },
   "da": {
     "app_name": "Smart Terning: Terningkast",
@@ -33,7 +201,91 @@
     "total": "I alt",
     "roll": "Slå med terningerne",
     "announcement": "Kast {roll}. Terningerne viser {faces}. I alt {total}.",
-    "noscript": "Aktivér JavaScript for at slå med terninger i din browser."
+    "noscript": "Aktivér JavaScript for at slå med terninger i din browser.",
+    "landing": {
+      "language": "Dansk",
+      "brand": "Smart Terning",
+      "line1": "Kast terninger.",
+      "line2": "Del resultatet.",
+      "lead": "Venner i rummet ser hvert kast med det samme. Kast op til 100 terninger, og se historik og grafer.",
+      "price": "Gratis med reklamer og køb i appen",
+      "try": "Prøv online",
+      "limit": "Op til 6 terninger",
+      "sample": "Eksempel",
+      "share": "Deling i appen",
+      "you": "Dig",
+      "friend": "Din ven",
+      "example": "Kun et eksempel. Intet er sendt.",
+      "features": "Funktioner",
+      "screens": "Skærmbilleder",
+      "faq": "Spørgsmål",
+      "close": "Luk",
+      "steps": [
+        "Opret et rum, og giv vennerne pinkoden. Alle ser hvert kast."
+      ],
+      "questions": [
+        [
+          "Hvor mange terninger kan jeg kaste?",
+          "I browseren kan du slå med 1–6 terninger med samme antal sider. I appen kan du blande forskellige typer og slå med op til 100 terninger ad gangen."
+        ],
+        [
+          "Hvordan spiller jeg med venner?",
+          "Opret et rum, og giv vennerne pinkoden. Alle ser hvert kast."
+        ],
+        [
+          "Kan jeg spille offline?",
+          "Ja, når du spiller alene. Deling kræver internet."
+        ]
+      ],
+      "cards": [
+        [
+          "Realtid Multiplayer",
+          "Opret eller tilslut dig private værelser for at kaste terninger sammen. Se alle resultater øjeblikkeligt og spil som om I sidder ved samme bord.",
+          "Deling i appen"
+        ],
+        [
+          "Tilpassede Terning Indstillinger",
+          "Kast op til 100 terninger samtidigt. Vælg terningtype, nulstil med ét tryk og tilpas alt til dit spil.",
+          "Indstillinger"
+        ],
+        [
+          "Detaljeret Terning Analyse",
+          "Spor terningresultater over tid. Vis søjlediagrammer og logs for at analysere mønstre eller bare have det sjovt.",
+          "Graf"
+        ]
+      ],
+      "captions": {
+        "two": "Slå med terningerne",
+        "many": "Flere terninger",
+        "settings": "Indstillinger",
+        "graph": "Graf",
+        "dark": "Mørk tilstand"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.41.21.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.41.23.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.41.26.png",
+        "many": "pixel_6/Screenshot_1753364023.png",
+        "dark": "nexus_5X/Screenshot_1753417164.png"
+      },
+      "legal": [
+        "Brugervilkår",
+        "Privatlivspolitik"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Download fra Google Play (Smart Terning: Terningkast)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "Download fra App Store (Smart Terning: Terningkast)"
+        }
+      },
+      "expand": "Forstør"
+    }
   },
   "de": {
     "app_name": "Smarter Würfel: Würfeln",
@@ -45,7 +297,91 @@
     "total": "Summe",
     "roll": "Würfeln",
     "announcement": "Wurf {roll}. Gewürfelt: {faces}. Summe {total}.",
-    "noscript": "Aktiviere JavaScript, um im Browser zu würfeln."
+    "noscript": "Aktiviere JavaScript, um im Browser zu würfeln.",
+    "landing": {
+      "language": "Deutsch",
+      "brand": "Smarter Würfel",
+      "line1": "Würfeln.",
+      "line2": "Ergebnis teilen.",
+      "lead": "Alle im Raum sehen jeden Wurf sofort. Wirf bis zu 100 Würfel und sieh dir Verlauf und Diagramme an.",
+      "price": "Kostenlos mit Werbung und In-App-Käufen",
+      "try": "Online testen",
+      "limit": "Bis zu 6 Würfel",
+      "sample": "Beispiel",
+      "share": "Teilen in der App",
+      "you": "Du",
+      "friend": "Mitspieler",
+      "example": "Nur ein Beispiel. Es wurde nichts gesendet.",
+      "features": "Funktionen",
+      "screens": "App-Ansicht",
+      "faq": "Häufige Fragen",
+      "close": "Schließen",
+      "steps": [
+        "Erstelle einen Raum und teile die PIN mit deinen Freunden. Alle sehen jeden Wurf."
+      ],
+      "questions": [
+        [
+          "Wie viele Würfel kann ich werfen?",
+          "Im Browser kannst du mit 1 bis 6 Würfeln mit derselben Seitenzahl würfeln. In der App kannst du verschiedene Würfeltypen kombinieren und bis zu 100 Würfel auf einmal werfen."
+        ],
+        [
+          "Wie spiele ich mit Freunden?",
+          "Erstelle einen Raum und teile die PIN mit deinen Freunden. Alle sehen jeden Wurf."
+        ],
+        [
+          "Kann ich offline spielen?",
+          "Allein kannst du offline würfeln. Zum Teilen brauchst du Internet."
+        ]
+      ],
+      "cards": [
+        [
+          "Echtzeit-Multiplayer",
+          "Erstellen oder treten Sie privaten Räumen bei und würfeln Sie zusammen. Sehen Sie die Ergebnisse aller sofort.",
+          "Teilen in der App"
+        ],
+        [
+          "Benutzerdefinierte Einstellungen",
+          "Würfeln Sie bis zu 100 Würfel gleichzeitig. Wählen Sie Würfeltypen, setzen Sie mit einem Tippen zurück.",
+          "Einstellungen"
+        ],
+        [
+          "Detaillierte Analysen",
+          "Verfolgen Sie Ihre Würfelwürfe im Laufe der Zeit. Betrachten Sie Balkendiagramme und Protokolle, um Muster zu analysieren.",
+          "Diagramm"
+        ]
+      ],
+      "captions": {
+        "two": "Würfeln",
+        "many": "Mehrere Würfel",
+        "settings": "Einstellungen",
+        "graph": "Diagramm",
+        "dark": "Dunkelmodus"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.42.49.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.42.51.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.42.53.png",
+        "many": "pixel_6/Screenshot_1753365160.png",
+        "dark": "nexus_5X/Screenshot_1753417446.png"
+      },
+      "legal": [
+        "Nutzungsbedingungen",
+        "Datenschutzrichtlinie"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Bei Google Play verfügbar (Smarter Würfel: Würfeln)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "Im App Store herunterladen (Smarter Würfel: Würfeln)"
+        }
+      },
+      "expand": "Vergrößern"
+    }
   },
   "el": {
     "app_name": "Έξυπνο Ζάρι: Ρίψη ζαριών",
@@ -57,19 +393,199 @@
     "total": "Σύνολο",
     "roll": "Ρίξε τα ζάρια",
     "announcement": "Ρίψη {roll}. Ζαριές: {faces}. Σύνολο {total}.",
-    "noscript": "Ενεργοποίησε τη JavaScript για να ρίξεις ζάρια στο πρόγραμμα περιήγησης."
+    "noscript": "Ενεργοποίησε τη JavaScript για να ρίξεις ζάρια στο πρόγραμμα περιήγησης.",
+    "landing": {
+      "language": "Ελληνικά",
+      "brand": "Έξυπνο Ζάρι",
+      "line1": "Ρίξε τα ζάρια.",
+      "line2": "Μοιράσου τη ζαριά.",
+      "lead": "Οι φίλοι στο δωμάτιο βλέπουν αμέσως κάθε ζαριά. Ρίξε έως 100 ζάρια και δες ιστορικό και γραφήματα.",
+      "price": "Δωρεάν με διαφημίσεις και αγορές εντός εφαρμογής",
+      "try": "Δοκιμή online",
+      "limit": "Έως 6 ζάρια",
+      "sample": "Δείγμα",
+      "share": "Κοινή χρήση",
+      "you": "Εσύ",
+      "friend": "Φίλος",
+      "example": "Μόνο παράδειγμα. Δεν στάλθηκε τίποτα.",
+      "features": "Λειτουργίες",
+      "screens": "Οθόνες",
+      "faq": "Συχνές ερωτήσεις",
+      "close": "Κλείσιμο",
+      "steps": [
+        "Άνοιξε δωμάτιο και δώσε το PIN στους φίλους σου. Όλοι βλέπουν κάθε ζαριά."
+      ],
+      "questions": [
+        [
+          "Πόσα ζάρια μπορώ να ρίξω;",
+          "Στο πρόγραμμα περιήγησης μπορείς να ρίξεις 1 έως 6 ζάρια με τον ίδιο αριθμό πλευρών. Στην εφαρμογή μπορείς να συνδυάσεις διαφορετικούς τύπους και να ρίξεις έως 100 ζάρια μαζί."
+        ],
+        [
+          "Πώς παίζω με φίλους;",
+          "Άνοιξε δωμάτιο και δώσε το PIN στους φίλους σου. Όλοι βλέπουν κάθε ζαριά."
+        ],
+        [
+          "Μπορώ να παίξω εκτός σύνδεσης;",
+          "Ναι, για ατομικό παιχνίδι. Η κοινή χρήση απαιτεί σύνδεση."
+        ]
+      ],
+      "cards": [
+        [
+          "Πολλαπλό Παίκτη σε Πραγματικό Χρόνο",
+          "Δημιουργήστε ή συμμετάσχετε σε ιδιωτικά δωμάτια για να ρίξετε ζάρια μαζί. Δείτε όλα τα αποτελέσματα άμεσα και παίξτε σαν να κάθεστε στο ίδιο τραπέζι.",
+          "Κοινή χρήση"
+        ],
+        [
+          "Προσαρμοσμένες Ρυθμίσεις Ζαριών",
+          "Ρίξτε έως 100 ζάρια ταυτόχρονα. Επιλέξτε τύπο ζαριού, επαναφέρετε με ένα πάτημα και προσαρμόστε τα πάντα για το παιχνίδι σας.",
+          "Ρυθμίσεις"
+        ],
+        [
+          "Λεπτομερής Ανάλυση Ζαριών",
+          "Παρακολουθήστε τα αποτελέσματα των ζαριών με την πάροδο του χρόνου. Εμφανίστε γραφήματα ράβδων και αρχεία καταγραφής για να αναλύσετε μοτίβα ή απλά για διασκέδαση.",
+          "Γράφημα"
+        ]
+      ],
+      "captions": {
+        "two": "Ρίξε τα ζάρια",
+        "many": "Πολλά ζάρια",
+        "settings": "Ρυθμίσεις",
+        "graph": "Γράφημα",
+        "dark": "Σκούρο θέμα"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.43.09.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.43.11.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.43.13.png",
+        "many": "pixel_6/Screenshot_1753365262.png",
+        "dark": "nexus_5X/Screenshot_1753417467.png"
+      },
+      "legal": [
+        "Όροι Χρήσης",
+        "Πολιτική Απορρήτου"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Κατεβάστε από το Google Play (Έξυπνο Ζάρι: Ρίψη ζαριών)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "Κατεβάστε από το App Store (Έξυπνο Ζάρι: Ρίψη ζαριών)"
+        }
+      },
+      "expand": "Μεγέθυνση"
+    }
   },
   "en": {
     "app_name": "Smart Dice: Dice Roller",
     "heading": "Roll dice online",
     "intro": "Roll 1–6 dice in your browser. Choose how many dice to roll and how many sides they have.",
     "rooms": "Use the app to create private rooms and see your friends’ rolls in real time.",
-    "count": "Number of dice",
-    "side_count": "Sides per die",
+    "count": "Dice",
+    "side_count": "Sides",
     "total": "Total",
     "roll": "Roll dice",
     "announcement": "Roll {roll}. Dice: {faces}. Total {total}.",
-    "noscript": "Enable JavaScript to roll dice in your browser."
+    "noscript": "Enable JavaScript to roll dice in your browser.",
+    "landing": {
+      "language": "English",
+      "brand": "Smart Dice",
+      "line1": "Roll the dice.",
+      "line2": "Share the fun.",
+      "lead": "See everyone’s rolls in a private room. Roll up to 100 dice at once and explore your history with charts.",
+      "price": "Free to download · Ads and in-app purchases",
+      "limit": "Up to 6 dice",
+      "sample": "Sample",
+      "share": "How sharing works",
+      "share_title": "Sharing rolls in the app",
+      "you": "You",
+      "friend": "Friend",
+      "example": "Example of shared results. Nothing was sent.",
+      "after": "Example using your last roll. Nothing was sent.",
+      "steps": [
+        "Create a room in the app.",
+        "Invite friends using the PIN.",
+        "When someone rolls, everyone sees the result."
+      ],
+      "features": "Features",
+      "feature_heading": "Inside the app",
+      "screens": "Screenshots",
+      "screen_heading": "App screenshots",
+      "faq": "FAQ",
+      "faq_heading": "Frequently asked questions",
+      "close": "Close",
+      "blog": "Blog",
+      "questions": [
+        [
+          "What can I do in the browser?",
+          "Roll up to six dice of the same type online. The app lets you mix up to 100 dice, share rolls in rooms and view your history and charts."
+        ],
+        [
+          "Can iPhone and Android users play together?",
+          "Yes. One player creates a room in the app. Everyone else can join using the PIN."
+        ],
+        [
+          "Does the app work offline?",
+          "You can roll solo offline in the app. Sharing rolls in a room requires an internet connection."
+        ],
+        [
+          "Are charts always available?",
+          "Charts are unavailable for very wide ranges of possible totals. You can still check individual rolls in your history."
+        ]
+      ],
+      "cards": [
+        [
+          "Play together, anywhere",
+          "Give friends the room PIN. When someone rolls, everyone sees the same result.",
+          "How sharing works"
+        ],
+        [
+          "Mix different dice",
+          "Mix a d20 with two six-sided dice, or roll up to 100 dice at once.",
+          "View settings"
+        ],
+        [
+          "Explore your rolls",
+          "Check past rolls in your history and see how often totals come up in a bar chart.",
+          "See the chart"
+        ]
+      ],
+      "captions": {
+        "two": "Roll dice",
+        "many": "Multiple dice",
+        "settings": "Mix and match",
+        "graph": "Charts and history",
+        "dark": "Dark mode"
+      },
+      "try": "Roll online",
+      "images": {
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.43.29.png",
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.43.35.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.43.37.png",
+        "many": "pixel_6/Screenshot_1753365561.png",
+        "dark": "nexus_5X/Screenshot_1753417553.png"
+      },
+      "legal": [
+        "Terms of Use",
+        "Privacy Policy"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Get it on Google Play (Smart Dice: Dice Roller)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "Download on the App Store (Smart Dice: Dice Roller)"
+        }
+      },
+      "expand": "Enlarge"
+    }
   },
   "es": {
     "app_name": "Dados Smart: Lanzar dados",
@@ -81,7 +597,91 @@
     "total": "Total",
     "roll": "Lanzar dados",
     "announcement": "Tirada {roll}. Resultados: {faces}. Total {total}.",
-    "noscript": "Activa JavaScript para lanzar dados en tu navegador."
+    "noscript": "Activa JavaScript para lanzar dados en tu navegador.",
+    "landing": {
+      "language": "Español",
+      "brand": "Dados Smart",
+      "line1": "Lanza los dados.",
+      "line2": "Comparte la tirada.",
+      "lead": "Todos en la sala ven cada tirada al instante. Lanza hasta 100 dados y consulta el historial y los gráficos.",
+      "price": "Gratis con anuncios y compras en la app",
+      "try": "Probar en línea",
+      "limit": "Hasta 6 dados",
+      "sample": "Ejemplo",
+      "share": "Compartir en la app",
+      "you": "Tú",
+      "friend": "Tu amigo",
+      "example": "Es un ejemplo. No se ha enviado nada.",
+      "features": "Funciones",
+      "screens": "Pantallas",
+      "faq": "Preguntas",
+      "close": "Cerrar",
+      "steps": [
+        "Crea una sala y pasa el PIN a tus amigos. Todos verán cada tirada."
+      ],
+      "questions": [
+        [
+          "¿Cuántos dados puedo lanzar?",
+          "En el navegador puedes lanzar de 1 a 6 dados con el mismo número de caras. En la app puedes combinar distintos tipos y lanzar hasta 100 dados a la vez."
+        ],
+        [
+          "¿Cómo juego con amigos?",
+          "Crea una sala y pasa el PIN a tus amigos. Todos verán cada tirada."
+        ],
+        [
+          "¿Puedo jugar sin conexión?",
+          "Sí, si juegas a solas. Para compartir necesitas internet."
+        ]
+      ],
+      "cards": [
+        [
+          "Multijugador en Tiempo Real",
+          "Crea o únete a salas privadas y tira dados juntos. Ve los resultados de todos al instante.",
+          "Compartir en la app"
+        ],
+        [
+          "Configuraciones Personalizadas",
+          "Tira hasta 100 dados a la vez. Elige tipos de dados, reinicia con un toque.",
+          "Ajustes"
+        ],
+        [
+          "Análisis Detallado",
+          "Rastrea tus tiradas de dados a lo largo del tiempo. Ve gráficos de barras y registros para analizar patrones.",
+          "Gráfico"
+        ]
+      ],
+      "captions": {
+        "two": "Lanzar dados",
+        "many": "Varios dados",
+        "settings": "Ajustes",
+        "graph": "Gráfico",
+        "dark": "Modo oscuro"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.43.48.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.43.50.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.43.52.png",
+        "many": "pixel_6/Screenshot_1753365803.png",
+        "dark": "nexus_5X/Screenshot_1753417592.png"
+      },
+      "legal": [
+        "Términos de Uso",
+        "Política de Privacidad"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Disponible en Google Play (Dados Smart: Lanzar dados)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "Descargar en App Store (Dados Smart: Lanzar dados)"
+        }
+      },
+      "expand": "Ampliar"
+    }
   },
   "fi": {
     "app_name": "Älykäs Noppa: Nopanheitto",
@@ -93,7 +693,91 @@
     "total": "Yhteensä",
     "roll": "Heitä noppia",
     "announcement": "Heitto {roll}. Silmäluvut: {faces}. Yhteensä {total}.",
-    "noscript": "Ota JavaScript käyttöön, niin voit heittää noppaa selaimessa."
+    "noscript": "Ota JavaScript käyttöön, niin voit heittää noppaa selaimessa.",
+    "landing": {
+      "language": "Suomi",
+      "brand": "Älykäs Noppa",
+      "line1": "Heitä noppaa.",
+      "line2": "Jaa tulos.",
+      "lead": "Huoneen pelaajat näkevät heitot heti. Heitä jopa 100 noppaa ja katso historiaa ja kaavioita.",
+      "price": "Ilmainen, sisältää mainoksia ja sovelluksen sisäisiä ostoja",
+      "try": "Kokeile verkossa",
+      "limit": "Enintään 6 noppaa",
+      "sample": "Esimerkki",
+      "share": "Jako sovelluksessa",
+      "you": "Sinä",
+      "friend": "Kaveri",
+      "example": "Vain esimerkki. Mitään ei lähetetty.",
+      "features": "Toiminnot",
+      "screens": "Näytöt",
+      "faq": "Kysymykset",
+      "close": "Sulje",
+      "steps": [
+        "Luo huone ja anna PIN-koodi kavereillesi. Kaikki näkevät jokaisen heiton."
+      ],
+      "questions": [
+        [
+          "Kuinka monta noppaa voin heittää?",
+          "Selaimessa voit heittää 1–6 noppaa, joissa on yhtä monta tahkoa. Sovelluksessa voit yhdistellä erilaisia noppia ja heittää jopa 100 noppaa kerralla."
+        ],
+        [
+          "Miten pelaan kavereiden kanssa?",
+          "Luo huone ja anna PIN-koodi kavereillesi. Kaikki näkevät jokaisen heiton."
+        ],
+        [
+          "Voinko pelata ilman verkkoyhteyttä?",
+          "Yksin kyllä. Tulosten jakaminen vaatii verkkoyhteyden."
+        ]
+      ],
+      "cards": [
+        [
+          "Reaaliaikainen Moninpeli",
+          "Luo tai liity yksityisiin huoneisiin noppien heittämiseen yhdessä. Katso kaikki tulokset heti ja pelaa kuin istuisitte samassa pöydässä.",
+          "Jako sovelluksessa"
+        ],
+        [
+          "Mukautuvat Noppa-asetukset",
+          "Heitä jopa 100 noppaa samanaikaisesti. Valitse noppatyyppi, nollaa yhdellä napautuksella ja mukauta kaikki peliisi.",
+          "Asetukset"
+        ],
+        [
+          "Yksityiskohtainen Noppa-analyysi",
+          "Seuraa noppatuloksia ajan myötä. Näytä pylväskaavioita ja lokit määrittelyjen analysointiin tai vain hauskanpitoon.",
+          "Kaavio"
+        ]
+      ],
+      "captions": {
+        "two": "Heitä noppia",
+        "many": "Useita noppia",
+        "settings": "Asetukset",
+        "graph": "Kaavio",
+        "dark": "Tumma tila"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.44.58.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.44.59.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.45.02.png",
+        "many": "pixel_6/Screenshot_1753366032.png",
+        "dark": "nexus_5X/Screenshot_1753417661.png"
+      },
+      "legal": [
+        "Käyttöehdot",
+        "Tietosuojakäytäntö"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Lataa Google Playstä (Älykäs Noppa: Nopanheitto)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "Lataa App Storesta (Älykäs Noppa: Nopanheitto)"
+        }
+      },
+      "expand": "Suurenna"
+    }
   },
   "fr": {
     "app_name": "Dé Malin : Lancer de dés",
@@ -105,7 +789,91 @@
     "total": "Total",
     "roll": "Lancer les dés",
     "announcement": "Lancer {roll}. Résultats : {faces}. Total : {total}.",
-    "noscript": "Activez JavaScript pour lancer les dés dans votre navigateur."
+    "noscript": "Activez JavaScript pour lancer les dés dans votre navigateur.",
+    "landing": {
+      "language": "Français",
+      "brand": "Dé Malin",
+      "line1": "Lancez les dés.",
+      "line2": "Partagez le résultat.",
+      "lead": "Dans votre salon, chaque lancer est visible en direct. Lancez jusqu’à 100 dés et consultez l’historique et les graphiques.",
+      "price": "Gratuit avec publicités et achats intégrés",
+      "try": "Essayer en ligne",
+      "limit": "Jusqu’à 6 dés",
+      "sample": "Exemple",
+      "share": "Partage dans l’appli",
+      "you": "Vous",
+      "friend": "Votre ami",
+      "example": "Exemple uniquement. Aucun envoi.",
+      "features": "Fonctions",
+      "screens": "Captures",
+      "faq": "FAQ",
+      "close": "Fermer",
+      "steps": [
+        "Créez un salon et donnez le code PIN à vos amis. Tout le monde voit chaque lancer."
+      ],
+      "questions": [
+        [
+          "Combien de dés puis-je lancer ?",
+          "Dans le navigateur, vous pouvez lancer de 1 à 6 dés ayant le même nombre de faces. Dans l’appli, vous pouvez combiner différents types de dés et en lancer jusqu’à 100 à la fois."
+        ],
+        [
+          "Comment jouer avec mes amis ?",
+          "Créez un salon et donnez le code PIN à vos amis. Tout le monde voit chaque lancer."
+        ],
+        [
+          "Puis-je jouer hors connexion ?",
+          "Oui, en solo. Le partage nécessite une connexion Internet."
+        ]
+      ],
+      "cards": [
+        [
+          "Multijoueur en Temps Réel",
+          "Créez ou rejoignez des salles privées et lancez les dés ensemble. Voyez les résultats de tous instantanément.",
+          "Partage dans l’appli"
+        ],
+        [
+          "Paramètres Personnalisés",
+          "Lancez jusqu'à 100 dés à la fois. Choisissez les types de dés, réinitialisez d'un toucher.",
+          "Réglages"
+        ],
+        [
+          "Analyse Détaillée",
+          "Suivez vos lancers de dés au fil du temps. Consultez des graphiques en barres et des journaux pour analyser les motifs.",
+          "Graphique"
+        ]
+      ],
+      "captions": {
+        "two": "Lancer les dés",
+        "many": "Plusieurs dés",
+        "settings": "Réglages",
+        "graph": "Graphique",
+        "dark": "Mode sombre"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.45.29.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.45.31.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.45.34.png",
+        "many": "pixel_6/Screenshot_1753369404.png",
+        "dark": "nexus_5X/Screenshot_1753417691.png"
+      },
+      "legal": [
+        "Conditions d'Utilisation",
+        "Politique de Confidentialité"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Disponible sur Google Play (Dé Malin : Lancer de dés)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "Télécharger sur l'App Store (Dé Malin : Lancer de dés)"
+        }
+      },
+      "expand": "Agrandir"
+    }
   },
   "hi": {
     "app_name": "स्मार्ट पासा: पासे फेंकें",
@@ -117,7 +885,91 @@
     "total": "कुल",
     "roll": "पासे फेंकें",
     "announcement": "फेंक संख्या {roll}। पासों पर आए अंक: {faces}। कुल {total}।",
-    "noscript": "ब्राउज़र में पासे फेंकने के लिए JavaScript चालू करें।"
+    "noscript": "ब्राउज़र में पासे फेंकने के लिए JavaScript चालू करें।",
+    "landing": {
+      "language": "हिन्दी",
+      "brand": "स्मार्ट पासा",
+      "line1": "पासे फेंकें।",
+      "line2": "नतीजे बाँटें।",
+      "lead": "रूम में सभी दोस्तों को नतीजे तुरंत दिखते हैं। एक साथ 100 पासे फेंकें और इतिहास व ग्राफ़ देखें।",
+      "price": "मुफ़्त · विज्ञापन और इन-ऐप खरीदारी",
+      "try": "ब्राउज़र में आज़माएँ",
+      "limit": "6 पासों तक",
+      "sample": "नमूना",
+      "share": "ऐप में शेयर करें",
+      "you": "आप",
+      "friend": "दोस्त",
+      "example": "यह सिर्फ़ उदाहरण है। कुछ भेजा नहीं गया।",
+      "features": "खूबियाँ",
+      "screens": "स्क्रीन",
+      "faq": "आम सवाल",
+      "close": "बंद करें",
+      "steps": [
+        "रूम बनाकर दोस्तों को PIN दें। सभी को हर बार नतीजा दिखेगा।"
+      ],
+      "questions": [
+        [
+          "कितने पासे फेंक सकते हैं?",
+          "ब्राउज़र में आप एक जैसे 1 से 6 पासे फेंक सकते हैं। ऐप में आप अलग-अलग तरह के 100 पासे तक एक साथ फेंक सकते हैं।"
+        ],
+        [
+          "दोस्तों के साथ कैसे खेलें?",
+          "रूम बनाकर दोस्तों को PIN दें। सभी को हर बार नतीजा दिखेगा।"
+        ],
+        [
+          "क्या ऑफ़लाइन खेल सकते हैं?",
+          "हाँ, अकेले खेल सकते हैं। शेयर करने के लिए इंटरनेट चाहिए।"
+        ]
+      ],
+      "cards": [
+        [
+          "रीयल-टाइम मल्टीप्लेयर",
+          "प्राइवेट रूम बनाएं या जॉइन करें और साथ में पासा फेंकें। सभी के रिजल्ट तुरंत देखें।",
+          "ऐप में शेयर करें"
+        ],
+        [
+          "कस्टम पासा सेटिंग्स",
+          "एक बार में 100 तक पासा फेंकें। पासा के प्रकार चुनें, एक टैप से रीसेट करें।",
+          "सेटिंग"
+        ],
+        [
+          "विस्तृत पासा विश्लेषण",
+          "समय के साथ अपने पासा फेंकने को ट्रैक करें। पैटर्न का विश्लेषण करने के लिए बार चार्ट और लॉग देखें।",
+          "ग्राफ़"
+        ]
+      ],
+      "captions": {
+        "two": "पासे फेंकें",
+        "many": "कई पासे",
+        "settings": "सेटिंग",
+        "graph": "ग्राफ़",
+        "dark": "डार्क मोड"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.45.48.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.45.50.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.45.52.png",
+        "many": "pixel_6/Screenshot_1753369426.png",
+        "dark": "nexus_5X/Screenshot_1753417759.png"
+      },
+      "legal": [
+        "उपयोग की शर्तें",
+        "गोपनीयता नीति"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Google Play पर उपलब्ध (स्मार्ट पासा: पासे फेंकें)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "App Store से डाउनलोड करें (स्मार्ट पासा: पासे फेंकें)"
+        }
+      },
+      "expand": "बड़ा करें"
+    }
   },
   "hu": {
     "app_name": "Okos Kocka: Kockadobás",
@@ -129,7 +981,91 @@
     "total": "Összeg",
     "roll": "Kockadobás",
     "announcement": "{roll}. dobás. Eredmények: {faces}. Összeg: {total}.",
-    "noscript": "Kapcsold be a JavaScriptet, hogy a böngészőben dobhass."
+    "noscript": "Kapcsold be a JavaScriptet, hogy a böngészőben dobhass.",
+    "landing": {
+      "language": "Magyar",
+      "brand": "Okos Kocka",
+      "line1": "Dobj a kockákkal!",
+      "line2": "Oszd meg az eredményt!",
+      "lead": "A szobában mindenki azonnal látja a dobást. Dobj akár 100 kockával, és nézd meg az előzményeket és a grafikonokat.",
+      "price": "Ingyenes, reklámokkal és alkalmazáson belüli vásárlásokkal",
+      "try": "Online próba",
+      "limit": "Legfeljebb 6 kocka",
+      "sample": "Minta",
+      "share": "Megosztás az appban",
+      "you": "Te",
+      "friend": "Barátod",
+      "example": "Csak példa. Nem küldtünk el semmit.",
+      "features": "Funkciók",
+      "screens": "Képernyők",
+      "faq": "GYIK",
+      "close": "Bezárás",
+      "steps": [
+        "Hozz létre egy szobát, és add meg a PIN-kódot a barátaidnak. Mindenki látja a dobásokat."
+      ],
+      "questions": [
+        [
+          "Hány kockával dobhatok?",
+          "A böngészőben 1–6 azonos oldalszámú kockával dobhatsz. Az alkalmazásban többféle kockát kombinálhatsz, és egyszerre akár 100 kockával is dobhatsz."
+        ],
+        [
+          "Hogyan játszhatok a barátaimmal?",
+          "Hozz létre egy szobát, és add meg a PIN-kódot a barátaidnak. Mindenki látja a dobásokat."
+        ],
+        [
+          "Lehet offline játszani?",
+          "Egyedül igen. A megosztáshoz internetkapcsolat kell."
+        ]
+      ],
+      "cards": [
+        [
+          "Valós Idejű Többjátékos",
+          "Hozzon létre vagy csatlakozzon privát szobákhoz, hogy együtt dobjon kockát. Azonnal lássa mindenki eredményét és játsszon, mintha ugyanazon az asztalnál ülne.",
+          "Megosztás az appban"
+        ],
+        [
+          "Egyéni Kocka Beállítások",
+          "Dobjon akár 100 kockát egyszerre. Válassza ki a kocka típusát, állítsa vissza egy érintéssel és szabja testre mindent a játékához.",
+          "Beállítások"
+        ],
+        [
+          "Részletes Kocka Elemzés",
+          "Kövesse a kocka eredményeket az idő múlásával. Jelenítsen meg oszlopdiagramokat és naplókat a minták elemzéséhez, vagy egyszerűen szórakozzon.",
+          "Grafikon"
+        ]
+      ],
+      "captions": {
+        "two": "Kockadobás",
+        "many": "Több kocka",
+        "settings": "Beállítások",
+        "graph": "Grafikon",
+        "dark": "Sötét mód"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.46.19.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.46.21.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.46.24.png",
+        "many": "pixel_6/Screenshot_1753369530.png",
+        "dark": "nexus_5X/Screenshot_1753417786.png"
+      },
+      "legal": [
+        "Használati Feltételek",
+        "Adatvédelmi Irányelvek"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Letöltés a Google Play-ből (Okos Kocka: Kockadobás)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "Letöltés az App Store-ból (Okos Kocka: Kockadobás)"
+        }
+      },
+      "expand": "Nagyítás"
+    }
   },
   "id": {
     "app_name": "Dadu Pintar: Lempar Dadu",
@@ -141,7 +1077,91 @@
     "total": "Total",
     "roll": "Lempar dadu",
     "announcement": "Lemparan ke-{roll}. Mata dadu: {faces}. Total {total}.",
-    "noscript": "Aktifkan JavaScript untuk melempar dadu di browser."
+    "noscript": "Aktifkan JavaScript untuk melempar dadu di browser.",
+    "landing": {
+      "language": "Bahasa Indonesia",
+      "brand": "Dadu Pintar",
+      "line1": "Lempar dadu.",
+      "line2": "Bagikan hasilnya.",
+      "lead": "Teman di ruang yang sama langsung melihat hasilnya. Lempar hingga 100 dadu dan lihat riwayat serta grafik.",
+      "price": "Gratis dengan iklan dan pembelian dalam aplikasi",
+      "try": "Coba di web",
+      "limit": "Hingga 6 dadu",
+      "sample": "Contoh",
+      "share": "Berbagi di aplikasi",
+      "you": "Anda",
+      "friend": "Teman",
+      "example": "Hanya contoh. Tidak ada yang dikirim.",
+      "features": "Fitur",
+      "screens": "Tampilan",
+      "faq": "Tanya jawab",
+      "close": "Tutup",
+      "steps": [
+        "Buat ruang dan bagikan PIN kepada teman. Semua dapat melihat hasil lemparan."
+      ],
+      "questions": [
+        [
+          "Berapa dadu yang bisa dilempar?",
+          "Di browser, kamu bisa melempar 1–6 dadu dengan jumlah sisi yang sama. Di aplikasi, kamu bisa menggabungkan berbagai jenis dadu dan melempar hingga 100 dadu sekaligus."
+        ],
+        [
+          "Bagaimana cara bermain dengan teman?",
+          "Buat ruang dan bagikan PIN kepada teman. Semua dapat melihat hasil lemparan."
+        ],
+        [
+          "Bisa bermain tanpa internet?",
+          "Bisa jika sendiri. Berbagi hasil memerlukan internet."
+        ]
+      ],
+      "cards": [
+        [
+          "Multiplayer Real-time",
+          "Buat atau bergabung dengan ruang pribadi untuk melempar dadu bersama. Lihat hasil semua orang secara instan dan bermain seperti berada di meja yang sama.",
+          "Berbagi di aplikasi"
+        ],
+        [
+          "Pengaturan Dadu Kustom",
+          "Lempar hingga 100 dadu sekaligus. Pilih jenis dadu, reset dengan satu ketukan, dan sesuaikan semuanya untuk permainan Anda.",
+          "Pengaturan"
+        ],
+        [
+          "Analisis Dadu Detail",
+          "Lacak hasil dadu dari waktu ke waktu. Tampilkan grafik batang dan log untuk menganalisis pola atau hanya bersenang-senang.",
+          "Grafik"
+        ]
+      ],
+      "captions": {
+        "two": "Lempar dadu",
+        "many": "Banyak dadu",
+        "settings": "Pengaturan",
+        "graph": "Grafik",
+        "dark": "Mode gelap"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.47.03.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.47.05.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.47.08.png",
+        "many": "pixel_6/Screenshot_1753369548.png",
+        "dark": "nexus_5X/Screenshot_1753417851.png"
+      },
+      "legal": [
+        "Syarat dan Ketentuan",
+        "Kebijakan Privasi"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Dapatkan di Google Play (Dadu Pintar: Lempar Dadu)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "Download di App Store (Dadu Pintar: Lempar Dadu)"
+        }
+      },
+      "expand": "Perbesar"
+    }
   },
   "it": {
     "app_name": "Dado Smart: Lancio di dadi",
@@ -153,7 +1173,91 @@
     "total": "Totale",
     "roll": "Lancia i dadi",
     "announcement": "Lancio {roll}. Risultati: {faces}. Totale {total}.",
-    "noscript": "Attiva JavaScript per lanciare i dadi nel browser."
+    "noscript": "Attiva JavaScript per lanciare i dadi nel browser.",
+    "landing": {
+      "language": "Italiano",
+      "brand": "Dado Smart",
+      "line1": "Lancia i dadi.",
+      "line2": "Condividi il tiro.",
+      "lead": "Gli amici nella stanza vedono subito ogni tiro. Lancia fino a 100 dadi e consulta cronologia e grafici.",
+      "price": "Gratis con pubblicità e acquisti in-app",
+      "try": "Prova online",
+      "limit": "Fino a 6 dadi",
+      "sample": "Esempio",
+      "share": "Condividi nell’app",
+      "you": "Tu",
+      "friend": "Amico",
+      "example": "Solo un esempio. Nessun invio.",
+      "features": "Funzioni",
+      "screens": "Schermate",
+      "faq": "Domande",
+      "close": "Chiudi",
+      "steps": [
+        "Crea una stanza e comunica il PIN agli amici. Tutti vedranno ogni tiro."
+      ],
+      "questions": [
+        [
+          "Quanti dadi posso lanciare?",
+          "Nel browser puoi lanciare da 1 a 6 dadi con lo stesso numero di facce. Nell’app puoi combinare tipi diversi e lanciare fino a 100 dadi alla volta."
+        ],
+        [
+          "Come gioco con gli amici?",
+          "Crea una stanza e comunica il PIN agli amici. Tutti vedranno ogni tiro."
+        ],
+        [
+          "Posso giocare offline?",
+          "Sì, se giochi da solo. Per condividere serve Internet."
+        ]
+      ],
+      "cards": [
+        [
+          "Multiplayer in Tempo Reale",
+          "Crea o unisciti a stanze private per lanciare i dadi insieme. Vedi i risultati di tutti istantaneamente e gioca come se foste allo stesso tavolo.",
+          "Condividi nell’app"
+        ],
+        [
+          "Impostazioni Dadi Personalizzabili",
+          "Lancia fino a 100 dadi contemporaneamente. Scegli il tipo di dado, resetta con un tocco e personalizza tutto per il tuo gioco.",
+          "Impostazioni"
+        ],
+        [
+          "Analisi Dadi Dettagliata",
+          "Tieni traccia dei risultati dei dadi nel tempo. Visualizza grafici a barre e log per analizzare i pattern o semplicemente divertiti.",
+          "Grafico"
+        ]
+      ],
+      "captions": {
+        "two": "Lancia i dadi",
+        "many": "Più dadi",
+        "settings": "Impostazioni",
+        "graph": "Grafico",
+        "dark": "Tema scuro"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.47.20.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.47.22.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.47.25.png",
+        "many": "pixel_6/Screenshot_1753369599.png",
+        "dark": "nexus_5X/Screenshot_1753417891.png"
+      },
+      "legal": [
+        "Termini e Condizioni",
+        "Informativa sulla Privacy"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Scarica su Google Play (Dado Smart: Lancio di dadi)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "Scarica su App Store (Dado Smart: Lancio di dadi)"
+        }
+      },
+      "expand": "Ingrandisci"
+    }
   },
   "ja": {
     "app_name": "多機能サイコロ - ダイス・出目共有",
@@ -161,12 +1265,108 @@
     "heading": "オンラインでサイコロを振る",
     "intro": "サイコロの個数と面数を選んで、ブラウザで一度に1〜6個振れます。",
     "rooms": "プライベートルームの作成と出目のリアルタイム共有はアプリで使えます。",
-    "count": "サイコロの個数",
-    "side_count": "サイコロの面数",
+    "count": "個数",
+    "side_count": "面数",
     "total": "合計",
     "roll": "サイコロを振る",
     "announcement": "{roll}回目。出目は{faces}。合計は{total}。",
-    "noscript": "ブラウザでサイコロを振るには、JavaScriptを有効にしてください。"
+    "noscript": "ブラウザでサイコロを振るには、JavaScriptを有効にしてください。",
+    "landing": {
+      "language": "日本語",
+      "brand": "多機能サイコロ",
+      "line1": "サイコロを振って、",
+      "line2": "出目をシェア。",
+      "lead": "離れた友だちのスマホにも、|振った瞬間に同じ出目が。\n一度に最大100個まで振れて、|履歴もグラフも見られます。",
+      "price": "基本無料・広告／アプリ内購入あり",
+      "limit": "一度に6個まで",
+      "sample": "見本",
+      "share": "アプリでの共有例を見る",
+      "share_title": "アプリで出目を共有するには",
+      "you": "あなた",
+      "friend": "友だち",
+      "example": "出目の共有例です。実際には送信されません。",
+      "after": "今の出目を使った例です。実際には送信されません。",
+      "steps": [
+        "アプリでルームを作ります。",
+        "友だちがPINを入力して参加します。",
+        "誰かが振ると、全員に出目が届きます。"
+      ],
+      "features": "アプリの特長",
+      "feature_heading": "アプリでできること",
+      "screens": "アプリ画面",
+      "screen_heading": "アプリの画面",
+      "faq": "よくある質問",
+      "faq_heading": "よくある質問",
+      "close": "閉じる",
+      "blog": "開発日記",
+      "questions": [
+        [
+          "ブラウザとアプリで何が違いますか？",
+          "ブラウザでは、同じ面数のサイコロを1〜6個振れます。アプリなら最大100個まで組み合わせて振れます。ルームでの共有、履歴、グラフもアプリの機能です。"
+        ],
+        [
+          "iPhoneとAndroidで一緒に遊べますか？",
+          "はい。アプリを開き、1人がルームを作成します。ほかの人は教えてもらったPINを入力して参加できます。"
+        ],
+        [
+          "オフラインでも使えますか？",
+          "アプリでひとりで振るときは、オフラインでも使えます。ルームでの出目の共有にはインターネット接続が必要です。"
+        ],
+        [
+          "出目はいつでもグラフで見られますか？",
+          "出目の合計の範囲が広い設定ではグラフは表示されません。個々の結果は履歴で確認できます。"
+        ]
+      ],
+      "cards": [
+        [
+          "離れた仲間と出目を共有",
+          "ルームのPINを友だちに伝えるだけ。誰かが振ると、全員のスマホに同じ結果が届きます。",
+          "共有の仕組みを見る"
+        ],
+        [
+          "違う面数のダイスを一度に",
+          "6面を2個と20面を1個。面数の違うダイスを組み合わせて、最大100個まで一度に振れます。",
+          "設定画面を見る"
+        ],
+        [
+          "出目の傾向をグラフで",
+          "何回振って、どの目がよく出たか。履歴と棒グラフで、遊んだあとも振り返れます。",
+          "グラフを見る"
+        ]
+      ],
+      "captions": {
+        "two": "サイコロを振る",
+        "many": "まとめて振る",
+        "settings": "個数と面数の設定",
+        "graph": "グラフと履歴",
+        "dark": "ダークモード"
+      },
+      "try": "ブラウザで試す",
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.47.44.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.47.48.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.47.50.png",
+        "many": "pixel_6/Screenshot_1753362349.png",
+        "dark": "nexus_5X/Screenshot_1753418029.png"
+      },
+      "legal": [
+        "利用規約",
+        "プライバシーポリシー"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_Japanese.png",
+          "alt": "Google Playで手に入れよう (多機能サイコロ：さいころ・ダイスアプリ TRPG対応)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_JP_RGB_blk_100317.svg",
+          "alt": "App Storeからダウンロード (多機能サイコロ - ダイス・出目共有)"
+        }
+      },
+      "expand": "大きく表示"
+    }
   },
   "ko": {
     "app_name": "스마트 주사위 - 굴리기와 결과 공유",
@@ -178,7 +1378,91 @@
     "total": "합계",
     "roll": "주사위 굴리기",
     "announcement": "{roll}번째 굴리기. 나온 눈은 {faces}. 합계는 {total}.",
-    "noscript": "브라우저에서 주사위를 굴리려면 JavaScript를 켜 주세요."
+    "noscript": "브라우저에서 주사위를 굴리려면 JavaScript를 켜 주세요.",
+    "landing": {
+      "language": "한국어",
+      "brand": "스마트 주사위",
+      "line1": "주사위를 굴리고",
+      "line2": "결과를 공유해요.",
+      "lead": "같은 방에 있는 친구들에게 결과가 바로 보여요. 한 번에 최대 100개까지 굴리고 기록과 그래프를 확인하세요.",
+      "price": "무료 · 광고 및 앱 내 구매 포함",
+      "try": "웹에서 체험",
+      "limit": "최대 6개",
+      "sample": "예시",
+      "share": "앱에서 공유하는 방법",
+      "you": "나",
+      "friend": "친구",
+      "example": "예시이며 실제로 전송되지 않습니다.",
+      "features": "앱 기능",
+      "screens": "앱 화면",
+      "faq": "자주 묻는 질문",
+      "close": "닫기",
+      "steps": [
+        "방을 만들고 친구에게 PIN을 알려 주세요. 누가 굴려도 모두가 결과를 볼 수 있어요."
+      ],
+      "questions": [
+        [
+          "몇 개까지 굴릴 수 있나요?",
+          "브라우저에서는 면 수가 같은 주사위를 1~6개 굴릴 수 있어요. 앱에서는 면 수가 다른 주사위를 섞어 한 번에 최대 100개까지 굴릴 수 있어요."
+        ],
+        [
+          "친구와 어떻게 함께하나요?",
+          "방을 만들고 친구에게 PIN을 알려 주세요. 누가 굴려도 모두가 결과를 볼 수 있어요."
+        ],
+        [
+          "오프라인에서도 되나요?",
+          "혼자 굴릴 때는 가능합니다. 결과를 공유하려면 인터넷 연결이 필요합니다."
+        ]
+      ],
+      "cards": [
+        [
+          "실시간 멀티플레이어",
+          "개인방을 만들거나 참여하여 함께 주사위를 굴리세요. 모든 사람의 결과를 즉시 확인할 수 있습니다.",
+          "앱에서 공유하는 방법"
+        ],
+        [
+          "커스텀 주사위 설정",
+          "한 번에 최대 100개의 주사위를 굴릴 수 있습니다. 주사위 유형을 선택하고, 원터치로 리셋.",
+          "설정"
+        ],
+        [
+          "상세한 주사위 분석",
+          "시간이 지남에 따라 주사위 결과를 추적합니다. 막대 그래프와 로그로 패턴을 분석.",
+          "그래프"
+        ]
+      ],
+      "captions": {
+        "two": "주사위 굴리기",
+        "many": "여러 개 굴리기",
+        "settings": "설정",
+        "graph": "그래프",
+        "dark": "다크 모드"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.48.11.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.48.13.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.48.17.png",
+        "many": "pixel_6/Screenshot_1753369638.png",
+        "dark": "nexus_5X/Screenshot_1753418054.png"
+      },
+      "legal": [
+        "이용약관",
+        "개인정보처리방침"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Google Play에서 다운로드 (스마트 주사위 - 굴리기와 결과 공유)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "App Store에서 다운로드 (스마트 주사위 - 굴리기와 결과 공유)"
+        }
+      },
+      "expand": "크게 보기"
+    }
   },
   "nl": {
     "app_name": "Slimme Dobbelsteen: Gooien",
@@ -190,7 +1474,91 @@
     "total": "Totaal",
     "roll": "Dobbelstenen gooien",
     "announcement": "Worp {roll}. Gegooid: {faces}. Totaal {total}.",
-    "noscript": "Schakel JavaScript in om in je browser te dobbelen."
+    "noscript": "Schakel JavaScript in om in je browser te dobbelen.",
+    "landing": {
+      "language": "Nederlands",
+      "brand": "Slimme Dobbelsteen",
+      "line1": "Gooi de dobbelstenen.",
+      "line2": "Deel de worp.",
+      "lead": "Iedereen in de kamer ziet elke worp meteen. Gooi tot 100 dobbelstenen en bekijk je geschiedenis en grafieken.",
+      "price": "Gratis met advertenties en in-app aankopen",
+      "try": "Online proberen",
+      "limit": "Tot 6 dobbelstenen",
+      "sample": "Voorbeeld",
+      "share": "Delen in de app",
+      "you": "Jij",
+      "friend": "Vriend",
+      "example": "Dit is een voorbeeld. Er is niets verzonden.",
+      "features": "Functies",
+      "screens": "Schermen",
+      "faq": "Veelgestelde vragen",
+      "close": "Sluiten",
+      "steps": [
+        "Maak een kamer en geef je vrienden de pincode. Iedereen ziet elke worp."
+      ],
+      "questions": [
+        [
+          "Hoeveel dobbelstenen kan ik gooien?",
+          "In de browser kun je 1 tot 6 dobbelstenen met evenveel zijden gooien. In de app kun je verschillende soorten combineren en tot 100 dobbelstenen tegelijk gooien."
+        ],
+        [
+          "Hoe speel ik met vrienden?",
+          "Maak een kamer en geef je vrienden de pincode. Iedereen ziet elke worp."
+        ],
+        [
+          "Kan ik offline spelen?",
+          "Ja, als je alleen speelt. Voor delen is internet nodig."
+        ]
+      ],
+      "cards": [
+        [
+          "Real-time Multiplayer",
+          "Maak of neem deel aan privéruimtes om samen dobbelstenen te gooien. Zie de resultaten van iedereen direct en speel alsof je aan dezelfde tafel zit.",
+          "Delen in de app"
+        ],
+        [
+          "Aangepaste Dobbelsteen Instellingen",
+          "Gooi tot 100 dobbelstenen tegelijk. Kies het type dobbelsteen, reset met één tik en pas alles aan voor je spel.",
+          "Instellingen"
+        ],
+        [
+          "Gedetailleerde Dobbelsteen Analyse",
+          "Houd dobbelsteenresultaten bij in de loop van de tijd. Toon staafdiagrammen en logs om patronen te analyseren of gewoon plezier te hebben.",
+          "Grafiek"
+        ]
+      ],
+      "captions": {
+        "two": "Dobbelstenen gooien",
+        "many": "Meerdere stenen",
+        "settings": "Instellingen",
+        "graph": "Grafiek",
+        "dark": "Donkere modus"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.48.37.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.48.39.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.48.41.png",
+        "many": "pixel_6/Screenshot_1753369692.png",
+        "dark": "nexus_5X/Screenshot_1753418151.png"
+      },
+      "legal": [
+        "Algemene Voorwaarden",
+        "Privacybeleid"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Download op Google Play (Slimme Dobbelsteen: Gooien)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "Download in App Store (Slimme Dobbelsteen: Gooien)"
+        }
+      },
+      "expand": "Vergroten"
+    }
   },
   "no": {
     "app_name": "Smart Terning: Terningkast",
@@ -202,7 +1570,91 @@
     "total": "Sum",
     "roll": "Kast terningene",
     "announcement": "Kast {roll}. Terningene viser {faces}. Summen er {total}.",
-    "noscript": "Slå på JavaScript for å kaste terninger i nettleseren."
+    "noscript": "Slå på JavaScript for å kaste terninger i nettleseren.",
+    "landing": {
+      "language": "Norsk",
+      "brand": "Smart Terning",
+      "line1": "Kast terningene.",
+      "line2": "Del resultatet.",
+      "lead": "Venner i rommet ser hvert kast med én gang. Kast opptil 100 terninger og se historikk og grafer.",
+      "price": "Gratis med annonser og kjøp i appen",
+      "try": "Prøv på nett",
+      "limit": "Opptil 6 terninger",
+      "sample": "Eksempel",
+      "share": "Deling i appen",
+      "you": "Du",
+      "friend": "Venn",
+      "example": "Bare et eksempel. Ingenting er sendt.",
+      "features": "Funksjoner",
+      "screens": "Skjermbilder",
+      "faq": "Vanlige spørsmål",
+      "close": "Lukk",
+      "steps": [
+        "Opprett et rom og gi vennene dine PIN-koden. Alle ser hvert kast."
+      ],
+      "questions": [
+        [
+          "Hvor mange terninger kan jeg kaste?",
+          "I nettleseren kan du kaste 1–6 terninger med like mange sider. I appen kan du kombinere ulike typer og kaste opptil 100 terninger om gangen."
+        ],
+        [
+          "Hvordan spiller jeg med venner?",
+          "Opprett et rom og gi vennene dine PIN-koden. Alle ser hvert kast."
+        ],
+        [
+          "Kan jeg spille uten nett?",
+          "Ja, alene. Deling krever internett."
+        ]
+      ],
+      "cards": [
+        [
+          "Sanntid Multiplayer",
+          "Opprett eller bli med i private rom for å kaste terninger sammen. Se alle resultater øyeblikkelig og spill som om dere sitter ved samme bord.",
+          "Deling i appen"
+        ],
+        [
+          "Tilpassede Terning Innstillinger",
+          "Kast opptil 100 terninger samtidig. Velg terningtype, tilbakestill med ett trykk og tilpass alt til spillet ditt.",
+          "Innstillinger"
+        ],
+        [
+          "Detaljert Terning Analyse",
+          "Spor terningresultater over tid. Vis søylediagrammer og logger for å analysere mønstre eller bare ha det gøy.",
+          "Graf"
+        ]
+      ],
+      "captions": {
+        "two": "Kast terningene",
+        "many": "Flere terninger",
+        "settings": "Innstillinger",
+        "graph": "Graf",
+        "dark": "Mørk modus"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.48.57.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.49.00.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.49.02.png",
+        "many": "pixel_6/Screenshot_1753369715.png",
+        "dark": "nexus_5X/Screenshot_1753418172.png"
+      },
+      "legal": [
+        "Bruksvilkår",
+        "Personvernpolicy"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Last ned fra Google Play (Smart Terning: Terningkast)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "Last ned fra App Store (Smart Terning: Terningkast)"
+        }
+      },
+      "expand": "Forstørr"
+    }
   },
   "pl": {
     "app_name": "Inteligentne Kości: Rzuty",
@@ -214,7 +1666,91 @@
     "total": "Suma",
     "roll": "Rzuć kostkami",
     "announcement": "Rzut {roll}. Wyniki: {faces}. Suma {total}.",
-    "noscript": "Włącz JavaScript, aby rzucać kostkami w przeglądarce."
+    "noscript": "Włącz JavaScript, aby rzucać kostkami w przeglądarce.",
+    "landing": {
+      "language": "Polski",
+      "brand": "Inteligentne Kości",
+      "line1": "Rzuć kośćmi.",
+      "line2": "Podziel się wynikiem.",
+      "lead": "Wszyscy w pokoju od razu widzą wynik. Rzuć nawet 100 kośćmi i sprawdź historię oraz wykresy.",
+      "price": "Bezpłatnie z reklamami i zakupami w aplikacji",
+      "try": "Wypróbuj online",
+      "limit": "Do 6 kości",
+      "sample": "Przykład",
+      "share": "Udostępnianie",
+      "you": "Ty",
+      "friend": "Znajomy",
+      "example": "To tylko przykład. Nic nie wysłano.",
+      "features": "Funkcje",
+      "screens": "Ekrany",
+      "faq": "Pytania",
+      "close": "Zamknij",
+      "steps": [
+        "Utwórz pokój i podaj znajomym PIN. Każdy zobaczy wszystkie rzuty."
+      ],
+      "questions": [
+        [
+          "Iloma kośćmi mogę rzucić?",
+          "W przeglądarce możesz rzucić od 1 do 6 kostkami o tej samej liczbie ścianek. W aplikacji możesz łączyć różne rodzaje kostek i rzucić nawet 100 naraz."
+        ],
+        [
+          "Jak zagrać ze znajomymi?",
+          "Utwórz pokój i podaj znajomym PIN. Każdy zobaczy wszystkie rzuty."
+        ],
+        [
+          "Czy mogę grać offline?",
+          "Tak, w pojedynkę. Udostępnianie wymaga internetu."
+        ]
+      ],
+      "cards": [
+        [
+          "Multiplayer w Czasie Rzeczywistym",
+          "Twórz lub dołączaj do prywatnych pokojów, aby rzucać kośćmi razem. Zobacz wyniki wszystkich natychmiast i graj jakbyście byli przy tym samym stole.",
+          "Udostępnianie"
+        ],
+        [
+          "Niestandardowe Ustawienia Kości",
+          "Rzucaj do 100 kości jednocześnie. Wybierz typ kości, resetuj jednym dotknięciem i dostosuj wszystko do swojej gry.",
+          "Ustawienia"
+        ],
+        [
+          "Szczegółowa Analiza Kości",
+          "Śledź wyniki kości w czasie. Wyświetlaj wykresy słupkowe i logi, aby analizować wzorce lub po prostu się bawić.",
+          "Wykres"
+        ]
+      ],
+      "captions": {
+        "two": "Rzuć kostkami",
+        "many": "Wiele kości",
+        "settings": "Ustawienia",
+        "graph": "Wykres",
+        "dark": "Tryb ciemny"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.49.26.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.49.27.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.49.30.png",
+        "many": "pixel_6/Screenshot_1753369767.png",
+        "dark": "nexus_5X/Screenshot_1753418237.png"
+      },
+      "legal": [
+        "Warunki Użytkowania",
+        "Polityka Prywatności"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Pobierz z Google Play (Inteligentne Kości: Rzuty)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "Pobierz z App Store (Inteligentne Kości: Rzuty)"
+        }
+      },
+      "expand": "Powiększ"
+    }
   },
   "pt": {
     "app_name": "Dado Inteligente: Rolar dados",
@@ -226,7 +1762,91 @@
     "total": "Total",
     "roll": "Rolar dados",
     "announcement": "Rolagem {roll}. Resultados: {faces}. Total {total}.",
-    "noscript": "Ative o JavaScript para rolar dados no navegador."
+    "noscript": "Ative o JavaScript para rolar dados no navegador.",
+    "landing": {
+      "language": "Português",
+      "brand": "Dado Inteligente",
+      "line1": "Role os dados.",
+      "line2": "Partilhe o resultado.",
+      "lead": "Os amigos na sala veem cada lançamento em tempo real. Role até 100 dados e consulte o histórico e os gráficos.",
+      "price": "Grátis com anúncios e compras na aplicação",
+      "try": "Testar online",
+      "limit": "Até 6 dados",
+      "sample": "Exemplo",
+      "share": "Partilha na aplicação",
+      "you": "Você",
+      "friend": "Amigo",
+      "example": "Apenas um exemplo. Nada foi enviado.",
+      "features": "Funções",
+      "screens": "Ecrãs",
+      "faq": "Perguntas",
+      "close": "Fechar",
+      "steps": [
+        "Crie uma sala e dê o PIN aos seus amigos. Todos verão cada lançamento."
+      ],
+      "questions": [
+        [
+          "Quantos dados posso lançar?",
+          "No navegador, pode lançar de 1 a 6 dados com o mesmo número de faces. Na aplicação, pode combinar vários tipos e lançar até 100 dados de uma só vez."
+        ],
+        [
+          "Como jogo com amigos?",
+          "Crie uma sala e dê o PIN aos seus amigos. Todos verão cada lançamento."
+        ],
+        [
+          "Posso jogar offline?",
+          "Sim, a solo. A partilha requer ligação à Internet."
+        ]
+      ],
+      "cards": [
+        [
+          "Multijogador em Tempo Real",
+          "Crie ou entre em salas privadas e role dados juntos. Veja os resultados de todos instantaneamente.",
+          "Partilha na aplicação"
+        ],
+        [
+          "Configurações Personalizadas",
+          "Role até 100 dados de uma vez. Escolha tipos de dados, reinicie com um toque.",
+          "Definições"
+        ],
+        [
+          "Análise Detalhada",
+          "Acompanhe suas jogadas de dados ao longo do tempo. Veja gráficos de barras e logs para analisar padrões.",
+          "Gráfico"
+        ]
+      ],
+      "captions": {
+        "two": "Rolar dados",
+        "many": "Vários dados",
+        "settings": "Definições",
+        "graph": "Gráfico",
+        "dark": "Modo escuro"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.50.01.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.50.03.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.50.06.png",
+        "many": "pixel_6/Screenshot_1753369804.png",
+        "dark": "nexus_5X/Screenshot_1753418265.png"
+      },
+      "legal": [
+        "Termos de Uso",
+        "Política de Privacidade"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Disponível no Google Play (Dado Inteligente: Rolar dados)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "Baixar na App Store (Dado Inteligente: Rolar dados)"
+        }
+      },
+      "expand": "Ampliar"
+    }
   },
   "ru": {
     "app_name": "Умные Кости: Бросить кубики",
@@ -238,7 +1858,91 @@
     "total": "Сумма",
     "roll": "Бросить кубики",
     "announcement": "Бросок {roll}. Выпало: {faces}. Сумма {total}.",
-    "noscript": "Включите JavaScript, чтобы бросать кубики в браузере."
+    "noscript": "Включите JavaScript, чтобы бросать кубики в браузере.",
+    "landing": {
+      "language": "Русский",
+      "brand": "Умные Кости",
+      "line1": "Бросайте кубики.",
+      "line2": "Делитесь результатом.",
+      "lead": "Друзья в комнате сразу видят каждый бросок. Бросайте до 100 кубиков и смотрите историю и графики.",
+      "price": "Бесплатно · Реклама и покупки в приложении",
+      "try": "Попробовать",
+      "limit": "До 6 кубиков",
+      "sample": "Пример",
+      "share": "Как делиться в игре",
+      "you": "Вы",
+      "friend": "Друг",
+      "example": "Это пример. Ничего не отправлено.",
+      "features": "Функции",
+      "screens": "Экраны",
+      "faq": "Вопросы",
+      "close": "Закрыть",
+      "steps": [
+        "Создайте комнату и сообщите друзьям PIN. Все увидят каждый бросок."
+      ],
+      "questions": [
+        [
+          "Сколько кубиков можно бросить?",
+          "В браузере можно бросить от 1 до 6 кубиков с одинаковым числом граней. В приложении можно сочетать кубики разных типов и бросать до 100 за раз."
+        ],
+        [
+          "Как играть с друзьями?",
+          "Создайте комнату и сообщите друзьям PIN. Все увидят каждый бросок."
+        ],
+        [
+          "Можно играть без интернета?",
+          "В одиночку да. Для обмена результатами нужен интернет."
+        ]
+      ],
+      "cards": [
+        [
+          "Многопользовательская игра в реальном времени",
+          "Создавайте или присоединяйтесь к приватным комнатам и бросайте кости вместе. Видите результаты всех мгновенно.",
+          "Как делиться в игре"
+        ],
+        [
+          "Настраиваемые параметры",
+          "Бросайте до 100 костей одновременно. Выбирайте типы костей, сбрасывайте одним касанием.",
+          "Настройки"
+        ],
+        [
+          "Детальный анализ",
+          "Отслеживайте свои броски костей с течением времени. Просматривайте столбчатые диаграммы и журналы для анализа паттернов.",
+          "График"
+        ]
+      ],
+      "captions": {
+        "two": "Бросить кубики",
+        "many": "Много кубиков",
+        "settings": "Настройки",
+        "graph": "График",
+        "dark": "Тёмная тема"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.50.48.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.50.50.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.50.53.png",
+        "many": "pixel_6/Screenshot_1753369851.png",
+        "dark": "nexus_5X/Screenshot_1753418385.png"
+      },
+      "legal": [
+        "Условия использования",
+        "Политика конфиденциальности"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Доступно в Google Play (Умные Кости: Бросить кубики)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "Скачать в App Store (Умные Кости: Бросить кубики)"
+        }
+      },
+      "expand": "Увеличить"
+    }
   },
   "sv": {
     "app_name": "Smart Tärning: Tärningskast",
@@ -250,7 +1954,91 @@
     "total": "Summa",
     "roll": "Kasta tärningarna",
     "announcement": "Kast {roll}. Tärningarna visar {faces}. Summan är {total}.",
-    "noscript": "Aktivera JavaScript för att kasta tärningar i webbläsaren."
+    "noscript": "Aktivera JavaScript för att kasta tärningar i webbläsaren.",
+    "landing": {
+      "language": "Svenska",
+      "brand": "Smart Tärning",
+      "line1": "Kasta tärningarna.",
+      "line2": "Dela resultatet.",
+      "lead": "Alla i rummet ser varje kast direkt. Kasta upp till 100 tärningar och se historik och diagram.",
+      "price": "Gratis med annonser och köp i appen",
+      "try": "Prova online",
+      "limit": "Upp till 6 tärningar",
+      "sample": "Exempel",
+      "share": "Delning i appen",
+      "you": "Du",
+      "friend": "Din vän",
+      "example": "Bara ett exempel. Inget skickades.",
+      "features": "Funktioner",
+      "screens": "Skärmbilder",
+      "faq": "Vanliga frågor",
+      "close": "Stäng",
+      "steps": [
+        "Skapa ett rum och ge dina vänner PIN-koden. Alla ser varje kast."
+      ],
+      "questions": [
+        [
+          "Hur många tärningar kan jag kasta?",
+          "I webbläsaren kan du kasta 1–6 tärningar med lika många sidor. I appen kan du kombinera olika typer och kasta upp till 100 tärningar samtidigt."
+        ],
+        [
+          "Hur spelar jag med vänner?",
+          "Skapa ett rum och ge dina vänner PIN-koden. Alla ser varje kast."
+        ],
+        [
+          "Kan jag spela offline?",
+          "Ja, om du spelar själv. Delning kräver internet."
+        ]
+      ],
+      "cards": [
+        [
+          "Realtids Multiplayer",
+          "Skapa eller gå med i privata rum för att kasta tärningar tillsammans. Se alla resultat omedelbart och spela som om ni sitter vid samma bord.",
+          "Delning i appen"
+        ],
+        [
+          "Anpassningsbara Tärningsinställningar",
+          "Kasta upp till 100 tärningar samtidigt. Välj tärningstyp, återställ med ett tryck och anpassa allt för ditt spel.",
+          "Inställningar"
+        ],
+        [
+          "Detaljerad Tärningsanalys",
+          "Spåra tärningsresultat över tid. Visa stapeldiagram och loggar för att analysera mönster eller bara ha kul.",
+          "Diagram"
+        ]
+      ],
+      "captions": {
+        "two": "Kasta tärningarna",
+        "many": "Flera tärningar",
+        "settings": "Inställningar",
+        "graph": "Diagram",
+        "dark": "Mörkt läge"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.51.10.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.51.12.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.51.15.png",
+        "many": "pixel_6/Screenshot_1753369866.png",
+        "dark": "nexus_5X/Screenshot_1753418425.png"
+      },
+      "legal": [
+        "Användarvillkor",
+        "Integritetspolicy"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Ladda ner från Google Play (Smart Tärning: Tärningskast)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "Ladda ner från App Store (Smart Tärning: Tärningskast)"
+        }
+      },
+      "expand": "Förstora"
+    }
   },
   "th": {
     "app_name": "ลูกเต๋าอัจฉริยะ: ทอยลูกเต๋า",
@@ -262,7 +2050,91 @@
     "total": "ผลรวม",
     "roll": "ทอยลูกเต๋า",
     "announcement": "ทอยครั้งที่ {roll} ได้ {faces} ผลรวม {total}",
-    "noscript": "เปิดใช้ JavaScript เพื่อทอยลูกเต๋าในเบราว์เซอร์"
+    "noscript": "เปิดใช้ JavaScript เพื่อทอยลูกเต๋าในเบราว์เซอร์",
+    "landing": {
+      "language": "ไทย",
+      "brand": "ลูกเต๋าอัจฉริยะ",
+      "line1": "ทอยลูกเต๋า",
+      "line2": "แชร์ผลให้เพื่อน",
+      "lead": "เพื่อนในห้องเห็นผลทันที ทอยได้สูงสุด 100 ลูก พร้อมดูประวัติและกราฟ",
+      "price": "ฟรี มีโฆษณาและการซื้อในแอป",
+      "try": "ลองบนเว็บ",
+      "limit": "สูงสุด 6 ลูก",
+      "sample": "ตัวอย่าง",
+      "share": "การแชร์ในแอป",
+      "you": "คุณ",
+      "friend": "เพื่อน",
+      "example": "ตัวอย่างเท่านั้น ไม่มีการส่งข้อมูล",
+      "features": "ฟีเจอร์",
+      "screens": "หน้าจอ",
+      "faq": "คำถามที่พบบ่อย",
+      "close": "ปิด",
+      "steps": [
+        "สร้างห้องแล้วบอก PIN ให้เพื่อน ทุกคนจะเห็นผลการทอยแต่ละครั้ง"
+      ],
+      "questions": [
+        [
+          "ทอยได้กี่ลูก",
+          "ในเบราว์เซอร์คุณทอยลูกเต๋าที่มีจำนวนหน้าเท่ากันได้ 1–6 ลูก ส่วนในแอปคุณเลือกผสมลูกเต๋าต่างชนิดและทอยพร้อมกันได้สูงสุด 100 ลูก"
+        ],
+        [
+          "เล่นกับเพื่อนอย่างไร",
+          "สร้างห้องแล้วบอก PIN ให้เพื่อน ทุกคนจะเห็นผลการทอยแต่ละครั้ง"
+        ],
+        [
+          "เล่นแบบออฟไลน์ได้ไหม",
+          "เล่นคนเดียวได้ การแชร์ผลต้องใช้อินเทอร์เน็ต"
+        ]
+      ],
+      "cards": [
+        [
+          "ผู้เล่นหลายคนแบบเรียลไทม์",
+          "สร้างหรือเข้าร่วมห้องส่วนตัวเพื่อโยนลูกเต๋าร่วมกัน ดูผลลัพธ์ของทุกคนทันที",
+          "การแชร์ในแอป"
+        ],
+        [
+          "การตั้งค่าลูกเต๋าที่ปรับแต่งได้",
+          "โยนลูกเต๋าได้สูงสุด 100 ลูกพร้อมกัน เลือกประเภทลูกเต๋า รีเซ็ตด้วยการแตะครั้งเดียว",
+          "ตั้งค่า"
+        ],
+        [
+          "การวิเคราะห์ลูกเต๋าที่ละเอียด",
+          "ติดตามผลลัพธ์ลูกเต๋าตลอดเวลา แสดงกราฟแท่งและบันทึกเพื่อวิเคราะห์รูปแบบ",
+          "กราฟ"
+        ]
+      ],
+      "captions": {
+        "two": "ทอยลูกเต๋า",
+        "many": "หลายลูก",
+        "settings": "ตั้งค่า",
+        "graph": "กราฟ",
+        "dark": "โหมดมืด"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.51.43.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.51.45.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 15.51.48.png",
+        "many": "pixel_6/Screenshot_1753369910.png",
+        "dark": "nexus_5X/Screenshot_1753418486.png"
+      },
+      "legal": [
+        "ข้อกำหนดการใช้งาน",
+        "นโยบายความเป็นส่วนตัว"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Get it on Google Play (ลูกเต๋าอัจฉริยะ: ทอยลูกเต๋า)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "Download on the App Store (ลูกเต๋าอัจฉริยะ: ทอยลูกเต๋า)"
+        }
+      },
+      "expand": "ขยาย"
+    }
   },
   "tr": {
     "app_name": "Akıllı Zar: Zar Atma",
@@ -274,7 +2146,91 @@
     "total": "Toplam",
     "roll": "Zar at",
     "announcement": "{roll}. atış. Gelen sayılar: {faces}. Toplam {total}.",
-    "noscript": "Tarayıcıda zar atmak için JavaScript’i etkinleştir."
+    "noscript": "Tarayıcıda zar atmak için JavaScript’i etkinleştir.",
+    "landing": {
+      "language": "Türkçe",
+      "brand": "Akıllı Zar",
+      "line1": "Zarları at.",
+      "line2": "Sonucu paylaş.",
+      "lead": "Odadaki arkadaşların her atışı anında görür. Tek seferde 100’e kadar zar at, geçmişe ve grafiklere bak.",
+      "price": "Ücretsiz · Reklam ve uygulama içi satın alma içerir",
+      "try": "Web’de dene",
+      "limit": "En fazla 6 zar",
+      "sample": "Örnek",
+      "share": "Uygulamada paylaşım",
+      "you": "Sen",
+      "friend": "Arkadaşın",
+      "example": "Yalnızca örnek. Bir şey gönderilmedi.",
+      "features": "Özellikler",
+      "screens": "Ekranlar",
+      "faq": "Sık sorulanlar",
+      "close": "Kapat",
+      "steps": [
+        "Oda oluştur ve PIN kodunu arkadaşlarına ver. Herkes her atışı görür."
+      ],
+      "questions": [
+        [
+          "Kaç zar atabilirim?",
+          "Tarayıcıda yüz sayıları aynı olan 1 ila 6 zar atabilirsin. Uygulamada farklı zar türlerini birleştirerek aynı anda 100 zar atabilirsin."
+        ],
+        [
+          "Arkadaşlarımla nasıl oynarım?",
+          "Oda oluştur ve PIN kodunu arkadaşlarına ver. Herkes her atışı görür."
+        ],
+        [
+          "Çevrimdışı oynayabilir miyim?",
+          "Tek başına evet. Paylaşım için internet gerekir."
+        ]
+      ],
+      "cards": [
+        [
+          "Gerçek Zamanlı Çok Oyunculu",
+          "Birlikte zar atmak için özel odalar oluşturun veya katılın. Herkesin sonuçlarını anında görün ve aynı masada oturuyormuş gibi oynayın.",
+          "Uygulamada paylaşım"
+        ],
+        [
+          "Özel Zar Ayarları",
+          "Aynı anda 100 zar atabilirsiniz. Zar türünü seçin, tek dokunuşla sıfırlayın ve oyununuza göre her şeyi özelleştirin.",
+          "Ayarlar"
+        ],
+        [
+          "Detaylı Zar Analizi",
+          "Zaman içinde zar sonuçlarını takip edin. Desenleri analiz etmek için çubuk grafikler ve loglar gösterin veya sadece eğlenin.",
+          "Grafik"
+        ]
+      ],
+      "captions": {
+        "two": "Zar at",
+        "many": "Birden çok zar",
+        "settings": "Ayarlar",
+        "graph": "Grafik",
+        "dark": "Koyu mod"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 16.07.33.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 16.07.34.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 16.07.37.png",
+        "many": "pixel_6/Screenshot_1753369969.png",
+        "dark": "nexus_5X/Screenshot_1753418516.png"
+      },
+      "legal": [
+        "Kullanım Şartları",
+        "Gizlilik Politikası"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Google Play'den indir (Akıllı Zar: Zar Atma)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "App Store'dan indir (Akıllı Zar: Zar Atma)"
+        }
+      },
+      "expand": "Büyüt"
+    }
   },
   "uk": {
     "app_name": "Розумні кубики для ігор",
@@ -286,7 +2242,91 @@
     "total": "Сума",
     "roll": "Кинути кубики",
     "announcement": "Кидок {roll}. Випало: {faces}. Сума {total}.",
-    "noscript": "Увімкніть JavaScript, щоб кидати кубики в браузері."
+    "noscript": "Увімкніть JavaScript, щоб кидати кубики в браузері.",
+    "landing": {
+      "language": "Українська",
+      "brand": "Розумні кубики для ігор",
+      "line1": "Кидайте кубики.",
+      "line2": "Діліться результатом.",
+      "lead": "Друзі в кімнаті одразу бачать кожен кидок. Кидайте до 100 кубиків і переглядайте історію та графіки.",
+      "price": "Безкоштовно · Реклама й покупки в застосунку",
+      "try": "Спробувати",
+      "limit": "До 6 кубиків",
+      "sample": "Приклад",
+      "share": "Обмін у застосунку",
+      "you": "Ви",
+      "friend": "Друг",
+      "example": "Лише приклад. Нічого не надіслано.",
+      "features": "Функції",
+      "screens": "Екрани",
+      "faq": "Питання",
+      "close": "Закрити",
+      "steps": [
+        "Створіть кімнату й повідомте друзям PIN. Усі бачитимуть кожен кидок."
+      ],
+      "questions": [
+        [
+          "Скільки кубиків можна кинути?",
+          "У браузері можна кинути від 1 до 6 кубиків з однаковою кількістю граней. У застосунку можна поєднувати різні типи кубиків і кидати до 100 за раз."
+        ],
+        [
+          "Як грати з друзями?",
+          "Створіть кімнату й повідомте друзям PIN. Усі бачитимуть кожен кидок."
+        ],
+        [
+          "Чи можна грати офлайн?",
+          "Наодинці так. Для обміну потрібен інтернет."
+        ]
+      ],
+      "cards": [
+        [
+          "Багатокористувацька гра в реальному часі",
+          "Створюйте або приєднуйтесь до приватних кімнат для кидання кісток разом. Дивіться всі результати миттєво та грайте як ніби сидите за одним столом.",
+          "Обмін у застосунку"
+        ],
+        [
+          "Налаштування кісток",
+          "Кидайте до 100 кісток одночасно. Виберіть тип кістки, скиньте одним натисканням та налаштуйте все для вашої гри.",
+          "Налаштування"
+        ],
+        [
+          "Детальний аналіз кісток",
+          "Відстежуйте результати кісток з часом. Показуйте стовпчикові діаграми та логи для аналізу патернів або просто для розваги.",
+          "Графік"
+        ]
+      ],
+      "captions": {
+        "two": "Кинути кубики",
+        "many": "Кілька кубиків",
+        "settings": "Налаштування",
+        "graph": "Графік",
+        "dark": "Темна тема"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 16.07.56.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 16.07.58.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 16.08.01.png",
+        "many": "pixel_6/Screenshot_1753369988.png",
+        "dark": "nexus_5X/Screenshot_1753418597.png"
+      },
+      "legal": [
+        "Умови використання",
+        "Політика конфіденційності"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Завантажити з Google Play (Розумні кубики для ігор)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "Завантажити з App Store (Розумні кубики для ігор)"
+        }
+      },
+      "expand": "Збільшити"
+    }
   },
   "vi": {
     "app_name": "Xúc Xắc Thông Minh: Đổ xúc xắc",
@@ -298,7 +2338,91 @@
     "total": "Tổng",
     "roll": "Đổ xúc xắc",
     "announcement": "Lần đổ thứ {roll}. Kết quả: {faces}. Tổng {total}.",
-    "noscript": "Bật JavaScript để đổ xúc xắc trong trình duyệt."
+    "noscript": "Bật JavaScript để đổ xúc xắc trong trình duyệt.",
+    "landing": {
+      "language": "Tiếng Việt",
+      "brand": "Xúc Xắc Thông Minh",
+      "line1": "Đổ xúc xắc.",
+      "line2": "Chia sẻ kết quả.",
+      "lead": "Bạn bè trong phòng thấy ngay kết quả. Đổ tối đa 100 viên, xem lịch sử và biểu đồ.",
+      "price": "Miễn phí · Có quảng cáo và mua hàng trong ứng dụng",
+      "try": "Thử trên web",
+      "limit": "Tối đa 6 viên",
+      "sample": "Ví dụ",
+      "share": "Chia sẻ trong ứng dụng",
+      "you": "Bạn",
+      "friend": "Bạn bè",
+      "example": "Chỉ là ví dụ. Không gửi dữ liệu.",
+      "features": "Tính năng",
+      "screens": "Màn hình",
+      "faq": "Câu hỏi",
+      "close": "Đóng",
+      "steps": [
+        "Tạo phòng và cho bạn bè biết mã PIN. Mọi người sẽ thấy từng lần đổ."
+      ],
+      "questions": [
+        [
+          "Có thể đổ bao nhiêu viên?",
+          "Trong trình duyệt, bạn có thể đổ từ 1 đến 6 viên xúc xắc có cùng số mặt. Trong ứng dụng, bạn có thể kết hợp nhiều loại và đổ tối đa 100 viên cùng lúc."
+        ],
+        [
+          "Chơi cùng bạn bè thế nào?",
+          "Tạo phòng và cho bạn bè biết mã PIN. Mọi người sẽ thấy từng lần đổ."
+        ],
+        [
+          "Có thể chơi ngoại tuyến không?",
+          "Có, nếu chơi một mình. Chia sẻ cần có mạng."
+        ]
+      ],
+      "cards": [
+        [
+          "Chơi Nhiều Người Thời Gian Thực",
+          "Tạo hoặc tham gia phòng riêng để gieo xúc xắc cùng nhau. Xem tất cả kết quả ngay lập tức và chơi như đang ngồi cùng bàn.",
+          "Chia sẻ trong ứng dụng"
+        ],
+        [
+          "Cài Đặt Xúc Xắc Tùy Chỉnh",
+          "Gieo tới 100 xúc xắc cùng lúc. Chọn loại xúc xắc, đặt lại bằng một lần chạm và tùy chỉnh mọi thứ cho trò chơi của bạn.",
+          "Cài đặt"
+        ],
+        [
+          "Phân Tích Xúc Xắc Chi Tiết",
+          "Theo dõi kết quả xúc xắc theo thời gian. Hiển thị biểu đồ cột và nhật ký để phân tích mẫu hoặc chỉ để giải trí.",
+          "Biểu đồ"
+        ]
+      ],
+      "captions": {
+        "two": "Đổ xúc xắc",
+        "many": "Nhiều viên",
+        "settings": "Cài đặt",
+        "graph": "Biểu đồ",
+        "dark": "Chế độ tối"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 16.08.56.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 16.08.58.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 16.09.00.png",
+        "many": "pixel_6/Screenshot_1753370039.png",
+        "dark": "nexus_5X/Screenshot_1753418622.png"
+      },
+      "legal": [
+        "Điều Khoản Sử Dụng",
+        "Chính Sách Bảo Mật"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "Tải xuống từ Google Play (Xúc Xắc Thông Minh: Đổ xúc xắc)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "Tải xuống từ App Store (Xúc Xắc Thông Minh: Đổ xúc xắc)"
+        }
+      },
+      "expand": "Phóng to"
+    }
   },
   "zh_CN": {
     "app_name": "智能骰子 - 掷骰子与分享点数",
@@ -310,7 +2434,91 @@
     "total": "合计",
     "roll": "掷骰子",
     "announcement": "第 {roll} 次投掷。点数：{faces}。合计 {total}。",
-    "noscript": "请启用 JavaScript，以便在浏览器中掷骰子。"
+    "noscript": "请启用 JavaScript，以便在浏览器中掷骰子。",
+    "landing": {
+      "language": "简体中文",
+      "brand": "智能骰子",
+      "line1": "掷出骰子，",
+      "line2": "分享点数。",
+      "lead": "即使相隔很远，房间里的好友也能实时看到结果。一次最多掷100颗，还能查看历史记录和图表。",
+      "price": "免费下载 · 含广告和应用内购买",
+      "try": "网页试用",
+      "limit": "最多6颗",
+      "sample": "示例",
+      "share": "查看应用分享示例",
+      "you": "你",
+      "friend": "好友",
+      "example": "仅为示例，不会实际发送。",
+      "features": "应用功能",
+      "screens": "应用截图",
+      "faq": "常见问题",
+      "close": "关闭",
+      "steps": [
+        "创建房间，把 PIN 码告诉好友。每次掷骰后，房间里的所有人都能看到结果。"
+      ],
+      "questions": [
+        [
+          "能同时掷几颗骰子？",
+          "在浏览器中，一次可掷 1 到 6 颗面数相同的骰子。在应用中，可以组合不同面数的骰子，一次最多掷 100 颗。"
+        ],
+        [
+          "怎么和好友一起玩？",
+          "创建房间，把 PIN 码告诉好友。每次掷骰后，房间里的所有人都能看到结果。"
+        ],
+        [
+          "可以离线玩吗？",
+          "单人掷骰可以离线使用，分享结果需要联网。"
+        ]
+      ],
+      "cards": [
+        [
+          "实时多人游戏",
+          "创建或加入私人房间，一起掷骰子。实时查看所有人的结果。",
+          "查看应用分享示例"
+        ],
+        [
+          "自定义骰子设置",
+          "一次最多可以掷100个骰子。选择骰子类型，一键重置。",
+          "设置"
+        ],
+        [
+          "详细的骰子分析",
+          "追踪时间推移中的骰子结果。查看柱状图和日志来分析模式。",
+          "图表"
+        ]
+      ],
+      "captions": {
+        "two": "掷骰子",
+        "many": "同时掷多颗",
+        "settings": "设置",
+        "graph": "图表",
+        "dark": "深色模式"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 16.09.25.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 16.09.30.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 16.09.32.png",
+        "many": "pixel_6/Screenshot_1753370289.png",
+        "dark": "nexus_5X/Screenshot_1753418684.png"
+      },
+      "legal": [
+        "使用条款",
+        "隐私政策"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "在Google Play上获取 (智能骰子 - 掷骰子与分享点数)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "从App Store下载 (智能骰子 - 掷骰子与分享点数)"
+        }
+      },
+      "expand": "放大"
+    }
   },
   "zh_TW": {
     "app_name": "智慧骰子 - 擲骰子與分享點數",
@@ -322,6 +2530,90 @@
     "total": "合計",
     "roll": "擲骰子",
     "announcement": "第 {roll} 次擲骰。點數：{faces}。合計 {total}。",
-    "noscript": "請啟用 JavaScript，即可在瀏覽器擲骰子。"
+    "noscript": "請啟用 JavaScript，即可在瀏覽器擲骰子。",
+    "landing": {
+      "language": "繁體中文",
+      "brand": "智慧骰子",
+      "line1": "擲出骰子，",
+      "line2": "分享點數。",
+      "lead": "即使相隔很遠，房間裡的好友也能即時看到結果。一次最多擲100顆，還能查看歷史紀錄和圖表。",
+      "price": "免費下載 · 含廣告和 App 內購買",
+      "try": "網頁試用",
+      "limit": "最多6顆",
+      "sample": "範例",
+      "share": "查看 App 分享範例",
+      "you": "你",
+      "friend": "好友",
+      "example": "僅為範例，不會實際傳送。",
+      "features": "App 功能",
+      "screens": "App 畫面",
+      "faq": "常見問題",
+      "close": "關閉",
+      "steps": [
+        "建立房間，把 PIN 碼告訴好友。每次擲骰後，房間裡的所有人都能看到結果。"
+      ],
+      "questions": [
+        [
+          "能同時擲幾顆骰子？",
+          "在瀏覽器中，一次可擲 1 至 6 顆面數相同的骰子。在 App 中，可組合不同面數的骰子，一次最多擲 100 顆。"
+        ],
+        [
+          "如何跟好友一起玩？",
+          "建立房間，把 PIN 碼告訴好友。每次擲骰後，房間裡的所有人都能看到結果。"
+        ],
+        [
+          "可以離線玩嗎？",
+          "單人擲骰可離線使用，分享結果需要連網。"
+        ]
+      ],
+      "cards": [
+        [
+          "即時多人遊戲",
+          "建立或加入私人房間一起擲骰子。即時查看所有結果，就像坐在同一張桌子旁一樣遊戲。",
+          "查看 App 分享範例"
+        ],
+        [
+          "自訂骰子設定",
+          "一次擲出最多 100 個骰子。選擇骰子類型，一鍵重置，為您的遊戲自訂一切。",
+          "設定"
+        ],
+        [
+          "詳細骰子分析",
+          "追蹤骰子結果隨時間變化。顯示長條圖和日誌來分析模式或只是娛樂。",
+          "圖表"
+        ]
+      ],
+      "captions": {
+        "two": "擲骰子",
+        "many": "同時擲多顆",
+        "settings": "設定",
+        "graph": "圖表",
+        "dark": "深色模式"
+      },
+      "images": {
+        "two": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 16.12.39.png",
+        "graph": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 16.12.45.png",
+        "settings": "iphone_16plus/Simulator Screenshot - iPhone 16 Plus - 2025-07-25 at 16.12.49.png",
+        "many": "pixel_6/Screenshot_1753370350.png",
+        "dark": "nexus_5X/Screenshot_1753418767.png"
+      },
+      "legal": [
+        "使用條款",
+        "隱私政策"
+      ],
+      "badges": {
+        "android": {
+          "url": "https://play.google.com/store/apps/details?id=com.shared_dice_takekapp.takekapp1990.prod",
+          "image": "/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png",
+          "alt": "從 Google Play 下載 (智慧骰子 - 擲骰子與分享點數)"
+        },
+        "ios": {
+          "url": "https://apps.apple.com/app/id1583535228",
+          "image": "/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+          "alt": "從 App Store 下載 (智慧骰子 - 擲骰子與分享點數)"
+        }
+      },
+      "expand": "放大"
+    }
   }
 }

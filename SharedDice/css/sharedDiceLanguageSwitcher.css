@@ -1,86 +1,63 @@
-/* SharedDice Language Switcher Common CSS */
-/* 共通の言語切り替えスタイル - 全言語で使用 */
-
-/* メインの言語切り替えコンテナ */
-.language-switcher {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 1000;
-}
-
-/* ドロップダウントグルボタン */
-.language-switcher .dropdown-toggle {
-    background-color: rgba(30, 58, 138, 0.9);
+.nav .language {
+    position: relative;
+    z-index: 5;
+    margin-inline-start: 16px;
+    padding-inline-start: 23px;
     border: none;
-    color: white;
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    backdrop-filter: blur(10px);
-    min-width: 120px;
 }
-
-/* ドロップダウントグルボタンのホバー・フォーカス状態 */
-.language-switcher .dropdown-toggle:hover,
-.language-switcher .dropdown-toggle:focus {
-    background-color: rgba(245, 158, 11, 0.9);
-    color: white;
-    border: none;
-    box-shadow: none;
+.language::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 13px;
+    height: 19px;
+    width: 1px;
+    background: var(--line);
 }
-
-/* ドロップダウンメニュー */
-.language-switcher .dropdown-menu {
-    background-color: rgba(30, 58, 138, 0.95);
-    border: none;
-    border-radius: 15px;
-    backdrop-filter: blur(10px);
-    max-height: 300px;
-    overflow-y: auto;
+.language summary {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0;
+    gap: 7px;
+    font-size: 14px;
+    white-space: nowrap;
 }
-
-/* ドロップダウンメニューアイテム */
-.language-switcher .dropdown-item {
-    color: white;
-    padding: 0.5rem 1rem;
-    font-size: 0.9rem;
+.language summary svg { width: 19px; color: inherit; }
+.language summary svg:last-child { width: 14px; }
+.language[open] summary svg:first-child { transform: none; }
+.language[open] summary svg:last-child { transform: rotate(180deg); }
+.language-menu {
+    position: absolute;
+    inset-inline-end: 0;
+    width: 230px;
+    max-height: min(65vh, 450px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: #fff;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px #12294b26;
 }
-
-/* ドロップダウンメニューアイテムのホバー状態 */
-.language-switcher .dropdown-item:hover {
-    background-color: rgba(245, 158, 11, 0.8);
-    color: white;
+.language-menu a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 15px;
 }
-
-/* アクティブなドロップダウンメニューアイテム */
-.language-switcher .dropdown-item.active {
-    background-color: var(--secondary-color);
-    color: white;
+.language-menu a:is(:hover, [aria-current]) {
+    color: var(--accent);
+    background: var(--subtle);
 }
-
-/* レスポンシブデザイン - モバイル・タブレット対応 */
-@media (max-width: 768px) {
-    .language-switcher {
-        top: 10px;
-        right: 10px;
-    }
-    
-    .language-switcher .btn {
-        padding: 0.3rem 0.8rem;
-        font-size: 0.8rem;
-    }
+@media (max-width: 950px) {
+    .nav .language { margin-inline-start: 4px; padding-inline-start: 14px; }
+    .language summary { font-size: 13px; }
 }
-
-/* アラビア語（RTL）対応 - 左側配置 */
-.language-switcher.rtl {
-    left: 20px;
-    right: auto;
-}
-
-@media (max-width: 768px) {
-    .language-switcher.rtl {
-        left: 10px;
-        right: auto;
-    }
+@media (max-width: 760px) {
+    .nav .language { margin-inline-start: auto; padding: 0; }
+    .language::before { display: none; }
+    .language summary svg { width: 17px; }
 }
