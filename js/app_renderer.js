@@ -33,8 +33,8 @@ let active, shot = 0;
 function localApp(id) {
     const app = appsById.get(id);
     const locale = app?.locales[lang];
-    if (!locale) return null;
     const meta = homeMedia[id];
+    if (!locale || !meta) return null;
     const store = meta.stores[lang] || {};
     let android = store.android || app.android;
     if (android && android !== '#' && !['ja', 'en'].includes(lang)) {
@@ -67,10 +67,10 @@ function prepare() {
     document.documentElement.lang = homeLanguageTag(lang);
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.title = 'TakeKApp · ' + txt.apps;
-    items = Object.keys(homeMedia).map(localApp).filter(Boolean);
+    const order = new Set([...featureOrder, ...Object.keys(homeMedia)]);
+    items = Array.from(order, localApp).filter(Boolean);
     byId = Object.fromEntries(items.map(i => [i.id, i]));
-    const order = [...new Set([...featureOrder, ...Object.keys(homeMedia)])];
-    slides = [null, ...order.map(id => byId[id]).filter(Boolean)];
+    slides = [null, ...items];
 }
 
 function heading(i){

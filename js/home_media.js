@@ -1,4 +1,3 @@
-// Object order is the default card order. The carousel has its own sequence.
 // Image digits map to official screenshot thumbnails in commonImages/home/shots.
 // e.g. "02" uses <id>-<language>0.webp and <id>-<language>2.webp.
 const homeMedia = {

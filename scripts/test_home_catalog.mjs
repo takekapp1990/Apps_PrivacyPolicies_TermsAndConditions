@@ -22,6 +22,9 @@ const appIds = Array.from(appsData, app => app.id);
 sameKeys(appIds, Object.keys(homeMedia));
 sameKeys(appIds, Object.keys(homePitches));
 sameKeys(appIds, featureOrder);
+const fallback = page.match(/<noscript>([\s\S]*?)<\/noscript>/)[1];
+const fallbackOrder = Array.from(fallback.matchAll(/<li><a href="\/([^/]+)\//g), match => match[1]);
+assert.deepEqual(fallbackOrder, [...featureOrder], 'Keep the noscript app list in display order');
 sameKeys(Object.keys(homeLabels), Object.keys(homeLocales));
 for (const language of Object.keys(homeLocales)) {
     assert.equal(matchHomeLanguage(language), language);

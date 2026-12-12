@@ -1,11 +1,13 @@
 'use strict';
 
-// Preserve the first five features, then alternate everyday tools and games.
+// Shared display order for the carousel and cards. Each language skips unavailable apps.
 const featureOrder = [
-    'TimesTablesMemoryAwaAwaPon', 'NumberPlaceHint', 'SharedDice', 'FunTopics', 'PostDrafts',
-    'GoodLuckMaker', 'FlagMemoryAwaAwaPon', 'NemuCue', 'Meiro25MojiQuiz', 'VersaMemo',
-    'LoanManagement', 'AmidaMaker', 'MyDreams100', 'MemoWinkAlbum', 'AwaAwaPon',
-    'KanjiAwaAwaPon', 'Tificat', 'LearningStatistics'
+    'NumberPlaceHint', 'FunTopics', 'GoodLuckMaker',
+    'SharedDice', 'NemuCue', 'FlagMemoryAwaAwaPon',
+    'Meiro25MojiQuiz', 'VersaMemo', 'KanjiAwaAwaPon',
+    'MyDreams100', 'LoanManagement', 'TimesTablesMemoryAwaAwaPon',
+    'PostDrafts', 'AmidaMaker', 'MemoWinkAlbum',
+    'AwaAwaPon', 'Tificat', 'LearningStatistics'
 ];
 const params = new URLSearchParams(location.search);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -14,7 +16,7 @@ for (const oldKey of ['cards', 'trials']) {
     if (params.has(oldKey)) setParam(oldKey, null);
 }
 let deckAbort, timer, lastTime = 0, elapsed = 0, onScreen = true, mouseReading = false, current = -1;
-const slideDuration = () => current === 0 ? 6000 : 7500;
+const slideDuration = () => current === 0 ? 5500 : 7000;
 const pauseIcon = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.3"/><rect x="14" y="4" width="5" height="16" rx="1.3"/></svg>';
 
 function setParam(key, value) {
