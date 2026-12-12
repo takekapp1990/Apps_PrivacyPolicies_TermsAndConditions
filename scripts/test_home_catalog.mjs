@@ -10,7 +10,7 @@ const read = name => readFileSync(root + name, 'utf8');
 const files = new Set(execFileSync('git', ['ls-files', '--cached', '--others',
     '--exclude-standard', '-z'], { cwd: root, encoding: 'utf8', maxBuffer: 8e6 }).split('\0'));
 const page = read('index.html');
-const scripts = [...page.matchAll(/<script src="\/(js\/(?:apps_data|home_\w+)\.js)"/g)];
+const scripts = [...page.matchAll(/<script src="\/(js\/(?:apps_data|home_\w+)\.js)(?:\?v=\d+)?"/g)];
 const source = scripts.map(match => read(match[1])).join('\n');
 const url = 'https://takekapp.com/';
 const { appsData, homeLocales, homeMedia, homePitches, homeLabels, featureOrder, matchHomeLanguage } =
