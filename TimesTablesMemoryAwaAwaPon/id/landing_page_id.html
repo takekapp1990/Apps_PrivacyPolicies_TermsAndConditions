@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="../lp/landing.css">
   <script defer src="../lp/rounds.js"></script>
   <script defer src="../lp/play.js"></script>
+  <script defer src="../lp/explore.js"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VCS46ZTHC"></script>
   <script>
@@ -81,6 +82,7 @@
       <a class="brand" href="#main"><img src="../lp/icon.png" width="44" height="44" alt="">Awa Pop: Latihan Berhitung</a>
       <nav class="header-nav">
         <a class="gallery-link" href="#app">Jelajahi aplikasi</a>
+        <a class="gallery-link" href="#faq">Pertanyaan umum</a>
         <details class="languages">
           <summary><span class="language-label">Pilih bahasa <span aria-hidden="true">⌄</span></span></summary>
           <ul>
@@ -146,31 +148,144 @@
             <h3 id="round-done" tabindex="-1">Ronde selesai!</h3>
             <p class="score" id="score"></p>
             <button class="button game-button" type="button" id="restart">Main lagi</button>
+            <a class="more-games" href="#app">Mau coba teka-teki yang mana? ↓</a>
           </div>
           <p class="round-note">Dasar · Dua pilihan · 3 soal demo (5 di aplikasi)</p>
         </div>
         <script id="game-copy" type="application/json">{"correct": "Benar!", "incorrect": "Hampir!", "tipAddition": "Jika angka awalnya sama, angka kedua yang lebih besar menghasilkan jumlah yang lebih besar.", "tipMultiplication": "Jika faktor positif pertamanya sama, faktor kedua yang lebih besar memberi hasil kali yang lebih besar.", "finish": "Lihat hasil", "next": "Soal berikutnya", "score": "{solved} dari 3 benar"}</script>
       </section>
     </div>
-    <section class="gallery" id="app" aria-labelledby="app-title">
+    <section class="puzzles" id="app" aria-labelledby="app-title">
       <div class="wrap">
-        <h2 id="app-title">Jelajahi aplikasi</h2>
-        <p class="section-intro">Coba lebih banyak gim angka. Temukan trik berhitung dan lanjutkan latihan dengan delapan soal harian dan tabel perkalian.</p>
+        <p class="eyebrow">Jelajahi aplikasi</p>
+        <h2 id="app-title">Mau coba teka-teki yang mana?</h2>
+        <p class="section-intro">Ada enam cara bermain. Ketuk salah satu contoh untuk melihat jawabannya.</p>
+        <div class="puzzle-grid">
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><circle cx="9" cy="15" r="5"/><circle cx="16" cy="7" r="3"/><path d="M18 15h4m-2-2v4"/></svg>Gelembung Pas</span>
+              <span class="rule">Gabungkan gelembung angka agar jumlahnya tepat.</span>
+              <span class="question"><b>3　6　7 → 10</b><span class="reveal"><span>Lihat jawaban</span><span>Tutup</span></span></span>
+            </summary>
+            <p class="solution">3 + 7 = 10</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M4 6h13M4 12h9M4 18h5m7-1h6m-3-3v6"/></svg>Bandingkan Gelembung</span>
+              <span class="rule">Ketuk soal dengan hasil paling besar.</span>
+              <span class="question"><b>4 × 7　?　5 × 6</b><span class="reveal"><span>Lihat jawaban</span><span>Tutup</span></span></span>
+            </summary>
+            <p class="solution">4 × 7 = 28　&lt;　30 = 5 × 6</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M4 7v9a4 4 0 0 0 8 0V8a4 4 0 0 1 8 0v9"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="19" r="2"/></svg>Jalur Angka</span>
+              <span class="rule">Pilih operasi di tiap langkah sampai mencapai angka tujuan.</span>
+              <span class="question"><b>5 → +3 → ×? → 24</b><span class="reveal"><span>Lihat jawaban</span><span>Tutup</span></span></span>
+            </summary>
+            <p class="solution">(5 + 3) × 3 = 24</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M2 10h20l-3 10H5zM7 10l5-7 5 7M9 14v2m6-2v2"/></svg>Kira-kira Berapa?</span>
+              <span class="rule">Bulatkan setiap harga ke 100 yen terdekat dan perkirakan totalnya.</span>
+              <span class="question"><b>¥290 + ¥680 ≈ ?</b><span class="reveal"><span>Lihat jawaban</span><span>Tutup</span></span></span>
+            </summary>
+            <p class="solution">¥300 + ¥700 = ¥1000</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M5 8h14l1 13H4zM9 10V6a3 3 0 0 1 6 0v4"/></svg>Belanja Pas</span>
+              <span class="rule">Pilih barang dan dekati anggaran. Kalau lewat, gagal!</span>
+              <span class="question"><b>¥290 + ? = ¥1000</b><span class="reveal"><span>Lihat jawaban</span><span>Tutup</span></span></span>
+            </summary>
+            <p class="solution">¥290 + ¥710 = ¥1000</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M2 12q10-15 20 0-10 15-20 0z"/><circle cx="12" cy="12" r="3"/></svg>Ingat &amp; Pecahkan</span>
+              <span class="rule">Lihat satu soal dan jawabannya setiap kali. Di sela-selanya, ingat kembali jawaban soal yang sudah kamu lihat.</span>
+              <span class="question"><b>7 × 8 = ?</b><span class="reveal"><span>Lihat jawaban</span><span>Tutup</span></span></span>
+            </summary>
+            <p class="solution">7 × 8 = 56</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="wrap trick" id="trick" aria-labelledby="trick-title">
+      <div>
+        <p class="eyebrow">Panduan Hitung Cepat</p>
+        <h2 id="trick-title">Cara mudah menghitung 8 + 7</h2>
+        <p class="explanation">Angka 8 perlu 2 lagi untuk menjadi 10. Pindahkan dua dari tujuh gelembung kuning ke kiri.</p>
+        <p class="worked" aria-live="polite">Pisahkan 7 menjadi 2 dan 5. Tambahkan 2 ke 8 agar menjadi 10, lalu tambahkan sisa 5. Hasilnya 15!</p>
+      </div>
+      <div class="demo">
+        <div class="equation" aria-live="polite">8 + 7 = <strong>?</strong></div>
+        <div class="frames" aria-hidden="true">
+          <span class="ten"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i></span>
+          <span>+</span>
+          <span class="ten added"><i></i><i></i><i></i><i></i><i></i><i class="move"></i><i class="move"></i></span>
+        </div>
+        <button class="button game-button" id="make-ten" type="button" data-reset="Atur ulang" hidden>Membuat sepuluh</button>
+      </div>
+    </section>
+    <section class="practice" id="practice" aria-labelledby="practice-title">
+      <div class="wrap">
+        <h2 id="practice-title">Mau latihan apa hari ini?</h2>
+        <div class="lessons">
+          <div class="lesson">
+            <span aria-hidden="true">24 ÷ ? = 6</span>
+            <div><h3>8 Soal Hari Ini</h3><p>Gabungkan empat operasi hitung, termasuk angka dua digit dan angka yang hilang.</p></div>
+          </div>
+          <div class="lesson">
+            <span aria-hidden="true">52 − 18</span>
+            <div><h3>Penjumlahan dan pengurangan dua digit</h3><p>Pilih soal dengan atau tanpa menyimpan atau meminjam. Kerjakan delapan soal tanpa batas waktu.</p></div>
+          </div>
+          <div class="lesson">
+            <span aria-hidden="true">14 × 7</span>
+            <div><h3>Latihan perkalian sampai 20</h3><p>Pilih satu tabel atau campurkan semuanya. Jawab delapan soal tanpa batas waktu.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="gallery" id="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <h2 id="screens-title">Tampilan aplikasi</h2>
         <div class="screen-grid">
           <figure class="screen-card">
-            <img src="../lp/screens/id-02.jpg" alt="Banyak gim seru menantimu!" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/id-02.jpg" class="zoom"><img src="../lp/screens/id-02.jpg" alt="Banyak gim seru menantimu!" width="540" height="960" loading="lazy"></a>
             <figcaption>Jelajahi teka-teki angka</figcaption>
           </figure>
           <figure class="screen-card">
-            <img src="../lp/screens/id-04.jpg" alt="Bisa pas dengan anggaran?" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/id-04.jpg" class="zoom"><img src="../lp/screens/id-04.jpg" alt="Bisa pas dengan anggaran?" width="540" height="960" loading="lazy"></a>
             <figcaption>Belanja mendekati anggaran</figcaption>
           </figure>
           <figure class="screen-card">
-            <img src="../lp/screens/id-06.jpg" alt="Pelajari banyak trik berhitung!" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/id-06.jpg" class="zoom"><img src="../lp/screens/id-06.jpg" alt="Pelajari banyak trik berhitung!" width="540" height="960" loading="lazy"></a>
             <figcaption>Belajar menjumlahkan dengan membentuk sepuluh</figcaption>
           </figure>
         </div>
       </div>
+    </section>
+    <dialog class="lightbox" aria-labelledby="shot-title">
+      <div><h2 id="shot-title"></h2><button type="button" aria-label="Tutup">×</button></div>
+      <img width="540" height="960" alt="">
+    </dialog>
+    <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Pertanyaan umum</h2>
+      <details>
+        <summary>Apa yang bisa dimainkan di peramban?</summary>
+        <p>Coba tiga soal dasar Bandingkan Gelembung dengan dua pilihan jawaban. Di aplikasi, setiap ronde berisi lima soal dengan hingga empat pilihan jawaban.</p>
+      </details>
+      <details>
+        <summary>Bisakah saya melatih satu jenis operasi saja?</summary>
+        <p>Pilih satu operasi dan kerjakan delapan soal. Ketuk gelembung jawaban dan lihat cara menghitungnya.</p>
+      </details>
+      <details>
+        <summary>Bisakah saya mengulang trik yang sudah dipelajari?</summary>
+        <p>Mulai keesokan harinya, trik yang dilatih bisa dilihat di <b>Ulangi cara</b>.</p>
+      </details>
+      <a class="button secondary" href="#play">Mainkan tiga soal lagi <span aria-hidden="true">↑</span></a>
     </section>
     <section class="wrap install" id="get-app" aria-labelledby="get-title">
       <img src="../lp/icon.png" width="72" height="72" alt="" loading="lazy">

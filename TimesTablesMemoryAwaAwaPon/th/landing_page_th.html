@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="../lp/landing.css">
   <script defer src="../lp/rounds.js"></script>
   <script defer src="../lp/play.js"></script>
+  <script defer src="../lp/explore.js"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VCS46ZTHC"></script>
   <script>
@@ -81,6 +82,7 @@
       <a class="brand" href="#main"><img src="../lp/icon.png" width="44" height="44" alt="">Awa Pop: ฝึกคิดเลขในใจ</a>
       <nav class="header-nav">
         <a class="gallery-link" href="#app">สำรวจแอป</a>
+        <a class="gallery-link" href="#faq">คำถามที่พบบ่อย</a>
         <details class="languages">
           <summary><span class="language-label">เลือกภาษา <span aria-hidden="true">⌄</span></span></summary>
           <ul>
@@ -146,31 +148,144 @@
             <h3 id="round-done" tabindex="-1">จบรอบแล้ว!</h3>
             <p class="score" id="score"></p>
             <button class="button game-button" type="button" id="restart">เล่นอีกครั้ง</button>
+            <a class="more-games" href="#app">อยากลองปริศนาแบบไหน? ↓</a>
           </div>
           <p class="round-note">ระดับพื้นฐาน · สองตัวเลือก · ทดลองเล่น 3 ข้อ (ในแอป 5 ข้อ)</p>
         </div>
         <script id="game-copy" type="application/json">{"correct": "ถูกต้อง!", "incorrect": "เกือบแล้ว!", "tipAddition": "ถ้าเริ่มจากจำนวนเดียวกัน โจทย์ที่บวกด้วยจำนวนมากกว่าจะได้ผลบวกมากกว่า", "tipMultiplication": "ถ้าคูณด้วยจำนวนบวกเดียวกัน โจทย์ที่มีตัวคูณอีกตัวมากกว่าจะได้ผลคูณมากกว่า", "finish": "ดูผล", "next": "ข้อถัดไป", "score": "ตอบถูก {solved} จาก 3 ข้อ"}</script>
       </section>
     </div>
-    <section class="gallery" id="app" aria-labelledby="app-title">
+    <section class="puzzles" id="app" aria-labelledby="app-title">
       <div class="wrap">
-        <h2 id="app-title">สำรวจแอป</h2>
-        <p class="section-intro">ลองเกมตัวเลขอื่น ๆ ดูเคล็ดลับการคิดเลขในใจ แล้วฝึกต่อด้วยโจทย์ประจำวัน 8 ข้อและตารางสูตรคูณ</p>
+        <p class="eyebrow">สำรวจแอป</p>
+        <h2 id="app-title">อยากลองปริศนาแบบไหน?</h2>
+        <p class="section-intro">ลองดูตัวอย่างเกมทั้งหกแบบ แตะปริศนาเพื่อดูเฉลย</p>
+        <div class="puzzle-grid">
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><circle cx="9" cy="15" r="5"/><circle cx="16" cy="7" r="3"/><path d="M18 15h4m-2-2v4"/></svg>ฟองผลรวม</span>
+              <span class="rule">รวมฟองตัวเลขให้ได้ผลรวมตรงเป้า</span>
+              <span class="question"><b>3　6　7 → 10</b><span class="reveal"><span>ดูเฉลย</span><span>ปิด</span></span></span>
+            </summary>
+            <p class="solution">3 + 7 = 10</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M4 6h13M4 12h9M4 18h5m7-1h6m-3-3v6"/></svg>ลูกโป่งเปรียบเทียบ</span>
+              <span class="rule">แตะโจทย์ที่มีคำตอบมากที่สุด</span>
+              <span class="question"><b>4 × 7　?　5 × 6</b><span class="reveal"><span>ดูเฉลย</span><span>ปิด</span></span></span>
+            </summary>
+            <p class="solution">4 × 7 = 28　&lt;　30 = 5 × 6</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M4 7v9a4 4 0 0 0 8 0V8a4 4 0 0 1 8 0v9"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="19" r="2"/></svg>เส้นทางตัวเลข</span>
+              <span class="rule">เลือกการคำนวณทีละขั้นให้ไปถึงเลขเป้าหมาย</span>
+              <span class="question"><b>5 → +3 → ×? → 24</b><span class="reveal"><span>ดูเฉลย</span><span>ปิด</span></span></span>
+            </summary>
+            <p class="solution">(5 + 3) × 3 = 24</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M2 10h20l-3 10H5zM7 10l5-7 5 7M9 14v2m6-2v2"/></svg>ประมาณเท่าไร?</span>
+              <span class="rule">ปัดราคาของแต่ละชิ้นเป็นหลักร้อยเยนที่ใกล้ที่สุด แล้วประมาณราคารวม</span>
+              <span class="question"><b>290 เยน + 680 เยน ≈ ?</b><span class="reveal"><span>ดูเฉลย</span><span>ปิด</span></span></span>
+            </summary>
+            <p class="solution">300 เยน + 700 เยน = 1000 เยน</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M5 8h14l1 13H4zM9 10V6a3 3 0 0 1 6 0v4"/></svg>ช้อปให้พอดีงบ</span>
+              <span class="rule">เลือกสินค้าให้ราคารวมใกล้งบที่สุด ถ้าเกินงบก็แพ้!</span>
+              <span class="question"><b>290 เยน + ? = 1000 เยน</b><span class="reveal"><span>ดูเฉลย</span><span>ปิด</span></span></span>
+            </summary>
+            <p class="solution">290 เยน + 710 เยน = 1000 เยน</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M2 12q10-15 20 0-10 15-20 0z"/><circle cx="12" cy="12" r="3"/></svg>จำแล้วแตะ</span>
+              <span class="rule">ดูโจทย์และคำตอบทีละข้อ ระหว่างทางจะมีคำถามจากโจทย์ที่เคยเห็นให้ลองนึกคำตอบ</span>
+              <span class="question"><b>7 × 8 = ?</b><span class="reveal"><span>ดูเฉลย</span><span>ปิด</span></span></span>
+            </summary>
+            <p class="solution">7 × 8 = 56</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="wrap trick" id="trick" aria-labelledby="trick-title">
+      <div>
+        <p class="eyebrow">คู่มือคิดเลขในใจ</p>
+        <h2 id="trick-title">วิธีง่าย ๆ ในการบวก 8 + 7</h2>
+        <p class="explanation">อีก 2 ก็จะครบ 10 แล้ว ลองย้ายฟองสีเหลือง 2 ฟองจาก 7 ฟองทางขวามาทางซ้าย</p>
+        <p class="worked" aria-live="polite">แยก 7 เป็น 2 กับ 5 นำ 2 ไปบวกกับ 8 ได้ 10 แล้วบวกอีก 5 ที่เหลือ คำตอบคือ 15!</p>
+      </div>
+      <div class="demo">
+        <div class="equation" aria-live="polite">8 + 7 = <strong>?</strong></div>
+        <div class="frames" aria-hidden="true">
+          <span class="ten"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i></span>
+          <span>+</span>
+          <span class="ten added"><i></i><i></i><i></i><i></i><i></i><i class="move"></i><i class="move"></i></span>
+        </div>
+        <button class="button game-button" id="make-ten" type="button" data-reset="เริ่มใหม่" hidden>ทำให้ครบสิบ</button>
+      </div>
+    </section>
+    <section class="practice" id="practice" aria-labelledby="practice-title">
+      <div class="wrap">
+        <h2 id="practice-title">วันนี้อยากฝึกอะไร?</h2>
+        <div class="lessons">
+          <div class="lesson">
+            <span aria-hidden="true">24 ÷ ? = 6</span>
+            <div><h3>8 ข้อวันนี้</h3><p>ฝึกทั้งสี่การคำนวณ รวมโจทย์เลขสองหลักและโจทย์เติมตัวเลข</p></div>
+          </div>
+          <div class="lesson">
+            <span aria-hidden="true">52 − 18</span>
+            <div><h3>บวกและลบเลขสองหลัก</h3><p>เลือกโจทย์แบบมีหรือไม่มีการทดและการยืม แล้วฝึก 8 ข้อโดยไม่จับเวลา</p></div>
+          </div>
+          <div class="lesson">
+            <span aria-hidden="true">14 × 7</span>
+            <div><h3>ฝึกสูตรคูณถึง 20</h3><p>เลือกแม่สูตรคูณหรือคละกัน ตอบแปดข้อแบบไม่จับเวลา</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="gallery" id="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <h2 id="screens-title">หน้าจอแอป</h2>
         <div class="screen-grid">
           <figure class="screen-card">
-            <img src="../lp/screens/th-02.jpg" alt="เกมสนุก มีให้เล่นเพียบ!" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/th-02.jpg" class="zoom"><img src="../lp/screens/th-02.jpg" alt="เกมสนุก มีให้เล่นเพียบ!" width="540" height="960" loading="lazy"></a>
             <figcaption>สำรวจเกมตัวเลข</figcaption>
           </figure>
           <figure class="screen-card">
-            <img src="../lp/screens/th-04.jpg" alt="ซื้อของให้ พอดีงบได้ไหม?" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/th-04.jpg" class="zoom"><img src="../lp/screens/th-04.jpg" alt="ซื้อของให้ พอดีงบได้ไหม?" width="540" height="960" loading="lazy"></a>
             <figcaption>ซื้อของให้ใกล้เคียงงบ</figcaption>
           </figure>
           <figure class="screen-card">
-            <img src="../lp/screens/th-06.jpg" alt="มีเทคนิคคิดเลข ให้ลองเพียบ!" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/th-06.jpg" class="zoom"><img src="../lp/screens/th-06.jpg" alt="มีเทคนิคคิดเลข ให้ลองเพียบ!" width="540" height="960" loading="lazy"></a>
             <figcaption>เรียนรู้วิธีบวกให้ครบสิบ</figcaption>
           </figure>
         </div>
       </div>
+    </section>
+    <dialog class="lightbox" aria-labelledby="shot-title">
+      <div><h2 id="shot-title"></h2><button type="button" aria-label="ปิด">×</button></div>
+      <img width="540" height="960" alt="">
+    </dialog>
+    <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">คำถามที่พบบ่อย</h2>
+      <details>
+        <summary>เล่นอะไรในเบราว์เซอร์ได้บ้าง?</summary>
+        <p>ลองเล่นลูกโป่งเปรียบเทียบระดับพื้นฐาน 3 ข้อ ข้อละ 2 ตัวเลือก ในแอปมีรอบละ 5 ข้อและเลือกโจทย์ที่มีถึง 4 ตัวเลือกได้</p>
+      </details>
+      <details>
+        <summary>เลือกฝึกเฉพาะการคำนวณแบบเดียวได้ไหม?</summary>
+        <p>เลือกการคำนวณหนึ่งแบบแล้วทำแปดข้อ แตะลูกโป่งคำตอบและดูวิธีคิด</p>
+      </details>
+      <details>
+        <summary>กลับมาทบทวนเคล็ดลับได้ไหม?</summary>
+        <p>ตั้งแต่วันถัดไปจะทบทวนเคล็ดลับที่ฝึกไว้ได้ใน <b>ทบทวนวิธีคิด</b></p>
+      </details>
+      <a class="button secondary" href="#play">เล่นอีก 3 ข้อ <span aria-hidden="true">↑</span></a>
     </section>
     <section class="wrap install" id="get-app" aria-labelledby="get-title">
       <img src="../lp/icon.png" width="72" height="72" alt="" loading="lazy">

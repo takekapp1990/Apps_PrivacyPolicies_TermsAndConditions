@@ -93,9 +93,11 @@
   });
   byId('restart').addEventListener('click', playAgain);
   start.addEventListener('click', beginRound);
-  byId('hero-play').addEventListener('click', () => {
+  function playFromLink() {
     if (!startScreen.hidden) beginRound();
     else if (!endScreen.hidden) playAgain();
-  });
+  }
+  byId('hero-play').addEventListener('click', playFromLink);
+  document.querySelector('.faq a[href="#play"]')?.addEventListener('click', playAgain);
   start.hidden = false;
 })();

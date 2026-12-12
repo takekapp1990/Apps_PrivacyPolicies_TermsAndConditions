@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="../lp/landing.css">
   <script defer src="../lp/rounds.js"></script>
   <script defer src="../lp/play.js"></script>
+  <script defer src="../lp/explore.js"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VCS46ZTHC"></script>
   <script>
@@ -81,6 +82,7 @@
       <a class="brand" href="#main"><img src="../lp/icon.png" width="44" height="44" alt="">Awa Pop: Cálculo mental</a>
       <nav class="header-nav">
         <a class="gallery-link" href="#app">Descubre la app</a>
+        <a class="gallery-link" href="#faq">Preguntas frecuentes</a>
         <details class="languages">
           <summary><span class="language-label">Elegir idioma <span aria-hidden="true">⌄</span></span></summary>
           <ul>
@@ -146,31 +148,144 @@
             <h3 id="round-done" tabindex="-1">¡Ronda terminada!</h3>
             <p class="score" id="score"></p>
             <button class="button game-button" type="button" id="restart">Volver a jugar</button>
+            <a class="more-games" href="#app">¿Con qué puzle empiezas? ↓</a>
           </div>
           <p class="round-note">Básico · Dos opciones · 3 preguntas de prueba (5 en la app)</p>
         </div>
         <script id="game-copy" type="application/json">{"correct": "¡Correcto!", "incorrect": "¡Casi!", "tipAddition": "Si las dos operaciones empiezan por el mismo número, la suma es mayor cuando el segundo sumando es mayor.", "tipMultiplication": "Si multiplicas por el mismo número positivo, el segundo factor más grande da el producto mayor.", "finish": "Ver resultados", "next": "Siguiente pregunta", "score": "{solved} de 3 correctas"}</script>
       </section>
     </div>
-    <section class="gallery" id="app" aria-labelledby="app-title">
+    <section class="puzzles" id="app" aria-labelledby="app-title">
       <div class="wrap">
-        <h2 id="app-title">Descubre la app</h2>
-        <p class="section-intro">Prueba más juegos de números. Descubre trucos de cálculo mental y sigue practicando con ocho preguntas diarias y las tablas de multiplicar.</p>
+        <p class="eyebrow">Descubre la app</p>
+        <h2 id="app-title">¿Con qué puzle empiezas?</h2>
+        <p class="section-intro">Descubre seis formas de jugar. Toca un puzle para comprobar tu respuesta.</p>
+        <div class="puzzle-grid">
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><circle cx="9" cy="15" r="5"/><circle cx="16" cy="7" r="3"/><path d="M18 15h4m-2-2v4"/></svg>Burbujas exactas</span>
+              <span class="rule">Combina burbujas para sumar exactamente el objetivo.</span>
+              <span class="question"><b>3　6　7 → 10</b><span class="reveal"><span>Ver solución</span><span>Cerrar</span></span></span>
+            </summary>
+            <p class="solution">3 + 7 = 10</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M4 6h13M4 12h9M4 18h5m7-1h6m-3-3v6"/></svg>Burbujas de comparación</span>
+              <span class="rule">Toca la operación con el resultado más alto.</span>
+              <span class="question"><b>4 × 7　?　5 × 6</b><span class="reveal"><span>Ver solución</span><span>Cerrar</span></span></span>
+            </summary>
+            <p class="solution">4 × 7 = 28　&lt;　30 = 5 × 6</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M4 7v9a4 4 0 0 0 8 0V8a4 4 0 0 1 8 0v9"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="19" r="2"/></svg>Ruta numérica</span>
+              <span class="rule">Elige las operaciones que te lleven al número meta.</span>
+              <span class="question"><b>5 → +3 → ×? → 24</b><span class="reveal"><span>Ver solución</span><span>Cerrar</span></span></span>
+            </summary>
+            <p class="solution">(5 + 3) × 3 = 24</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M2 10h20l-3 10H5zM7 10l5-7 5 7M9 14v2m6-2v2"/></svg>¿Cuánto cuesta más o menos?</span>
+              <span class="rule">Redondea cada precio a los 100 yenes más cercanos y estima el total.</span>
+              <span class="question"><b>290 ¥ + 680 ¥ ≈ ?</b><span class="reveal"><span>Ver solución</span><span>Cerrar</span></span></span>
+            </summary>
+            <p class="solution">300 ¥ + 700 ¥ = 1000 ¥</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M5 8h14l1 13H4zM9 10V6a3 3 0 0 1 6 0v4"/></svg>Cesta al límite</span>
+              <span class="rule">Elige productos y acércate al presupuesto. ¡Si te pasas, pierdes!</span>
+              <span class="question"><b>290 ¥ + ? = 1000 ¥</b><span class="reveal"><span>Ver solución</span><span>Cerrar</span></span></span>
+            </summary>
+            <p class="solution">290 ¥ + 710 ¥ = 1000 ¥</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M2 12q10-15 20 0-10 15-20 0z"/><circle cx="12" cy="12" r="3"/></svg>Mira y explota</span>
+              <span class="rule">Mira una operación y su resultado cada vez. Por el camino, recuerda las respuestas de las operaciones que ya viste.</span>
+              <span class="question"><b>7 × 8 = ?</b><span class="reveal"><span>Ver solución</span><span>Cerrar</span></span></span>
+            </summary>
+            <p class="solution">7 × 8 = 56</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="wrap trick" id="trick" aria-labelledby="trick-title">
+      <div>
+        <p class="eyebrow">Guía de cálculo mental</p>
+        <h2 id="trick-title">Una forma fácil de sumar 8 + 7</h2>
+        <p class="explanation">Al 8 le faltan 2 para llegar a 10. Mueve dos de las siete burbujas amarillas a la izquierda.</p>
+        <p class="worked" aria-live="polite">Divide el 7 en 2 y 5. Suma 8 y 2 para llegar a 10. Con las 5 que quedan, ya tienes 15.</p>
+      </div>
+      <div class="demo">
+        <div class="equation" aria-live="polite">8 + 7 = <strong>?</strong></div>
+        <div class="frames" aria-hidden="true">
+          <span class="ten"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i></span>
+          <span>+</span>
+          <span class="ten added"><i></i><i></i><i></i><i></i><i></i><i class="move"></i><i class="move"></i></span>
+        </div>
+        <button class="button game-button" id="make-ten" type="button" data-reset="Reiniciar" hidden>Formar diez</button>
+      </div>
+    </section>
+    <section class="practice" id="practice" aria-labelledby="practice-title">
+      <div class="wrap">
+        <h2 id="practice-title">¿Qué quieres practicar hoy?</h2>
+        <div class="lessons">
+          <div class="lesson">
+            <span aria-hidden="true">24 ÷ ? = 6</span>
+            <div><h3>Las 8 del día</h3><p>Combina las cuatro operaciones, con números de dos cifras y huecos por completar.</p></div>
+          </div>
+          <div class="lesson">
+            <span aria-hidden="true">52 − 18</span>
+            <div><h3>Sumas y restas de dos cifras</h3><p>Elige si quieres practicar con o sin llevadas y resuelve ocho ejercicios sin límite de tiempo.</p></div>
+          </div>
+          <div class="lesson">
+            <span aria-hidden="true">14 × 7</span>
+            <div><h3>Practicar la multiplicación hasta el 20</h3><p>Elige una tabla o mezcla varias. Responde ocho preguntas sin límite de tiempo.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="gallery" id="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <h2 id="screens-title">La app por dentro</h2>
         <div class="screen-grid">
           <figure class="screen-card">
-            <img src="../lp/screens/es-02.jpg" alt="¡Un montón de juegos!" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/es-02.jpg" class="zoom"><img src="../lp/screens/es-02.jpg" alt="¡Un montón de juegos!" width="540" height="960" loading="lazy"></a>
             <figcaption>Descubre juegos de números</figcaption>
           </figure>
           <figure class="screen-card">
-            <img src="../lp/screens/es-04.jpg" alt="¿Puedes cuadrar tu presupuesto?" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/es-04.jpg" class="zoom"><img src="../lp/screens/es-04.jpg" alt="¿Puedes cuadrar tu presupuesto?" width="540" height="960" loading="lazy"></a>
             <figcaption>Acércate al presupuesto</figcaption>
           </figure>
           <figure class="screen-card">
-            <img src="../lp/screens/es-06.jpg" alt="Descubre trucos de cálculo" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/es-06.jpg" class="zoom"><img src="../lp/screens/es-06.jpg" alt="Descubre trucos de cálculo" width="540" height="960" loading="lazy"></a>
             <figcaption>Aprende a sumar formando diez</figcaption>
           </figure>
         </div>
       </div>
+    </section>
+    <dialog class="lightbox" aria-labelledby="shot-title">
+      <div><h2 id="shot-title"></h2><button type="button" aria-label="Cerrar">×</button></div>
+      <img width="540" height="960" alt="">
+    </dialog>
+    <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Preguntas frecuentes</h2>
+      <details>
+        <summary>¿A qué puedo jugar en el navegador?</summary>
+        <p>Prueba tres preguntas básicas de Burbujas de comparación con dos opciones cada una. En la app hay cinco preguntas por ronda y hasta cuatro opciones.</p>
+      </details>
+      <details>
+        <summary>¿Puedo practicar una sola operación?</summary>
+        <p>Elige una operación y resuelve ocho ejercicios. Toca las burbujas y revisa cómo resolver cada uno.</p>
+      </details>
+      <details>
+        <summary>¿Puedo repasar un truco?</summary>
+        <p>A partir del día siguiente encontrarás los trucos que has practicado en <b>Repasar métodos</b>.</p>
+      </details>
+      <a class="button secondary" href="#play">Volver a jugar tres preguntas <span aria-hidden="true">↑</span></a>
     </section>
     <section class="wrap install" id="get-app" aria-labelledby="get-title">
       <img src="../lp/icon.png" width="72" height="72" alt="" loading="lazy">

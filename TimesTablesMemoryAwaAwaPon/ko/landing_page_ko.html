@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="../lp/landing.css">
   <script defer src="../lp/rounds.js"></script>
   <script defer src="../lp/play.js"></script>
+  <script defer src="../lp/explore.js"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VCS46ZTHC"></script>
   <script>
@@ -81,6 +82,7 @@
       <a class="brand" href="#main"><img src="../lp/icon.png" width="44" height="44" alt="">아와팝: 암산 연습</a>
       <nav class="header-nav">
         <a class="gallery-link" href="#app">앱 둘러보기</a>
+        <a class="gallery-link" href="#faq">자주 묻는 질문</a>
         <details class="languages">
           <summary><span class="language-label">언어 선택 <span aria-hidden="true">⌄</span></span></summary>
           <ul>
@@ -146,31 +148,144 @@
             <h3 id="round-done" tabindex="-1">라운드 완료!</h3>
             <p class="score" id="score"></p>
             <button class="button game-button" type="button" id="restart">다시 플레이</button>
+            <a class="more-games" href="#app">어떤 퍼즐로 놀아 볼까요? ↓</a>
           </div>
           <p class="round-note">기초 · 두 가지 선택지 · 체험 3문제(앱은 5문제)</p>
         </div>
         <script id="game-copy" type="application/json">{"correct": "정답!", "incorrect": "아쉬워요!", "tipAddition": "같은 수에 더할 때는 더하는 수가 클수록 합도 커져요.", "tipMultiplication": "같은 양수를 곱할 때는 다른 쪽 수가 클수록 곱도 커져요.", "finish": "결과 보기", "next": "다음 문제", "score": "3문제 중 {solved}문제 정답"}</script>
       </section>
     </div>
-    <section class="gallery" id="app" aria-labelledby="app-title">
+    <section class="puzzles" id="app" aria-labelledby="app-title">
       <div class="wrap">
-        <h2 id="app-title">앱 둘러보기</h2>
-        <p class="section-intro">더 많은 숫자 게임을 만나 보세요. 암산 요령을 찾아보고 오늘의 8문제와 곱셈표로 연습을 이어 가요.</p>
+        <p class="eyebrow">앱 둘러보기</p>
+        <h2 id="app-title">어떤 퍼즐로 놀아 볼까요?</h2>
+        <p class="section-intro">여섯 가지 놀이를 예제로 만나 보세요. 궁금한 퍼즐을 눌러 정답을 확인해 보세요.</p>
+        <div class="puzzle-grid">
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><circle cx="9" cy="15" r="5"/><circle cx="16" cy="7" r="3"/><path d="M18 15h4m-2-2v4"/></svg>딱 맞는 버블</span>
+              <span class="rule">숫자 거품을 골라 목표 합계를 만들어요.</span>
+              <span class="question"><b>3　6　7 → 10</b><span class="reveal"><span>정답 보기</span><span>닫기</span></span></span>
+            </summary>
+            <p class="solution">3 + 7 = 10</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M4 6h13M4 12h9M4 18h5m7-1h6m-3-3v6"/></svg>비교 방울</span>
+              <span class="rule">답이 가장 큰 식을 눌러요.</span>
+              <span class="question"><b>4 × 7　?　5 × 6</b><span class="reveal"><span>정답 보기</span><span>닫기</span></span></span>
+            </summary>
+            <p class="solution">4 × 7 = 28　&lt;　30 = 5 × 6</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M4 7v9a4 4 0 0 0 8 0V8a4 4 0 0 1 8 0v9"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="19" r="2"/></svg>계산 길찾기</span>
+              <span class="rule">연산을 하나씩 골라 목표 숫자에 도착해요.</span>
+              <span class="question"><b>5 → +3 → ×? → 24</b><span class="reveal"><span>정답 보기</span><span>닫기</span></span></span>
+            </summary>
+            <p class="solution">(5 + 3) × 3 = 24</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M2 10h20l-3 10H5zM7 10l5-7 5 7M9 14v2m6-2v2"/></svg>대략 얼마일까?</span>
+              <span class="rule">가격을 각각 100엔 단위로 반올림해서 합계를 어림해요.</span>
+              <span class="question"><b>290엔 + 680엔 ≈ ?</b><span class="reveal"><span>정답 보기</span><span>닫기</span></span></span>
+            </summary>
+            <p class="solution">300엔 + 700엔 = 1000엔</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M5 8h14l1 13H4zM9 10V6a3 3 0 0 1 6 0v4"/></svg>알뜰 장보기</span>
+              <span class="rule">상품을 골라 예산에 최대한 가까이 맞춰요. 넘으면 실패!</span>
+              <span class="question"><b>290엔 + ? = 1000엔</b><span class="reveal"><span>정답 보기</span><span>닫기</span></span></span>
+            </summary>
+            <p class="solution">290엔 + 710엔 = 1000엔</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M2 12q10-15 20 0-10 15-20 0z"/><circle cx="12" cy="12" r="3"/></svg>기억하고 톡</span>
+              <span class="rule">식과 답을 하나씩 기억해요. 중간에 앞서 본 식이 퀴즈로 나와요.</span>
+              <span class="question"><b>7 × 8 = ?</b><span class="reveal"><span>정답 보기</span><span>닫기</span></span></span>
+            </summary>
+            <p class="solution">7 × 8 = 56</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="wrap trick" id="trick" aria-labelledby="trick-title">
+      <div>
+        <p class="eyebrow">암산 요령 도감</p>
+        <h2 id="trick-title">8 + 7을 더 쉽게 계산해요</h2>
+        <p class="explanation">8에 2를 더하면 10이 돼요. 오른쪽 노란 방울 7개 중 2개를 왼쪽으로 옮겨 보세요.</p>
+        <p class="worked" aria-live="polite">7을 2와 5로 나눠요. 8에 2를 더해 10을 만들고 남은 5를 더하면 정답은 15예요!</p>
+      </div>
+      <div class="demo">
+        <div class="equation" aria-live="polite">8 + 7 = <strong>?</strong></div>
+        <div class="frames" aria-hidden="true">
+          <span class="ten"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i></span>
+          <span>+</span>
+          <span class="ten added"><i></i><i></i><i></i><i></i><i></i><i class="move"></i><i class="move"></i></span>
+        </div>
+        <button class="button game-button" id="make-ten" type="button" data-reset="처음으로" hidden>10 만들기</button>
+      </div>
+    </section>
+    <section class="practice" id="practice" aria-labelledby="practice-title">
+      <div class="wrap">
+        <h2 id="practice-title">오늘은 무엇을 연습할까요?</h2>
+        <div class="lessons">
+          <div class="lesson">
+            <span aria-hidden="true">24 ÷ ? = 6</span>
+            <div><h3>오늘의 8문제</h3><p>두 자리 수 계산과 빈칸 채우기를 포함한 사칙연산을 연습해 보세요.</p></div>
+          </div>
+          <div class="lesson">
+            <span aria-hidden="true">52 − 18</span>
+            <div><h3>두 자리 수 덧셈과 뺄셈</h3><p>받아올림과 받아내림 여부를 선택하고 시간 제한 없이 여덟 문제를 풀어 보세요.</p></div>
+          </div>
+          <div class="lesson">
+            <span aria-hidden="true">14 × 7</span>
+            <div><h3>20까지의 곱셈 집중 연습</h3><p>단을 고르거나 섞어서 도전하세요. 시간 제한 없이 여덟 문제를 풉니다.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="gallery" id="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <h2 id="screens-title">앱 화면</h2>
         <div class="screen-grid">
           <figure class="screen-card">
-            <img src="../lp/screens/ko-02.jpg" alt="재미있는 게임이 가득해요!" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/ko-02.jpg" class="zoom"><img src="../lp/screens/ko-02.jpg" alt="재미있는 게임이 가득해요!" width="540" height="960" loading="lazy"></a>
             <figcaption>다양한 숫자 퍼즐</figcaption>
           </figure>
           <figure class="screen-card">
-            <img src="../lp/screens/ko-04.jpg" alt="예산에 딱 맞게 살 수 있을까?" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/ko-04.jpg" class="zoom"><img src="../lp/screens/ko-04.jpg" alt="예산에 딱 맞게 살 수 있을까?" width="540" height="960" loading="lazy"></a>
             <figcaption>예산에 가깝게 장보기</figcaption>
           </figure>
           <figure class="screen-card">
-            <img src="../lp/screens/ko-06.jpg" alt="계산 요령이 가득해요!" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/ko-06.jpg" class="zoom"><img src="../lp/screens/ko-06.jpg" alt="계산 요령이 가득해요!" width="540" height="960" loading="lazy"></a>
             <figcaption>10을 만들어 더하는 방법</figcaption>
           </figure>
         </div>
       </div>
+    </section>
+    <dialog class="lightbox" aria-labelledby="shot-title">
+      <div><h2 id="shot-title"></h2><button type="button" aria-label="닫기">×</button></div>
+      <img width="540" height="960" alt="">
+    </dialog>
+    <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">자주 묻는 질문</h2>
+      <details>
+        <summary>브라우저에서 어디까지 할 수 있나요?</summary>
+        <p>비교 방울에서 보기 두 개 중 하나를 고르는 기초 문제 세 개를 풀 수 있어요. 앱에서는 한 라운드에 다섯 문제를 풀고 보기 네 개에도 도전할 수 있어요.</p>
+      </details>
+      <details>
+        <summary>한 가지 연산만 연습할 수 있나요?</summary>
+        <p>한 가지 연산을 골라 8문제를 풀어요. 답 방울을 누르고 계산 방법을 확인해요.</p>
+      </details>
+      <details>
+        <summary>배운 요령을 다시 볼 수 있나요?</summary>
+        <p>연습한 요령은 다음 날부터 <b>요령 복습</b>에서 볼 수 있어요.</p>
+      </details>
+      <a class="button secondary" href="#play">세 문제 다시 풀기 <span aria-hidden="true">↑</span></a>
     </section>
     <section class="wrap install" id="get-app" aria-labelledby="get-title">
       <img src="../lp/icon.png" width="72" height="72" alt="" loading="lazy">

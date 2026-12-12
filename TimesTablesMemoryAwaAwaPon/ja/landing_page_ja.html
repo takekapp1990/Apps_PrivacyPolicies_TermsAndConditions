@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="../lp/landing.css">
   <script defer src="../lp/rounds.js"></script>
   <script defer src="../lp/play.js"></script>
+  <script defer src="../lp/explore.js"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VCS46ZTHC"></script>
   <script>
@@ -81,6 +82,7 @@
       <a class="brand" href="#main"><img src="../lp/icon.png" width="44" height="44" alt="">計算上達！あわあわポン</a>
       <nav class="header-nav">
         <a class="gallery-link" href="#app">アプリでできること</a>
+        <a class="gallery-link" href="#faq">よくある質問</a>
         <details class="languages">
           <summary><span class="language-label">言語を選ぶ <span aria-hidden="true">⌄</span></span></summary>
           <ul>
@@ -101,7 +103,7 @@
       <div class="hero-copy">
         <h1><span>遊んで身につく、</span>
 <span class="accent">暗算のコツ。</span></h1>
-        <p class="intro">答えのあわをポン！ 短いゲームで四則を練習して、答え合わせで計算がラクになる考え方を見つけよう。</p>
+        <p class="intro">答えのあわをポン！ ゲームで四則を練習。<br>答え合わせで、暗算のコツが見つかります。</p>
         <div class="actions">
           <a class="button primary" id="hero-play" href="#play">ブラウザで遊ぶ <span aria-hidden="true">▸</span></a>
           <a class="button secondary" href="#get-app">アプリを入手する <span aria-hidden="true">↓</span></a>
@@ -146,31 +148,144 @@
             <h3 id="round-done" tabindex="-1">ラウンド終了！</h3>
             <p class="score" id="score"></p>
             <button class="button game-button" type="button" id="restart">もう一度遊ぶ</button>
+            <a class="more-games" href="#app">どのパズルで遊ぶ？ ↓</a>
           </div>
           <p class="round-note">基礎の2択・体験版は3問（アプリは5問）</p>
         </div>
         <script id="game-copy" type="application/json">{"correct": "正解！", "incorrect": "おしい！", "tipAddition": "同じ数に足すなら、足す数が大きい式の答えが大きくなります。", "tipMultiplication": "同じ正の数をかけるなら、もう一方の数が大きい式の答えが大きくなります。", "finish": "結果を見る", "next": "つぎの問題へ", "score": "3問中{solved}問正解"}</script>
       </section>
     </div>
-    <section class="gallery" id="app" aria-labelledby="app-title">
+    <section class="puzzles" id="app" aria-labelledby="app-title">
       <div class="wrap">
-        <h2 id="app-title">アプリでできること</h2>
-        <p class="section-intro">ゲームで腕試し。暗算のコツ図鑑で解き方を学んで、きょうの8問や九九で練習を続けよう。</p>
+        <p class="eyebrow">アプリでできること</p>
+        <h2 id="app-title">どのパズルで遊ぶ？</h2>
+        <p class="section-intro">アプリの計算パズルから、例題を1問ずつ。<br>気になるパズルをタップして答えを見てみよう。</p>
+        <div class="puzzle-grid">
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><circle cx="9" cy="15" r="5"/><circle cx="16" cy="7" r="3"/><path d="M18 15h4m-2-2v4"/></svg>ぴったりバブル</span>
+              <span class="rule">数字のあわを選んで、合計を目標の数にぴったり合わせよう。</span>
+              <span class="question"><b>3　6　7 → 10</b><span class="reveal"><span>答えを見る</span><span>閉じる</span></span></span>
+            </summary>
+            <p class="solution">3 + 7 = 10</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M4 6h13M4 12h9M4 18h5m7-1h6m-3-3v6"/></svg>くらべてバブル</span>
+              <span class="rule">式を見比べて、答えがいちばん大きいものを探そう。</span>
+              <span class="question"><b>4 × 7　?　5 × 6</b><span class="reveal"><span>答えを見る</span><span>閉じる</span></span></span>
+            </summary>
+            <p class="solution">4 × 7 = 28　&lt;　30 = 5 × 6</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M4 7v9a4 4 0 0 0 8 0V8a4 4 0 0 1 8 0v9"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="19" r="2"/></svg>けいさんロード</span>
+              <span class="rule">途中の計算を選んで、ゴールの数字にたどり着こう。</span>
+              <span class="question"><b>5 → +3 → ×? → 24</b><span class="reveal"><span>答えを見る</span><span>閉じる</span></span></span>
+            </summary>
+            <p class="solution">(5 + 3) × 3 = 24</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M2 10h20l-3 10H5zM7 10l5-7 5 7M9 14v2m6-2v2"/></svg>ざっくりいくら？</span>
+              <span class="rule">それぞれの値段を100円単位に四捨五入。合計は何円くらい？</span>
+              <span class="question"><b>290円 + 680円 ≈ ?</b><span class="reveal"><span>答えを見る</span><span>閉じる</span></span></span>
+            </summary>
+            <p class="solution">300円 + 700円 = 1,000円</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M5 8h14l1 13H4zM9 10V6a3 3 0 0 1 6 0v4"/></svg>お買い物ドボン</span>
+              <span class="rule">商品を選んで予算ギリギリを目指そう。超えたらドボン！</span>
+              <span class="question"><b>290円 + ? = 1,000円</b><span class="reveal"><span>答えを見る</span><span>閉じる</span></span></span>
+            </summary>
+            <p class="solution">290円 + 710円 = 1,000円</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M2 12q10-15 20 0-10 15-20 0z"/><circle cx="12" cy="12" r="3"/></svg>おぼえてポン</span>
+              <span class="rule">式と答えを1つずつ覚えよう。途中で、前に見た式がクイズに出るよ。</span>
+              <span class="question"><b>7 × 8 = ?</b><span class="reveal"><span>答えを見る</span><span>閉じる</span></span></span>
+            </summary>
+            <p class="solution">7 × 8 = 56</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="wrap trick" id="trick" aria-labelledby="trick-title">
+      <div>
+        <p class="eyebrow">暗算のコツ図鑑</p>
+        <h2 id="trick-title">8＋7を、もっとかんたんに。</h2>
+        <p class="explanation">8にあと2つ足せば10。右の7から、黄色いあわを2つだけ左に移してみよう。</p>
+        <p class="worked" aria-live="polite">7を2と5に分けると、8＋2で10。<br>残りの5を足して、答えは15！</p>
+      </div>
+      <div class="demo">
+        <div class="equation" aria-live="polite">8 + 7 = <strong>?</strong></div>
+        <div class="frames" aria-hidden="true">
+          <span class="ten"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i></span>
+          <span>+</span>
+          <span class="ten added"><i></i><i></i><i></i><i></i><i></i><i class="move"></i><i class="move"></i></span>
+        </div>
+        <button class="button game-button" id="make-ten" type="button" data-reset="もとに戻す" hidden>10を作る</button>
+      </div>
+    </section>
+    <section class="practice" id="practice" aria-labelledby="practice-title">
+      <div class="wrap">
+        <h2 id="practice-title">今日は何を練習する？</h2>
+        <div class="lessons">
+          <div class="lesson">
+            <span aria-hidden="true">24 ÷ ? = 6</span>
+            <div><h3>きょうの8問</h3><p>四則をミックス。2桁の計算や、逆算にも挑戦しよう。</p></div>
+          </div>
+          <div class="lesson">
+            <span aria-hidden="true">52 − 18</span>
+            <div><h3>2桁の足し算・引き算</h3><p>繰り上がり・繰り下がりの有無を選んで、時間制限なしで8問。</p></div>
+          </div>
+          <div class="lesson">
+            <span aria-hidden="true">14 × 7</span>
+            <div><h3>20までのかけ算特訓</h3><p>段を選ぶかミックスで挑戦。時間制限なしの8問です。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="gallery" id="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <h2 id="screens-title">アプリの画面</h2>
         <div class="screen-grid">
           <figure class="screen-card">
-            <img src="../lp/screens/ja-02.jpg" alt="楽しいゲームが 盛りだくさん！" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/ja-02.jpg" class="zoom"><img src="../lp/screens/ja-02.jpg" alt="楽しいゲームが 盛りだくさん！" width="540" height="960" loading="lazy"></a>
             <figcaption>いろいろな計算パズル</figcaption>
           </figure>
           <figure class="screen-card">
-            <img src="../lp/screens/ja-04.jpg" alt="予算ぴったりに 買えるかな？" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/ja-04.jpg" class="zoom"><img src="../lp/screens/ja-04.jpg" alt="予算ぴったりに 買えるかな？" width="540" height="960" loading="lazy"></a>
             <figcaption>予算に近い買い方を考える</figcaption>
           </figure>
           <figure class="screen-card">
-            <img src="../lp/screens/ja-06.jpg" alt="計算の工夫も たくさん紹介！" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/ja-06.jpg" class="zoom"><img src="../lp/screens/ja-06.jpg" alt="計算の工夫も たくさん紹介！" width="540" height="960" loading="lazy"></a>
             <figcaption>10を作る足し方を学ぶ</figcaption>
           </figure>
         </div>
       </div>
+    </section>
+    <dialog class="lightbox" aria-labelledby="shot-title">
+      <div><h2 id="shot-title"></h2><button type="button" aria-label="閉じる">×</button></div>
+      <img width="540" height="960" alt="">
+    </dialog>
+    <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">よくある質問</h2>
+      <details>
+        <summary>ブラウザではどこまで遊べる？</summary>
+        <p>このページでは「くらべてバブル」の基礎の2択を3問遊べます。アプリでは1ラウンド5問。選択肢が4つの問題にも挑戦できます。</p>
+      </details>
+      <details>
+        <summary>苦手な計算だけを練習できる？</summary>
+        <p>足し算・引き算・かけ算・わり算から選んで8問。答えのあわをタップし、解き方を確認できます。</p>
+      </details>
+      <details>
+        <summary>覚えたコツをあとで復習できる？</summary>
+        <p>練習したコツは翌日以降、<b>コツの復習</b>に届きます。</p>
+      </details>
+      <a class="button secondary" href="#play">もう一度3問に挑戦 <span aria-hidden="true">↑</span></a>
     </section>
     <section class="wrap install" id="get-app" aria-labelledby="get-title">
       <img src="../lp/icon.png" width="72" height="72" alt="" loading="lazy">

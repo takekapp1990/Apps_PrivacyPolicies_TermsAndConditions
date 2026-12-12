@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="../lp/landing.css">
   <script defer src="../lp/rounds.js"></script>
   <script defer src="../lp/play.js"></script>
+  <script defer src="../lp/explore.js"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VCS46ZTHC"></script>
   <script>
@@ -81,6 +82,7 @@
       <a class="brand" href="#main"><img src="../lp/icon.png" width="44" height="44" alt="">Awa Pop: Mental Math</a>
       <nav class="header-nav">
         <a class="gallery-link" href="#app">Explore the app</a>
+        <a class="gallery-link" href="#faq">Frequently asked questions</a>
         <details class="languages">
           <summary><span class="language-label">Choose language <span aria-hidden="true">⌄</span></span></summary>
           <ul>
@@ -146,31 +148,144 @@
             <h3 id="round-done" tabindex="-1">Round complete!</h3>
             <p class="score" id="score"></p>
             <button class="button game-button" type="button" id="restart">Play again</button>
+            <a class="more-games" href="#app">Which puzzle will you try? ↓</a>
           </div>
           <p class="round-note">Beginner · Two choices · 3 demo questions (5 in the app)</p>
         </div>
         <script id="game-copy" type="application/json">{"correct": "Correct!", "incorrect": "Not quite!", "tipAddition": "When both expressions start with the same number, adding more gives a larger sum.", "tipMultiplication": "When you multiply by the same positive number, the larger second factor gives the larger product.", "finish": "See results", "next": "Next question", "score": "{solved} out of 3 correct"}</script>
       </section>
     </div>
-    <section class="gallery" id="app" aria-labelledby="app-title">
+    <section class="puzzles" id="app" aria-labelledby="app-title">
       <div class="wrap">
-        <h2 id="app-title">Explore the app</h2>
-        <p class="section-intro">Try more number games. Find mental math techniques in the app and keep practising with eight daily questions and times tables.</p>
+        <p class="eyebrow">Explore the app</p>
+        <h2 id="app-title">Which puzzle will you try?</h2>
+        <p class="section-intro">Explore six ways to play. Tap a puzzle to check your answer.</p>
+        <div class="puzzle-grid">
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><circle cx="9" cy="15" r="5"/><circle cx="16" cy="7" r="3"/><path d="M18 15h4m-2-2v4"/></svg>Target Pop</span>
+              <span class="rule">Combine number bubbles to make the exact total.</span>
+              <span class="question"><b>3　6　7 → 10</b><span class="reveal"><span>Show answer</span><span>Close</span></span></span>
+            </summary>
+            <p class="solution">3 + 7 = 10</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M4 6h13M4 12h9M4 18h5m7-1h6m-3-3v6"/></svg>Compare Pop</span>
+              <span class="rule">Tap the expression with the greatest result.</span>
+              <span class="question"><b>4 × 7　?　5 × 6</b><span class="reveal"><span>Show answer</span><span>Close</span></span></span>
+            </summary>
+            <p class="solution">4 × 7 = 28　&lt;　30 = 5 × 6</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M4 7v9a4 4 0 0 0 8 0V8a4 4 0 0 1 8 0v9"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="19" r="2"/></svg>Number Trail</span>
+              <span class="rule">Choose each operation to land on the goal number.</span>
+              <span class="question"><b>5 → +3 → ×? → 24</b><span class="reveal"><span>Show answer</span><span>Close</span></span></span>
+            </summary>
+            <p class="solution">(5 + 3) × 3 = 24</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M2 10h20l-3 10H5zM7 10l5-7 5 7M9 14v2m6-2v2"/></svg>About How Much?</span>
+              <span class="rule">Round each price to the nearest ¥100 and estimate the total.</span>
+              <span class="question"><b>¥290 + ¥680 ≈ ?</b><span class="reveal"><span>Show answer</span><span>Close</span></span></span>
+            </summary>
+            <p class="solution">¥300 + ¥700 = ¥1000</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M5 8h14l1 13H4zM9 10V6a3 3 0 0 1 6 0v4"/></svg>Budget Bust</span>
+              <span class="rule">Pick items and get close to your budget. Go over and you bust!</span>
+              <span class="question"><b>¥290 + ? = ¥1000</b><span class="reveal"><span>Show answer</span><span>Close</span></span></span>
+            </summary>
+            <p class="solution">¥290 + ¥710 = ¥1000</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M2 12q10-15 20 0-10 15-20 0z"/><circle cx="12" cy="12" r="3"/></svg>Peek &amp; Pop</span>
+              <span class="rule">See one equation and its answer at a time. Along the way, recall the answers to equations you’ve already seen.</span>
+              <span class="question"><b>7 × 8 = ?</b><span class="reveal"><span>Show answer</span><span>Close</span></span></span>
+            </summary>
+            <p class="solution">7 × 8 = 56</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="wrap trick" id="trick" aria-labelledby="trick-title">
+      <div>
+        <p class="eyebrow">Mental Math Handbook</p>
+        <h2 id="trick-title">A quicker way to add 8 + 7</h2>
+        <p class="explanation">Eight needs two more to make ten. Move two of the seven yellow bubbles to the left.</p>
+        <p class="worked" aria-live="polite">Split 7 into 2 and 5. Add 2 to 8 to make 10, then add the remaining 5 to get 15.</p>
+      </div>
+      <div class="demo">
+        <div class="equation" aria-live="polite">8 + 7 = <strong>?</strong></div>
+        <div class="frames" aria-hidden="true">
+          <span class="ten"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i></span>
+          <span>+</span>
+          <span class="ten added"><i></i><i></i><i></i><i></i><i></i><i class="move"></i><i class="move"></i></span>
+        </div>
+        <button class="button game-button" id="make-ten" type="button" data-reset="Reset" hidden>Make ten</button>
+      </div>
+    </section>
+    <section class="practice" id="practice" aria-labelledby="practice-title">
+      <div class="wrap">
+        <h2 id="practice-title">What will you practise today?</h2>
+        <div class="lessons">
+          <div class="lesson">
+            <span aria-hidden="true">24 ÷ ? = 6</span>
+            <div><h3>Daily 8</h3><p>Mix all four operations, including two-digit maths and missing numbers.</p></div>
+          </div>
+          <div class="lesson">
+            <span aria-hidden="true">52 − 18</span>
+            <div><h3>Two-digit addition and subtraction</h3><p>Choose whether to include carrying or borrowing. Work through eight questions at your own pace.</p></div>
+          </div>
+          <div class="lesson">
+            <span aria-hidden="true">14 × 7</span>
+            <div><h3>Multiplication practice to 20</h3><p>Pick a times table or mix them. Play eight questions without a timer.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="gallery" id="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <h2 id="screens-title">Inside the app</h2>
         <div class="screen-grid">
           <figure class="screen-card">
-            <img src="../lp/screens/en-02.jpg" alt="Lots of games to enjoy!" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/en-02.jpg" class="zoom"><img src="../lp/screens/en-02.jpg" alt="Lots of games to enjoy!" width="540" height="960" loading="lazy"></a>
             <figcaption>Explore number puzzles</figcaption>
           </figure>
           <figure class="screen-card">
-            <img src="../lp/screens/en-04.jpg" alt="Can you hit your budget?" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/en-04.jpg" class="zoom"><img src="../lp/screens/en-04.jpg" alt="Can you hit your budget?" width="540" height="960" loading="lazy"></a>
             <figcaption>Shop close to your budget</figcaption>
           </figure>
           <figure class="screen-card">
-            <img src="../lp/screens/en-06.jpg" alt="Learn plenty of math shortcuts!" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/en-06.jpg" class="zoom"><img src="../lp/screens/en-06.jpg" alt="Learn plenty of math shortcuts!" width="540" height="960" loading="lazy"></a>
             <figcaption>Learn how to make ten</figcaption>
           </figure>
         </div>
       </div>
+    </section>
+    <dialog class="lightbox" aria-labelledby="shot-title">
+      <div><h2 id="shot-title"></h2><button type="button" aria-label="Close">×</button></div>
+      <img width="540" height="960" alt="">
+    </dialog>
+    <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <details>
+        <summary>What can I play in the browser?</summary>
+        <p>Try three beginner questions in Compare Pop with two choices each. In the app, a round has five questions and up to four choices.</p>
+      </details>
+      <details>
+        <summary>Can I focus on one operation?</summary>
+        <p>Choose an operation and solve eight problems. Tap the answer bubbles and read how to work them out.</p>
+      </details>
+      <details>
+        <summary>Can I revisit a shortcut?</summary>
+        <p>Starting the next day, find the techniques you practised in <b>Review methods</b>.</p>
+      </details>
+      <a class="button secondary" href="#play">Play three questions again <span aria-hidden="true">↑</span></a>
     </section>
     <section class="wrap install" id="get-app" aria-labelledby="get-title">
       <img src="../lp/icon.png" width="72" height="72" alt="" loading="lazy">

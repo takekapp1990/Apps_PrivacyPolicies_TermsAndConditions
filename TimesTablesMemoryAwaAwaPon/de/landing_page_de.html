@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="../lp/landing.css">
   <script defer src="../lp/rounds.js"></script>
   <script defer src="../lp/play.js"></script>
+  <script defer src="../lp/explore.js"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VCS46ZTHC"></script>
   <script>
@@ -81,6 +82,7 @@
       <a class="brand" href="#main"><img src="../lp/icon.png" width="44" height="44" alt="">Awa Pop: Kopfrechnen</a>
       <nav class="header-nav">
         <a class="gallery-link" href="#app">Das steckt in der App</a>
+        <a class="gallery-link" href="#faq">Häufige Fragen</a>
         <details class="languages">
           <summary><span class="language-label">Sprache wählen <span aria-hidden="true">⌄</span></span></summary>
           <ul>
@@ -146,31 +148,144 @@
             <h3 id="round-done" tabindex="-1">Runde geschafft!</h3>
             <p class="score" id="score"></p>
             <button class="button game-button" type="button" id="restart">Nochmal spielen</button>
+            <a class="more-games" href="#app">Welches Rätsel probierst du aus? ↓</a>
           </div>
           <p class="round-note">Leicht · Zwei Optionen · 3 Demoaufgaben (5 in der App)</p>
         </div>
         <script id="game-copy" type="application/json">{"correct": "Richtig!", "incorrect": "Knapp daneben!", "tipAddition": "Wenn beide Rechnungen mit derselben Zahl beginnen, ergibt der größere zweite Summand die größere Summe.", "tipMultiplication": "Wenn du mit derselben positiven Zahl multiplizierst, ergibt der größere zweite Faktor das größere Produkt.", "finish": "Ergebnis ansehen", "next": "Nächste Aufgabe", "score": "{solved} von 3 richtig"}</script>
       </section>
     </div>
-    <section class="gallery" id="app" aria-labelledby="app-title">
+    <section class="puzzles" id="app" aria-labelledby="app-title">
       <div class="wrap">
-        <h2 id="app-title">Das steckt in der App</h2>
-        <p class="section-intro">Entdecke weitere Zahlenspiele und Tricks fürs Kopfrechnen. Übe mit acht täglichen Aufgaben oder trainiere das Einmaleins.</p>
+        <p class="eyebrow">Das steckt in der App</p>
+        <h2 id="app-title">Welches Rätsel probierst du aus?</h2>
+        <p class="section-intro">Sechs Spiele, sechs Beispiele. Tippe auf ein Rätsel, um die Lösung zu sehen.</p>
+        <div class="puzzle-grid">
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><circle cx="9" cy="15" r="5"/><circle cx="16" cy="7" r="3"/><path d="M18 15h4m-2-2v4"/></svg>Summenblasen</span>
+              <span class="rule">Kombiniere Zahlenblasen zur exakten Summe.</span>
+              <span class="question"><b>3　6　7 → 10</b><span class="reveal"><span>Lösung zeigen</span><span>Schließen</span></span></span>
+            </summary>
+            <p class="solution">3 + 7 = 10</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M4 6h13M4 12h9M4 18h5m7-1h6m-3-3v6"/></svg>Vergleichsblasen</span>
+              <span class="rule">Tippe die Rechnung mit dem größten Ergebnis an.</span>
+              <span class="question"><b>4 × 7　?　5 × 6</b><span class="reveal"><span>Lösung zeigen</span><span>Schließen</span></span></span>
+            </summary>
+            <p class="solution">4 × 7 = 28　&lt;　30 = 5 × 6</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M4 7v9a4 4 0 0 0 8 0V8a4 4 0 0 1 8 0v9"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="19" r="2"/></svg>Zahlenpfad</span>
+              <span class="rule">Wähle die Rechenschritte bis zur Zielzahl.</span>
+              <span class="question"><b>5 → +3 → ×? → 24</b><span class="reveal"><span>Lösung zeigen</span><span>Schließen</span></span></span>
+            </summary>
+            <p class="solution">(5 + 3) × 3 = 24</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M2 10h20l-3 10H5zM7 10l5-7 5 7M9 14v2m6-2v2"/></svg>Ungefähr wie viel?</span>
+              <span class="rule">Runde jeden Preis auf 100 Yen und schätze den Gesamtpreis.</span>
+              <span class="question"><b>290 ¥ + 680 ¥ ≈ ?</b><span class="reveal"><span>Lösung zeigen</span><span>Schließen</span></span></span>
+            </summary>
+            <p class="solution">300 ¥ + 700 ¥ = 1000 ¥</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M5 8h14l1 13H4zM9 10V6a3 3 0 0 1 6 0v4"/></svg>Budget-Bingo</span>
+              <span class="rule">Wähle Produkte und nutze dein Budget möglichst gut. Geh nicht darüber!</span>
+              <span class="question"><b>290 ¥ + ? = 1000 ¥</b><span class="reveal"><span>Lösung zeigen</span><span>Schließen</span></span></span>
+            </summary>
+            <p class="solution">290 ¥ + 710 ¥ = 1000 ¥</p>
+          </details>
+          <details class="puzzle">
+            <summary>
+              <span class="puzzle-title"><svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38"><path d="M2 12q10-15 20 0-10 15-20 0z"/><circle cx="12" cy="12" r="3"/></svg>Merken &amp; Ploppen</span>
+              <span class="rule">Sieh dir jede Aufgabe einzeln mit ihrer Lösung an. Dazwischen kommen Fragen zu Aufgaben, die du schon gesehen hast.</span>
+              <span class="question"><b>7 × 8 = ?</b><span class="reveal"><span>Lösung zeigen</span><span>Schließen</span></span></span>
+            </summary>
+            <p class="solution">7 × 8 = 56</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="wrap trick" id="trick" aria-labelledby="trick-title">
+      <div>
+        <p class="eyebrow">Kopfrechen-Handbuch</p>
+        <h2 id="trick-title">So geht 8 + 7 leichter</h2>
+        <p class="explanation">Der 8 fehlen noch 2 bis zur 10. Verschiebe zwei der sieben gelben Blasen nach links.</p>
+        <p class="worked" aria-live="polite">Zerlege 7 in 2 und 5. Mit 8 + 2 kommst du auf 10. Addiere die übrigen 5 und du erhältst 15.</p>
+      </div>
+      <div class="demo">
+        <div class="equation" aria-live="polite">8 + 7 = <strong>?</strong></div>
+        <div class="frames" aria-hidden="true">
+          <span class="ten"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i></span>
+          <span>+</span>
+          <span class="ten added"><i></i><i></i><i></i><i></i><i></i><i class="move"></i><i class="move"></i></span>
+        </div>
+        <button class="button game-button" id="make-ten" type="button" data-reset="Zurücksetzen" hidden>Zur Zehn ergänzen</button>
+      </div>
+    </section>
+    <section class="practice" id="practice" aria-labelledby="practice-title">
+      <div class="wrap">
+        <h2 id="practice-title">Was möchtest du heute üben?</h2>
+        <div class="lessons">
+          <div class="lesson">
+            <span aria-hidden="true">24 ÷ ? = 6</span>
+            <div><h3>Die täglichen 8</h3><p>Übe die vier Grundrechenarten, auch mit zweistelligen Zahlen und Lücken.</p></div>
+          </div>
+          <div class="lesson">
+            <span aria-hidden="true">52 − 18</span>
+            <div><h3>Zweistellig addieren und subtrahieren</h3><p>Wähle Aufgaben mit oder ohne Zehnerübergang. Löse acht Aufgaben ohne Zeitlimit.</p></div>
+          </div>
+          <div class="lesson">
+            <span aria-hidden="true">14 × 7</span>
+            <div><h3>Einmaleins bis 20 üben</h3><p>Wähle eine Reihe oder mische alle. Löse acht Aufgaben ohne Zeitlimit.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="gallery" id="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <h2 id="screens-title">Ein Blick in die App</h2>
         <div class="screen-grid">
           <figure class="screen-card">
-            <img src="../lp/screens/de-02.jpg" alt="Jede Menge Rechenspiele!" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/de-02.jpg" class="zoom"><img src="../lp/screens/de-02.jpg" alt="Jede Menge Rechenspiele!" width="540" height="960" loading="lazy"></a>
             <figcaption>Zahlenrätsel entdecken</figcaption>
           </figure>
           <figure class="screen-card">
-            <img src="../lp/screens/de-04.jpg" alt="Triffst du das Budget?" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/de-04.jpg" class="zoom"><img src="../lp/screens/de-04.jpg" alt="Triffst du das Budget?" width="540" height="960" loading="lazy"></a>
             <figcaption>Nah am Budget einkaufen</figcaption>
           </figure>
           <figure class="screen-card">
-            <img src="../lp/screens/de-06.jpg" alt="Entdecke viele Rechentricks!" width="540" height="960" loading="lazy">
+            <a href="../lp/screens/de-06.jpg" class="zoom"><img src="../lp/screens/de-06.jpg" alt="Entdecke viele Rechentricks!" width="540" height="960" loading="lazy"></a>
             <figcaption>Beim Addieren die Zehn nutzen</figcaption>
           </figure>
         </div>
       </div>
+    </section>
+    <dialog class="lightbox" aria-labelledby="shot-title">
+      <div><h2 id="shot-title"></h2><button type="button" aria-label="Schließen">×</button></div>
+      <img width="540" height="960" alt="">
+    </dialog>
+    <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Häufige Fragen</h2>
+      <details>
+        <summary>Was kann ich im Browser spielen?</summary>
+        <p>Probiere drei einfache Aufgaben mit je zwei Antworten bei den Vergleichsblasen. In der App gibt es fünf Aufgaben pro Runde und bis zu vier Antworten zur Auswahl.</p>
+      </details>
+      <details>
+        <summary>Kann ich eine einzelne Rechenart üben?</summary>
+        <p>Wähle eine Rechenart und löse acht Aufgaben. Tippe auf die Antwortblasen und sieh dir den Rechenweg an.</p>
+      </details>
+      <details>
+        <summary>Kann ich die Rechentricks wiederholen?</summary>
+        <p>Ab dem nächsten Tag findest du geübte Tricks unter <b>Methoden wiederholen</b>.</p>
+      </details>
+      <a class="button secondary" href="#play">Noch einmal drei Aufgaben spielen <span aria-hidden="true">↑</span></a>
     </section>
     <section class="wrap install" id="get-app" aria-labelledby="get-title">
       <img src="../lp/icon.png" width="72" height="72" alt="" loading="lazy">
