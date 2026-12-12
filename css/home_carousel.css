@@ -357,3 +357,49 @@ html[dir=rtl] .deck .pitch-title h2 { text-align:right; }
 }
 .welcome .remote button:hover { background:white; color:#185784; }
 @media(max-width:700px) { .web-label { display:none; } }
+
+/* Shared outline for each cover and its description. */
+.a .wide.cards { row-gap: 24px; }
+.a .wide .card {
+    border-color: #afc0d4;
+    box-shadow: 0 2px 0 #203e6014, 0 4px 10px #1d3d5a0c;
+}
+@media (max-width: 1139px) {
+    .a .wide.cards { row-gap: 18px; }
+}
+@media (hover: hover) {
+    .a .wide .card:hover {
+        border-color: #5988bf;
+        box-shadow: 0 2px 0 #203e601a, 0 6px 16px #183a6021;
+    }
+}
+
+/* Keep the palette tied to the artwork, independent of order and language. */
+.card[data-app="NumberPlaceHint"]         { --card-tone: #365cd5; }
+.card[data-app="FunTopics"]               { --card-tone: #f49550; }
+.card[data-app="PostDrafts"]              { --card-tone: #b97a29; }
+.card[data-app="TimesTablesMemoryAwaAwaPon"] { --card-tone: #0aaf97; }
+.card[data-app="SharedDice"]              { --card-tone: #226cdf; }
+.card[data-app="NemuCue"]                 { --card-tone: #ce882b; }
+.card[data-app="GoodLuckMaker"]           { --card-tone: #ee6599; }
+.card[data-app="Meiro25MojiQuiz"]         { --card-tone: #eb8b2a; }
+.card[data-app="VersaMemo"]               { --card-tone: #0c8b93; }
+.card[data-app="LoanManagement"]          { --card-tone: #517dac; }
+.card[data-app="FlagMemoryAwaAwaPon"]     { --card-tone: #6964e0; }
+.card[data-app="AmidaMaker"]              { --card-tone: #e7a319; }
+.card[data-app="MyDreams100"]             { --card-tone: #b6884c; }
+.card[data-app="MemoWinkAlbum"]           { --card-tone: #15abc9; }
+.card[data-app="AwaAwaPon"]               { --card-tone: #876be4; }
+.card[data-app="KanjiAwaAwaPon"]          { --card-tone: #a15be0; }
+.card[data-app="Tificat"]                 { --card-tone: #ef7145; }
+.card[data-app="LearningStatistics"]      { --card-tone: #217eaa; }
+
+.a .wide .card {
+    background-color: color-mix(in srgb, var(--card-tone, #5586aa) 8%, white);
+    border-color: color-mix(in srgb, var(--card-tone, #5586aa) 30%, #c8d4e3);
+}
+@media (hover: hover) {
+    .a .wide .card:hover {
+        border-color: color-mix(in srgb, var(--card-tone, #5586aa) 75%, #65809f);
+    }
+}
