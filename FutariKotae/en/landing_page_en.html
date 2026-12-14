@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About the app | Tell Me Yours</title>
+  <title>Tell Me Yours | For couples, friends and family</title>
   <meta name="description" content="Tell Me Yours is a conversation card game for two. Invite someone to answer the same questions and find more to talk about.">
-  <meta property="og:title" content="Tell Me Yours">
+  <meta property="og:title" content="Tell Me Yours | For couples, friends and family">
   <meta property="og:description" content="Tell Me Yours is a conversation card game for two. Invite someone to answer the same questions and find more to talk about.">
   <meta property="og:url" content="https://takekapp.com/FutariKotae/en/landing_page_en.html">
   <meta property="og:image" content="https://takekapp.com/FutariKotae/images/og.png">
@@ -24,65 +24,269 @@
   <link rel="alternate" hreflang="fil" href="https://takekapp.com/FutariKotae/fil/landing_page_fil.html">
   <link rel="alternate" hreflang="ms-MY" href="https://takekapp.com/FutariKotae/ms/landing_page_ms.html">
   <link rel="alternate" hreflang="x-default" href="https://takekapp.com/FutariKotae/ja/landing_page_ja.html">
-  <link rel="icon" href="../images/icon.png">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="../ja/landing/icon.png">
+  <link rel="stylesheet" href="../ja/landing/lp.css">
+  <link rel="stylesheet" href="../landing/intl.css">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fffcf6">
+  <script src="../landing/rounds.js" defer></script>
+  <script src="../ja/landing/lp.js?v=2" defer></script>
+  <script type="application/json" id="rounds">{"cafe":{"cover":"../ja/landing/cafe.webp","title":"Where should we sit at the café?","question":"The café is nearly empty. Which seat do you want?","answers":[["By a window with a view","A cozy sofa at the back"],["Café au lait or hot cocoa","Café au lait or hot cocoa"],["A firm caramel custard","A firm caramel custard"]],"dialogue":["You always sit by the window!","Because I know you love the view.","We both picked the custard!","Next time, let's share it on the sofa."],"score":"2 of 3 matched"},"karaoke":{"cover":"../ja/landing/karaoke.webp","title":"The first song at karaoke","question":"Who would queue up the first karaoke song?","answers":[["I'd let the other person choose","I'd let the other person choose"],["The tune of the chorus","The way they sing it"],["Look for my next song","Shake a tambourine"]],"dialogue":["I thought you were picking!","That explains the five minutes of silence!","How about a duet first?","I already queued up our song."],"score":"1 of 3 matched"},"summer":{"cover":"../ja/landing/summer-break.webp","title":"Summer vacation","question":"What’s the first thing you think of for summer vacation?","answers":[["Grandma’s house","Chilled watermelon"],["A craft project","A craft project"],["An ice pop","An ice pop"]],"dialogue":["Where did we eat that watermelon?","On Grandma’s porch!","Remember the seed-spitting contest?","And how we both got in trouble?"],"score":"2 of 3 matched"}}</script>
 </head>
-<body>
-  <header class="header shell">
-    <a class="brand" href="landing_page_en.html">Tell Me Yours</a>
-    <nav class="nav" aria-label="Main navigation"><a href="landing_page_en.html">About the app</a><a href="support_en.html">Support</a></nav>
+<body id="top" class="variant-a">
+  <header class="inner">
+    <a class="logo" href="#top"><img src="../ja/landing/icon.png" width="40" height="40" alt="">Tell Me Yours</a>
+    <nav aria-label="Main navigation"><a href="#how">How to play</a><a href="#scenes">Topic catalog</a><a href="#faq">Frequently asked questions</a></nav>
+    <a class="locale-link" href="#languages" aria-label="Language" title="Language"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4.5" ry="10"></ellipse><path d="M2 12h20"></path></svg></a>
+    <a class="download" href="#install">Get the app <svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 17v3h16v-3"></path></svg></a>
   </header>
-  <main class="shell">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">What will you talk about?</h1>
-        <p>What would you buy at a convenience store? Where would you go on a trip together? Pick something you’re curious about and turn over your answers, one card at a time.</p>
-        <a class="button" href="#play">See how to play</a>
-      </div>
-      <div class="hero-art">
-        <img class="phone" src="../images/home.jpg" width="460" height="999" alt="Screenshots show the Japanese interface.">
-        <img class="hero-mascots" src="../images/mascots.png" width="600" height="400" alt="">
+  <main>
+    <section class="hero wide">
+      <div class="inner layout">
+        <div class="hook">
+          <p class="kicker">For couples, friends and family</p>
+          <h1>Think you know them? <em>Compare answers.</em></h1>
+          <p class="lead">How alike are you? Pick one of four answers each and see how often you match.</p>
+        </div>
+        <div class="art">
+          <svg class="doodles" viewBox="0 0 520 480" fill="none" aria-hidden="true">
+          <path d="M22 65q-14-20-19-6c-5 9 18 23 27 27q24-40 7-37c-6 1-12 11-15 16Z" fill="#ed968b"></path>
+          <path d="M476 15q2 18 17 19-15 1-17 19-3-18-17-19 14-1 17-19ZM502 47q1 10 10 11-8 0-10 10-2-10-10-10 9-1 10-11Z" fill="#eda546"></path>
+          <g transform="translate(5 300) rotate(-14)" stroke="#b195ca" stroke-width="5.5" stroke-linecap="round"><path d="m3 10 12 8M20 0l4 10M1 31l12-1"></path></g>
+          <path d="M469 404q1 13 13 15-12 1-13 15-1-14-13-15 12-2 13-15Z" fill="#e6a654"></path>
+        </svg>
+          <figure class="demo cafe play" aria-label="Sample result">
+        <div class="storyboard">
+          <div class="postcard">
+            <img class="painting" src="../ja/landing/cafe.webp" width="308" height="308" alt="">
+            <div class="question">The café is nearly empty. Which seat do you want?</div>
+            <div class="pair">
+              <div class="answer mine"><small>You</small><span>By a window with a view</span></div>
+              <div class="answer yours"><small>Other player</small><span>A cozy sofa at the back</span></div>
+            </div>
+          </div>
+          <img class="friends" src="../ja/landing/card-mascots.webp" alt="" width="840" height="560">
+          <div class="dialogue">
+            <p class="mine">You always sit by the window!</p>
+            <p class="yours">Because I know you love the view.</p>
+          </div>
+        </div>
+        <figcaption class="round-control"><button class="motion" type="button" aria-label="Pause and show answers" hidden data-resume="Resume"></button></figcaption>
+      </figure>
+        </div>
+        <div class="invite">
+          <h2>Want to try three questions?</h2>
+          <p><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4M7 10l-3 3a5 5 0 0 0 7 7l3-3M10 7l3-3a5 5 0 0 1 7 7l-3 3"></path></svg>Only you need the app. They join in a browser.</p>
+          <div class="actions">
+            <div class="stores" data-position="hero">
+              <a data-store="App Store" href="https://apps.apple.com/app/id6841716505"><img src="../landing/apple-en.svg" width="960" height="353" alt="App Store"></a>
+              <a data-store="Google Play" href="https://play.google.com/store/apps/details?id=com.PairPlay.takekapp1990.prod"><img src="../landing/google-en.png" width="646" height="250" alt="Google Play"></a>
+            </div>
+            <a class="qr-link" href="#install">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 13v4h3v4m4-1v1m0-8v3m-9 5h2"></path></svg>Scan with your phone</a>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="section" id="play" aria-labelledby="play-title">
-      <div class="section-intro">
-        <h2 id="play-title">Pick a topic and reveal your answers</h2>
-        <p>Send an invite link. The other player can open it in a browser and join without installing the app.</p>
-        <p>Screenshots show the Japanese interface.</p>
+
+    <section class="follow inner" id="how">
+      <div class="walkthrough" id="play">
+        <p class="eyebrow"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="12" height="17" rx="2" transform="rotate(10 15 12)"></rect><path d="M6 6 4 6.4a2 2 0 0 0-1.6 2.3l2 11a2 2 0 0 0 2.3 1.6l3.8-.7M12 11l2 2.5 4-4"></path></svg>How to play</p>
+        <h2>Start with three questions</h2>
+        <ol class="steps">
+          <li>
+            <h3>Create a room</h3>
+            <p>Create a room and send the link. The other person can join in a browser without installing the app.</p>
+          </li>
+          <li>
+            <h3>Answer separately</h3>
+            <p>Choose a topic and how to play, then start. Each of you answers the questions.</p>
+          </li>
+          <li>
+            <h3>Reveal the cards</h3>
+            <p>Reveal your answers after each question or all at once. How many matched?</p>
+          </li>
+        </ol>
       </div>
-      <div class="steps">
-        <article class="step">
-          <h3>Answer together</h3>
-          <p>Pick from 37 official topics and 370 questions, including food, travel, and family memories.</p>
-          <img class="phone" src="../images/answer.jpg" width="460" height="999" alt="Answer together" loading="lazy">
-        </article>
-        <article class="step">
-          <h3>Reveal the cards</h3>
+      <figure class="demo game" aria-label="Sample result">
+        <div class="scoreboard">
+          <div class="ticket">
+            <div class="ticket-title"><img src="../ja/landing/cafe.webp" width="308" height="308" alt=""><div><small>Sample result</small><span>Where should we sit at the café?</span></div></div>
+            <table aria-label="Sample result">
+              <thead><tr><td></td><th scope="col">You</th><th scope="col">Other player</th><td></td></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td class="mine">By a window with a view</td><td class="yours">A cozy sofa at the back</td><td><span aria-hidden="true" class="different"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a8 8 0 0 1-9 8 12 12 0 0 1-3.4-.5L3 20l1.5-5A8 8 0 0 1 3 11a8 8 0 0 1 9-8 8 8 0 0 1 9 8Z"></path><path d="M8 11h.01M12 11h.01M16 11h.01" stroke-width="2.8"></path></svg></span></td></tr>
+                <tr><th scope="row">2</th><td class="mine">Café au lait or hot cocoa</td><td class="yours">Café au lait or hot cocoa</td><td><span aria-hidden="true"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 6" stroke-width="3"></path></svg></span></td></tr>
+                <tr><th scope="row">3</th><td class="mine">A firm caramel custard</td><td class="yours">A firm caramel custard</td><td><span aria-hidden="true"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 6" stroke-width="3"></path></svg></span></td></tr>
+              </tbody>
+            </table>
+            <div class="score">
+              <div class="total"><small>Our match rate</small><b>67<span>%</span></b><strong>2 of 3 matched</strong></div>
+              <img src="../ja/landing/card-mascots-celebrate.webp" alt="" width="840" height="560">
+            </div>
+          </div>
+        </div>
+        <figcaption>Sample result <button class="motion" type="button" aria-label="Pause and show answers" hidden data-resume="Resume"></button></figcaption>
+      </figure>
+    </section>
+
+    <section class="connection wide">
+      <div class="inner">
+        <div class="payoff">
+          <img src="../ja/landing/card-mascots-curious.webp" width="840" height="560" alt="" loading="lazy">
+          <h2>Matching feels good. <em>Differences get you talking.</em></h2>
+          <p>We both picked the custard!<br>Next time, let's share it on the sofa.</p>
           <p>Find out why the other person picked their answer. You might surprise each other even when you match.</p>
-          <img class="phone" src="../images/reveal.jpg" width="460" height="999" alt="Reveal the cards" loading="lazy">
-        </article>
-        <article class="step">
-          <h3>Revisit your results</h3>
-          <p>How often did you pick the same answer? Share your match rate with a picture of your result card. Revisit your answers in the play history on the device or browser you used.</p>
-          <img class="phone" src="../images/result.jpg" width="460" height="999" alt="Revisit your results" loading="lazy">
-        </article>
+        </div>
+        <div class="audience">
+          <h2>Sound like you?</h2>
+          <ul>
+            <li>You're just starting to date</li>
+            <li>You want to try something new together</li>
+            <li>You're curious how alike you and your best friend are</li>
+            <li>You want to play from far away</li>
+            <li>You want a way to ask the tricky questions</li>
+            <li>You love sharing family memories</li>
+          </ul>
+        </div>
       </div>
     </section>
-    <section class="section features">
-      <article class="feature"><h3>Play solo, too</h3><p>Answer official questions or make your own topics on your device.</p></article>
-      <article class="feature"><h3>Tell Me Yours Plus</h3><p>An optional annual subscription hides ads in the official catalog, adds colors, and unlocks shareable result card designs. The purchase screen shows the price and renewal terms.</p></article>
+
+    <section id="scenes" class="moments inner">
+      <div class="headline">
+        <p class="eyebrow"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20S2 14 2 8.4C2 3.9 8 1.9 12 7c4-5.1 10-3.1 10 1.4C22 14 12 20 12 20Z" fill="currentColor" stroke="none"></path></svg>Topic catalog</p>
+        <h2>When would you play?</h2>
+        <!-- Build 10. Counts from functions/themes/index.js currentThemes, one revision per theme. -->
+        <p class="catalog-size"><span><b>77</b> topics</span> · <span><b>770</b> questions</span></p>
+      </div>
+      <div class="occasions">
+        <article>
+          <img src="../ja/landing/first-met.webp" width="320" height="320" alt="" loading="lazy">
+          <div>
+            <h3>A date at home</h3>
+            <p class="prompt">How nervous were you that day?</p>
+            <p class="reply">I was shaking when we first met too!</p>
+          </div>
+        </article>
+        <article>
+          <img src="../ja/landing/birthday.webp" width="320" height="320" alt="" loading="lazy">
+          <div>
+            <h3>Waiting at a café</h3>
+            <p class="prompt">When do you eat the strawberry on your cake?</p>
+            <p class="reply">You save it for last too?</p>
+          </div>
+        </article>
+        <article>
+          <img src="../ja/landing/good-night.webp" width="320" height="320" alt="" loading="lazy">
+          <div>
+            <h3>A bedtime call</h3>
+            <p class="prompt">Where would you like us to go on our next day off?</p>
+            <p class="reply">Hot springs? When can we go?</p>
+          </div>
+        </article>
+        <article>
+          <img src="../ja/landing/trip-planner.webp" width="320" height="320" alt="" loading="lazy">
+          <div>
+            <h3>A trip with friends</h3>
+            <p class="prompt">What role do you end up taking on during a trip?</p>
+            <p class="reply">Two photographers. Who’s navigating?</p>
+          </div>
+        </article>
+        <article>
+          <img src="../ja/landing/family-table.webp" width="320" height="320" alt="" loading="lazy">
+          <div>
+            <h3>Family time</h3>
+            <p class="prompt">What would you ask the other person to teach you for a day?</p>
+            <p class="reply">Teach me how to make that curry.</p>
+          </div>
+        </article>
+      </div>
+      <div class="mid-cta"><p>How many will you match?</p>
+        <div class="stores" data-position="story">
+          <a data-store="App Store" href="https://apps.apple.com/app/id6841716505"><img src="../landing/apple-en.svg" width="960" height="353" alt="App Store"></a>
+          <a data-store="Google Play" href="https://play.google.com/store/apps/details?id=com.PairPlay.takekapp1990.prod"><img src="../landing/google-en.png" width="646" height="250" alt="Google Play"></a>
+        </div>
+      </div>
     </section>
-    <section class="section faq" id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">Frequently asked questions</h2>
-      <details><summary>Does the other person need to install the app?</summary><p>Only the host uses the app to create a room. The guest can open the invite link in Safari, Chrome, or another browser and join.</p></details>
-      <details><summary>What if a question is hard to answer?</summary><p>You can turn on the skip option in the game settings. If either person uses it, both answers stay hidden and the question is left out of the match rate.</p></details>
-      <details><summary>Can two people play for free?</summary><p>Yes. Creating a room, joining through a browser, playing official topics, and reviewing results and play history are free.</p></details>
+
+    <section class="feature inner">
+      <div class="words">
+        <p class="eyebrow"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a8 8 0 0 1-9 8 12 12 0 0 1-3.4-.5L3 20l1.5-5A8 8 0 0 1 3 11a8 8 0 0 1 9-8 8 8 0 0 1 9 8Z"></path><path d="M8 11h.01M12 11h.01M16 11h.01" stroke-width="2.8"></path></svg>Keep talking</p>
+        <h2>How much time to yourself would you like at home?</h2>
+        <p>Moving in together? Compare your answers, then open “Keep talking” for a follow-up question.</p>
+        <p class="hint">What did you think was good about that answer?</p>
+      </div>
+      <figure class="home-card"><img src="../landing/home.webp" loading="lazy" alt="" width="512" height="512"><div class="mine"><small>You</small>A little every day</div><div class="yours"><small>Other player</small>I’m fine without any</div><figcaption>Sample result</figcaption></figure>
+    </section>
+    <section class="topics inner">
+      <div class="covers" aria-hidden="true"><img src="../ja/landing/karaoke.webp" loading="lazy" width="220" height="220" alt=""><img src="../ja/landing/travel.webp" loading="lazy" width="220" height="220" alt=""><img src="../ja/landing/festival.webp" loading="lazy" width="220" height="220" alt=""></div>
+      <div class="words">
+        <p class="eyebrow"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3Q11 11 18 12Q11 13 10 21Q9 13 2 12Q9 11 10 3M19 1v6m-3-3h6" stroke-width="1.8"></path></svg>Play solo, too</p>
+        <h2>What shall we talk about next?</h2>
+        <p>Try a topic on your own, or make a question with four places you've been together. Which one would you visit again?</p>
+      </div>
+    </section>
+    <section class="bond wide">
+      <div class="inner">
+        <div class="memory">
+          <img src="../ja/landing/love-language.webp" width="512" height="512" alt="" loading="lazy">
+          <p>What words make you happiest to hear?</p>
+          <div class="yours"><small>Other player</small>“I have fun with you”</div>
+        </div>
+        <div class="words">
+          <h2>Get to know them. <em>Get a little closer.</em></h2>
+          <p>Now you know which words make them happiest. On the way home, there's one more thing you want to say before goodbye.</p>
+          <p class="parting">I always have fun with you.</p>
+        </div>
+      </div>
+    </section>
+    <section class="faq inner" id="faq">
+      <h2>Frequently asked questions</h2>
+      <div>
+        <details><summary>Does the other person need to install the app?</summary><p>Only the host uses the app to create a room. The guest can open the invite link in Safari, Chrome, or another browser and join.</p></details>
+        <details><summary>Can we play apart?</summary><p>Yes. Use your own phones and join the same room. Try playing while you're on a call.</p></details>
+        <details><summary>How long is a round?</summary><p>Choose 3, 5, 8 or 10 questions.</p></details>
+        <details><summary>Can I see our results again?</summary><p>How often did you pick the same answer? Share your match rate with a picture of your result card. Revisit your answers in the play history on the device or browser you used.</p></details>
+        <details><summary>What if a question is hard to answer?</summary><p>You can turn on the skip option in the game settings. If either person uses it, both answers stay hidden and the question is left out of the match rate.</p></details>
+        <details><summary>What if we don't match?</summary><p>The score counts shared answers. Ask what made them choose differently. You might discover a new side of them.</p></details>
+      </div>
+    </section>
+    <section class="closing wide" id="install" tabindex="-1" aria-labelledby="invite-title">
+      <img src="../ja/landing/card-mascots-agree.webp" loading="lazy" width="840" height="560" alt="">
+      <div><h2 id="invite-title">Who came to mind?</h2><p>Create a room and send them the link.</p></div>
+      <div class="exit">
+        <p class="scan-tip">Scan with your phone</p>
+        <div class="stores" data-position="end">
+          <a data-store="App Store" href="https://apps.apple.com/app/id6841716505"><img class="store-code" src="../landing/ios-qr.svg" width="147" height="147" alt=""><img src="../landing/apple-en.svg" width="960" height="353" alt="App Store"></a>
+          <a data-store="Google Play" href="https://play.google.com/store/apps/details?id=com.PairPlay.takekapp1990.prod"><img class="store-code" src="../landing/android-qr.svg" width="147" height="147" alt=""><img src="../landing/google-en.png" width="646" height="250" alt="Google Play"></a>
+        </div>
+      </div>
     </section>
   </main>
-  <footer class="footer shell">
-    <span>© TakeKApp</span>
-    <nav class="nav" aria-label="Help and policies"><a href="terms_and_conditions_en.html">Terms of use</a><a href="privacy_policy_en.html">Privacy policy</a><a href="account_deletion_en.html">Delete guest data</a><a href="support_en.html">Support</a></nav>
-    <nav class="nav" aria-label="Language"><a lang="ja" hreflang="ja" href="../ja/landing_page_ja.html">日本語</a><a lang="en" hreflang="en" href="../en/landing_page_en.html" aria-current="page">English</a><a lang="es" hreflang="es" href="../es/landing_page_es.html">Español</a><a lang="ko" hreflang="ko" href="../ko/landing_page_ko.html">한국어</a><a lang="zh-Hans" hreflang="zh-Hans" href="../zh/landing_page_zh.html">简体中文</a><a lang="zh-Hant-TW" hreflang="zh-Hant-TW" href="../zh-Hant/landing_page_zh-Hant.html">繁體中文（台灣）</a><a lang="pt-BR" hreflang="pt-BR" href="../pt-BR/landing_page_pt-BR.html">Português (Brasil)</a><a lang="fr" hreflang="fr" href="../fr/landing_page_fr.html">Français</a><a lang="th" hreflang="th" href="../th/landing_page_th.html">ไทย</a><a lang="id" hreflang="id" href="../id/landing_page_id.html">Bahasa Indonesia</a><a lang="vi" hreflang="vi" href="../vi/landing_page_vi.html">Tiếng Việt</a><a lang="fil" hreflang="fil" href="../fil/landing_page_fil.html">Filipino</a><a lang="ms-MY" hreflang="ms-MY" href="../ms/landing_page_ms.html">Bahasa Melayu</a></nav>
+  <div class="return"><a href="#top"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"></path></svg>Back to top</a></div>
+  <footer class="inner">
+    <div><a class="logo" href="#top"><img src="../ja/landing/icon.png" width="40" height="40" alt="">Tell Me Yours</a><small>© TakeKApp</small></div>
+    <div class="legal">
+      <a href="support_en.html">Support</a>
+      <a href="privacy_policy_en.html">Privacy policy</a>
+      <a href="terms_and_conditions_en.html">Terms of use</a>
+      <a href="account_deletion_en.html">Delete guest data</a>
+    </div>
   </footer>
-</body>
+  <nav class="locales inner" id="languages" aria-label="Language">
+    <a lang="ja" hreflang="ja" href="../ja/landing_page_ja.html">日本語</a>
+    <a lang="en" hreflang="en" href="../en/landing_page_en.html" aria-current="page">English</a>
+    <a lang="es" hreflang="es" href="../es/landing_page_es.html">Español</a>
+    <a lang="ko" hreflang="ko" href="../ko/landing_page_ko.html">한국어</a>
+    <a lang="zh-Hans" hreflang="zh-Hans" href="../zh/landing_page_zh.html">简体中文</a>
+    <a lang="zh-Hant-TW" hreflang="zh-Hant-TW" href="../zh-Hant/landing_page_zh-Hant.html">繁體中文（台灣）</a>
+    <a lang="pt-BR" hreflang="pt-BR" href="../pt-BR/landing_page_pt-BR.html">Português (Brasil)</a>
+    <a lang="fr" hreflang="fr" href="../fr/landing_page_fr.html">Français</a>
+    <a lang="th" hreflang="th" href="../th/landing_page_th.html">ไทย</a>
+    <a lang="id" hreflang="id" href="../id/landing_page_id.html">Bahasa Indonesia</a>
+    <a lang="vi" hreflang="vi" href="../vi/landing_page_vi.html">Tiếng Việt</a>
+    <a lang="fil" hreflang="fil" href="../fil/landing_page_fil.html">Filipino</a>
+    <a lang="ms-MY" hreflang="ms-MY" href="../ms/landing_page_ms.html">Bahasa Melayu</a>
+  </nav>
+  </body>
 </html>

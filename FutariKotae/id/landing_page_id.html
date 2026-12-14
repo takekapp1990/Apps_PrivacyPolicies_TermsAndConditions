@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tentang aplikasi | Kamu pilih apa?</title>
+  <title>Kamu pilih apa? | Untuk pasangan, teman, dan keluarga</title>
   <meta name="description" content="Kamu pilih apa? adalah permainan kartu obrolan untuk dua orang. Ajak seseorang menjawab pertanyaan yang sama dan lihat obrolan apa yang muncul.">
-  <meta property="og:title" content="Kamu pilih apa?">
+  <meta property="og:title" content="Kamu pilih apa? | Untuk pasangan, teman, dan keluarga">
   <meta property="og:description" content="Kamu pilih apa? adalah permainan kartu obrolan untuk dua orang. Ajak seseorang menjawab pertanyaan yang sama dan lihat obrolan apa yang muncul.">
   <meta property="og:url" content="https://takekapp.com/FutariKotae/id/landing_page_id.html">
   <meta property="og:image" content="https://takekapp.com/FutariKotae/images/og.png">
@@ -24,65 +24,269 @@
   <link rel="alternate" hreflang="fil" href="https://takekapp.com/FutariKotae/fil/landing_page_fil.html">
   <link rel="alternate" hreflang="ms-MY" href="https://takekapp.com/FutariKotae/ms/landing_page_ms.html">
   <link rel="alternate" hreflang="x-default" href="https://takekapp.com/FutariKotae/ja/landing_page_ja.html">
-  <link rel="icon" href="../images/icon.png">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="../ja/landing/icon.png">
+  <link rel="stylesheet" href="../ja/landing/lp.css">
+  <link rel="stylesheet" href="../landing/intl.css">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fffcf6">
+  <script src="../landing/rounds.js" defer></script>
+  <script src="../ja/landing/lp.js?v=2" defer></script>
+  <script type="application/json" id="rounds">{"cafe":{"cover":"../ja/landing/cafe.webp","title":"Duduk di mana kalau ke kafe?","question":"Kafenya masih kosong. Mau duduk di mana?","answers":[["Dekat jendela, biar bisa lihat ke luar","Sofa di bagian dalam yang nyaman"],["Kopi susu atau cokelat","Kopi susu atau cokelat"],["Puding karamel yang padat","Puding karamel yang padat"]],"dialogue":["Bukannya kamu selalu duduk di dekat jendela?","Soalnya kamu suka lihat ke luar.","Kita sama-sama pilih puding!","Lain kali makannya di sofa, ya."],"score":"2 dari 3 jawaban sama"},"karaoke":{"cover":"../ja/landing/karaoke.webp","title":"Lagu pertama saat karaoke","question":"Siapa yang pilih lagu pertama saat karaoke?","answers":[["Minta teman main memilih","Minta teman main memilih"],["Melodi bagian reff","Cara temanmu nyanyi"],["Cari lagu berikutnya","Mainkan tamborin"]],"dialogue":["Kukira kamu yang pilih!","Pantas lima menit pertama selalu sepi!","Mulai dengan duet, yuk?","Lagu kita sudah masuk antrean."],"score":"1 dari 3 jawaban sama"},"summer":{"cover":"../ja/landing/summer-break.webp","title":"Bicara soal liburan musim panas","question":"Kalau bicara liburan musim panas, apa yang pertama terlintas?","answers":[["Rumah nenek","Semangka dingin"],["Kerajinan tangan","Kerajinan tangan"],["Es krim batang","Es krim batang"]],"dialogue":["Dulu makan semangkanya di mana?","Di teras rumah nenek!","Ingat lomba meludahkan biji semangka?","Terus kita berdua dimarahi!"],"score":"2 dari 3 jawaban sama"}}</script>
 </head>
-<body>
-  <header class="header shell">
-    <a class="brand" href="landing_page_id.html">Kamu pilih apa?</a>
-    <nav class="nav" aria-label="Navigasi utama"><a href="landing_page_id.html">Tentang aplikasi</a><a href="support_id.html">Bantuan</a></nav>
+<body id="top" class="variant-a">
+  <header class="inner">
+    <a class="logo" href="#top"><img src="../ja/landing/icon.png" width="40" height="40" alt="">Kamu pilih apa?</a>
+    <nav aria-label="Navigasi utama"><a href="#how">Cara main</a><a href="#scenes">Katalog topik</a><a href="#faq">Pertanyaan umum</a></nav>
+    <a class="locale-link" href="#languages" aria-label="Bahasa" title="Bahasa"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4.5" ry="10"></ellipse><path d="M2 12h20"></path></svg></a>
+    <a class="download" href="#install">Unduh <svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 17v3h16v-3"></path></svg></a>
   </header>
-  <main class="shell">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">Kalian mau bahas apa?</h1>
-        <p>Kalau cuma boleh beli satu barang di minimarket, apa pilihanmu? Kalau jalan-jalan berdua, mau ke mana? Pilih topik yang bikin penasaran dan buka jawaban kalian, satu kartu demi satu.</p>
-        <a class="button" href="#play">Lihat cara main</a>
-      </div>
-      <div class="hero-art">
-        <img class="phone" src="../images/home.jpg" width="460" height="999" alt="Cuplikan layar menampilkan versi bahasa Jepang.">
-        <img class="hero-mascots" src="../images/mascots.png" width="600" height="400" alt="">
+  <main>
+    <section class="hero wide">
+      <div class="inner layout">
+        <div class="hook">
+          <p class="kicker">Untuk pasangan, teman, dan keluarga</p>
+          <h1>Sudah kenal dekat? <em>Coba cocokkan jawaban.</em></h1>
+          <p class="lead">Seberapa kompak kalian? Jawab pertanyaan yang sama dengan memilih satu dari empat pilihan. Lihat berapa yang cocok.</p>
+        </div>
+        <div class="art">
+          <svg class="doodles" viewBox="0 0 520 480" fill="none" aria-hidden="true">
+          <path d="M22 65q-14-20-19-6c-5 9 18 23 27 27q24-40 7-37c-6 1-12 11-15 16Z" fill="#ed968b"></path>
+          <path d="M476 15q2 18 17 19-15 1-17 19-3-18-17-19 14-1 17-19ZM502 47q1 10 10 11-8 0-10 10-2-10-10-10 9-1 10-11Z" fill="#eda546"></path>
+          <g transform="translate(5 300) rotate(-14)" stroke="#b195ca" stroke-width="5.5" stroke-linecap="round"><path d="m3 10 12 8M20 0l4 10M1 31l12-1"></path></g>
+          <path d="M469 404q1 13 13 15-12 1-13 15-1-14-13-15 12-2 13-15Z" fill="#e6a654"></path>
+        </svg>
+          <figure class="demo cafe play" aria-label="Contoh hasil">
+        <div class="storyboard">
+          <div class="postcard">
+            <img class="painting" src="../ja/landing/cafe.webp" width="308" height="308" alt="">
+            <div class="question">Kafenya masih kosong. Mau duduk di mana?</div>
+            <div class="pair">
+              <div class="answer mine"><small>Kamu</small><span>Dekat jendela, biar bisa lihat ke luar</span></div>
+              <div class="answer yours"><small>Teman main</small><span>Sofa di bagian dalam yang nyaman</span></div>
+            </div>
+          </div>
+          <img class="friends" src="../ja/landing/card-mascots.webp" alt="" width="840" height="560">
+          <div class="dialogue">
+            <p class="mine">Bukannya kamu selalu duduk di dekat jendela?</p>
+            <p class="yours">Soalnya kamu suka lihat ke luar.</p>
+          </div>
+        </div>
+        <figcaption class="round-control"><button class="motion" type="button" aria-label="Jeda dan lihat jawaban" hidden data-resume="Lanjutkan"></button></figcaption>
+      </figure>
+        </div>
+        <div class="invite">
+          <h2>Coba tiga pertanyaan, yuk!</h2>
+          <p><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4M7 10l-3 3a5 5 0 0 0 7 7l3-3M10 7l3-3a5 5 0 0 1 7 7l-3 3"></path></svg>Cukup kamu yang punya aplikasi. Temanmu bisa ikut lewat browser.</p>
+          <div class="actions">
+            <div class="stores" data-position="hero">
+              <a data-store="App Store" href="https://apps.apple.com/app/id6841716505"><img src="../landing/apple-en.svg" width="960" height="353" alt="App Store"></a>
+              <a data-store="Google Play" href="https://play.google.com/store/apps/details?id=com.PairPlay.takekapp1990.prod"><img src="../landing/google-en.png" width="646" height="250" alt="Google Play"></a>
+            </div>
+            <a class="qr-link" href="#install">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 13v4h3v4m4-1v1m0-8v3m-9 5h2"></path></svg>Pindai dengan ponsel</a>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="section" id="play" aria-labelledby="play-title">
-      <div class="section-intro">
-        <h2 id="play-title">Pilih topik, lalu buka jawaban kalian</h2>
-        <p>Kirim tautan undangan. Teman mainmu bisa langsung gabung lewat browser tanpa memasang aplikasi.</p>
-        <p>Cuplikan layar menampilkan versi bahasa Jepang.</p>
+
+    <section class="follow inner" id="how">
+      <div class="walkthrough" id="play">
+        <p class="eyebrow"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="12" height="17" rx="2" transform="rotate(10 15 12)"></rect><path d="M6 6 4 6.4a2 2 0 0 0-1.6 2.3l2 11a2 2 0 0 0 2.3 1.6l3.8-.7M12 11l2 2.5 4-4"></path></svg>Cara main</p>
+        <h2>Mulai dengan tiga pertanyaan</h2>
+        <ol class="steps">
+          <li>
+            <h3>Buat ruang</h3>
+            <p>Buat ruang dan kirim tautannya. Orang lain dapat bergabung lewat browser tanpa memasang aplikasi.</p>
+          </li>
+          <li>
+            <h3>Jawab masing-masing</h3>
+            <p>Pilih topik dan cara bermain, lalu mulai. Kalian masing-masing menjawab pertanyaan.</p>
+          </li>
+          <li>
+            <h3>Buka kartunya</h3>
+            <p>Buka jawaban satu per satu atau sekaligus di akhir. Berapa yang sama?</p>
+          </li>
+        </ol>
       </div>
-      <div class="steps">
-        <article class="step">
-          <h3>Jawab berdua</h3>
-          <p>Pilih dari 37 topik resmi dan 370 pertanyaan, mulai dari makanan dan jalan-jalan sampai kenangan keluarga.</p>
-          <img class="phone" src="../images/answer.jpg" width="460" height="999" alt="Jawab berdua" loading="lazy">
-        </article>
-        <article class="step">
-          <h3>Buka kartunya</h3>
+      <figure class="demo game" aria-label="Contoh hasil">
+        <div class="scoreboard">
+          <div class="ticket">
+            <div class="ticket-title"><img src="../ja/landing/cafe.webp" width="308" height="308" alt=""><div><small>Contoh hasil</small><span>Duduk di mana kalau ke kafe?</span></div></div>
+            <table aria-label="Contoh hasil">
+              <thead><tr><td></td><th scope="col">Kamu</th><th scope="col">Teman main</th><td></td></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td class="mine">Dekat jendela, biar bisa lihat ke luar</td><td class="yours">Sofa di bagian dalam yang nyaman</td><td><span aria-hidden="true" class="different"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a8 8 0 0 1-9 8 12 12 0 0 1-3.4-.5L3 20l1.5-5A8 8 0 0 1 3 11a8 8 0 0 1 9-8 8 8 0 0 1 9 8Z"></path><path d="M8 11h.01M12 11h.01M16 11h.01" stroke-width="2.8"></path></svg></span></td></tr>
+                <tr><th scope="row">2</th><td class="mine">Kopi susu atau cokelat</td><td class="yours">Kopi susu atau cokelat</td><td><span aria-hidden="true"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 6" stroke-width="3"></path></svg></span></td></tr>
+                <tr><th scope="row">3</th><td class="mine">Puding karamel yang padat</td><td class="yours">Puding karamel yang padat</td><td><span aria-hidden="true"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 6" stroke-width="3"></path></svg></span></td></tr>
+              </tbody>
+            </table>
+            <div class="score">
+              <div class="total"><small>Kecocokan kami</small><b>67<span>%</span></b><strong>2 dari 3 jawaban sama</strong></div>
+              <img src="../ja/landing/card-mascots-celebrate.webp" alt="" width="840" height="560">
+            </div>
+          </div>
+        </div>
+        <figcaption>Contoh hasil <button class="motion" type="button" aria-label="Jeda dan lihat jawaban" hidden data-resume="Lanjutkan"></button></figcaption>
+      </figure>
+    </section>
+
+    <section class="connection wide">
+      <div class="inner">
+        <div class="payoff">
+          <img src="../ja/landing/card-mascots-curious.webp" width="840" height="560" alt="" loading="lazy">
+          <h2>Senang kalau jawabannya sama. <em>Kalau beda, jadi penasaran.</em></h2>
+          <p>Kita sama-sama pilih puding!<br>Lain kali makannya di sofa, ya.</p>
           <p>Tanya kenapa temanmu memilih jawaban itu. Meskipun jawabannya sama, alasannya bisa bikin kaget.</p>
-          <img class="phone" src="../images/reveal.jpg" width="460" height="999" alt="Buka kartunya" loading="lazy">
-        </article>
-        <article class="step">
-          <h3>Lihat lagi hasil kalian</h3>
-          <p>Berapa kali kalian memilih jawaban yang sama? Bagikan kartu hasil yang menunjukkan persentase kecocokan kalian. Lihat kembali jawaban kalian di riwayat permainan pada perangkat atau browser yang dipakai.</p>
-          <img class="phone" src="../images/result.jpg" width="460" height="999" alt="Lihat lagi hasil kalian" loading="lazy">
-        </article>
+        </div>
+        <div class="audience">
+          <h2>Pas buat kalian yang…</h2>
+          <ul>
+            <li>Baru pacaran dan ingin makin kenal</li>
+            <li>Ingin suasana baru saat berkencan</li>
+            <li>Penasaran seberapa kompak kalian sebagai sahabat</li>
+            <li>Ingin main bersama meski berjauhan</li>
+            <li>Ingin membahas hal yang sulit ditanyakan</li>
+            <li>Suka mengenang cerita keluarga</li>
+          </ul>
+        </div>
       </div>
     </section>
-    <section class="section features">
-      <article class="feature"><h3>Bisa main sendiri juga</h3><p>Jawab pertanyaan resmi atau buat topikmu sendiri di perangkatmu.</p></article>
-      <article class="feature"><h3>Kamu pilih apa? Plus</h3><p>Langganan tahunan opsional menyembunyikan iklan di katalog resmi dan menambah pilihan warna serta desain kartu hasil untuk dibagikan. Harga dan ketentuan perpanjangan ditampilkan di layar pembelian.</p></article>
+
+    <section id="scenes" class="moments inner">
+      <div class="headline">
+        <p class="eyebrow"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20S2 14 2 8.4C2 3.9 8 1.9 12 7c4-5.1 10-3.1 10 1.4C22 14 12 20 12 20Z" fill="currentColor" stroke="none"></path></svg>Katalog topik</p>
+        <h2>Kapan enaknya main?</h2>
+        <!-- Build 10. Counts from functions/themes/index.js currentThemes, one revision per theme. -->
+        <p class="catalog-size"><span><b>77</b> topik</span> · <span><b>770</b> pertanyaan</span></p>
+      </div>
+      <div class="occasions">
+        <article>
+          <img src="../ja/landing/first-met.webp" width="320" height="320" alt="" loading="lazy">
+          <div>
+            <h3>Kencan di rumah</h3>
+            <p class="prompt">Hari itu, seberapa tegang kamu?</p>
+            <p class="reply">Tanganku juga gemetar saat pertama ketemu!</p>
+          </div>
+        </article>
+        <article>
+          <img src="../ja/landing/birthday.webp" width="320" height="320" alt="" loading="lazy">
+          <div>
+            <h3>Menunggu pesanan di kafe</h3>
+            <p class="prompt">Stroberi di atas kue, kapan dimakan?</p>
+            <p class="reply">Kamu juga menyisakannya untuk terakhir?</p>
+          </div>
+        </article>
+        <article>
+          <img src="../ja/landing/good-night.webp" width="320" height="320" alt="" loading="lazy">
+          <div>
+            <h3>Telepon sebelum tidur</h3>
+            <p class="prompt">Liburan berikutnya, mau ke mana berdua?</p>
+            <p class="reply">Pemandian air panas? Kapan kita berangkat?</p>
+          </div>
+        </article>
+        <article>
+          <img src="../ja/landing/trip-planner.webp" width="320" height="320" alt="" loading="lazy">
+          <div>
+            <h3>Liburan bareng teman</h3>
+            <p class="prompt">Peran apa yang tanpa sadar kamu ambil selama liburan?</p>
+            <p class="reply">Kalau dua-duanya memotret, siapa yang baca peta?</p>
+          </div>
+        </article>
+        <article>
+          <img src="../ja/landing/family-table.webp" width="320" height="320" alt="" loading="lazy">
+          <div>
+            <h3>Bersama keluarga</h3>
+            <p class="prompt">Kalau bisa belajar satu hal darinya hari ini, pilih apa?</p>
+            <p class="reply">Ajari aku bikin kari itu, ya.</p>
+          </div>
+        </article>
+      </div>
+      <div class="mid-cta"><p>Berapa jawaban kalian yang sama?</p>
+        <div class="stores" data-position="story">
+          <a data-store="App Store" href="https://apps.apple.com/app/id6841716505"><img src="../landing/apple-en.svg" width="960" height="353" alt="App Store"></a>
+          <a data-store="Google Play" href="https://play.google.com/store/apps/details?id=com.PairPlay.takekapp1990.prod"><img src="../landing/google-en.png" width="646" height="250" alt="Google Play"></a>
+        </div>
+      </div>
     </section>
-    <section class="section faq" id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">Pertanyaan umum</h2>
-      <details><summary>Apa teman main perlu memasang aplikasi?</summary><p>Host membuat ruang di aplikasi. Tamu tinggal buka tautan undangan di Safari, Chrome, atau browser lain.</p></details>
-      <details><summary>Kalau ada pertanyaan yang susah dijawab, gimana?</summary><p>Aktifkan “Tidak ingin menjawab” di pengaturan permainan. Kalau salah satu memilihnya, kedua jawaban tetap tertutup dan soal itu tidak ikut dihitung dalam persentase kecocokan.</p></details>
-      <details><summary>Apa bisa main berdua gratis?</summary><p>Bisa. Membuat ruang, bergabung lewat browser, memainkan topik resmi, serta melihat hasil dan riwayat main tersedia gratis.</p></details>
+
+    <section class="feature inner">
+      <div class="words">
+        <p class="eyebrow"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a8 8 0 0 1-9 8 12 12 0 0 1-3.4-.5L3 20l1.5-5A8 8 0 0 1 3 11a8 8 0 0 1 9-8 8 8 0 0 1 9 8Z"></path><path d="M8 11h.01M12 11h.01M16 11h.01" stroke-width="2.8"></path></svg>Ngobrol lagi</p>
+        <h2>Di rumah, seberapa sering kamu butuh waktu sendiri?</h2>
+        <p>Mau tinggal bersama? Bandingkan jawaban, lalu buka “Ngobrol lagi” untuk melihat pertanyaan lanjutan.</p>
+        <p class="hint">Bagian mana dari jawaban itu yang kamu suka?</p>
+      </div>
+      <figure class="home-card"><img src="../landing/home.webp" loading="lazy" alt="" width="512" height="512"><div class="mine"><small>Kamu</small>Sedikit setiap hari</div><div class="yours"><small>Teman main</small>Nggak perlu juga nggak apa-apa</div><figcaption>Contoh hasil</figcaption></figure>
+    </section>
+    <section class="topics inner">
+      <div class="covers" aria-hidden="true"><img src="../ja/landing/karaoke.webp" loading="lazy" width="220" height="220" alt=""><img src="../ja/landing/travel.webp" loading="lazy" width="220" height="220" alt=""><img src="../ja/landing/festival.webp" loading="lazy" width="220" height="220" alt=""></div>
+      <div class="words">
+        <p class="eyebrow"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3Q11 11 18 12Q11 13 10 21Q9 13 2 12Q9 11 10 3M19 1v6m-3-3h6" stroke-width="1.8"></path></svg>Bisa main sendiri juga</p>
+        <h2>Mau bahas apa lagi?</h2>
+        <p>Coba jawab sendiri atau buat pertanyaan dengan empat tempat yang pernah kalian kunjungi. Mau kembali ke mana?</p>
+      </div>
+    </section>
+    <section class="bond wide">
+      <div class="inner">
+        <div class="memory">
+          <img src="../ja/landing/love-language.webp" width="512" height="512" alt="" loading="lazy">
+          <p>Kata-kata yang paling bikin senang kalau didengar?</p>
+          <div class="yours"><small>Teman main</small>“Seru kalau sama kamu”</div>
+        </div>
+        <div class="words">
+          <h2>Makin kenal, <em>makin dekat.</em></h2>
+          <p>Sekarang kamu tahu kata-kata yang membuatnya senang. Saat pulang, rasanya ingin bilang satu hal lagi sebelum berpisah.</p>
+          <p class="parting">Aku selalu senang kalau sama kamu.</p>
+        </div>
+      </div>
+    </section>
+    <section class="faq inner" id="faq">
+      <h2>Pertanyaan umum</h2>
+      <div>
+        <details><summary>Apa teman main perlu memasang aplikasi?</summary><p>Host membuat ruang di aplikasi. Tamu tinggal buka tautan undangan di Safari, Chrome, atau browser lain.</p></details>
+        <details><summary>Bisa main dari jauh?</summary><p>Bisa. Masuk ke ruang yang sama dari ponsel masing-masing. Coba sambil menelepon.</p></details>
+        <details><summary>Berapa pertanyaan dalam satu ronde?</summary><p>Pilih 3, 5, 8, atau 10 pertanyaan.</p></details>
+        <details><summary>Bisa lihat hasilnya lagi?</summary><p>Berapa kali kalian memilih jawaban yang sama? Bagikan kartu hasil yang menunjukkan persentase kecocokan kalian. Lihat kembali jawaban kalian di riwayat permainan pada perangkat atau browser yang dipakai.</p></details>
+        <details><summary>Kalau ada pertanyaan yang susah dijawab, gimana?</summary><p>Aktifkan “Tidak ingin menjawab” di pengaturan permainan. Kalau salah satu memilihnya, kedua jawaban tetap tertutup dan soal itu tidak ikut dihitung dalam persentase kecocokan.</p></details>
+        <details><summary>Bagaimana kalau jawaban kami berbeda?</summary><p>Skor hanya menunjukkan seberapa sering jawaban kalian sama. Coba tanyakan alasan di balik pilihan yang berbeda.</p></details>
+      </div>
+    </section>
+    <section class="closing wide" id="install" tabindex="-1" aria-labelledby="invite-title">
+      <img src="../ja/landing/card-mascots-agree.webp" loading="lazy" width="840" height="560" alt="">
+      <div><h2 id="invite-title">Siapa yang terlintas di benakmu?</h2><p>Buat ruang dan kirim tautannya.</p></div>
+      <div class="exit">
+        <p class="scan-tip">Pindai dengan ponsel</p>
+        <div class="stores" data-position="end">
+          <a data-store="App Store" href="https://apps.apple.com/app/id6841716505"><img class="store-code" src="../landing/ios-qr.svg" width="147" height="147" alt=""><img src="../landing/apple-en.svg" width="960" height="353" alt="App Store"></a>
+          <a data-store="Google Play" href="https://play.google.com/store/apps/details?id=com.PairPlay.takekapp1990.prod"><img class="store-code" src="../landing/android-qr.svg" width="147" height="147" alt=""><img src="../landing/google-en.png" width="646" height="250" alt="Google Play"></a>
+        </div>
+      </div>
     </section>
   </main>
-  <footer class="footer shell">
-    <span>© TakeKApp</span>
-    <nav class="nav" aria-label="Bantuan dan kebijakan"><a href="terms_and_conditions_id.html">Ketentuan penggunaan</a><a href="privacy_policy_id.html">Kebijakan privasi</a><a href="account_deletion_id.html">Hapus data tamu</a><a href="support_id.html">Bantuan</a></nav>
-    <nav class="nav" aria-label="Bahasa"><a lang="ja" hreflang="ja" href="../ja/landing_page_ja.html">日本語</a><a lang="en" hreflang="en" href="../en/landing_page_en.html">English</a><a lang="es" hreflang="es" href="../es/landing_page_es.html">Español</a><a lang="ko" hreflang="ko" href="../ko/landing_page_ko.html">한국어</a><a lang="zh-Hans" hreflang="zh-Hans" href="../zh/landing_page_zh.html">简体中文</a><a lang="zh-Hant-TW" hreflang="zh-Hant-TW" href="../zh-Hant/landing_page_zh-Hant.html">繁體中文（台灣）</a><a lang="pt-BR" hreflang="pt-BR" href="../pt-BR/landing_page_pt-BR.html">Português (Brasil)</a><a lang="fr" hreflang="fr" href="../fr/landing_page_fr.html">Français</a><a lang="th" hreflang="th" href="../th/landing_page_th.html">ไทย</a><a lang="id" hreflang="id" href="../id/landing_page_id.html" aria-current="page">Bahasa Indonesia</a><a lang="vi" hreflang="vi" href="../vi/landing_page_vi.html">Tiếng Việt</a><a lang="fil" hreflang="fil" href="../fil/landing_page_fil.html">Filipino</a><a lang="ms-MY" hreflang="ms-MY" href="../ms/landing_page_ms.html">Bahasa Melayu</a></nav>
+  <div class="return"><a href="#top"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"></path></svg>Kembali ke atas</a></div>
+  <footer class="inner">
+    <div><a class="logo" href="#top"><img src="../ja/landing/icon.png" width="40" height="40" alt="">Kamu pilih apa?</a><small>© TakeKApp</small></div>
+    <div class="legal">
+      <a href="support_id.html">Bantuan</a>
+      <a href="privacy_policy_id.html">Kebijakan privasi</a>
+      <a href="terms_and_conditions_id.html">Ketentuan penggunaan</a>
+      <a href="account_deletion_id.html">Hapus data tamu</a>
+    </div>
   </footer>
-</body>
+  <nav class="locales inner" id="languages" aria-label="Bahasa">
+    <a lang="ja" hreflang="ja" href="../ja/landing_page_ja.html">日本語</a>
+    <a lang="en" hreflang="en" href="../en/landing_page_en.html">English</a>
+    <a lang="es" hreflang="es" href="../es/landing_page_es.html">Español</a>
+    <a lang="ko" hreflang="ko" href="../ko/landing_page_ko.html">한국어</a>
+    <a lang="zh-Hans" hreflang="zh-Hans" href="../zh/landing_page_zh.html">简体中文</a>
+    <a lang="zh-Hant-TW" hreflang="zh-Hant-TW" href="../zh-Hant/landing_page_zh-Hant.html">繁體中文（台灣）</a>
+    <a lang="pt-BR" hreflang="pt-BR" href="../pt-BR/landing_page_pt-BR.html">Português (Brasil)</a>
+    <a lang="fr" hreflang="fr" href="../fr/landing_page_fr.html">Français</a>
+    <a lang="th" hreflang="th" href="../th/landing_page_th.html">ไทย</a>
+    <a lang="id" hreflang="id" href="../id/landing_page_id.html" aria-current="page">Bahasa Indonesia</a>
+    <a lang="vi" hreflang="vi" href="../vi/landing_page_vi.html">Tiếng Việt</a>
+    <a lang="fil" hreflang="fil" href="../fil/landing_page_fil.html">Filipino</a>
+    <a lang="ms-MY" hreflang="ms-MY" href="../ms/landing_page_ms.html">Bahasa Melayu</a>
+  </nav>
+  </body>
 </html>

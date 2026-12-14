@@ -31,7 +31,7 @@ for (const link of document.querySelectorAll('.phone')) {
     screenView.showModal();
   });
 }
-screenView.addEventListener('click', event => {
+screenView?.addEventListener('click', event => {
   if (event.target !== screenView) return;
   const bounds = screenView.getBoundingClientRect();
   if (event.clientX < bounds.left || event.clientX > bounds.right ||

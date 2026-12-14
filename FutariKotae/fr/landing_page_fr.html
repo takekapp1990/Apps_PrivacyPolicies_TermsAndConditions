@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>À propos de l’application | T’as choisi quoi ?</title>
-  <meta name="description" content="T’as choisi quoi ? est un jeu de cartes pour discuter à deux. Invitez quelqu’un à répondre aux mêmes questions et prolongez la conversation à partir de vos choix.">
-  <meta property="og:title" content="T’as choisi quoi ?">
-  <meta property="og:description" content="T’as choisi quoi ? est un jeu de cartes pour discuter à deux. Invitez quelqu’un à répondre aux mêmes questions et prolongez la conversation à partir de vos choix.">
+  <title>T’as choisi quoi ? | En couple, entre amis ou en famille</title>
+  <meta name="description" content="T’as choisi quoi ? est un jeu de cartes pour discuter à deux. Invitez quelqu’un à répondre aux mêmes questions et prolongez la conversation à partir de vos choix.">
+  <meta property="og:title" content="T’as choisi quoi ? | En couple, entre amis ou en famille">
+  <meta property="og:description" content="T’as choisi quoi ? est un jeu de cartes pour discuter à deux. Invitez quelqu’un à répondre aux mêmes questions et prolongez la conversation à partir de vos choix.">
   <meta property="og:url" content="https://takekapp.com/FutariKotae/fr/landing_page_fr.html">
   <meta property="og:image" content="https://takekapp.com/FutariKotae/images/og.png">
   <link rel="canonical" href="https://takekapp.com/FutariKotae/fr/landing_page_fr.html">
@@ -24,65 +24,269 @@
   <link rel="alternate" hreflang="fil" href="https://takekapp.com/FutariKotae/fil/landing_page_fil.html">
   <link rel="alternate" hreflang="ms-MY" href="https://takekapp.com/FutariKotae/ms/landing_page_ms.html">
   <link rel="alternate" hreflang="x-default" href="https://takekapp.com/FutariKotae/ja/landing_page_ja.html">
-  <link rel="icon" href="../images/icon.png">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="../ja/landing/icon.png">
+  <link rel="stylesheet" href="../ja/landing/lp.css">
+  <link rel="stylesheet" href="../landing/intl.css">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fffcf6">
+  <script src="../landing/rounds.js" defer></script>
+  <script src="../ja/landing/lp.js?v=2" defer></script>
+  <script type="application/json" id="rounds">{"cafe":{"cover":"../ja/landing/cafe.webp","title":"On s’assoit où au café ?","question":"Le café est presque vide. Tu t’assois où ?","answers":[["Près de la fenêtre, avec vue dehors","Le canapé tranquille au fond"],["Un café au lait ou un chocolat chaud","Un café au lait ou un chocolat chaud"],["Un flan au caramel bien ferme","Un flan au caramel bien ferme"]],"dialogue":["Mais tu t’assois toujours près de la fenêtre !","Parce que tu aimes regarder dehors.","On a choisi le même flan !","La prochaine fois, on le partage sur le canapé ?"],"score":"2 réponses identiques sur 3"},"karaoke":{"cover":"../ja/landing/karaoke.webp","title":"La première chanson au karaoké","question":"Au karaoké, qui choisit la première chanson ?","answers":[["Je laisse l’autre choisir","Je laisse l’autre choisir"],["La mélodie du refrain","Sa façon de chanter"],["Chercher la chanson suivante","Jouer du tambourin"]],"dialogue":["Je croyais que c’était toi qui choisissais !","Voilà pourquoi on passe cinq minutes sans chanter !","On commence par un duo ?","J’ai déjà mis notre chanson."],"score":"1 réponses identiques sur 3"},"summer":{"cover":"../ja/landing/summer-break.webp","title":"Les vacances d’été","question":"Qu’est-ce qui te vient d’abord à l’esprit pour les vacances d’été ?","answers":[["La maison de mamie","Une pastèque bien fraîche"],["Un bricolage","Un bricolage"],["Une glace sur bâtonnet","Une glace sur bâtonnet"]],"dialogue":["On la mangeait où, cette pastèque ?","Sur la terrasse de mamie !","Tu te rappelles qui crachait les pépins le plus loin ?","Et du savon qu’on a pris !"],"score":"2 réponses identiques sur 3"}}</script>
 </head>
-<body>
-  <header class="header shell">
-    <a class="brand" href="landing_page_fr.html">T’as choisi quoi ?</a>
-    <nav class="nav" aria-label="Navigation principale"><a href="landing_page_fr.html">À propos de l’application</a><a href="support_fr.html">Assistance</a></nav>
+<body id="top" class="variant-a">
+  <header class="inner">
+    <a class="logo" href="#top"><img src="../ja/landing/icon.png" width="40" height="40" alt="">T’as choisi quoi ?</a>
+    <nav aria-label="Navigation principale"><a href="#how">Comment jouer</a><a href="#scenes">Catalogue de thèmes</a><a href="#faq">Questions fréquentes</a></nav>
+    <a class="locale-link" href="#languages" aria-label="Langue" title="Langue"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4.5" ry="10"></ellipse><path d="M2 12h20"></path></svg></a>
+    <a class="download" href="#install">Télécharger <svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 17v3h16v-3"></path></svg></a>
   </header>
-  <main class="shell">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">De quoi allez-vous parler ?</h1>
-        <p>Que prendriez-vous dans une supérette ? Où aimeriez-vous partir ensemble ? Choisissez un sujet qui vous intrigue et découvrez vos réponses, une carte à la fois.</p>
-        <a class="button" href="#play">Voir comment jouer</a>
-      </div>
-      <div class="hero-art">
-        <img class="phone" src="../images/home.jpg" width="460" height="999" alt="Les captures d’écran montrent l’interface en japonais.">
-        <img class="hero-mascots" src="../images/mascots.png" width="600" height="400" alt="">
+  <main>
+    <section class="hero wide">
+      <div class="inner layout">
+        <div class="hook">
+          <p class="kicker">En couple, entre amis ou en famille</p>
+          <h1>Vous vous connaissez bien ? <em>Comparez vos réponses.</em></h1>
+          <p class="lead">À quel point vous ressemblez-vous ? Choisissez chacun une réponse sur quatre et découvrez votre score.</p>
+        </div>
+        <div class="art">
+          <svg class="doodles" viewBox="0 0 520 480" fill="none" aria-hidden="true">
+          <path d="M22 65q-14-20-19-6c-5 9 18 23 27 27q24-40 7-37c-6 1-12 11-15 16Z" fill="#ed968b"></path>
+          <path d="M476 15q2 18 17 19-15 1-17 19-3-18-17-19 14-1 17-19ZM502 47q1 10 10 11-8 0-10 10-2-10-10-10 9-1 10-11Z" fill="#eda546"></path>
+          <g transform="translate(5 300) rotate(-14)" stroke="#b195ca" stroke-width="5.5" stroke-linecap="round"><path d="m3 10 12 8M20 0l4 10M1 31l12-1"></path></g>
+          <path d="M469 404q1 13 13 15-12 1-13 15-1-14-13-15 12-2 13-15Z" fill="#e6a654"></path>
+        </svg>
+          <figure class="demo cafe play" aria-label="Exemple de résultat">
+        <div class="storyboard">
+          <div class="postcard">
+            <img class="painting" src="../ja/landing/cafe.webp" width="308" height="308" alt="">
+            <div class="question">Le café est presque vide. Tu t’assois où ?</div>
+            <div class="pair">
+              <div class="answer mine"><small>Vous</small><span>Près de la fenêtre, avec vue dehors</span></div>
+              <div class="answer yours"><small>Autre personne</small><span>Le canapé tranquille au fond</span></div>
+            </div>
+          </div>
+          <img class="friends" src="../ja/landing/card-mascots.webp" alt="" width="840" height="560">
+          <div class="dialogue">
+            <p class="mine">Mais tu t’assois toujours près de la fenêtre !</p>
+            <p class="yours">Parce que tu aimes regarder dehors.</p>
+          </div>
+        </div>
+        <figcaption class="round-control"><button class="motion" type="button" aria-label="Pause et affichage des réponses" hidden data-resume="Reprendre"></button></figcaption>
+      </figure>
+        </div>
+        <div class="invite">
+          <h2>On essaie trois questions ?</h2>
+          <p><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4M7 10l-3 3a5 5 0 0 0 7 7l3-3M10 7l3-3a5 5 0 0 1 7 7l-3 3"></path></svg>Une seule appli suffit. L’autre personne joue dans son navigateur.</p>
+          <div class="actions">
+            <div class="stores" data-position="hero">
+              <a data-store="App Store" href="https://apps.apple.com/app/id6841716505"><img src="../landing/apple-en.svg" width="960" height="353" alt="App Store"></a>
+              <a data-store="Google Play" href="https://play.google.com/store/apps/details?id=com.PairPlay.takekapp1990.prod"><img src="../landing/google-en.png" width="646" height="250" alt="Google Play"></a>
+            </div>
+            <a class="qr-link" href="#install">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 13v4h3v4m4-1v1m0-8v3m-9 5h2"></path></svg>Scannez avec votre téléphone</a>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="section" id="play" aria-labelledby="play-title">
-      <div class="section-intro">
-        <h2 id="play-title">Choisissez un thème et révélez vos réponses</h2>
-        <p>Envoyez un lien d’invitation. L’autre personne peut l’ouvrir dans son navigateur et rejoindre la partie sans installer l’application.</p>
-        <p>Les captures d’écran montrent l’interface en japonais.</p>
+
+    <section class="follow inner" id="how">
+      <div class="walkthrough" id="play">
+        <p class="eyebrow"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="12" height="17" rx="2" transform="rotate(10 15 12)"></rect><path d="M6 6 4 6.4a2 2 0 0 0-1.6 2.3l2 11a2 2 0 0 0 2.3 1.6l3.8-.7M12 11l2 2.5 4-4"></path></svg>Comment jouer</p>
+        <h2>Trois questions pour commencer</h2>
+        <ol class="steps">
+          <li>
+            <h3>Créer une salle</h3>
+            <p>Créez un salon et envoyez le lien. L’autre personne peut participer depuis son navigateur sans installer l’application.</p>
+          </li>
+          <li>
+            <h3>Répondre chacun de son côté</h3>
+            <p>Choisissez un thème et les règles, puis commencez. Chaque personne répond aux questions.</p>
+          </li>
+          <li>
+            <h3>Révélez les cartes</h3>
+            <p>Dévoilez vos réponses après chaque question ou toutes à la fin. Combien sont identiques ?</p>
+          </li>
+        </ol>
       </div>
-      <div class="steps">
-        <article class="step">
-          <h3>Répondez aux questions</h3>
-          <p>Faites votre choix parmi 37 thèmes officiels et 370 questions sur la cuisine, les voyages, les souvenirs de famille et bien d’autres sujets.</p>
-          <img class="phone" src="../images/answer.jpg" width="460" height="999" alt="Répondez aux questions" loading="lazy">
-        </article>
-        <article class="step">
-          <h3>Révélez les cartes</h3>
+      <figure class="demo game" aria-label="Exemple de résultat">
+        <div class="scoreboard">
+          <div class="ticket">
+            <div class="ticket-title"><img src="../ja/landing/cafe.webp" width="308" height="308" alt=""><div><small>Exemple de résultat</small><span>On s’assoit où au café ?</span></div></div>
+            <table aria-label="Exemple de résultat">
+              <thead><tr><td></td><th scope="col">Vous</th><th scope="col">Autre personne</th><td></td></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td class="mine">Près de la fenêtre, avec vue dehors</td><td class="yours">Le canapé tranquille au fond</td><td><span aria-hidden="true" class="different"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a8 8 0 0 1-9 8 12 12 0 0 1-3.4-.5L3 20l1.5-5A8 8 0 0 1 3 11a8 8 0 0 1 9-8 8 8 0 0 1 9 8Z"></path><path d="M8 11h.01M12 11h.01M16 11h.01" stroke-width="2.8"></path></svg></span></td></tr>
+                <tr><th scope="row">2</th><td class="mine">Un café au lait ou un chocolat chaud</td><td class="yours">Un café au lait ou un chocolat chaud</td><td><span aria-hidden="true"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 6" stroke-width="3"></path></svg></span></td></tr>
+                <tr><th scope="row">3</th><td class="mine">Un flan au caramel bien ferme</td><td class="yours">Un flan au caramel bien ferme</td><td><span aria-hidden="true"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 6" stroke-width="3"></path></svg></span></td></tr>
+              </tbody>
+            </table>
+            <div class="score">
+              <div class="total"><small>Nos réponses en commun</small><b>67<span>%</span></b><strong>2 réponses identiques sur 3</strong></div>
+              <img src="../ja/landing/card-mascots-celebrate.webp" alt="" width="840" height="560">
+            </div>
+          </div>
+        </div>
+        <figcaption>Exemple de résultat <button class="motion" type="button" aria-label="Pause et affichage des réponses" hidden data-resume="Reprendre"></button></figcaption>
+      </figure>
+    </section>
+
+    <section class="connection wide">
+      <div class="inner">
+        <div class="payoff">
+          <img src="../ja/landing/card-mascots-curious.webp" width="840" height="560" alt="" loading="lazy">
+          <h2>Même réponse ? On sourit. <em>Sinon, on a envie de savoir pourquoi.</em></h2>
+          <p>On a choisi le même flan !<br>La prochaine fois, on le partage sur le canapé ?</p>
           <p>Demandez pourquoi l’autre personne a choisi cette réponse. Même quand vos choix coïncident, leurs raisons peuvent vous surprendre.</p>
-          <img class="phone" src="../images/reveal.jpg" width="460" height="999" alt="Révélez les cartes" loading="lazy">
-        </article>
-        <article class="step">
-          <h3>Revenez sur vos résultats</h3>
-          <p>Combien de fois avez-vous choisi la même réponse ? Partagez votre carte de résultat et son pourcentage de réponses identiques. Retrouvez vos réponses dans l’historique de l’appareil ou du navigateur utilisé.</p>
-          <img class="phone" src="../images/result.jpg" width="460" height="999" alt="Revenez sur vos résultats" loading="lazy">
-        </article>
+        </div>
+        <div class="audience">
+          <h2>Ça vous ressemble ?</h2>
+          <ul>
+            <li>Vous commencez à sortir ensemble</li>
+            <li>Vous voulez changer un peu vos habitudes</li>
+            <li>Vous voulez voir ce qui vous rapproche entre amis</li>
+            <li>Vous aimeriez jouer à distance</li>
+            <li>Vous cherchez comment aborder un sujet délicat</li>
+            <li>Vous aimez évoquer vos souvenirs de famille</li>
+          </ul>
+        </div>
       </div>
     </section>
-    <section class="section features">
-      <article class="feature"><h3>Vous pouvez aussi jouer en solo</h3><p>Répondez aux questions officielles ou créez vos propres thèmes sur votre appareil.</p></article>
-      <article class="feature"><h3>T’as choisi quoi ? Plus</h3><p>L’abonnement annuel facultatif masque les annonces du catalogue officiel et donne accès à des palettes et des modèles de cartes de résultat supplémentaires. Le prix et les conditions de renouvellement figurent sur l’écran d’achat.</p></article>
+
+    <section id="scenes" class="moments inner">
+      <div class="headline">
+        <p class="eyebrow"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20S2 14 2 8.4C2 3.9 8 1.9 12 7c4-5.1 10-3.1 10 1.4C22 14 12 20 12 20Z" fill="currentColor" stroke="none"></path></svg>Catalogue de thèmes</p>
+        <h2>Quand jouer ?</h2>
+        <!-- Build 10. Counts from functions/themes/index.js currentThemes, one revision per theme. -->
+        <p class="catalog-size"><span><b>77</b> thèmes</span> · <span><b>770</b> questions</span></p>
+      </div>
+      <div class="occasions">
+        <article>
+          <img src="../ja/landing/first-met.webp" width="320" height="320" alt="" loading="lazy">
+          <div>
+            <h3>En tête-à-tête à la maison</h3>
+            <p class="prompt">Tu avais le trac à quel point ce jour-là ?</p>
+            <p class="reply">Moi aussi, j’avais les mains qui tremblaient !</p>
+          </div>
+        </article>
+        <article>
+          <img src="../ja/landing/birthday.webp" width="320" height="320" alt="" loading="lazy">
+          <div>
+            <h3>Au café</h3>
+            <p class="prompt">La fraise sur le gâteau, tu la manges quand ?</p>
+            <p class="reply">Toi aussi, tu la gardes pour la fin ?</p>
+          </div>
+        </article>
+        <article>
+          <img src="../ja/landing/good-night.webp" width="320" height="320" alt="" loading="lazy">
+          <div>
+            <h3>Un appel avant de dormir</h3>
+            <p class="prompt">Où irait-on au prochain jour de congé ?</p>
+            <p class="reply">Les sources chaudes ? On y va quand ?</p>
+          </div>
+        </article>
+        <article>
+          <img src="../ja/landing/trip-planner.webp" width="320" height="320" alt="" loading="lazy">
+          <div>
+            <h3>En voyage entre amis</h3>
+            <p class="prompt">Quel rôle tu prends sans t’en rendre compte en voyage ?</p>
+            <p class="reply">Deux photographes, mais qui lit la carte ?</p>
+          </div>
+        </article>
+        <article>
+          <img src="../ja/landing/family-table.webp" width="320" height="320" alt="" loading="lazy">
+          <div>
+            <h3>En famille</h3>
+            <p class="prompt">Si l’autre personne pouvait t’apprendre quelque chose en une journée, ce serait quoi ?</p>
+            <p class="reply">Tu m’apprends à faire ton curry ?</p>
+          </div>
+        </article>
+      </div>
+      <div class="mid-cta"><p>Combien de réponses en commun ?</p>
+        <div class="stores" data-position="story">
+          <a data-store="App Store" href="https://apps.apple.com/app/id6841716505"><img src="../landing/apple-en.svg" width="960" height="353" alt="App Store"></a>
+          <a data-store="Google Play" href="https://play.google.com/store/apps/details?id=com.PairPlay.takekapp1990.prod"><img src="../landing/google-en.png" width="646" height="250" alt="Google Play"></a>
+        </div>
+      </div>
     </section>
-    <section class="section faq" id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">Questions fréquentes</h2>
-      <details><summary>L’autre personne doit-elle installer l’application ?</summary><p>Seule la personne qui crée la salle a besoin de l’application. La personne invitée peut ouvrir le lien dans Safari, Chrome ou un autre navigateur.</p></details>
-      <details><summary>Et si je préfère ne pas répondre à une question ?</summary><p>Vous pouvez activer l’option permettant de passer une question dans les réglages de la partie. Si l’une des deux personnes l’utilise, les deux réponses restent masquées et la question est écartée du calcul du taux de réponses identiques.</p></details>
-      <details><summary>Peut-on jouer à deux gratuitement ?</summary><p>Oui. La création d’une salle, l’accès via un navigateur, les thèmes officiels et la consultation des résultats et de l’historique sont gratuits.</p></details>
+
+    <section class="feature inner">
+      <div class="words">
+        <p class="eyebrow"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a8 8 0 0 1-9 8 12 12 0 0 1-3.4-.5L3 20l1.5-5A8 8 0 0 1 3 11a8 8 0 0 1 9-8 8 8 0 0 1 9 8Z"></path><path d="M8 11h.01M12 11h.01M16 11h.01" stroke-width="2.8"></path></svg>Poursuivre la conversation</p>
+        <h2>Combien de temps aimerais-tu avoir pour toi à la maison ?</h2>
+        <p>Vous allez vivre ensemble ? Comparez vos réponses, puis ouvrez « Poursuivre la conversation » pour découvrir une autre question.</p>
+        <p class="hint">Qu’est-ce qui t’a plu dans cette réponse ?</p>
+      </div>
+      <figure class="home-card"><img src="../landing/home.webp" loading="lazy" alt="" width="512" height="512"><div class="mine"><small>Vous</small>Un peu tous les jours</div><div class="yours"><small>Autre personne</small>Je peux très bien m’en passer</div><figcaption>Exemple de résultat</figcaption></figure>
+    </section>
+    <section class="topics inner">
+      <div class="covers" aria-hidden="true"><img src="../ja/landing/karaoke.webp" loading="lazy" width="220" height="220" alt=""><img src="../ja/landing/travel.webp" loading="lazy" width="220" height="220" alt=""><img src="../ja/landing/festival.webp" loading="lazy" width="220" height="220" alt=""></div>
+      <div class="words">
+        <p class="eyebrow"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3Q11 11 18 12Q11 13 10 21Q9 13 2 12Q9 11 10 3M19 1v6m-3-3h6" stroke-width="1.8"></path></svg>Vous pouvez aussi jouer en solo</p>
+        <h2>De quoi parler ensuite ?</h2>
+        <p>Essayez un thème en solo ou créez une question avec quatre endroits visités ensemble. Où aimeriez-vous retourner ?</p>
+      </div>
+    </section>
+    <section class="bond wide">
+      <div class="inner">
+        <div class="memory">
+          <img src="../ja/landing/love-language.webp" width="512" height="512" alt="" loading="lazy">
+          <p>Quels mots te font le plus plaisir ?</p>
+          <div class="yours"><small>Autre personne</small>« Avec toi, je passe de bons moments »</div>
+        </div>
+        <div class="words">
+          <h2>Mieux se connaître. <em>Se sentir plus proches.</em></h2>
+          <p>Quand on sait quels mots font plaisir à l’autre, on a envie d’ajouter un petit quelque chose avant de se dire au revoir.</p>
+          <p class="parting">Je passe toujours de bons moments avec toi.</p>
+        </div>
+      </div>
+    </section>
+    <section class="faq inner" id="faq">
+      <h2>Questions fréquentes</h2>
+      <div>
+        <details><summary>L’autre personne doit-elle installer l’application ?</summary><p>Seule la personne qui crée la salle a besoin de l’application. La personne invitée peut ouvrir le lien dans Safari, Chrome ou un autre navigateur.</p></details>
+        <details><summary>Peut-on jouer à distance ?</summary><p>Oui. Rejoignez le même salon depuis vos téléphones. Essayez pendant un appel !</p></details>
+        <details><summary>Combien de questions par partie ?</summary><p>Vous avez le choix entre 3, 5, 8 ou 10 questions.</p></details>
+        <details><summary>Puis-je revoir les résultats ?</summary><p>Combien de fois avez-vous choisi la même réponse ? Partagez votre carte de résultat et son pourcentage de réponses identiques. Retrouvez vos réponses dans l’historique de l’appareil ou du navigateur utilisé.</p></details>
+        <details><summary>Et si je préfère ne pas répondre à une question ?</summary><p>Vous pouvez activer l’option permettant de passer une question dans les réglages de la partie. Si l’une des deux personnes l’utilise, les deux réponses restent masquées et la question est écartée du calcul du taux de réponses identiques.</p></details>
+        <details><summary>Et si nos réponses sont différentes ?</summary><p>Le score indique la part de réponses identiques. Demandez à l’autre ce qui a motivé son choix.</p></details>
+      </div>
+    </section>
+    <section class="closing wide" id="install" tabindex="-1" aria-labelledby="invite-title">
+      <img src="../ja/landing/card-mascots-agree.webp" loading="lazy" width="840" height="560" alt="">
+      <div><h2 id="invite-title">À qui avez-vous pensé ?</h2><p>Créez un salon et envoyez le lien à cette personne.</p></div>
+      <div class="exit">
+        <p class="scan-tip">Scannez avec votre téléphone</p>
+        <div class="stores" data-position="end">
+          <a data-store="App Store" href="https://apps.apple.com/app/id6841716505"><img class="store-code" src="../landing/ios-qr.svg" width="147" height="147" alt=""><img src="../landing/apple-en.svg" width="960" height="353" alt="App Store"></a>
+          <a data-store="Google Play" href="https://play.google.com/store/apps/details?id=com.PairPlay.takekapp1990.prod"><img class="store-code" src="../landing/android-qr.svg" width="147" height="147" alt=""><img src="../landing/google-en.png" width="646" height="250" alt="Google Play"></a>
+        </div>
+      </div>
     </section>
   </main>
-  <footer class="footer shell">
-    <span>© TakeKApp</span>
-    <nav class="nav" aria-label="Aide et politiques"><a href="terms_and_conditions_fr.html">Conditions d’utilisation</a><a href="privacy_policy_fr.html">Politique de confidentialité</a><a href="account_deletion_fr.html">Supprimer les données d’invité</a><a href="support_fr.html">Assistance</a></nav>
-    <nav class="nav" aria-label="Langue"><a lang="ja" hreflang="ja" href="../ja/landing_page_ja.html">日本語</a><a lang="en" hreflang="en" href="../en/landing_page_en.html">English</a><a lang="es" hreflang="es" href="../es/landing_page_es.html">Español</a><a lang="ko" hreflang="ko" href="../ko/landing_page_ko.html">한국어</a><a lang="zh-Hans" hreflang="zh-Hans" href="../zh/landing_page_zh.html">简体中文</a><a lang="zh-Hant-TW" hreflang="zh-Hant-TW" href="../zh-Hant/landing_page_zh-Hant.html">繁體中文（台灣）</a><a lang="pt-BR" hreflang="pt-BR" href="../pt-BR/landing_page_pt-BR.html">Português (Brasil)</a><a lang="fr" hreflang="fr" href="../fr/landing_page_fr.html" aria-current="page">Français</a><a lang="th" hreflang="th" href="../th/landing_page_th.html">ไทย</a><a lang="id" hreflang="id" href="../id/landing_page_id.html">Bahasa Indonesia</a><a lang="vi" hreflang="vi" href="../vi/landing_page_vi.html">Tiếng Việt</a><a lang="fil" hreflang="fil" href="../fil/landing_page_fil.html">Filipino</a><a lang="ms-MY" hreflang="ms-MY" href="../ms/landing_page_ms.html">Bahasa Melayu</a></nav>
+  <div class="return"><a href="#top"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"></path></svg>Retour en haut</a></div>
+  <footer class="inner">
+    <div><a class="logo" href="#top"><img src="../ja/landing/icon.png" width="40" height="40" alt="">T’as choisi quoi ?</a><small>© TakeKApp</small></div>
+    <div class="legal">
+      <a href="support_fr.html">Assistance</a>
+      <a href="privacy_policy_fr.html">Politique de confidentialité</a>
+      <a href="terms_and_conditions_fr.html">Conditions d’utilisation</a>
+      <a href="account_deletion_fr.html">Supprimer les données d’invité</a>
+    </div>
   </footer>
-</body>
+  <nav class="locales inner" id="languages" aria-label="Langue">
+    <a lang="ja" hreflang="ja" href="../ja/landing_page_ja.html">日本語</a>
+    <a lang="en" hreflang="en" href="../en/landing_page_en.html">English</a>
+    <a lang="es" hreflang="es" href="../es/landing_page_es.html">Español</a>
+    <a lang="ko" hreflang="ko" href="../ko/landing_page_ko.html">한국어</a>
+    <a lang="zh-Hans" hreflang="zh-Hans" href="../zh/landing_page_zh.html">简体中文</a>
+    <a lang="zh-Hant-TW" hreflang="zh-Hant-TW" href="../zh-Hant/landing_page_zh-Hant.html">繁體中文（台灣）</a>
+    <a lang="pt-BR" hreflang="pt-BR" href="../pt-BR/landing_page_pt-BR.html">Português (Brasil)</a>
+    <a lang="fr" hreflang="fr" href="../fr/landing_page_fr.html" aria-current="page">Français</a>
+    <a lang="th" hreflang="th" href="../th/landing_page_th.html">ไทย</a>
+    <a lang="id" hreflang="id" href="../id/landing_page_id.html">Bahasa Indonesia</a>
+    <a lang="vi" hreflang="vi" href="../vi/landing_page_vi.html">Tiếng Việt</a>
+    <a lang="fil" hreflang="fil" href="../fil/landing_page_fil.html">Filipino</a>
+    <a lang="ms-MY" hreflang="ms-MY" href="../ms/landing_page_ms.html">Bahasa Melayu</a>
+  </nav>
+  </body>
 </html>
