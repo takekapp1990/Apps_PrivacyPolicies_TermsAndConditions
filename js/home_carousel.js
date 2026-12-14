@@ -39,7 +39,7 @@ function panelContents(app) {
         return `<div class="sky-art"></div>
           <div class="wrap lead">
             <h1>${esc(ui.lead)}${ja || lang.startsWith('zh') ? '' : ' '}<em>${esc(ui.emphasis)}</em></h1>
-            <p>${esc(ui.maker).replace('作ってきた','作ってきた<wbr>')}</p>
+            <p>${esc(ui.maker).replace('|','<wbr>')}</p>
           </div>`;
     }
     const action = app.trial

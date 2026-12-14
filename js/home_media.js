@@ -258,6 +258,7 @@ const homeMedia = {
         }
     },
     "VersaMemo": {
+        "coverVersion": "20261214",
         "short": "文章、写真、音声を一緒にメモ。カードやカレンダーで整理できます。",
         "stores": {
             "ja": {
@@ -457,7 +458,20 @@ const homeMedia = {
         }
     },
     "Tificat": {
-        "short": "予定に合わせてAIがメッセージを作り、時間になったらひとこと添えて通知します。",
+        "coverVersion": "20261214",
+        "short": "「15時に買い物」と話すだけで、通知を設定できます。",
+        "localizedShort": {
+            "en": "Say “Buy groceries at 3 PM” to set a reminder.",
+            "de": "Sag „Um 15 Uhr einkaufen“, um eine Erinnerung einzurichten.",
+            "es": "Di «Comprar a las tres de la tarde» para crear un recordatorio.",
+            "fr": "Dites « Faire les courses à 15 h » pour créer un rappel.",
+            "id": "Cukup ucapkan “Belanja jam tiga sore” untuk mengatur pengingat.",
+            "ko": "“오후 3시에 장보기”라고 말해 보세요. 리마인더가 설정돼요.",
+            "pt": "Diga “Fazer compras às 15h” para criar um lembrete.",
+            "pt_PT": "Diz «Fazer compras às 15h» para criares um lembrete.",
+            "zh_CN": "只要说“下午三点去买菜”，就能设置提醒。",
+            "zh_TW": "只要說「下午三點去買菜」，就能設定提醒。"
+        },
         "stores": {
             "ja": {
                 "android": "https://play.google.com/store/apps/details?id=com.share.reminder.takekapp1990.prod",

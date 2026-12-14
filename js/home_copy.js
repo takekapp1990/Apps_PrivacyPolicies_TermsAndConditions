@@ -1,4 +1,4 @@
-// The hero and the card list share the same short, localized descriptions.
+// Cards use the localized hero pitch unless they have their own description.
 // A vertical bar marks an intentional line break in compact Japanese copy.
 const homePitches = {
     "TimesTablesMemoryAwaAwaPon": {
@@ -132,8 +132,8 @@ const homePitches = {
         "zh_TW": "一筆連起 25 個格子，讀出隱藏的題目，再選出答案。"
     },
     "VersaMemo": {
-        "ja": "ことばも写真も音声も、|ひとつのメモにまとめよう。",
-        "en": "Keep text, photos and audio together in one note."
+        "ja": "写真も音声も残せるメモ帳。|カードやカレンダーで整理。",
+        "en": "Save photos and audio in your notes. Browse by card or date."
     },
     "LoanManagement": {
         "ja": "金利が変わると、返済額は？|住宅ローンをかんたん試算。"
@@ -196,17 +196,17 @@ const homePitches = {
         "ja": "「海月」ってどう読む？|難読漢字をクイズで覚えよう。"
     },
     "Tificat": {
-        "ja": "予定の時間になったら、|AIのひとことを添えてお知らせ。",
-        "en": "Get reminders with a personal message written by AI.",
-        "de": "Erhalte Erinnerungen mit einer persönlichen KI-Nachricht.",
-        "es": "Recibe recordatorios con un mensaje personalizado de IA.",
-        "fr": "Des rappels accompagnés d’un message personnalisé par l’IA.",
-        "id": "Dapatkan pengingat dengan pesan pribadi dari AI.",
-        "ko": "일정에 맞춰 AI가 작성한 메시지와 함께 알림을 받아요.",
-        "pt": "Receba lembretes com mensagens personalizadas por IA.",
-        "pt_PT": "Receba lembretes com mensagens personalizadas por IA.",
-        "zh_CN": "到了约定的时间，收到一条 AI 为你写的提醒。",
-        "zh_TW": "時間一到，收到一則 AI 為你寫的提醒。"
+        "ja": "声で設定できるリマインダー。|AIがひとこと添えて通知。",
+        "en": "Set reminders by voice. AI adds a personal touch.",
+        "de": "Erinnerungen per Sprache mit einer Nachricht von der KI.",
+        "es": "Crea recordatorios por voz con un mensaje de la IA.",
+        "fr": "Dictez vos rappels. L’IA y ajoute un petit mot.",
+        "id": "Atur pengingat lewat suara. AI menambahkan pesan pribadi.",
+        "ko": "목소리로 설정하는 리마인더에 AI가 한마디를 더해요.",
+        "pt": "Crie lembretes por voz com uma mensagem da IA.",
+        "pt_PT": "Cria lembretes por voz com uma mensagem da IA.",
+        "zh_CN": "用语音设置提醒，AI 会为每件事配上一句话。",
+        "zh_TW": "用語音設定提醒，AI 會為每件事附上一句話。"
     },
     "LearningStatistics": {
         "ja": "仮説検定って何だろう？|解説を読んで、演習問題に挑戦。"
@@ -214,37 +214,37 @@ const homePitches = {
 };
 
 const homeLabels = {
-    ja: ["毎日を、", "少しだけ楽しく。", "TakeKApp は、私がひとりで作ってきたアプリのコレクションです。", "前へ", "次へ", "自動再生を開始", "自動再生を停止", "閉じる", "言語", "メニュー", "利用規約", "アプリ紹介", "画面・ストア", "ブラウザで試す", "ストア", "アプリ画面"],
-    en: ["A little more fun,", "every day.", "TakeKApp is a collection of apps I’ve built on my own.", "Previous", "Next", "Play", "Pause", "Close", "Language", "Menu", "Terms of use", "About the app", "Preview", "Try online", "Get", "Screenshots"],
-    ar: ["قليل من المرح", "كل يوم.", "تضم TakeKApp مجموعة التطبيقات التي طوّرتها بنفسي.", "السابق", "التالي", "تشغيل", "إيقاف مؤقت", "إغلاق", "اللغة", "القائمة", "شروط الاستخدام", "عن التطبيق", "معاينة", "تجربة", "تنزيل", "لقطات الشاشة"],
-    bn: ["প্রতিদিন", "আরও একটু আনন্দ।", "TakeKApp আমার একার তৈরি অ্যাপের সংগ্রহ।", "আগেরটি", "পরেরটি", "চালান", "থামান", "বন্ধ করুন", "ভাষা", "মেনু", "ব্যবহারের শর্ত", "অ্যাপ সম্পর্কে", "প্রিভিউ", "চেষ্টা করুন", "ডাউনলোড", "স্ক্রিনশট"],
-    cs: ["O trochu víc radosti", "každý den.", "TakeKApp je sbírka aplikací, které vyvíjím samostatně.", "Předchozí", "Další", "Přehrát", "Pozastavit", "Zavřít", "Jazyk", "Nabídka", "Podmínky použití", "O aplikaci", "Náhled", "Vyzkoušet", "Stáhnout", "Snímky"],
-    da: ["Lidt mere glæde", "hver dag.", "TakeKApp er en samling apps, jeg selv har udviklet.", "Forrige", "Næste", "Afspil", "Pause", "Luk", "Sprog", "Menu", "Vilkår", "Om appen", "Visning", "Prøv online", "Hent", "Skærmbilleder"],
-    de: ["Jeden Tag", "etwas mehr Spaß.", "TakeKApp ist eine Sammlung von Apps, die ich selbst entwickelt habe.", "Zurück", "Weiter", "Abspielen", "Pausieren", "Schließen", "Sprache", "Menü", "Nutzungsbedingungen", "Zur App", "Vorschau", "Ausprobieren", "Laden", "Screenshots"],
-    el: ["Λίγη παραπάνω χαρά", "κάθε μέρα.", "Στο TakeKApp θα βρείτε τις εφαρμογές που αναπτύσσω ανεξάρτητα.", "Προηγούμενη", "Επόμενη", "Αναπαραγωγή", "Παύση", "Κλείσιμο", "Γλώσσα", "Μενού", "Όροι χρήσης", "Η εφαρμογή", "Προβολή", "Δοκιμή", "Λήψη", "Στιγμιότυπα"],
-    es: ["Un poco más de alegría", "cada día.", "TakeKApp reúne las aplicaciones que he creado por mi cuenta.", "Anterior", "Siguiente", "Reproducir", "Pausar", "Cerrar", "Idioma", "Menú", "Condiciones de uso", "Ver app", "Vista previa", "Probar", "Instalar", "Capturas"],
-    fi: ["Hieman enemmän iloa", "jokaiseen päivään.", "TakeKApp kokoaa yhteen itse kehittämäni sovellukset.", "Edellinen", "Seuraava", "Toista", "Keskeytä", "Sulje", "Kieli", "Valikko", "Käyttöehdot", "Sovelluksesta", "Esikatsele", "Kokeile", "Lataa", "Näyttökuvat"],
-    fr: ["Un peu plus de joie", "au quotidien.", "TakeKApp rassemble les applications que je développe en solo.", "Précédente", "Suivante", "Lecture", "Pause", "Fermer", "Langue", "Menu", "Conditions d’utilisation", "Voir l’appli", "Aperçu", "Essayer", "Installer", "Captures"],
-    hi: ["हर दिन", "थोड़ी और खुशी।", "TakeKApp उन ऐप्स का संग्रह है जिन्हें मैंने अपने दम पर बनाया है।", "पिछली", "अगली", "चलाएँ", "रोकें", "बंद करें", "भाषा", "मेन्यू", "उपयोग की शर्तें", "ऐप के बारे में", "झलक", "आज़माएँ", "डाउनलोड", "स्क्रीनशॉट"],
-    hu: ["Egy kis öröm", "minden napra.", "A TakeKApp a saját fejlesztésű alkalmazásaim gyűjteménye.", "Előző", "Következő", "Lejátszás", "Szünet", "Bezárás", "Nyelv", "Menü", "Felhasználási feltételek", "Az appról", "Előnézet", "Kipróbálás", "Letöltés", "Képernyőképek"],
-    id: ["Sedikit lebih seru", "setiap hari.", "TakeKApp adalah koleksi aplikasi yang saya buat sendiri.", "Sebelumnya", "Berikutnya", "Putar", "Jeda", "Tutup", "Bahasa", "Menu", "Syarat penggunaan", "Tentang app", "Pratinjau", "Coba", "Unduh", "Tangkapan layar"],
-    it: ["Un po’ più di allegria", "ogni giorno.", "TakeKApp raccoglie le app che ho sviluppato in autonomia.", "Indietro", "Avanti", "Riproduci", "Pausa", "Chiudi", "Lingua", "Menu", "Condizioni d’uso", "Scopri l’app", "Anteprima", "Prova online", "Scarica", "Schermate"],
-    ko: ["매일을", "조금 더 즐겁게.", "TakeKApp은 제가 혼자 개발해 온 앱을 한곳에 모은 공간입니다.", "이전", "다음", "재생", "일시 정지", "닫기", "언어", "메뉴", "이용 약관", "앱 소개", "미리보기", "체험하기", "받기", "스크린샷"],
-    ms: ["Lebih ceria", "setiap hari.", "TakeKApp ialah koleksi aplikasi yang saya bangunkan sendiri.", "Sebelumnya", "Seterusnya", "Main", "Jeda", "Tutup", "Bahasa", "Menu", "Terma penggunaan", "Perihal apl", "Pratonton", "Cuba", "Muat turun", "Tangkapan skrin"],
-    nl: ["Elke dag", "een beetje leuker.", "TakeKApp is een verzameling apps die ik zelf heb ontwikkeld.", "Vorige", "Volgende", "Afspelen", "Pauzeren", "Sluiten", "Taal", "Menu", "Gebruiksvoorwaarden", "Over de app", "Voorbeeld", "Proberen", "Download", "Schermafbeeldingen"],
-    no: ["Litt mer glede", "hver dag.", "TakeKApp er en samling apper jeg har utviklet selv.", "Forrige", "Neste", "Spill av", "Pause", "Lukk", "Språk", "Meny", "Bruksvilkår", "Om appen", "Forhåndsvis", "Prøv", "Last ned", "Skjermbilder"],
-    pl: ["Trochę więcej radości", "każdego dnia.", "TakeKApp to kolekcja aplikacji, które tworzę samodzielnie.", "Poprzedni", "Następny", "Odtwórz", "Pauza", "Zamknij", "Język", "Menu", "Warunki użytkowania", "O aplikacji", "Podgląd", "Wypróbuj", "Pobierz", "Zrzuty ekranu"],
-    pt: ["Um pouco mais de diversão", "todo dia.", "TakeKApp reúne os aplicativos que criei por conta própria.", "Anterior", "Próximo", "Reproduzir", "Pausar", "Fechar", "Idioma", "Menu", "Termos de uso", "Sobre o app", "Prévia", "Testar", "Baixar", "Capturas de tela"],
-    pt_PT: ["Um pouco mais de alegria", "todos os dias.", "O TakeKApp reúne as aplicações que desenvolvi por conta própria.", "Anterior", "Seguinte", "Reproduzir", "Pausa", "Fechar", "Idioma", "Menu", "Termos de utilização", "Sobre a app", "Pré-visualizar", "Experimentar", "Transferir", "Capturas de ecrã"],
-    ru: ["Чуть больше радости", "каждый день.", "TakeKApp — коллекция моих приложений. Я разрабатываю их самостоятельно.", "Назад", "Вперёд", "Воспроизвести", "Пауза", "Закрыть", "Язык", "Меню", "Условия использования", "О приложении", "Обзор", "Попробовать", "Скачать", "Скриншоты"],
-    sv: ["Lite mer glädje", "varje dag.", "TakeKApp är en samling appar som jag har utvecklat själv.", "Föregående", "Nästa", "Spela upp", "Paus", "Stäng", "Språk", "Meny", "Användarvillkor", "Om appen", "Förhandsvisa", "Prova", "Hämta", "Skärmbilder"],
-    sw: ["Furaha zaidi", "kila siku.", "TakeKApp ni mkusanyiko wa programu nilizotengeneza mwenyewe.", "Iliyotangulia", "Inayofuata", "Cheza", "Sitisha", "Funga", "Lugha", "Menyu", "Masharti ya matumizi", "Kuhusu programu", "Hakiki", "Jaribu", "Pakua", "Picha za skrini"],
-    th: ["สนุกขึ้นอีกนิด", "ในทุกวัน", "TakeKApp คือคอลเลกชันแอปที่ฉันพัฒนาด้วยตัวเอง", "ก่อนหน้า", "ถัดไป", "เล่น", "หยุดชั่วคราว", "ปิด", "ภาษา", "เมนู", "ข้อกำหนดการใช้งาน", "เกี่ยวกับแอป", "ตัวอย่าง", "ลองเล่น", "ดาวน์โหลด", "ภาพหน้าจอ"],
-    tr: ["Her gün", "biraz daha eğlence.", "TakeKApp, kendi başıma geliştirdiğim uygulamaları bir araya getiriyor.", "Önceki", "Sonraki", "Oynat", "Duraklat", "Kapat", "Dil", "Menü", "Kullanım koşulları", "Uygulama", "Ön izleme", "Dene", "İndir", "Ekran görüntüleri"],
-    uk: ["Трохи більше радості", "щодня.", "TakeKApp — добірка застосунків, які я розробляю самостійно.", "Назад", "Далі", "Відтворити", "Пауза", "Закрити", "Мова", "Меню", "Умови використання", "Про застосунок", "Огляд", "Спробувати", "Завантажити", "Знімки екрана"],
-    vi: ["Thêm một chút niềm vui", "mỗi ngày.", "TakeKApp tập hợp các ứng dụng do một mình tôi phát triển.", "Trước", "Sau", "Phát", "Tạm dừng", "Đóng", "Ngôn ngữ", "Trình đơn", "Điều khoản sử dụng", "Giới thiệu", "Xem trước", "Dùng thử", "Tải về", "Ảnh màn hình"],
-    zh_CN: ["让每一天，", "多一点乐趣。", "TakeKApp 收录了我独立开发的各款应用。", "上一张", "下一张", "播放", "暂停", "关闭", "语言", "菜单", "使用条款", "应用介绍", "预览", "在线体验", "下载", "应用截图"],
-    zh_TW: ["讓每一天，", "多一點樂趣。", "TakeKApp 收錄了我獨立開發的各款 App。", "上一張", "下一張", "播放", "暫停", "關閉", "語言", "選單", "使用條款", "App 介紹", "預覽", "線上體驗", "下載", "應用程式截圖"],
+    ja: ["毎日を、", "少しだけ楽しく。", "TakeKAppでは、日常を豊かに、楽しくする|アプリをたくさんつくっています。", "前へ", "次へ", "自動再生を開始", "自動再生を停止", "閉じる", "言語", "メニュー", "利用規約", "アプリ紹介", "画面・ストア", "ブラウザで試す", "ストア", "アプリ画面"],
+    en: ["A little more fun,", "every day.", "TakeKApp makes a variety of apps to bring a little more joy to everyday life.", "Previous", "Next", "Play", "Pause", "Close", "Language", "Menu", "Terms of use", "About the app", "Preview", "Try online", "Get", "Screenshots"],
+    ar: ["قليل من المرح", "كل يوم.", "تقدّم TakeKApp تطبيقات متنوعة تجعل الحياة اليومية أغنى وأكثر متعة.", "السابق", "التالي", "تشغيل", "إيقاف مؤقت", "إغلاق", "اللغة", "القائمة", "شروط الاستخدام", "عن التطبيق", "معاينة", "تجربة", "تنزيل", "لقطات الشاشة"],
+    bn: ["প্রতিদিন", "আরও একটু আনন্দ।", "প্রতিদিনের জীবন আরও আনন্দময় করতে TakeKApp নানা ধরনের অ্যাপ তৈরি করে।", "আগেরটি", "পরেরটি", "চালান", "থামান", "বন্ধ করুন", "ভাষা", "মেনু", "ব্যবহারের শর্ত", "অ্যাপ সম্পর্কে", "প্রিভিউ", "চেষ্টা করুন", "ডাউনলোড", "স্ক্রিনশট"],
+    cs: ["O trochu víc radosti", "každý den.", "TakeKApp nabízí různé aplikace, které vám zpříjemní každý den.", "Předchozí", "Další", "Přehrát", "Pozastavit", "Zavřít", "Jazyk", "Nabídka", "Podmínky použití", "O aplikaci", "Náhled", "Vyzkoušet", "Stáhnout", "Snímky"],
+    da: ["Lidt mere glæde", "hver dag.", "TakeKApp laver mange forskellige apps, der gør hverdagen lidt sjovere.", "Forrige", "Næste", "Afspil", "Pause", "Luk", "Sprog", "Menu", "Vilkår", "Om appen", "Visning", "Prøv online", "Hent", "Skærmbilleder"],
+    de: ["Jeden Tag", "etwas mehr Spaß.", "TakeKApp entwickelt vielfältige Apps, die den Alltag bereichern und Spaß machen.", "Zurück", "Weiter", "Abspielen", "Pausieren", "Schließen", "Sprache", "Menü", "Nutzungsbedingungen", "Zur App", "Vorschau", "Ausprobieren", "Laden", "Screenshots"],
+    el: ["Λίγη παραπάνω χαρά", "κάθε μέρα.", "Η TakeKApp δημιουργεί εφαρμογές που κάνουν την καθημερινότητα πιο ευχάριστη.", "Προηγούμενη", "Επόμενη", "Αναπαραγωγή", "Παύση", "Κλείσιμο", "Γλώσσα", "Μενού", "Όροι χρήσης", "Η εφαρμογή", "Προβολή", "Δοκιμή", "Λήψη", "Στιγμιότυπα"],
+    es: ["Un poco más de alegría", "cada día.", "TakeKApp crea todo tipo de apps para alegrarte el día.", "Anterior", "Siguiente", "Reproducir", "Pausar", "Cerrar", "Idioma", "Menú", "Condiciones de uso", "Ver app", "Vista previa", "Probar", "Instalar", "Capturas"],
+    fi: ["Hieman enemmän iloa", "jokaiseen päivään.", "TakeKApp tekee monenlaisia sovelluksia, jotka tuovat iloa arkeen.", "Edellinen", "Seuraava", "Toista", "Keskeytä", "Sulje", "Kieli", "Valikko", "Käyttöehdot", "Sovelluksesta", "Esikatsele", "Kokeile", "Lataa", "Näyttökuvat"],
+    fr: ["Un peu plus de joie", "au quotidien.", "TakeKApp crée toutes sortes d’applis pour égayer votre quotidien.", "Précédente", "Suivante", "Lecture", "Pause", "Fermer", "Langue", "Menu", "Conditions d’utilisation", "Voir l’appli", "Aperçu", "Essayer", "Installer", "Captures"],
+    hi: ["हर दिन", "थोड़ी और खुशी।", "TakeKApp रोज़मर्रा की ज़िंदगी को बेहतर और मज़ेदार बनाने के लिए तरह-तरह के ऐप बनाता है।", "पिछली", "अगली", "चलाएँ", "रोकें", "बंद करें", "भाषा", "मेन्यू", "उपयोग की शर्तें", "ऐप के बारे में", "झलक", "आज़माएँ", "डाउनलोड", "स्क्रीनशॉट"],
+    hu: ["Egy kis öröm", "minden napra.", "A TakeKApp sokféle alkalmazással teszi színesebbé a mindennapokat.", "Előző", "Következő", "Lejátszás", "Szünet", "Bezárás", "Nyelv", "Menü", "Felhasználási feltételek", "Az appról", "Előnézet", "Kipróbálás", "Letöltés", "Képernyőképek"],
+    id: ["Sedikit lebih seru", "setiap hari.", "TakeKApp membuat beragam aplikasi agar keseharianmu lebih seru dan bermakna.", "Sebelumnya", "Berikutnya", "Putar", "Jeda", "Tutup", "Bahasa", "Menu", "Syarat penggunaan", "Tentang app", "Pratinjau", "Coba", "Unduh", "Tangkapan layar"],
+    it: ["Un po’ più di allegria", "ogni giorno.", "TakeKApp crea tante app diverse per rendere più piacevole la vita di tutti i giorni.", "Indietro", "Avanti", "Riproduci", "Pausa", "Chiudi", "Lingua", "Menu", "Condizioni d’uso", "Scopri l’app", "Anteprima", "Prova online", "Scarica", "Schermate"],
+    ko: ["매일을", "조금 더 즐겁게.", "TakeKApp은 일상을 조금 더 풍요롭고 즐겁게 만드는 다양한 앱을 개발합니다.", "이전", "다음", "재생", "일시 정지", "닫기", "언어", "메뉴", "이용 약관", "앱 소개", "미리보기", "체험하기", "받기", "스크린샷"],
+    ms: ["Lebih ceria", "setiap hari.", "TakeKApp membina pelbagai aplikasi untuk menceriakan kehidupan harian anda.", "Sebelumnya", "Seterusnya", "Main", "Jeda", "Tutup", "Bahasa", "Menu", "Terma penggunaan", "Perihal apl", "Pratonton", "Cuba", "Muat turun", "Tangkapan skrin"],
+    nl: ["Elke dag", "een beetje leuker.", "TakeKApp maakt allerlei apps die je dag net iets leuker maken.", "Vorige", "Volgende", "Afspelen", "Pauzeren", "Sluiten", "Taal", "Menu", "Gebruiksvoorwaarden", "Over de app", "Voorbeeld", "Proberen", "Download", "Schermafbeeldingen"],
+    no: ["Litt mer glede", "hver dag.", "TakeKApp lager mange ulike apper som gjør hverdagen litt morsommere.", "Forrige", "Neste", "Spill av", "Pause", "Lukk", "Språk", "Meny", "Bruksvilkår", "Om appen", "Forhåndsvis", "Prøv", "Last ned", "Skjermbilder"],
+    pl: ["Trochę więcej radości", "każdego dnia.", "TakeKApp tworzy różne aplikacje, które urozmaicają codzienne życie.", "Poprzedni", "Następny", "Odtwórz", "Pauza", "Zamknij", "Język", "Menu", "Warunki użytkowania", "O aplikacji", "Podgląd", "Wypróbuj", "Pobierz", "Zrzuty ekranu"],
+    pt: ["Um pouco mais de diversão", "todo dia.", "A TakeKApp cria vários apps para deixar seu dia a dia mais divertido.", "Anterior", "Próximo", "Reproduzir", "Pausar", "Fechar", "Idioma", "Menu", "Termos de uso", "Sobre o app", "Prévia", "Testar", "Baixar", "Capturas de tela"],
+    pt_PT: ["Um pouco mais de alegria", "todos os dias.", "A TakeKApp cria várias aplicações para tornar o seu dia a dia mais divertido.", "Anterior", "Seguinte", "Reproduzir", "Pausa", "Fechar", "Idioma", "Menu", "Termos de utilização", "Sobre a app", "Pré-visualizar", "Experimentar", "Transferir", "Capturas de ecrã"],
+    ru: ["Чуть больше радости", "каждый день.", "TakeKApp создаёт разные приложения, чтобы сделать каждый день ярче и интереснее.", "Назад", "Вперёд", "Воспроизвести", "Пауза", "Закрыть", "Язык", "Меню", "Условия использования", "О приложении", "Обзор", "Попробовать", "Скачать", "Скриншоты"],
+    sv: ["Lite mer glädje", "varje dag.", "TakeKApp skapar många olika appar som gör vardagen lite roligare.", "Föregående", "Nästa", "Spela upp", "Paus", "Stäng", "Språk", "Meny", "Användarvillkor", "Om appen", "Förhandsvisa", "Prova", "Hämta", "Skärmbilder"],
+    sw: ["Furaha zaidi", "kila siku.", "TakeKApp hutengeneza programu mbalimbali ili kufanya maisha ya kila siku yafurahishe zaidi.", "Iliyotangulia", "Inayofuata", "Cheza", "Sitisha", "Funga", "Lugha", "Menyu", "Masharti ya matumizi", "Kuhusu programu", "Hakiki", "Jaribu", "Pakua", "Picha za skrini"],
+    th: ["สนุกขึ้นอีกนิด", "ในทุกวัน", "TakeKApp พัฒนาแอปหลากหลายให้ชีวิตประจำวันสนุกและมีสีสันยิ่งขึ้น", "ก่อนหน้า", "ถัดไป", "เล่น", "หยุดชั่วคราว", "ปิด", "ภาษา", "เมนู", "ข้อกำหนดการใช้งาน", "เกี่ยวกับแอป", "ตัวอย่าง", "ลองเล่น", "ดาวน์โหลด", "ภาพหน้าจอ"],
+    tr: ["Her gün", "biraz daha eğlence.", "TakeKApp, günlük hayatınıza renk ve eğlence katacak çeşitli uygulamalar geliştiriyor.", "Önceki", "Sonraki", "Oynat", "Duraklat", "Kapat", "Dil", "Menü", "Kullanım koşulları", "Uygulama", "Ön izleme", "Dene", "İndir", "Ekran görüntüleri"],
+    uk: ["Трохи більше радості", "щодня.", "TakeKApp створює різноманітні застосунки, щоб зробити будні яскравішими й цікавішими.", "Назад", "Далі", "Відтворити", "Пауза", "Закрити", "Мова", "Меню", "Умови використання", "Про застосунок", "Огляд", "Спробувати", "Завантажити", "Знімки екрана"],
+    vi: ["Thêm một chút niềm vui", "mỗi ngày.", "TakeKApp tạo ra nhiều ứng dụng giúp cuộc sống hằng ngày thêm thú vị.", "Trước", "Sau", "Phát", "Tạm dừng", "Đóng", "Ngôn ngữ", "Trình đơn", "Điều khoản sử dụng", "Giới thiệu", "Xem trước", "Dùng thử", "Tải về", "Ảnh màn hình"],
+    zh_CN: ["让每一天，", "多一点乐趣。", "TakeKApp 开发了多款应用，让日常生活更丰富、更有趣。", "上一张", "下一张", "播放", "暂停", "关闭", "语言", "菜单", "使用条款", "应用介绍", "预览", "在线体验", "下载", "应用截图"],
+    zh_TW: ["讓每一天，", "多一點樂趣。", "TakeKApp 開發了多款 App，讓日常生活更豐富、更有趣。", "上一張", "下一張", "播放", "暫停", "關閉", "語言", "選單", "使用條款", "App 介紹", "預覽", "線上體驗", "下載", "應用程式截圖"],
 };
 
 function getHomeLabels(language) {

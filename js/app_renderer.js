@@ -50,11 +50,12 @@ function localApp(id) {
     const summary = pitch.replace('|', '');
     const coverName = !['ja','en'].includes(lang) && ['Meiro25MojiQuiz','Tificat'].includes(id) ? id + '-' + lang : id;
     const coverSet = !ja && neutralCovers.has(id) ? 'neutral/' : 'art/';
+    const version = meta.coverVersion ? '?v=' + meta.coverVersion : '';
     return {
         id, lp, title: locale.title, detail: locale.description || summary, pitch,
         icon: mediaRoot + 'icons/' + id + '.webp',
-        cover: mediaRoot + coverSet + coverName + '.svg', shots, screenLang,
-        short: ja ? meta.short : summary,
+        cover: mediaRoot + coverSet + coverName + '.svg' + version, shots, screenLang,
+        short: ja ? meta.short : (meta.localizedShort?.[lang] ?? summary),
         trial: trial ? trial.pathname + trial.hash : null, action: ja ? meta.action : ui.trial,
         android, ios: store.ios || app.ios, terms: store.terms, privacy: store.privacy
     };

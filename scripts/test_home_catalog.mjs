@@ -37,6 +37,11 @@ let count = 0;
 for (const {id, locales} of appsData) {
     const media = homeMedia[id];
     sameKeys(Object.keys(homePitches[id]), Object.keys(locales));
+    if (media.localizedShort) {
+        for (const [language, text] of Object.entries(media.localizedShort)) {
+            assert(locales[language] && text.trim(), 'Invalid card description: ' + id + '/' + language);
+        }
+    }
     requireFile('commonImages/home/icons/' + id + '.webp');
     for (const [language, copy] of Object.entries(locales)) {
         assert(homeLocales[language] && homePitches[id][language].trim() && copy.title, id + '/' + language);
