@@ -30,6 +30,15 @@ const appsById = new Map(appsData.map(app => [app.id, app]));
 let lang = getPreferredLanguage(), txt, ui, ja, items, byId, slides;
 let active, shot = 0;
 
+// The site home has no Hebrew UI. Respect explicit choices, including English.
+function prefersSharedDiceHebrew() {
+    const query = new URLSearchParams(location.search).get('lang');
+    let saved;
+    try { saved = localStorage.getItem('preferred-language'); } catch {}
+    const tag = query || saved || navigator.languages?.[0] || navigator.language;
+    return /^(he|iw)([-_]|$)/i.test(tag);
+}
+
 function localApp(id) {
     const app = appsById.get(id);
     const locale = app?.locales[lang];
@@ -44,7 +53,9 @@ function localApp(id) {
     }
     const screenLang = meta.images[lang] ? lang : 'en';
     const shots = Array.from(meta.images[screenLang] || '', n => mediaRoot + 'shots/' + id + '-' + screenLang + n + '.webp');
-    const lp = new URL(locale.lp, 'https://takekapp.com/').pathname;
+    const lp = id === 'SharedDice' && prefersSharedDiceHebrew()
+        ? '/SharedDice/landing_pages/he/landing_page_he.html'
+        : new URL(locale.lp, 'https://takekapp.com/').pathname;
     const trial = meta.trial ? new URL(meta.trial, new URL(lp, location.href)) : null;
     const pitch = homePitches[id][lang];
     const summary = pitch.replace('|', '');
