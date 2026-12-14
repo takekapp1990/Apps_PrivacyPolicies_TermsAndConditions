@@ -2,20 +2,19 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ふたりの答え｜ふたりで遊べる会話カードゲーム</title>
-  <meta name="description" content="お題を選んで、ふたりで答えをめくろう。招待された人はブラウザから参加できる、会話のきっかけになるカードゲームです。">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fffcf6">
+  <title>ふたりの答え｜恋人・友だち・家族と遊べる価値観診断ゲーム</title>
+  <meta name="description" content="恋人・友だち・家族と遊べる価値観診断ゲーム。77テーマ・全770問から同じ質問に4択で答え、ふたりの一致率を見てみよう。招待された人はブラウザで参加できます。">
   <link rel="canonical" href="https://takekapp.com/FutariKotae/ja/landing_page_ja.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:title" content="ふたりの答え">
-  <meta property="og:description" content="お題を選んで、ふたりで答えをめくろう。">
+  <meta property="og:title" content="ふたりの答え｜恋人・友だち・家族と遊べる価値観診断ゲーム">
+  <meta property="og:description" content="恋人・友だち・家族と遊べる価値観診断ゲーム。77テーマ・全770問から同じ質問に4択で答え、ふたりの一致率を見てみよう。招待された人はブラウザで参加できます。">
   <meta property="og:url" content="https://takekapp.com/FutariKotae/ja/landing_page_ja.html">
   <meta property="og:image" content="https://takekapp.com/FutariKotae/images/og.png">
   <meta property="og:image:alt" content="ふたりの答えのカードのキャラクター">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../images/icon.png">
-  <link rel="stylesheet" href="../styles.css">
   <link rel="alternate" hreflang="ja" href="https://takekapp.com/FutariKotae/ja/landing_page_ja.html">
   <link rel="alternate" hreflang="en" href="https://takekapp.com/FutariKotae/en/landing_page_en.html">
   <link rel="alternate" hreflang="es" href="https://takekapp.com/FutariKotae/es/landing_page_es.html">
@@ -30,72 +29,277 @@
   <link rel="alternate" hreflang="fil" href="https://takekapp.com/FutariKotae/fil/landing_page_fil.html">
   <link rel="alternate" hreflang="ms-MY" href="https://takekapp.com/FutariKotae/ms/landing_page_ms.html">
   <link rel="alternate" hreflang="x-default" href="https://takekapp.com/FutariKotae/ja/landing_page_ja.html">
+  <link rel="icon" href="landing/icon.png">
+  <link rel="preload" href="landing/zen-maru.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="landing/lp.css">
+  <script src="landing/topics.js" defer></script>
+  <script src="landing/lp.js" defer></script>
 </head>
-<body>
-  <header class="header shell">
-    <a class="brand" href="./landing_page_ja.html">ふたりの答え</a>
-    <nav class="nav" aria-label="メインメニュー">
-      <a href="#play">遊び方</a><a href="#faq">よくある質問</a><a href="support_ja.html">サポート</a>
-    </nav>
+<body id="top" class="variant-a">
+  <header class="inner">
+    <a class="logo" href="#top"><img src="landing/icon.png" width="40" height="40" alt="">ふたりの答え</a>
+    <nav aria-label="ページ内メニュー"><a href="#how">遊び方</a><a href="#scenes">お題の例</a><a href="#faq">よくある質問</a></nav>
+    <a class="locale-link" href="#languages" aria-label="言語 / Language" title="言語 / Language"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg></a>
+    <a class="download" href="#install">アプリを入手 <svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></a>
   </header>
-  <main class="shell">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title"><span>ふたりで、</span><span>何を話そう？</span></h1>
-        <p>「コンビニで一個だけ」「ふたりで旅するなら？」。気になるお題を選んで、相手と答えをめくるカードゲームです。</p>
-        <a class="button" href="#play">遊び方を見る</a>
-      </div>
-      <div class="hero-art">
-        <img class="phone" src="../images/home.jpg" width="460" height="999" alt="ふたりの答えのホーム画面">
-        <img class="hero-mascots" src="../images/mascots.png" width="600" height="400" alt="">
+  <main>
+    <section class="hero wide">
+      <div class="inner layout">
+        <div class="hook">
+          <p class="kicker">恋人・友だち・家族と遊ぶ、価値観診断ゲーム</p>
+          <h1>知ってるつもりの、<br>あの人と<em>答え合わせ。</em></h1>
+          <p class="lead">ふたりの相性、ちょっと気になる？<br>同じ質問に4択で答えたら、一致率は何％？</p>
+        </div>
+        <div class="art">
+          <svg class="doodles" viewBox="0 0 520 480" fill="none" aria-hidden="true">
+          <path d="M22 65q-14-20-19-6c-5 9 18 23 27 27q24-40 7-37c-6 1-12 11-15 16Z" fill="#ed968b"/>
+          <path d="M476 15q2 18 17 19-15 1-17 19-3-18-17-19 14-1 17-19ZM502 47q1 10 10 11-8 0-10 10-2-10-10-10 9-1 10-11Z" fill="#eda546"/>
+          <g transform="translate(5 300) rotate(-14)" stroke="#b195ca" stroke-width="5.5" stroke-linecap="round"><path d="m3 10 12 8M20 0l4 10M1 31l12-1"/></g>
+          <path d="M469 404q1 13 13 15-12 1-13 15-1-14-13-15 12-2 13-15Z" fill="#e6a654"/>
+        </svg>
+          <figure class="demo cafe play" aria-label="喫茶店の答え合わせと会話の例">
+        <div class="storyboard">
+          <div class="postcard">
+            <img class="painting" src="landing/cafe.webp" width="308" height="308" alt="窓から光が差し込む喫茶店のコーヒーとプリン">
+            <div class="question">空いている喫茶店、<br>どの席に座りたい？</div>
+            <div class="pair">
+              <div class="answer mine"><small>あなた</small><span>外が見える窓際</span></div>
+              <div class="answer yours"><small>相手</small><span>落ち着く奥のソファ</span></div>
+            </div>
+          </div>
+          <img class="friends" src="landing/card-mascots.webp" alt="" width="840" height="560">
+          <div class="dialogue">
+            <p class="mine">あれ、いつも窓際だよね？</p>
+            <p class="yours">だって、外を見るの好きでしょ？</p>
+          </div>
+        </div>
+        <figcaption class="round-control"><button class="motion" type="button" aria-label="動きを止めて答えを表示" hidden></button></figcaption>
+      </figure>
+        </div>
+        <div class="invite">
+          <h2>「ねえ、3問だけやってみない？」</h2>
+          <p><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4M7 10l-3 3a5 5 0 0 0 7 7l3-3M10 7l3-3a5 5 0 0 1 7 7l-3 3"/></svg>アプリは誘う人だけ。相手はブラウザで参加。</p>
+          <div class="actions">
+            <div class="stores" data-position="hero">
+              <a data-store="App Store" href="https://apps.apple.com/jp/app/id6841716505"><img src="landing/app-store.png" width="960" height="353" alt="App Storeからダウンロード"></a>
+              <a data-store="Google Play" href="https://play.google.com/store/apps/details?id=com.PairPlay.takekapp1990.prod&amp;hl=ja&amp;gl=JP"><img src="landing/google-play.png" width="646" height="250" alt="Google Playで手に入れよう"></a>
+            </div>
+            <a class="qr-link" href="#install">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 13v4h3v4m4-1v1m0-8v3m-9 5h2"/></svg>スマホで開く
+            </a>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="section" id="play" aria-labelledby="play-title">
-      <div class="section-intro">
-        <h2 id="play-title">お題を選んで、答えをめくろう</h2>
-        <p>招待された人はリンクを開くだけ。アプリを入れずにブラウザから参加できます。</p>
+
+    <section class="follow inner" id="how">
+      <div class="walkthrough" id="play">
+        <p class="eyebrow"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="12" height="17" rx="2" transform="rotate(10 15 12)"/><path d="M6 6 4 6.4a2 2 0 0 0-1.6 2.3l2 11a2 2 0 0 0 2.3 1.6l3.8-.7M12 11l2 2.5 4-4"/></svg>遊び方</p>
+        <h2>まずは、ふたりで<em>3問。</em></h2>
+        <ol class="steps">
+          <li>
+            <h3>ルームを作って、相手を招待</h3>
+            <p>アプリで「ふたりで遊ぶ」をタップ。リンクを送れば、相手はブラウザで参加できます。</p>
+          </li>
+          <li>
+            <h3>同じ質問に、それぞれ4択で回答</h3>
+            <p>ふたりがそろったら、誘った人が<strong>77テーマ</strong>からお題を選び、問題数を決めます。今回は<span data-round>喫茶店</span>の3問！</p>
+          </li>
+          <li>
+            <h3>答え合わせ！ 一致率は何％？</h3>
+            <p>1問ずつでも、最後にまとめてでも。<span data-teaser>席は違ったけど、飲み物とおやつは…？</span></p>
+          </li>
+        </ol>
       </div>
-      <div class="steps">
-        <article class="step">
-          <h3>ふたりで答える</h3>
-          <p>旅や食べ物など、37種類・370問のお題から、今の気分に合うものを選べます。</p>
-          <img class="phone" src="../images/answer.jpg" width="460" height="999" alt="表紙のイラストと4つの選択肢がある回答画面" loading="lazy">
-        </article>
-        <article class="step">
-          <h3>答えをめくる</h3>
-          <p>選んだ理由を話してみると、同じ答えにも意外な違いが見つかります。</p>
-          <img class="phone" src="../images/reveal.jpg" width="460" height="999" alt="ふたりが選んだ答えを並べたカード公開画面" loading="lazy">
-        </article>
-        <article class="step">
-          <h3>結果を見返す</h3>
-          <p>ふたりは何問で同じ答えを選んだ？ 一致率がひと目でわかる結果カードを、画像でシェアできます。プレイ履歴では、ふたりの回答を振り返れます。</p>
-          <img class="phone" src="../images/result.jpg" width="460" height="999" alt="一致率とひとこと診断が載った結果発表画面" loading="lazy">
-        </article>
+      <figure class="demo game" aria-label="喫茶店の結果の例">
+        <div class="scoreboard">
+          <div class="ticket">
+            <div class="ticket-title"><img src="landing/cafe.webp" width="308" height="308" alt=""><div><small>ふたりの答え合わせ</small><span>喫茶店、どこに座る？</span></div></div>
+            <table aria-label="喫茶店の3問の回答例">
+              <thead><tr><td></td><th scope="col">あなた</th><th scope="col">相手</th><td></td></tr></thead>
+              <tbody>
+                <tr><th scope="row">席</th><td class="mine">窓際</td><td class="yours">奥のソファ</td><td><span role="img" aria-label="違う答え"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a8 8 0 0 1-9 8 12 12 0 0 1-3.4-.5L3 20l1.5-5A8 8 0 0 1 3 11a8 8 0 0 1 9-8 8 8 0 0 1 9 8Z"/><path d="M8 11h.01M12 11h.01M16 11h.01" stroke-width="2.8"/></svg></span></td></tr>
+                <tr><th scope="row">飲み物</th><td class="mine">カフェオレ<br>やココア</td><td class="yours">カフェオレ<br>やココア</td><td><span role="img" aria-label="一致"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 6" stroke-width="3"/></svg></span></td></tr>
+                <tr><th scope="row">おやつ</th><td class="mine">固めのプリン</td><td class="yours">固めのプリン</td><td><span role="img" aria-label="一致"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 6" stroke-width="3"/></svg></span></td></tr>
+              </tbody>
+            </table>
+            <div class="score">
+              <div class="total"><small>ふたりの一致率</small><b>67<span>%</span></b><strong>3問中 2問一致</strong></div>
+              <img src="landing/card-mascots-celebrate.webp" alt="" width="840" height="560">
+            </div>
+          </div>
+        </div>
+        <figcaption>3問で遊んだときの結果例<button class="motion" type="button" aria-label="動きを止めて答えを表示" hidden></button></figcaption>
+      </figure>
+    </section>
+
+    <section class="connection wide">
+      <div class="inner">
+        <div class="payoff">
+          <img src="landing/card-mascots-curious.webp" width="840" height="560" alt="" loading="lazy">
+          <h2>そろったら、うれしい。<br>違ったら、<em>もっと聞きたい。</em></h2>
+          <p>「プリンはふたりとも固め派だね！」<br>「今度は奥のソファで食べよっか」</p>
+          <p>答えの違いが、次の約束のきっかけに。</p>
+        </div>
+        <div class="audience">
+          <h2>こんなふたりにぴったり</h2>
+          <ul>
+            <li>付き合いたての相手をもっと知りたい</li>
+            <li>いつものデートに少し変化がほしい</li>
+            <li>親友と、どれだけ気が合うか試したい</li>
+            <li>遠距離でも、一緒に遊びたい</li>
+            <li>普段は聞けないことも話してみたい</li>
+            <li>家族と、昔の思い出を振り返りたい</li>
+          </ul>
+        </div>
       </div>
     </section>
-    <section class="section features" aria-label="ほかの楽しみ方">
-      <article class="feature">
-        <h3>ひとりでも遊べる</h3>
-        <p>公式のお題に答えたり、自分だけのお題を端末の中に作ったりできます。</p>
-      </article>
-      <article class="feature">
-        <h3>ふたりプラス</h3>
-        <p>年額プランで公式カタログの広告を非表示にし、追加の配色と結果カードを使えます。料金と更新条件は購入画面で確認できます。</p>
-      </article>
+
+    <section id="scenes" class="moments inner">
+      <div class="headline">
+        <p class="eyebrow"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20S2 14 2 8.4C2 3.9 8 1.9 12 7c4-5.1 10-3.1 10 1.4C22 14 12 20 12 20Z" fill="currentColor" stroke="none"/></svg>お題と会話の例</p>
+        <h2>こんなシーンで遊ぼう。</h2>
+        <!-- Build 10. Counts from functions/themes/index.js currentThemes, one revision per theme. -->
+        <p class="catalog-size">公式のお題は<span><b>77</b>テーマ</span>、<span>全<b>770</b>問。</span></p>
+      </div>
+      <div class="occasions">
+        <article>
+          <img src="landing/first-met.webp" width="320" height="320" alt="" loading="lazy">
+          <div>
+            <h3>おうちデート</h3>
+            <p class="prompt"><span>あの日、どのくらい</span><span>緊張してた？</span></p>
+            <p class="reply">初めて会った日、<span>私も手が震えてた！</span></p>
+          </div>
+        </article>
+        <article>
+          <img src="landing/birthday.webp" width="320" height="320" alt="" loading="lazy">
+          <div>
+            <h3>カフェの待ち時間</h3>
+            <p class="prompt"><span>ショートケーキの</span><span>いちご、いつ食べる？</span></p>
+            <p class="reply">えっ、私も最後まで残す！</p>
+          </div>
+        </article>
+        <article>
+          <img src="landing/good-night.webp" width="320" height="320" alt="" loading="lazy">
+          <div>
+            <h3>寝る前の通話</h3>
+            <p class="prompt"><span>次の休み、ふたりで</span><span>どこに行きたい？</span></p>
+            <p class="reply">温泉いいね。いつ行く？</p>
+          </div>
+        </article>
+        <article>
+          <img src="landing/trip-planner.webp" width="320" height="320" alt="" loading="lazy">
+          <div>
+            <h3>友だちとの旅行</h3>
+            <p class="prompt"><span>旅行中、気づくと</span><span>やっている役は？</span></p>
+            <p class="reply">ふたりとも写真係？<span>道案内は誰が？</span></p>
+          </div>
+        </article>
+        <article>
+          <img src="landing/family-table.webp" width="320" height="320" alt="" loading="lazy">
+          <div>
+            <h3>家族との時間</h3>
+            <p class="prompt"><span>相手に一日だけ</span><span>何か教わるなら？</span></p>
+            <p class="reply">あのカレー、今度教えて。</p>
+          </div>
+        </article>
+      </div>
+      <div class="mid-cta"><p>あの人と、何問そろうかな？</p>
+        <div class="stores" data-position="story">
+          <a data-store="App Store" href="https://apps.apple.com/jp/app/id6841716505"><img src="landing/app-store.png" width="960" height="353" alt="App Storeからダウンロード"></a>
+          <a data-store="Google Play" href="https://play.google.com/store/apps/details?id=com.PairPlay.takekapp1990.prod&amp;hl=ja&amp;gl=JP"><img src="landing/google-play.png" width="646" height="250" alt="Google Playで手に入れよう"></a>
+        </div>
+      </div>
     </section>
-    <section class="section faq" id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">よくある質問</h2>
-      <details><summary>相手もアプリを入れる必要がありますか？</summary><p>ルームを作る人がアプリを使います。招待された人は、リンクをSafariやChromeなどのブラウザで開けば参加できます。</p></details>
-      <details><summary>答えにくい質問が出たらどうする？</summary><p>遊び方で「答えたくない」を表示できます。どちらかが選ぶと、ふたりの回答は伏せられ、一致率の集計から外れます。</p></details>
-      <details><summary>無料でふたりで遊べますか？</summary><p>ルーム作成、ブラウザからの参加、公式のお題、結果や履歴の確認は無料で使えます。</p></details>
+
+    <section class="feature inner">
+      <div class="words">
+        <p class="eyebrow"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a8 8 0 0 1-9 8 12 12 0 0 1-3.4-.5L3 20l1.5-5A8 8 0 0 1 3 11a8 8 0 0 1 9-8 8 8 0 0 1 9 8Z"/><path d="M8 11h.01M12 11h.01M16 11h.01" stroke-width="2.8"/></svg>ゲームだから、話せることも。</p>
+        <h2>家でひとりの時間、<br><em>どれくらいほしい？</em></h2>
+        <p>一緒に暮らす前に聞いてみたら、「毎日少し」と「特になくても平気」。ここから、どう話そう？</p>
+        <p>答え合わせで「もう少し話す」を開くと、こんなヒントが出てきます。</p>
+        <p class="hint">その答えの、どんなところがいいと思った？</p>
+      </div>
+      <figure class="screens">
+        <a class="phone" href="landing/question.webp" aria-haspopup="dialog"><img loading="lazy" src="landing/question.webp" width="1206" height="2622" alt="同棲するなら？のお題にそれぞれ4択で回答する画面"></a>
+        <a class="phone" href="landing/talk.webp" aria-haspopup="dialog"><img loading="lazy" src="landing/talk.webp" width="1206" height="2622" alt="答え合わせの実画面。毎日少しと特になくても平気。もう少し話すを開くと、その答えの、どんなところがいいと思った？"></a>
+        <figcaption>実際のアプリ画面です。画像を押すと拡大できます。</figcaption>
+      </figure>
+    </section>
+    <section class="topics inner">
+      <div class="covers" aria-hidden="true"><img src="landing/karaoke.webp" loading="lazy" width="220" height="220" alt=""><img src="landing/travel.webp" loading="lazy" width="220" height="220" alt=""><img src="landing/festival.webp" loading="lazy" width="220" height="220" alt=""></div>
+      <div class="words">
+        <p class="eyebrow"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3Q11 11 18 12Q11 13 10 21Q9 13 2 12Q9 11 10 3M19 1v6m-3-3h6" stroke-width="1.8"/></svg>お題カタログ</p>
+        <h2>次は、何の話をしよう？</h2>
+        <p>気になるお題は、誘う前にひとりで試せます。ふたりで行った場所を並べて「もう一度行くなら？」と、自分で4択を作ることも。</p>
+      </div>
+    </section>
+    <section class="bond wide">
+      <div class="inner">
+        <div class="memory">
+          <img src="landing/love-language.webp" width="512" height="512" alt="" loading="lazy">
+          <p>言われていちばんうれしい言葉は？</p>
+          <div class="yours"><small>相手の答え</small>「一緒にいると楽しい」</div>
+        </div>
+        <div class="words">
+          <p class="eyebrow"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20S2 14 2 8.4C2 3.9 8 1.9 12 7c4-5.1 10-3.1 10 1.4C22 14 12 20 12 20Z" fill="currentColor" stroke="none"/></svg>ゲームが終わったあとも</p>
+          <h2>もっと知って、<br><em>もっと仲良く。</em></h2>
+          <p>あの人がいちばん喜ぶ言葉を知った日。<br>帰り道、いつもの「またね」に<br>もうひと言、添えたくなった。</p>
+          <p class="parting">やっぱり、一緒にいると楽しいね。</p>
+        </div>
+      </div>
+    </section>
+    <section class="faq inner" id="faq">
+      <h2>よくある質問</h2>
+      <div>
+        <details><summary>ふたりともアプリが必要ですか？</summary><p>アプリを入れるのは、ルームを作る人だけです。相手は招待リンクかQRコードをスマホで開いて、ブラウザから参加できます。</p></details>
+        <details><summary>離れていても遊べますか？</summary><p>はい。インターネットに接続したそれぞれのスマホで、同じルームに参加してください。通話しながら遊ぶと、答えを開いたときの反応も楽しめます。</p></details>
+        <details><summary>短い時間でも遊べますか？</summary><p>はい。公式のお題は1テーマにつき10問。ルームを作った人が、3問・5問・8問・10問から選べます。</p></details>
+        <details><summary>結果はあとで見返せますか？</summary><p>はい。遊んだ端末やブラウザのプレイ履歴から見返せます。ふたりの一致率がわかる結果カードは、画像でシェアすることもできます。</p></details>
+        <details><summary>答えたくない質問は飛ばせますか？</summary><p>遊び方の設定で「答えたくない」を表示すると、パスできます。どちらかがパスした質問は、ふたりの答えを伏せて一致率の計算からも外します。</p></details>
+        <details><summary>一致率が低いと、相性が悪いの？</summary><p>いいえ。一致率は、ふたりが同じ選択肢を選んだ割合です。違う答えを選んだら、「どうしてそっちにしたの？」と聞いてみてください。</p></details>
+      </div>
+    </section>
+    <section class="closing wide" id="install" tabindex="-1" aria-labelledby="invite-title">
+      <img src="landing/card-mascots-agree.webp" loading="lazy" width="840" height="560" alt="">
+      <div><h2 id="invite-title">今、誰の顔が浮かんだ？</h2><p>『ふたりの答え』でルームを作って、<br>あの人にリンクを送ってみよう。</p></div>
+      <div class="exit">
+        <p class="scan-tip">スマホのカメラで読み取って入手</p>
+        <div class="stores" data-position="end">
+          <a data-store="App Store" href="https://apps.apple.com/jp/app/id6841716505"><img class="store-code" src="landing/ios-qr.svg" width="147" height="147" alt=""><img src="landing/app-store.png" width="960" height="353" alt="App Storeからダウンロード"></a>
+          <a data-store="Google Play" href="https://play.google.com/store/apps/details?id=com.PairPlay.takekapp1990.prod&amp;hl=ja&amp;gl=JP"><img class="store-code" src="landing/android-qr.svg" width="147" height="147" alt=""><img src="landing/google-play.png" width="646" height="250" alt="Google Playで手に入れよう"></a>
+        </div>
+      </div>
     </section>
   </main>
-  <footer class="footer shell">
-    <span>© TakeKApp</span>
-    <nav class="nav" aria-label="利用案内">
-      <a href="terms_and_conditions_ja.html">利用規約</a><a href="privacy_policy_ja.html">プライバシーポリシー</a><a href="account_deletion_ja.html">ゲストデータの削除</a><a href="support_ja.html">サポート</a>
-    </nav>
-    <nav class="nav" aria-label="言語"><a lang="ja" hreflang="ja" href="../ja/landing_page_ja.html" aria-current="page">日本語</a><a lang="en" hreflang="en" href="../en/landing_page_en.html">English</a><a lang="es" hreflang="es" href="../es/landing_page_es.html">Español</a><a lang="ko" hreflang="ko" href="../ko/landing_page_ko.html">한국어</a><a lang="zh-Hans" hreflang="zh-Hans" href="../zh/landing_page_zh.html">简体中文</a><a lang="zh-Hant-TW" hreflang="zh-Hant-TW" href="../zh-Hant/landing_page_zh-Hant.html">繁體中文（台灣）</a><a lang="pt-BR" hreflang="pt-BR" href="../pt-BR/landing_page_pt-BR.html">Português (Brasil)</a><a lang="fr" hreflang="fr" href="../fr/landing_page_fr.html">Français</a><a lang="th" hreflang="th" href="../th/landing_page_th.html">ไทย</a><a lang="id" hreflang="id" href="../id/landing_page_id.html">Bahasa Indonesia</a><a lang="vi" hreflang="vi" href="../vi/landing_page_vi.html">Tiếng Việt</a><a lang="fil" hreflang="fil" href="../fil/landing_page_fil.html">Filipino</a><a lang="ms-MY" hreflang="ms-MY" href="../ms/landing_page_ms.html">Bahasa Melayu</a></nav>
+  <div class="return"><a href="#top"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>ページ上部へ</a></div>
+  <footer class="inner">
+    <div><a class="logo" href="#top"><img src="landing/icon.png" width="40" height="40" alt="">ふたりの答え</a><small>© TakeKApp</small></div>
+    <div class="legal">
+      <a href="https://takekapp.com/FutariKotae/ja/support_ja.html">サポート</a>
+      <a href="https://takekapp.com/FutariKotae/ja/privacy_policy_ja.html">プライバシーポリシー</a>
+      <a href="https://takekapp.com/FutariKotae/ja/terms_and_conditions_ja.html">利用規約</a>
+      <a href="https://takekapp.com/FutariKotae/ja/account_deletion_ja.html">ゲストデータの削除</a>
+    </div>
   </footer>
+  <nav class="locales inner" id="languages" aria-label="言語">
+    <a lang="ja" hreflang="ja" href="../ja/landing_page_ja.html" aria-current="page">日本語</a>
+    <a lang="en" hreflang="en" href="../en/landing_page_en.html">English</a>
+    <a lang="es" hreflang="es" href="../es/landing_page_es.html">Español</a>
+    <a lang="ko" hreflang="ko" href="../ko/landing_page_ko.html">한국어</a>
+    <a lang="zh-Hans" hreflang="zh-Hans" href="../zh/landing_page_zh.html">简体中文</a>
+    <a lang="zh-Hant-TW" hreflang="zh-Hant-TW" href="../zh-Hant/landing_page_zh-Hant.html">繁體中文（台灣）</a>
+    <a lang="pt-BR" hreflang="pt-BR" href="../pt-BR/landing_page_pt-BR.html">Português (Brasil)</a>
+    <a lang="fr" hreflang="fr" href="../fr/landing_page_fr.html">Français</a>
+    <a lang="th" hreflang="th" href="../th/landing_page_th.html">ไทย</a>
+    <a lang="id" hreflang="id" href="../id/landing_page_id.html">Bahasa Indonesia</a>
+    <a lang="vi" hreflang="vi" href="../vi/landing_page_vi.html">Tiếng Việt</a>
+    <a lang="fil" hreflang="fil" href="../fil/landing_page_fil.html">Filipino</a>
+    <a lang="ms-MY" hreflang="ms-MY" href="../ms/landing_page_ms.html">Bahasa Melayu</a>
+  </nav>
+  <dialog id="screen-view" aria-label="アプリ画面の拡大表示">
+    <img alt="">
+    <form method="dialog"><button>閉じる</button></form>
+  </dialog>
 </body>
 </html>
