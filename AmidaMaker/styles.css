@@ -58,7 +58,7 @@ h1 { margin: 0 0 16px; font-size: clamp(29px, 4.1vw, 46px); letter-spacing: -.03
 .contact { margin-top: 32px; padding: 26px; background: var(--soft); border-radius: 14px; }
 .contact h2 { margin: 0 0 12px; font-size: 22px; }
 .contact p { margin: 10px 0; }
-.contact ul { margin: 16px 0; padding-left: 22px; }
+.contact ul { margin: 16px 0; padding-inline-start: 22px; }
 .contact li + li { margin-top: 5px; }
 .button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; border-radius: 10px; padding: 11px 18px; }
 .button:hover { background: #4829ad; text-decoration: none; }
@@ -96,7 +96,7 @@ h1 { margin: 0 0 16px; font-size: clamp(29px, 4.1vw, 46px); letter-spacing: -.03
   .toc { display: none; }
   .mobile-toc { display: block; border: 1px solid var(--line); background: var(--paper); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; font-size: 14px; }
   .mobile-toc summary { cursor: pointer; font-weight: 650; }
-  .mobile-toc ol { padding-left: 20px; margin: 14px 0 0; }
+  .mobile-toc ol { padding-inline-start: 20px; margin: 14px 0 0; }
   .mobile-toc li + li { margin-top: 8px; }
   .document { padding: 28px; }
 }
@@ -133,3 +133,6 @@ h1 { margin: 0 0 16px; font-size: clamp(29px, 4.1vw, 46px); letter-spacing: -.03
   a { color: inherit; }
   .contact, .faq { break-inside: avoid; }
 }
+
+[dir="rtl"] a:is([href^="https:"], [href^="mailto:"]) { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] :is(h1, h2, h3, summary) { letter-spacing: normal; line-height: 1.55; }

@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  const forward = document.documentElement.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
+  const backward = forward === 'ArrowRight' ? 'ArrowLeft' : 'ArrowRight';
   document.querySelectorAll('[data-language]').forEach((select) => {
     select.addEventListener('change', () => {
       const target = select.value;
@@ -22,8 +24,8 @@
       tab.addEventListener('click', () => activate(tab));
       tab.addEventListener('keydown', (event) => {
         let next;
-        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-        else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+        if (event.key === forward) next = (index + 1) % tabs.length;
+        else if (event.key === backward) next = (index + tabs.length - 1) % tabs.length;
         else if (event.key === 'Home') next = 0;
         else if (event.key === 'End') next = tabs.length - 1;
         if (next !== undefined) { event.preventDefault(); activate(tabs[next], true); }
@@ -61,7 +63,7 @@
     track.addEventListener('keydown', (event) => {
       if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
       event.preventDefault();
-      move(event.key === 'Home' ? 0 : event.key === 'End' ? cards.length - 1 : current() + (event.key === 'ArrowRight' ? 1 : -1));
+      move(event.key === 'Home' ? 0 : event.key === 'End' ? cards.length - 1 : current() + (event.key === forward ? 1 : -1));
     });
     update();
   });
