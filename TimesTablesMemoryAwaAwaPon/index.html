@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8">
+  <script>
+    (() => {
+      const paths = {"ja": "ja/landing_page_ja.html", "en": "en/landing_page_en.html", "de": "de/landing_page_de.html", "es": "es/landing_page_es.html", "id": "id/landing_page_id.html", "ko": "ko/landing_page_ko.html", "th": "th/landing_page_th.html", "fr": "fr/landing_page_fr.html", "pt": "pt/landing_page_pt.html"};
+      const lang = navigator.language.split('-')[0].toLowerCase();
+      const target = paths[lang] || paths.ja;
+      if (target) location.replace('./' + target + location.search + location.hash);
+    })();
+  </script>
+<a href="./ja/landing_page_ja.html">日本語</a>
