@@ -92,3 +92,56 @@ for (const figure of document.querySelectorAll('.demo')) {
   }
   sync();
 }
+
+// Use the footer as the single source of language links and as a no-script fallback.
+const languageLink = document.querySelector('header .locale-link');
+const languages = document.getElementById('languages');
+if (languageLink && languages) {
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = languageLink.className;
+  toggle.title = languageLink.title;
+  toggle.setAttribute('aria-label', languageLink.getAttribute('aria-label'));
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.append(...languageLink.childNodes);
+
+  const panel = document.createElement('div');
+  panel.id = 'language-options';
+  panel.className = 'language-options';
+  panel.hidden = true;
+  panel.setAttribute('role', 'group');
+  panel.setAttribute('aria-label', languages.getAttribute('aria-label'));
+  for (const link of languages.querySelectorAll('a')) panel.append(link.cloneNode(true));
+  toggle.setAttribute('aria-controls', panel.id);
+  languageLink.replaceWith(toggle, panel);
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) {
+      const current = panel.querySelector('[aria-current]');
+      panel.scrollTop = current ? current.offsetTop - panel.clientHeight / 2 : 0;
+    }
+  }
+  toggle.addEventListener('click', () => setOpen(panel.hidden));
+  panel.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    if (link.hasAttribute('aria-current')) {
+      event.preventDefault();
+      toggle.focus({preventScroll: true});
+    }
+    setOpen(false);
+  });
+  function closeOutside(event) {
+    if (!panel.hidden && !toggle.contains(event.target) && !panel.contains(event.target)) setOpen(false);
+  }
+  document.addEventListener('click', closeOutside);
+  document.addEventListener('focusin', closeOutside);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panel.hidden) {
+      setOpen(false);
+      toggle.focus({preventScroll: true});
+    }
+  });
+}

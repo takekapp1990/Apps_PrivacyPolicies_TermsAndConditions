@@ -543,3 +543,30 @@ dialog::backdrop { background:#291531a6 }
 @media (max-width:1100px) { .locale-link { margin-right:-14px } header { gap:20px } }
 @media (max-width:800px) { .locale-link { margin-left:auto; margin-right:0; min-width:30px } }
 @media (max-width:355px) { header.inner { width:95%; gap:2px } header .logo { gap:5px; font-size:16px } }
+
+/* Language picker anchored to the header, outside the clipped hero. */
+header.inner { position:relative; z-index:2 }
+header button.locale-link { border-radius:50%; min-height:40px; width:40px; flex:none }
+.locale-link[aria-expanded="true"],button.locale-link:hover { background:var(--grape) }
+.language-options {
+  position:absolute; top:calc(100% - 4px); right:0;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px;
+  width:min(356px,100%); padding:8px; border:var(--stroke); border-radius:20px;
+  background:var(--paper); color:var(--ink); box-shadow:0 12px 38px #45214e2b,0 2px 5px #45214e12;
+  max-height:calc(100vh - 94px); max-height:calc(100dvh - 94px);
+  overflow-y:auto; overscroll-behavior:contain; font:500 14px/1.35 system-ui,sans-serif;
+}
+.language-options a {
+  display:flex; align-items:center; justify-content:space-between; min-height:44px;
+  padding:8px 10px; border-radius:12px; overflow-wrap:anywhere; outline-offset:-3px;
+}
+.language-options a:hover { background:#f6edf7; text-decoration:none }
+.language-options [aria-current] { background:var(--grape); color:var(--plum); font-weight:700 }
+.language-options [aria-current]::after {
+  content:""; flex:none; width:9px; height:5px; margin:0 3px 3px 6px; transform:rotate(-45deg);
+  border:solid currentColor; border-width:0 0 2px 2px;
+}
+@media(max-width:390px) {
+  .language-options { font-size:13px; padding:6px }
+  .language-options a { padding:7px }
+}
