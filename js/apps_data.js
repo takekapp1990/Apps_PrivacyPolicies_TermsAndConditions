@@ -276,7 +276,13 @@ const appsData = [
                 title: "Awa Pop: Brain Training Games",
                 description: 'Bite-sized memory and focus games with lovable characters. Review your records and collect 50 badges and favorite characters.',
                 lp: 'https://takekapp.com/AwaAwaPon/en/landing_page_en.html'
-            }
+            },
+            "ko": {"title": "Awa Pop - 기억력·집중력 두뇌게임", "description": "귀여운 캐릭터와 기억력·집중력 게임. 짝을 찾고 거품을 따라가요.", "lp": "https://takekapp.com/AwaAwaPon/ko/landing_page_ko.html", "ios": "https://apps.apple.com/app/id6746962336"},
+            "zh_CN": {"title": "Awa Pop - 记忆力与专注力脑力游戏", "description": "和可爱角色一起玩记忆力与专注力游戏。翻牌配对、寻找目标、追踪泡泡。", "lp": "https://takekapp.com/AwaAwaPon/zh-Hans/landing_page_zh-Hans.html", "ios": "https://apps.apple.com/app/id6746962336"},
+            "zh_TW": {"title": "Awa Pop - 記憶力與專注力腦力遊戲", "description": "和可愛角色一起玩記憶力與專注力遊戲。翻牌配對、尋找目標、追蹤泡泡。", "lp": "https://takekapp.com/AwaAwaPon/zh-Hant/landing_page_zh-Hant.html", "ios": "https://apps.apple.com/app/id6746962336"},
+            "es": {"title": "Awa Pop: Memoria y atención", "description": "Juegos de memoria y atención con personajes. Encuentra parejas y sigue burbujas.", "lp": "https://takekapp.com/AwaAwaPon/es/landing_page_es.html", "ios": "https://apps.apple.com/app/id6746962336"},
+            "pt": {"title": "Awa Pop: Memória e foco", "description": "Jogos de memória e foco com personagens fofos. Forme pares e siga as bolhas.", "lp": "https://takekapp.com/AwaAwaPon/pt-BR/landing_page_pt-BR.html", "ios": "https://apps.apple.com/app/id6746962336"},
+            "de": {"title": "Awa Pop: Gedächtnistraining", "description": "Finde Paare und verfolge Blasen. Vier kleine Spiele für jeden Tag.", "lp": "https://takekapp.com/AwaAwaPon/de/landing_page_de.html", "ios": "https://apps.apple.com/app/id6746962336"}
         }
     },
     {
