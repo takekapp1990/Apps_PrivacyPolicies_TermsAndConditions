@@ -1,1 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Support — VersaMemo</title><meta http-equiv="refresh" content="0; url=../en/support.html"><script>window.location.replace(navigator.language.toLowerCase().startsWith('ja') ? '../ja/support.html' : '../en/support.html');</script></head><body><p><a href="../en/support.html">English</a> / <a href="../ja/support.html" lang="ja">日本語</a></p></body></html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>VersaMemo</title>
+<meta http-equiv="refresh" content="0; url=../en/support.html">
+<script>
+const choices = navigator.languages?.length ? navigator.languages : [navigator.language || 'en'];
+const language = choices.map(tag => tag.toLowerCase().split(/[-_]/)[0]).find(code => ['ja','en','ko','de'].includes(code)) || 'en';
+location.replace('../' + language + '/support.html' + location.search + location.hash);
+</script></head><body><p><a href="../ja/support.html" lang="ja">日本語</a> / <a href="../en/support.html" lang="en">English</a> / <a href="../ko/support.html" lang="ko">한국어</a> / <a href="../de/support.html" lang="de">Deutsch</a></p></body></html>

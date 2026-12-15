@@ -1,6 +1,14 @@
 # VersaMemo website
 
-Release-site update: 2026-10-23.
+Release-site update: 2026-12-15.
+
+Japanese, English, Korean and German are available at /ja/, /en/, /ko/ and /de/.
+All four entry points follow the first supported browser preference with English
+fallback. Korean and German screenshots show the 1.1.0 release candidate. Keep
+the visible version notice until both stores distribute the update. These pages
+use localized links to both stores and retain the France visibility script.
+The Korean and German support, terms and privacy pages are translations of
+the existing material with the original effective dates.
 
 ## Public routes and deployment
 
@@ -8,14 +16,14 @@ Release-site update: 2026-10-23.
 - English landing page: `https://takekapp.com/VersaMemo/en/`
 - Each locale includes `privacy.html`, `terms.html`, and `support.html`.
 - `/VersaMemo/`, `/VersaMemo/privacy/`, `/VersaMemo/terms/`, and
-  `/VersaMemo/support/` select Japanese or English. Their `noindex` is intentional;
+  `/VersaMemo/support/` select one of the four languages. Their `noindex` is intentional;
   localized landing pages have indexable canonical URLs and hreflang links.
 - GitHub Pages publishes the repository root from `main`. Do not create a second
   hosting project or change existing public routes for routine updates.
 
 ## Release content
 
-Both landing pages describe the released app and include App Store and Google
+All four landing pages describe the released app and include App Store and Google
 Play links at the top and bottom. The TakeKApp home page has Japanese and English
 VersaMemo cards. Basic note-taking is free; eligible Pro categories have two
 trials and a one-time store purchase. Use the in-app store price rather than
@@ -33,7 +41,7 @@ in the landing pages, FAQs, privacy policies, terms, and support pages.
   and the AVIF/JPEG generation workflow.
 - Social preview PNGs are 1200 × 630. See `images/og/README.md` for editable SVG
   sources. They do not contain pre-release copy and need no release-status edit.
-- Preview the repository through a local HTTP server and check both locales at
+- Preview the repository through a local HTTP server and check all locales at
   phone, tablet, and desktop widths, including the Pro section and bottom CTA.
 - Check links, local assets, unique IDs, JSON-LD, sitemap entries, and
   `git diff --check` before publishing. `python3 scripts/seo_audit.py` is the

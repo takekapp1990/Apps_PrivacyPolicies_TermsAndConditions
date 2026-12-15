@@ -1,1 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Terms of Use — VersaMemo</title><meta http-equiv="refresh" content="0; url=../en/terms.html"><script>window.location.replace(navigator.language.toLowerCase().startsWith('ja') ? '../ja/terms.html' : '../en/terms.html');</script></head><body><p><a href="../en/terms.html">English</a> / <a href="../ja/terms.html" lang="ja">日本語</a></p></body></html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>VersaMemo</title>
+<meta http-equiv="refresh" content="0; url=../en/terms.html">
+<script>
+const choices = navigator.languages?.length ? navigator.languages : [navigator.language || 'en'];
+const language = choices.map(tag => tag.toLowerCase().split(/[-_]/)[0]).find(code => ['ja','en','ko','de'].includes(code)) || 'en';
+location.replace('../' + language + '/terms.html' + location.search + location.hash);
+</script></head><body><p><a href="../ja/terms.html" lang="ja">日本語</a> / <a href="../en/terms.html" lang="en">English</a> / <a href="../ko/terms.html" lang="ko">한국어</a> / <a href="../de/terms.html" lang="de">Deutsch</a></p></body></html>
