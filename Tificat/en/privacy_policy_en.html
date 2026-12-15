@@ -140,15 +140,15 @@
     <h2>Article 4 (Safety Management Measures)</h2>
     <p>The Developer takes necessary and appropriate measures to prevent leakage, loss, or damage of the collected information and for other security management. This includes encryption of communication (SSL/TLS) and appropriate access control to information.</p>
 
-    <h2>Article 5 (Data Handling in AI Message Generation)</h2>
-    <p>
-        The App generates reminder messages using Generative AI (Google Gemini API). In this context, data is handled strictly as follows:
-    </p>
+    <h2>Article 5 (Voice input and optional AI features)</h2>
+    <p>When you use the microphone, your device’s speech recognition service transcribes your speech. Depending on device settings and language, audio may be sent to a provider such as Apple or Google. You can type instead.</p>
+    <p>Starting with version 0.0.23, Tificat uses Google Gemini through Firebase AI Logic only with your permission to interpret dates and repetitions, suggest tags, check tone instructions and draft notifications or completion messages. Earlier versions may automatically transmit text when parsing input or using other AI features.</p>
     <ul>
-        <li><strong>Temporary Processing:</strong> The reminder title you set is temporarily sent to the server for message generation. This is a temporary process solely for the purpose of generation, and the data is promptly discarded from the server after the generation is complete.</li>
-        <li><strong>No AI Training:</strong> Data sent through the AI service is NOT used to train AI models (Gemini).</li>
-        <li><strong>No Cloud Storage of Content:</strong> We do not permanently store your specific reminder titles or notes on our own cloud databases. Your reminder data is stored exclusively on your device.</li>
+        <li>Depending on the feature, we send Google your input (including speech transcripts), titles, details, dates, language, tag options, tone and custom instructions. Tificat does not send audio to Gemini. Avoid entering sensitive information or other people’s personal data.</li>
+        <li>For information on how Google processes prompts and responses and may retain them for abuse monitoring, see the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a> and Google Privacy Policy.</li>
+        <li>Reminders and standard notifications work without AI. Turn off “Use AI generation” in Settings to stop future AI requests. Existing reminders and generated messages remain on your device until you delete the reminders in the app.</li>
     </ul>
+    <p>We request permission on iOS for advertising tracking across other companies’ apps and websites. You can change tracking permission in device settings. It is separate from AI consent.</p>
 
     <h2>Article 6 (Disclaimer)</h2>
     <p>
@@ -165,7 +165,7 @@
 
     <p style="margin-top: 3em; text-align: right; color: #666; font-size: 0.9em;">
         Established: April 11, 2026<br>
-        Last Updated: April 11, 2026
+        Last Updated: December 15, 2026
     </p>
 
 
