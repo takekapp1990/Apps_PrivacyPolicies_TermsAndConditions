@@ -241,6 +241,10 @@
         "en": {
           "name": "Post Drafts",
           "description": "Organize social post drafts, character counts and hashtags."
+        },
+        "pt": {
+          "name": "Post Drafts",
+          "description": "Prepare posts, conte caracteres e reutilize suas hashtags."
         }
       }
     },

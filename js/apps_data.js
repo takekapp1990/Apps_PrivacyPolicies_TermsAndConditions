@@ -520,7 +520,14 @@ const appsData = [
             en: {
                 title: "Post Drafts - SNS posting memo",
                 description: 'Streamline your SNS draft management. Character counting, hashtag management, OGP preview, and translation features for perfect posts.',
-                lp: 'https://takekapp.com/PostDrafts/en/landing_page_en.html'
+                lp: 'https://takekapp.com/PostDrafts/en/landing_page_en.html',
+            },
+            pt: {
+                title: 'Post Drafts: Rascunhos',
+                description: 'Prepare posts, conte caracteres e reutilize suas hashtags.',
+                android: 'https://play.google.com/store/apps/details?id=com.postdrafts.takekapp1990.prod&hl=pt-BR&gl=BR',
+                ios: 'https://apps.apple.com/br/app/id6752572268',
+                lp: 'https://takekapp.com/PostDrafts/pt/landing_page_pt.html'
             }
         }
     },
