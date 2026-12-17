@@ -142,7 +142,9 @@ h1 .accent { color: var(--teal); }
 .stage-art { height: clamp(75px, 7.6vw, 108px); pointer-events: none; }
 .stage-art img {
   position: absolute;
-  width: clamp(119px, 14vw, 188px);
+  width: clamp(89px, 9vw, 130px);
+  height: auto;
+  clip-path: circle(43% at 49.65% 49%);
   inset-inline-end: 9%;
   top: .2rem;
   z-index: -1;
