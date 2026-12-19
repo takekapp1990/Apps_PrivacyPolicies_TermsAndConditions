@@ -59,7 +59,9 @@
   first.querySelector('.answer.mine span').textContent = topic.rows[0][1];
   first.querySelector('.answer.yours span').textContent = topic.rows[0][2];
   first.querySelector('.dialogue .mine').textContent = topic.dialogue[0];
-  first.querySelector('.dialogue .yours').textContent = topic.dialogue[1];
+  const reply = first.querySelector('.dialogue .yours');
+  reply.textContent = topic.dialogue[1];
+  reply.hidden = false;
   document.querySelector('[data-round]').textContent = topic.name;
 
   game.closest('figure').setAttribute('aria-label', topic.name + 'の結果の例');

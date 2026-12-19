@@ -67,6 +67,9 @@ nav { margin-left:auto; gap:36px; font-size:14px; font-weight:600; color:var(--i
 .hero::after { left:-315px; bottom:-326px; box-shadow:0 0 0 17px #fff4,0 0 0 37px #ffffff24 }
 .layout { display:grid; grid-template-columns:1.06fr 1fr; column-gap:3.5%; grid-template-areas:"hook art" "invite art"; padding-block:36px 26px; align-items:center }
 .hook { grid-area:hook; align-self:end; container-type:inline-size }
+.hero--compact .layout { grid-template-areas:"hook art" }
+.hero--compact .hook { align-self:center }
+.hero--compact .lead { max-width:28em }
 .kicker,.eyebrow { display:flex; align-items:center; gap:.55em; font-size:16px; line-height:1.6; color:#853862; letter-spacing:.05em }
 .kicker::before,.kicker::after { content:""; width:3px; height:1.12em; border-radius:9px; background:#ef955b; transform:rotate(-23deg); margin-inline:.22em }
 .kicker::after { transform:rotate(23deg) }
@@ -107,6 +110,7 @@ figcaption { font:400 12px/1.6 "Hiragino Sans","Yu Gothic",sans-serif; color:#76
 .answer { padding:1.6cqw .3cqw 2cqw; border-radius:2.9cqw; font-size:3.42cqw; line-height:1.5; letter-spacing:-.04em; position:relative }
 .answer small { display:block; font-size:max(11px,2.5cqw); opacity:.85; letter-spacing:.035em }
 .friends { position:absolute; width:25%; right:-4%; bottom:15%; transform:rotate(4deg); filter:drop-shadow(0 5px 4px #82284112); pointer-events:none }
+.hero--compact:lang(ja) .storyboard:has(.dialogue .yours[hidden]) .friends { bottom:-1% }
 .dialogue { display:flex; align-items:flex-start; flex-direction:column; gap:1.8cqw; margin:4.2cqw 3% 0 }
 .dialogue p { position:relative; padding:1.9cqw 4.1cqw; border:2px solid #fffdf8; border-radius:7cqw; font-size:3.68cqw; line-height:1.52; letter-spacing:-.03em; box-shadow:0 4px 12px #88344d13 }
 .dialogue p::before { content:""; width:3.4cqw; height:3.4cqw; position:absolute; background:inherit; top:-1.95cqw; left:18%; transform:rotate(45deg); border-radius:.6cqw 0 0; border:solid #fffdf8; border-width:2px 0 0 2px }
@@ -263,6 +267,7 @@ dialog::backdrop { background:#291531a6 }
   h1 { font-size:min(10.36cqw,44px); line-height:1.29; margin:10px 0 11px }
   .variant-b h1 { font-size:min(12.9cqw,52px); margin:8px 0 10px }
   .lead { font-size:clamp(13px,3.7vw,16px); line-height:1.73; letter-spacing:-.03em }
+  .hero--compact .lead { font-size:clamp(14px,3.7vw,16px); max-width:24em; margin-inline:auto }
   .art { margin:20px auto 0; max-width:398px }
   .postcard { width:84%; border-radius:6cqw }
   .painting { height:22cqw }

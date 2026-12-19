@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fffcf6">
-  <title>ふたりの答え｜恋人・友だち・家族と遊べる価値観診断ゲーム</title>
-  <meta name="description" content="恋人・友だち・家族と遊べる価値観診断ゲーム。77テーマ・全770問から同じ質問に4択で答え、ふたりの一致率を見てみよう。招待された人はブラウザで参加できます。">
+  <title>ふたりの答え｜カップル・友だちと遊ぶ4択質問ゲーム</title>
+  <meta name="description" content="恋人や友だちと、同じ質問に4択で答えて見せ合う質問ゲーム。選んだ理由を話すうちに、相手の新しい一面が見えてきます。">
   <link rel="canonical" href="https://takekapp.com/FutariKotae/ja/landing_page_ja.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:title" content="ふたりの答え｜恋人・友だち・家族と遊べる価値観診断ゲーム">
-  <meta property="og:description" content="恋人・友だち・家族と遊べる価値観診断ゲーム。77テーマ・全770問から同じ質問に4択で答え、ふたりの一致率を見てみよう。招待された人はブラウザで参加できます。">
+  <meta property="og:title" content="ふたりの答え｜カップル・友だちと遊ぶ4択質問ゲーム">
+  <meta property="og:description" content="恋人や友だちと、同じ質問に4択で答えて見せ合う質問ゲーム。選んだ理由を話すうちに、相手の新しい一面が見えてきます。">
   <meta property="og:url" content="https://takekapp.com/FutariKotae/ja/landing_page_ja.html">
   <meta property="og:image" content="https://takekapp.com/FutariKotae/images/og.png">
   <meta property="og:image:alt" content="ふたりの答えのカードのキャラクター">
@@ -31,8 +31,8 @@
   <link rel="alternate" hreflang="x-default" href="https://takekapp.com/FutariKotae/ja/landing_page_ja.html">
   <link rel="icon" href="landing/icon.png">
   <link rel="preload" href="landing/zen-maru.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="landing/lp.css?v=3">
-  <script src="landing/topics.js" defer></script>
+  <link rel="stylesheet" href="landing/lp.css?v=4">
+  <script src="landing/topics.js?v=2" defer></script>
   <script src="landing/lp.js?v=4" defer></script>
 </head>
 <body id="top" class="variant-a">
@@ -43,12 +43,20 @@
     <a class="download" href="#install">アプリを入手 <svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></a>
   </header>
   <main>
-    <section class="hero wide">
+    <section class="hero hero--compact wide">
       <div class="inner layout">
         <div class="hook">
-          <p class="kicker">恋人・友だち・家族と遊ぶ、価値観診断ゲーム</p>
-          <h1>知ってるつもりの、<br>あの人と<em>答え合わせ。</em></h1>
-          <p class="lead">ふたりの相性、ちょっと気になる？<br>同じ質問に4択で答えたら、一致率は何％？</p>
+          <h1>同じ質問に、<br><em>ふたりは何を選ぶ？</em></h1>
+          <p class="lead">恋人や友だちと、4択で答えて見せ合う質問ゲーム。相手の意外な一面が見えてくる！<br>もっと知りたい大切な人と！</p>
+          <div class="actions">
+            <div class="stores" data-position="hero">
+              <a data-store="App Store" href="https://apps.apple.com/jp/app/id6841716505"><img src="landing/app-store.png" width="960" height="353" alt="App Storeからダウンロード"></a>
+              <a data-store="Google Play" href="https://play.google.com/store/apps/details?id=com.PairPlay.takekapp1990.prod&amp;hl=ja&amp;gl=JP"><img src="landing/google-play.png" width="646" height="250" alt="Google Playで手に入れよう"></a>
+            </div>
+            <a class="qr-link" href="#install">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 13v4h3v4m4-1v1m0-8v3m-9 5h2"/></svg>スマホで開く
+            </a>
+          </div>
         </div>
         <div class="art">
           <svg class="doodles" viewBox="0 0 520 480" fill="none" aria-hidden="true">
@@ -69,25 +77,12 @@
           </div>
           <img class="friends" src="landing/card-mascots.webp" alt="" width="840" height="560">
           <div class="dialogue">
-            <p class="mine">あれ、いつも窓際だよね？</p>
-            <p class="yours">だって、外を見るの好きでしょ？</p>
+            <p class="mine">え、今日はソファなんだ！</p>
+            <p class="yours" hidden></p>
           </div>
         </div>
         <figcaption class="round-control"><button class="motion" type="button" aria-label="動きを止めて答えを表示" hidden></button></figcaption>
       </figure>
-        </div>
-        <div class="invite">
-          <h2>「ねえ、3問だけやってみない？」</h2>
-          <p><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4M7 10l-3 3a5 5 0 0 0 7 7l3-3M10 7l3-3a5 5 0 0 1 7 7l-3 3"/></svg>アプリは誘う人だけ。相手はブラウザで参加。</p>
-          <div class="actions">
-            <div class="stores" data-position="hero">
-              <a data-store="App Store" href="https://apps.apple.com/jp/app/id6841716505"><img src="landing/app-store.png" width="960" height="353" alt="App Storeからダウンロード"></a>
-              <a data-store="Google Play" href="https://play.google.com/store/apps/details?id=com.PairPlay.takekapp1990.prod&amp;hl=ja&amp;gl=JP"><img src="landing/google-play.png" width="646" height="250" alt="Google Playで手に入れよう"></a>
-            </div>
-            <a class="qr-link" href="#install">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 13v4h3v4m4-1v1m0-8v3m-9 5h2"/></svg>スマホで開く
-            </a>
-          </div>
         </div>
       </div>
     </section>
@@ -99,14 +94,14 @@
         <ol class="steps">
           <li>
             <h3>ルームを作って、相手を招待</h3>
-            <p>アプリで「ふたりで遊ぶ」をタップ。リンクを送れば、相手はブラウザで参加できます。</p>
+            <p>アプリで「ふたりで遊ぶ」をタップして、招待リンクを送るだけ。相手はアプリを入れずにブラウザから参加できます。</p>
           </li>
           <li>
             <h3>同じ質問に、それぞれ4択で回答</h3>
             <p>ふたりがそろったら、誘った人が<strong>77テーマ</strong>からお題を選び、問題数を決めます。今回は<span data-round>喫茶店</span>の3問！</p>
           </li>
           <li>
-            <h3>答え合わせ！ 一致率は何％？</h3>
+            <h3>答えを見せ合って、選んだ理由を話そう</h3>
             <p>1問ずつでも、最後にまとめてでも。<span data-teaser>席は違ったけど、飲み物とおやつは…？</span></p>
           </li>
         </ol>
@@ -144,9 +139,9 @@
         <div class="audience">
           <h2>こんなふたりにぴったり</h2>
           <ul>
-            <li>付き合いたての相手をもっと知りたい</li>
-            <li>いつものデートに少し変化がほしい</li>
-            <li>親友と、どれだけ気が合うか試したい</li>
+            <li>初デートで緊張して、会話が続かない</li>
+            <li>相手の好みや価値観をもっと知りたい</li>
+            <li>好きな人との相性がちょっと気になる</li>
             <li>遠距離でも、一緒に遊びたい</li>
             <li>普段は聞けないことも話してみたい</li>
             <li>家族と、昔の思い出を振り返りたい</li>
@@ -204,7 +199,7 @@
           </div>
         </article>
       </div>
-      <div class="mid-cta"><p>あの人と、何問そろうかな？</p>
+      <div class="mid-cta"><p>あの人と、まずは3問。</p>
         <div class="stores" data-position="story">
           <a data-store="App Store" href="https://apps.apple.com/jp/app/id6841716505"><img src="landing/app-store.png" width="960" height="353" alt="App Storeからダウンロード"></a>
           <a data-store="Google Play" href="https://play.google.com/store/apps/details?id=com.PairPlay.takekapp1990.prod&amp;hl=ja&amp;gl=JP"><img src="landing/google-play.png" width="646" height="250" alt="Google Playで手に入れよう"></a>

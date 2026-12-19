@@ -14,7 +14,10 @@
   fill('.question', question);
   fill('.ticket-title span', title);
   elements('.answer span').forEach((node, i) => node.textContent = answers[0][i]);
-  elements('.dialogue p').forEach((node, i) => node.textContent = dialogue[i]);
+  elements('.dialogue p').forEach((node, i) => {
+    node.textContent = dialogue[i];
+    node.hidden = false;
+  });
 
   const icons = [document.querySelector('tbody .different'), document.querySelector('tbody span:not(.different)')];
   let count = 0;
