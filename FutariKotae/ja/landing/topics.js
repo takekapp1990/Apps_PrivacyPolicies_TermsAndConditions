@@ -5,7 +5,7 @@
     cafe: null,
     karaoke: {
       name: 'カラオケ',
-      cover: 'karaoke',
+      cover: 'karaoke.webp',
       alt: 'マイクが2本並ぶカラオケルーム',
       title: 'カラオケ、最初の一曲',
       question: ['最初の一曲、', '誰が入れる？'],
@@ -23,7 +23,7 @@
     },
     summer: {
       name: '夏休み',
-      cover: 'summer-break',
+      cover: 'summer-break.webp',
       alt: '夏の縁側に並ぶスイカとうちわ',
       title: '夏休みといえば',
       question: ['夏休みといえば、', 'まず思い浮かぶのは？'],
@@ -39,10 +39,33 @@
       heading: ['答えは違うのに、', '同じ日のことだった。'],
       story: ['おばあちゃんの家と、冷えたスイカ。', 'あの夏の縁側を、ふたりとも覚えてた。'],
     },
+    winter: {
+      name: '家での当たり前',
+      cover: 'winter-at-home.jpg',
+      alt: '毛布を掛けたソファと暖かそうなスリッパ',
+      title: '家での当たり前、同じ？',
+      question: ['寒い日、家では', '何で暖まる？'],
+      dialogue: ['毛布派なんだ！', '実家ではいつもそうだったよ。'],
+      rows: [
+        ['暖まり方', 'こたつに入る', '厚着と毛布でしのぐ'],
+        ['スリッパ', '寒い季節だけはく', '寒い季節だけはく'],
+        ['お風呂', '夜だけ', '夜だけ'],
+      ],
+      teaser: 'スリッパをはく季節や、お風呂に入る時間は同じかな？',
+      payoff: ['「うちはこたつでよくみかん食べてたな」', '「うちは毛布にくるまってテレビ見てた！」'],
+      takeaway: '冬の過ごし方ひとつで、子どものころの話になった。',
+      heading: ['暖まり方から、', '子どものころの話に。'],
+      story: ['こたつのみかんと、毛布にくるまって見たテレビ。', '育った家の冬の過ごし方を、初めて話した。'],
+    },
   };
   const param = new URLSearchParams(location.search).get('topic');
-  const keys = Object.keys(topics);
-  const key = keys.includes(param) ? param : keys[Math.floor(Math.random() * keys.length)];
+  const tokyoMonth = Number(new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Tokyo',
+    month: 'numeric',
+  }).format(new Date()));
+  const winter = tokyoMonth === 12 || tokyoMonth <= 2;
+  const keys = ['cafe', 'karaoke', winter ? 'winter' : 'summer'];
+  const key = Object.keys(topics).includes(param) ? param : keys[Math.floor(Math.random() * keys.length)];
   document.body.dataset.topic = key;
   const topic = topics[key];
   if (!topic) return;
@@ -51,7 +74,7 @@
   const game = document.querySelector('.scoreboard');
   const lines = (node, [one, two]) => node.replaceChildren(one, document.createElement('br'), two);
   for (const image of [first.querySelector('.painting'), game.querySelector('.ticket-title img')]) {
-    image.src = 'landing/' + topic.cover + '.webp';
+    image.src = 'landing/' + topic.cover;
   }
   first.querySelector('.painting').alt = topic.alt;
   first.closest('figure').setAttribute('aria-label', topic.name + 'の答え合わせと会話の例');
@@ -75,6 +98,8 @@
     ['サビのメロディー', ['サビの', 'メロディー']],
     ['タンバリンを鳴らす', ['タンバリン', 'を鳴らす']],
     ['おばあちゃんの家', ['おばあちゃん', 'の家']],
+    ['厚着と毛布でしのぐ', ['厚着と毛布で', 'しのぐ']],
+    ['寒い季節だけはく', ['寒い季節だけ', 'はく']],
   ]);
   function fillCell(cell, answer) {
     if (breaks.has(answer)) lines(cell, breaks.get(answer));
