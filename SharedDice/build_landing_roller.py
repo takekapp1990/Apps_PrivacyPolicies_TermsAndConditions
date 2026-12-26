@@ -45,10 +45,12 @@ def badges(copy, position):
         badge = copy['landing']['badges'][platform]
         if not (ROOT.parent / badge['image'].lstrip('/')).is_file():
             raise ValueError(f"Missing store badge: {badge['image']}")
+        # Preserve the aspect ratio of the Play (270x80) and localized App Store badges.
+        width = 149 if platform == 'android' else (120 if '_JP_' in badge['image'] else 132)
         alt = escape(badge['alt'])
         links.append(
             f'<a href="{escape(badge["url"])}" target="_blank" rel="noopener" data-analytics-position="{position}">'
-            f'<img src="{escape(badge["image"])}" height="44" alt="{alt}"></a>'
+            f'<img src="{escape(badge["image"])}" width="{width}" height="44" alt="{alt}"></a>'
         )
     return '<div class="stores">' + ''.join(links) + '</div>'
 

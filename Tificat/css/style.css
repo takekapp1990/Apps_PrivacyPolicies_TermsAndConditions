@@ -48,7 +48,7 @@ body {
 }
 
 /* NavBar */
-nav {
+#navbar {
     position: fixed;
     top: 0;
     width: 100%;
@@ -57,7 +57,7 @@ nav {
     transition: all 0.3s ease;
 }
 
-nav.scrolled {
+#navbar.scrolled {
     background: rgba(255, 255, 255, 0.9);
     backdrop-filter: blur(15px);
     box-shadow: 0 4px 20px rgba(0,0,0,0.05);
@@ -85,10 +85,17 @@ nav.scrolled {
 
 .nav-logo img {
     width: 32px;
+    height: auto;
     border-radius: 8px;
 }
 
+.lang-switch {
+    min-width: 0;
+    margin-left: 10px;
+}
+
 .lang-switch select {
+    max-width: 100%;
     padding: 6px 12px;
     border-radius: 8px;
     border: 1px solid #ddd;
@@ -176,6 +183,7 @@ nav.scrolled {
 }
 
 .store-badge {
+    width: auto;
     height: 52px;
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
@@ -307,6 +315,7 @@ nav.scrolled {
 
 .feature-visual img {
     width: 280px;
+    height: auto;
     border-radius: 36px;
     box-shadow: 0 24px 48px rgba(0,0,0,0.12);
     border: 6px solid #1c1c1e;
@@ -536,6 +545,7 @@ footer {
 
 .footer-logo img {
     width: 24px;
+    height: auto;
     border-radius: 6px;
 }
 

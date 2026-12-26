@@ -133,6 +133,6 @@ html[lang=ko] .dream-lp{font-family:-apple-system,BlinkMacSystemFont,"Apple SD G
 html[lang=ko] .dream-lp h1,html[lang=ko] .dream-lp h2,html[lang=ko] .feature-copy blockquote{font-family:"AppleMyungjo","Batang",serif}
 html[lang=zh-Hant] .dream-lp{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif}
 html[lang=zh-Hant] .dream-lp h1,html[lang=zh-Hant] .dream-lp h2,html[lang=zh-Hant] .feature-copy blockquote{font-family:"Songti TC","PMingLiU",serif}
-.store-links a:last-child img.badge-padded{height:68px;margin-block:-11px;margin-inline:-9px}
+.store-links a:last-child img.badge-padded{max-width:none;flex-shrink:0;height:68px;margin-block:-11px;margin-inline:-9px}
 @media(max-width:650px){.language-switcher{margin-left:auto;padding-left:15px;font-size:.75rem}.site-header .language-switcher nav{display:grid}.language-switcher:not([open]) nav{display:none}}
 @media(max-width:380px){.language-switcher{padding-left:10px}.store-links a:last-child img.badge-padded{height:60px;margin-block:-10px;margin-inline:-8px}}

@@ -99,7 +99,9 @@ class Localize(HTMLParser):
             assert asset.is_file(), asset
             attrs['src'] = '../'+str(asset.relative_to(ROOT))
             if store == 'apple':
-                svg = ET.parse(asset).getroot(); attrs['width'] = svg.attrib['width']; attrs['height'] = svg.attrib['height']
+                svg = ET.parse(asset).getroot()
+                for dimension in ('width', 'height'):
+                    attrs[dimension] = str(round(float(svg.attrib[dimension])))
             else:
                 width,height = struct.unpack('>II',asset.read_bytes()[16:24]);attrs.update(width=str(width),height=str(height),class_='badge-padded')
                 attrs['class'] = attrs.pop('class_')

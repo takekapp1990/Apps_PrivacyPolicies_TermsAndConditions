@@ -13,13 +13,15 @@ ROOT = Path(__file__).resolve().parents[1]
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 # PartyAmida is a private preview, including tracked legal pages carried for review.
 EXCLUDED = {"PartyAmida"}
-LANGUAGE_REDIRECTS = {"AmidaMaker/index.html"}
+# These entry points send visitors to a localized LP, including the x-default LP.
+LANGUAGE_REDIRECTS = {"AmidaMaker/index.html", "TimesTablesMemoryAwaAwaPon/index.html"}
 
 
 class PageMetadata(HTMLParser):
     def __init__(self, source: str):
         super().__init__()
         self.canonical = None
+        self.canonical_count = 0
         self.noindex = False
         self.redirect = False
         self.feed(source)
@@ -27,7 +29,8 @@ class PageMetadata(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = {key: value or "" for key, value in attrs}
         if tag == "link" and "canonical" in attrs.get("rel", "").lower().split():
-            self.canonical = attrs.get("href")
+            self.canonical_count += 1
+            self.canonical = attrs.get("href", "").strip()
         if tag == "meta":
             if attrs.get("name", "").lower() in {"robots", "googlebot"}:
                 directives = re.split(r"[,\s]+", attrs.get("content", "").lower())
@@ -44,12 +47,17 @@ def canonical_url(path: str, source: str) -> str | None:
     if page.noindex or page.redirect:
         return None
 
+    return resolve_canonical(path, page.canonical)
+
+
+def resolve_canonical(path: str, canonical: str | None) -> str | None:
+    """Keep self-referencing URLs only, allowing directory URLs for index pages."""
     default_path = path.removesuffix("index.html") if Path(path).name == "index.html" else path
     default_url = f"{BASE_URL}/{quote(default_path, safe='/')}"
-    if not page.canonical:
+    if not canonical:
         return default_url
 
-    url = urlsplit(urljoin(default_url, page.canonical))
+    url = urlsplit(urljoin(default_url, canonical))
     target = unquote(url.path).lstrip("/")
     if url.scheme != "https" or url.netloc != urlsplit(BASE_URL).netloc or url.query or url.fragment:
         return None
@@ -59,11 +67,13 @@ def canonical_url(path: str, source: str) -> str | None:
     return None
 
 
+def public_part(name: str) -> bool:
+    return not name.startswith((".", "_")) and name not in EXCLUDED
+
+
 def is_site_page(path: str) -> bool:
-    parts = Path(path).parts
-    return path.endswith(".html") and path not in LANGUAGE_REDIRECTS and all(
-        not part.startswith((".", "_")) and part not in EXCLUDED for part in parts
-    )
+    return (path.endswith(".html") and path not in LANGUAGE_REDIRECTS
+            and all(public_part(part) for part in Path(path).parts))
 
 
 def prior_dates(source: str) -> dict[str, str]:
