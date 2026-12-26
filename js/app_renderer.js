@@ -27,7 +27,7 @@ const brand = '<a class="brand" href="#top"><span aria-hidden="true" class="die 
 const neutralCovers = new Set(['NumberPlaceHint', 'PostDrafts', 'NemuCue', 'Meiro25MojiQuiz',
     'VersaMemo', 'MyDreams100', 'MemoWinkAlbum', 'AwaAwaPon', 'Tificat']);
 const appsById = new Map(appsData.map(app => [app.id, app]));
-let lang = getPreferredLanguage(), txt, ui, ja, items, byId, slides;
+let lang = getPreferredLanguage(), txt, ui, ja, items, byId, slides, special;
 let active, shot = 0;
 
 // The site home has no Hebrew UI. Respect explicit choices, including English.
@@ -65,7 +65,7 @@ function localApp(id) {
     return {
         id, lp, title: locale.title, detail: locale.description || summary, pitch,
         icon: mediaRoot + 'icons/' + id + '.webp',
-        cover: mediaRoot + coverSet + coverName + '.svg' + version, shots, screenLang,
+        cover: meta.cover || mediaRoot + coverSet + coverName + '.svg' + version, shots, screenLang,
         short: ja ? meta.short : (meta.localizedShort?.[lang] ?? summary),
         trial: trial ? trial.pathname + trial.hash : null, action: ja ? meta.action : ui.trial,
         android, ios: store.ios || app.ios, terms: store.terms, privacy: store.privacy
@@ -76,6 +76,7 @@ function prepare() {
     txt = getHomeText(lang);
     ui = getHomeLabels(lang);
     ja = lang === 'ja';
+    special = ja && window.appFilms ? window.yearEnd2026 : null;
     document.documentElement.lang = homeLanguageTag(lang);
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.title = 'TakeKApp · ' + txt.apps;
@@ -131,11 +132,15 @@ function card(app) {
             </div>
             <p>${esc(app.short)}</p>
         </div>
+        ${ja && window.appFilms ? appFilms.button(app) : ''}
     </article>`;
 }
 
 function listing() {
-    $('#collection').innerHTML = `<div class="bar"><h2>${txt.apps}<span class="count">${items.length}</span></h2></div>
+    $('#collection').innerHTML = `<div class="bar">
+        <h2>${txt.apps}<span class="count">${items.length}</span></h2>
+        ${special?.filters() ?? ''}
+        </div>
         <div class="cards wide">${items.map(card).join('')}</div>`;
 }
 
@@ -196,6 +201,8 @@ function render() {
         '<dialog id="app-preview" aria-labelledby="app-title"></dialog>';
     listing();
     slideEvents();
+    special?.mount(deckAbort.signal);
+    if (ja) window.appFilms?.mount(deckAbort.signal);
     for (const dlg of document.querySelectorAll('dialog')) {
         dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
         dlg.addEventListener('close', schedule);

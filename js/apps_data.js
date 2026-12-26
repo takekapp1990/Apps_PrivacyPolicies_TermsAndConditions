@@ -1,6 +1,74 @@
 
 const appsData = [
     {
+        "id": "FutariKotae",
+        "icon": "/FutariKotae/ja/landing/icon.png",
+        "android": "https://play.google.com/store/apps/details?id=com.PairPlay.takekapp1990.prod",
+        "ios": "https://apps.apple.com/app/id6841716505",
+        "locales": {
+            "ja": {
+                "title": "ふたりの答え",
+                "description": "ふたりの答えは、恋人や友だちと同じ質問に4択で答えて見せ合うゲームアプリ。選んだ理由を話すうちに、相手の好みや価値観が見えてきます。",
+                "lp": "/FutariKotae/ja/landing_page_ja.html"
+            },
+            "en": {
+                "title": "Tell Me Yours",
+                "description": "A four-choice game for couples and friends. Compare answers and see a new side of each other.",
+                "lp": "/FutariKotae/en/landing_page_en.html"
+            },
+            "es": {
+                "title": "Test de Afinidad para Dos",
+                "description": "Un juego de cuatro opciones para parejas y amigos. Comparen sus respuestas y descubran algo nuevo del otro.",
+                "lp": "/FutariKotae/es/landing_page_es.html"
+            },
+            "ko": {
+                "title": "둘의 가치관 테스트",
+                "description": "연인이나 친구와 각자 네 가지 중 하나를 골라 답을 공개해요. 상대의 새로운 면을 발견할지도 몰라요!",
+                "lp": "/FutariKotae/ko/landing_page_ko.html"
+            },
+            "zh_CN": {
+                "title": "双人默契测试：价值观问答",
+                "description": "和恋人或朋友各选一个答案，再一起揭晓。说不定会发现对方意想不到的一面！",
+                "lp": "/FutariKotae/zh/landing_page_zh.html"
+            },
+            "zh_TW": {
+                "title": "你選了哪個？",
+                "description": "和情人或朋友各選一個答案，再一起揭曉。說不定會發現對方意想不到的一面！",
+                "lp": "/FutariKotae/zh-Hant/landing_page_zh-Hant.html"
+            },
+            "pt": {
+                "title": "Teste de Afinidade a Dois",
+                "description": "Um jogo de quatro alternativas para casais e amigos. Comparem as respostas e descubram um lado novo um do outro.",
+                "lp": "/FutariKotae/pt-BR/landing_page_pt-BR.html"
+            },
+            "fr": {
+                "title": "T’as choisi quoi ?",
+                "description": "En couple ou entre amis, choisissez parmi quatre réponses, puis comparez-les. Vous pourriez vous surprendre !",
+                "lp": "/FutariKotae/fr/landing_page_fr.html"
+            },
+            "th": {
+                "title": "เกมวัดความเข้ากันได้",
+                "description": "ต่างคนต่างเลือกหนึ่งในสี่คำตอบ แล้วเปิดให้กันดู อาจได้เห็นอีกมุมของอีกฝ่ายที่ไม่เคยรู้!",
+                "lp": "/FutariKotae/th/landing_page_th.html"
+            },
+            "id": {
+                "title": "Kamu pilih apa?",
+                "description": "Pilih satu dari empat jawaban, lalu lihat pilihan masing-masing. Siapa tahu kamu menemukan sisi lain dari dia!",
+                "lp": "/FutariKotae/id/landing_page_id.html"
+            },
+            "vi": {
+                "title": "Trắc Nghiệm Độ Hợp Nhau",
+                "description": "Mỗi người chọn một trong bốn đáp án rồi cho nhau xem. Biết đâu bạn sẽ khám phá một khía cạnh mới của người kia!",
+                "lp": "/FutariKotae/vi/landing_page_vi.html"
+            },
+            "ms": {
+                "title": "Awak pilih apa?",
+                "description": "Pilih satu daripada empat jawapan, kemudian bandingkan pilihan. Mungkin ada sisi dirinya yang baru kamu kenal!",
+                "lp": "/FutariKotae/ms/landing_page_ms.html"
+            }
+        }
+    },
+    {
         "id": "VersaMemo",
         "icon": "/VersaMemo/images/app_icon.png",
         "android": "https://play.google.com/store/apps/details?id=com.takekapp.versamemo.prod",

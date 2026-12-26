@@ -233,6 +233,7 @@ html[dir=rtl] .deck .art { left:59%;right:0 }
 
 /* Individual LP palettes */
 .deck [data-app="SharedDice"] { --bg:#bedcff; --accent:#205bbc; }
+.deck [data-app="FutariKotae"] { --bg:#ffe1d3; --accent:#923959; }
 .deck [data-app="GoodLuckMaker"] { --bg:#ffd7e8; --accent:#ab3969; }
 .deck [data-app="FlagMemoryAwaAwaPon"] { --bg:#c3edff; --accent:#1063a0; }
 .deck [data-app="NemuCue"] { --bg:#cfd3ff; --accent:#414584; }
@@ -375,6 +376,14 @@ html[dir=rtl] .deck .pitch-title h2 { text-align:right; }
 }
 
 /* Keep the palette tied to the artwork, independent of order and language. */
+.card[data-app="FutariKotae"]             { --card-tone:#db7380; }
+.card[data-app="FutariKotae"] .cover {
+    background:radial-gradient(circle at 15% 26%, #ffffff7d 0 4%, transparent 4.5%),
+               radial-gradient(circle at 82% 72%, #ffffff8a 0 6%, transparent 6.5%),
+               radial-gradient(ellipse at 50% 98%, #ffffff8c 0 19%, transparent 20%),
+               linear-gradient(115deg,#ffebcd,#ffd3df);
+}
+.card[data-app="FutariKotae"] .cover img { aspect-ratio:1080/384; object-fit:contain; padding:3px; }
 .card[data-app="NumberPlaceHint"]         { --card-tone: #365cd5; }
 .card[data-app="FunTopics"]               { --card-tone: #f49550; }
 .card[data-app="PostDrafts"]              { --card-tone: #b97a29; }

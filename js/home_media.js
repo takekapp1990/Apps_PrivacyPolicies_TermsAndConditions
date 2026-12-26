@@ -1,6 +1,76 @@
 // Image digits map to official screenshot thumbnails in commonImages/home/shots.
 // e.g. "02" uses <id>-<language>0.webp and <id>-<language>2.webp.
 const homeMedia = {
+    "FutariKotae": {
+        "short": "恋人や友だちと4択で答え合わせ。ふたりの一致率と、意外な違いがわかります。",
+        "cover": "/FutariKotae/ja/landing/card-mascots.webp",
+        "stores": {
+            "ja": {
+                "ios": "https://apps.apple.com/jp/app/id6841716505",
+                "android": "https://play.google.com/store/apps/details?id=com.PairPlay.takekapp1990.prod&hl=ja&gl=JP",
+                "terms": "https://takekapp.com/FutariKotae/ja/terms_and_conditions_ja.html",
+                "privacy": "https://takekapp.com/FutariKotae/ja/privacy_policy_ja.html"
+            },
+            "en": {
+                "terms": "https://takekapp.com/FutariKotae/en/terms_and_conditions_en.html",
+                "privacy": "https://takekapp.com/FutariKotae/en/privacy_policy_en.html"
+            },
+            "es": {
+                "terms": "https://takekapp.com/FutariKotae/es/terms_and_conditions_es.html",
+                "privacy": "https://takekapp.com/FutariKotae/es/privacy_policy_es.html"
+            },
+            "ko": {
+                "terms": "https://takekapp.com/FutariKotae/ko/terms_and_conditions_ko.html",
+                "privacy": "https://takekapp.com/FutariKotae/ko/privacy_policy_ko.html"
+            },
+            "zh_CN": {
+                "terms": "https://takekapp.com/FutariKotae/zh/terms_and_conditions_zh.html",
+                "privacy": "https://takekapp.com/FutariKotae/zh/privacy_policy_zh.html"
+            },
+            "zh_TW": {
+                "terms": "https://takekapp.com/FutariKotae/zh-Hant/terms_and_conditions_zh-Hant.html",
+                "privacy": "https://takekapp.com/FutariKotae/zh-Hant/privacy_policy_zh-Hant.html"
+            },
+            "pt": {
+                "terms": "https://takekapp.com/FutariKotae/pt-BR/terms_and_conditions_pt-BR.html",
+                "privacy": "https://takekapp.com/FutariKotae/pt-BR/privacy_policy_pt-BR.html"
+            },
+            "fr": {
+                "terms": "https://takekapp.com/FutariKotae/fr/terms_and_conditions_fr.html",
+                "privacy": "https://takekapp.com/FutariKotae/fr/privacy_policy_fr.html"
+            },
+            "th": {
+                "terms": "https://takekapp.com/FutariKotae/th/terms_and_conditions_th.html",
+                "privacy": "https://takekapp.com/FutariKotae/th/privacy_policy_th.html"
+            },
+            "id": {
+                "terms": "https://takekapp.com/FutariKotae/id/terms_and_conditions_id.html",
+                "privacy": "https://takekapp.com/FutariKotae/id/privacy_policy_id.html"
+            },
+            "vi": {
+                "terms": "https://takekapp.com/FutariKotae/vi/terms_and_conditions_vi.html",
+                "privacy": "https://takekapp.com/FutariKotae/vi/privacy_policy_vi.html"
+            },
+            "ms": {
+                "terms": "https://takekapp.com/FutariKotae/ms/terms_and_conditions_ms.html",
+                "privacy": "https://takekapp.com/FutariKotae/ms/privacy_policy_ms.html"
+            }
+        },
+        "images": {
+            "ja": "012",
+            "en": "012",
+            "es": "012",
+            "ko": "012",
+            "zh_CN": "012",
+            "zh_TW": "012",
+            "pt": "012",
+            "fr": "012",
+            "th": "012",
+            "id": "012",
+            "vi": "012",
+            "ms": "012"
+        }
+    },
     "NumberPlaceHint": {
         "short": "紙のナンプレをカメラで読み取ると、次の一手とその理由がわかります。",
         "trial": "learn/play.html",

@@ -33,6 +33,25 @@ for (const language of Object.keys(homeLocales)) {
     assert(appsData.some(app => app.locales[language]), language);
 }
 const requireFile = path => assert(files.has(path), 'Missing or incorrectly capitalized file: ' + path);
+// Only cards with a published clip should expose a video button. The
+// seasonal feature is deliberately absent from the card test.
+const films = runInNewContext(read('js/app_films.js') + '\n;window.appFilms', {
+    window: {}, appName: app => app.title, esc: String, ic: () => ''
+});
+const clips = [...files].filter(file => /^media\/apps\/[^/]+\.mp4$/.test(file));
+const linkedClips = [];
+// Read the movie header of the fast-start MP4s without a separate media dependency.
+function filmSeconds(file) {
+    const data = readFileSync(root + file);
+    const header = data.indexOf('mvhd');
+    assert(header > 0 && header < data.indexOf('mdat'), file + ' needs fast-start metadata');
+    const version = data[header + 4];
+    assert(version === 0 || version === 1, file);
+    const scaleOffset = header + (version === 0 ? 16 : 24);
+    const duration = version === 0 ? data.readUInt32BE(scaleOffset + 4) :
+        Number(data.readBigUInt64BE(scaleOffset + 4));
+    return Math.round(duration / data.readUInt32BE(scaleOffset));
+}
 let count = 0;
 for (const {id, locales} of appsData) {
     const media = homeMedia[id];
@@ -43,6 +62,18 @@ for (const {id, locales} of appsData) {
         }
     }
     requireFile('commonImages/home/icons/' + id + '.webp');
+    if (media.cover) requireFile(media.cover.slice(1));
+    if (locales.ja) {
+        const button = films.button({id, title: locales.ja.title});
+        if (button) {
+            assert(button.includes('data-app-film="' + id + '"') && !button.includes('data-film-time'), id);
+            const path = 'media/apps/' + id + '.mp4';
+            const seconds = filmSeconds(path);
+            assert(button.includes('>' + seconds + '秒</button>'), 'Visible duration ' + id);
+            assert(button.includes('消音で再生（' + seconds + '秒）'), 'Accessible duration ' + id);
+            linkedClips.push(path);
+        }
+    }
     for (const [language, copy] of Object.entries(locales)) {
         assert(homeLocales[language] && homePitches[id][language].trim() && copy.title, id + '/' + language);
         const lp = new URL(copy.lp, url);
@@ -58,4 +89,6 @@ for (const {id, locales} of appsData) {
         count++;
     }
 }
+sameKeys(linkedClips, clips);
+console.log('Checked', linkedClips.length, 'individual Japanese app films.');
 console.log('Checked', appIds.length, 'apps and', count, 'localized app entries in', Object.keys(homeLocales).length, 'languages.');

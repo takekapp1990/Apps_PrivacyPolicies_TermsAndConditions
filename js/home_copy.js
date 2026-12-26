@@ -1,6 +1,20 @@
 // Cards use the localized hero pitch unless they have their own description.
 // A vertical bar marks an intentional line break in compact Japanese copy.
 const homePitches = {
+    "FutariKotae": {
+        "ja": "同じ質問に、ふたりは何を選ぶ？|せーので答え合わせ。",
+        "en": "One question, four choices. Will you pick the same one?",
+        "es": "Una pregunta, cuatro opciones. ¿Elegirán la misma?",
+        "ko": "같은 질문에 각자 답을 고르고 동시에 공개해 봐요.",
+        "zh_CN": "同一道题，四个选项。你们会选一样的吗？",
+        "zh_TW": "同一道題，四個選項。你們會選一樣的嗎？",
+        "pt": "Uma pergunta, quatro opções. Vocês vão escolher a mesma?",
+        "fr": "Une question, quatre réponses. Ferez-vous le même choix ?",
+        "th": "หนึ่งคำถาม สี่ตัวเลือก เราสองคนจะเลือกเหมือนกันไหม?",
+        "id": "Satu pertanyaan, empat pilihan. Jawaban kalian sama nggak?",
+        "vi": "Một câu hỏi, bốn lựa chọn. Hai bạn sẽ chọn giống nhau chứ?",
+        "ms": "Satu soalan, empat pilihan. Adakah jawapan kamu berdua sama?"
+    },
     "TimesTablesMemoryAwaAwaPon": {
         "ja": "答えの大きい式はどっち？|遊びながら暗算の練習。",
         "en": "Which answer is bigger? Practise mental math as you play.",
@@ -80,7 +94,8 @@ const homePitches = {
     },
     "PostDrafts": {
         "ja": "文字数を確かめながら、|SNSの投稿を下書き。",
-        "en": "Draft your social posts with a live character count."
+        "en": "Draft your social posts with a live character count.",
+        "pt": "Prepare posts, conte caracteres e reutilize suas hashtags."
     },
     "GoodLuckMaker": {
         "ja": "今日できたことをひとつ。|自分をほめる日記をつけよう。",
@@ -190,7 +205,13 @@ const homePitches = {
     },
     "AwaAwaPon": {
         "ja": "入れ替わったのはだれ？|ミニゲームで記憶力を試そう。",
-        "en": "Spot the swaps and match pairs in memory mini-games."
+        "en": "Spot the swaps and match pairs in memory mini-games.",
+        "de": "Finde Paare und verfolge Blasen in vier kleinen Spielen.",
+        "es": "Encuentra parejas y sigue las burbujas en juegos de memoria.",
+        "ko": "짝을 찾고 거품을 따라가며 기억력과 집중력을 시험해 봐요.",
+        "pt": "Forme pares e siga as bolhas em jogos de memória.",
+        "zh_CN": "翻牌配对、追踪泡泡，考考你的记忆力和专注力。",
+        "zh_TW": "翻牌配對、追蹤泡泡，考考你的記憶力和專注力。"
     },
     "KanjiAwaAwaPon": {
         "ja": "「海月」ってどう読む？|難読漢字をクイズで覚えよう。"

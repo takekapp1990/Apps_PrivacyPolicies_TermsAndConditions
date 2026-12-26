@@ -2,7 +2,7 @@
 
 // Shared display order for the carousel and cards. Each language skips unavailable apps.
 const featureOrder = [
-    'NumberPlaceHint', 'FunTopics', 'GoodLuckMaker',
+    'FutariKotae', 'NumberPlaceHint', 'FunTopics', 'GoodLuckMaker',
     'SharedDice', 'NemuCue', 'FlagMemoryAwaAwaPon',
     'Meiro25MojiQuiz', 'VersaMemo', 'KanjiAwaAwaPon',
     'MyDreams100', 'LoanManagement', 'TimesTablesMemoryAwaAwaPon',
@@ -16,7 +16,7 @@ for (const oldKey of ['cards', 'trials']) {
     if (params.has(oldKey)) setParam(oldKey, null);
 }
 let deckAbort, timer, lastTime = 0, elapsed = 0, onScreen = true, mouseReading = false, current = -1;
-const slideDuration = () => current === 0 ? 5500 : 7000;
+const slideDuration = () => current === 0 ? (special?.duration ?? 5500) : 7000;
 const pauseIcon = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.3"/><rect x="14" y="4" width="5" height="16" rx="1.3"/></svg>';
 
 function setParam(key, value) {
@@ -36,6 +36,7 @@ function appName(app) {
 
 function panelContents(app) {
     if (!app) {
+        if (special) return special.hero();
         return `<div class="sky-art"></div>
           <div class="wrap lead">
             <h1>${esc(ui.lead)}${ja || lang.startsWith('zh') ? '' : ' '}<em>${esc(ui.emphasis)}</em></h1>
@@ -66,7 +67,7 @@ function panelContents(app) {
 
 function intro() {
     const panels = slides.map((app, i) => `
-        <div class="panel ${app ? 'spot' : 'sky'}" data-app="${app?.id || 'TakeKApp'}" role="group"
+        <div class="panel ${app ? 'spot' : special ? 'film-hero' : 'sky'}" data-app="${app?.id || 'TakeKApp'}" role="group"
              aria-label="${esc(app?.title || 'TakeKApp')} · ${i+1} / ${slides.length}" inert aria-hidden="true">
           ${panelContents(app)}
         </div>`);
