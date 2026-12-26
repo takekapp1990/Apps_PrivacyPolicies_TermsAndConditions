@@ -8,7 +8,7 @@
 `Tificat/images/screen_shots/` 配下に、追加する言語コードのフォルダ（例：`it`）を作成し、その中にスクリーンショット画像一式を配置してください。
 
 対象となる画像名（連番ロジックは必ず今のものと一致させてください）：
-- `0_APP_IPHONE_67_0.png` 〜 `6_APP_IPHONE_67_6.png` まで計7枚
+- `0_APP_IPHONE_67_0.webp` 〜 `6_APP_IPHONE_67_6.webp` までの7枚と、AIキャラクターの設定画面 `tone_settings_screenshot.webp` の計8枚（可逆圧縮のWebP）
 
 ## 2. テンプレート（英語版LP）への「言語切り替えプルダウン」の追記
 自動生成スクリプトは、`en/landing_page_en.html` を**マスタテンプレート**として読み込みます。

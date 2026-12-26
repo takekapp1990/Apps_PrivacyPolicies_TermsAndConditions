@@ -5,7 +5,7 @@ copy are explicit catalogs; app names and common controls reuse existing sources
 """
 from pathlib import Path
 from html.parser import HTMLParser
-import argparse, html, json, re, shutil
+import argparse, html, json, re
 from number_place_translations import PACKS as LEARNING
 from number_place_lp_translations import PACKS, KEYS
 
@@ -85,7 +85,7 @@ class Translator(HTMLParser):
     country={'en':'us','ar':'sa','da':'dk','hi':'in','ko':'kr','sv':'se','uk':'ua','zh_CN':'cn','zh_TW':'tw'}.get(self.code,self.code)
     value=f'https://apps.apple.com/{country}/app/id6758233715'
    if '/images/lp/ja/' in value:value=value.replace('/images/lp/ja/','/images/lp/'+self.code+'/')
-   if value=='../images/screen_shots/ja/resized_slide_004.png':value=self.images[3]
+   if value=='../images/screen_shots/ja/resized_slide_004.webp':value=self.images[3]
    if '/badgeiOSAppStore/' in value:value='../../commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg'
    if '/badgeAndroid/' in value:value='../../commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png'
   return key+'="'+esc(value)+'"'
@@ -126,6 +126,7 @@ def head(code,title,description,image,brand):
 
 
 def build(app_root):
+ from PIL import Image
  assert set(PACKS)==set(LANGS)-{'ja'}
  source=(ROOT/'NumberPlaceHint/ja/landing_page_ja.html').read_text()
  body=source[source.index('<body'):]
@@ -157,7 +158,9 @@ def build(app_root):
    description=copy['10']+' '+copy['11']
    target=ROOT/f'NumberPlaceHint/images/lp/{code}';target.mkdir(exist_ok=True)
    for number,name in [('01','hint-explanation'),('02','image-scan'),('03','technique-practice'),('06','gameplay')]:
-    shutil.copyfile(app_root/f'ios/fastlane/screenshots/{STORE[code]}/{number}_IPHONE_67.png',target/(name+'.png'))
+    with Image.open(app_root/f'ios/fastlane/screenshots/{STORE[code]}/{number}_IPHONE_67.png') as image:
+     image.save(target/(name+'.webp'), 'WEBP', lossless=True, method=3, exact=True,
+                icc_profile=image.info.get('icc_profile', b''))
   rendered=rendered.replace('</body>','<script type="application/json" id="lp-messages">'+json.dumps(messages,ensure_ascii=False).replace('<','\\u003c')+'</script>\n</body>')
   page.write_text(head(code,title,description,image,app['appName'])+rendered)
  print('Built 22 localized landing pages, with 5 localized screenshots each.')

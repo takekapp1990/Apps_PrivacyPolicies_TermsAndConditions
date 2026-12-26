@@ -1,1 +1,5 @@
 theme: jekyll-theme-slate
+
+# MemoWinkAlbum landing pages use the MP4 in each locale directory.
+exclude:
+  - "MemoWinkAlbum/images/screen_shots/*/animated_screenshot.gif"
