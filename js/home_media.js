@@ -578,10 +578,17 @@ const homeMedia = {
                 "ios": "https://apps.apple.com/jp/app/%E6%A5%BD%E3%81%97%E3%81%84%E7%B5%B1%E8%A8%88%E5%AD%A6/id1563891317",
                 "terms": "https://takekapp.com/LearningStatistics/ja/terms_and_conditions_ja.html",
                 "privacy": "https://takekapp.com/LearningStatistics/ja/privacy_policy_ja.html"
+            },
+            "en": {
+                "android": "https://play.google.com/store/apps/details?id=com.learning_statistics_takekapp.takekapp1990.prod&hl=en",
+                "ios": "https://apps.apple.com/app/id1563891317?l=en-US",
+                "terms": "https://takekapp.com/LearningStatistics/en/terms_and_conditions_en.html",
+                "privacy": "https://takekapp.com/LearningStatistics/privacy_policy_en.html"
             }
         },
         "images": {
-            "ja": ""
+            "ja": "",
+            "en": ""
         }
     }
 };

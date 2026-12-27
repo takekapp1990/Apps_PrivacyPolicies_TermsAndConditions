@@ -493,6 +493,11 @@ const appsData = [
                 title: '楽しい統計学',
                 description: '無料で統計学が楽しく学べるアプリ',
                 lp: 'https://takekapp.com/LearningStatistics/ja/app_introduction.html'
+            },
+            en: {
+                title: 'Fun Statistics: Learn Visually',
+                description: 'Learn statistics with everyday examples, practice questions and experiments you can try yourself.',
+                lp: 'https://takekapp.com/LearningStatistics/en/app_introduction.html'
             }
         }
     },
