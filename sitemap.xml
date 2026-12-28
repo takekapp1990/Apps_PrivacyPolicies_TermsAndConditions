@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://takekapp.com/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://takekapp.com/AwaAwaPon/en/landing_page_en.html</loc>
@@ -258,7 +258,7 @@
   </url>
   <url>
     <loc>https://takekapp.com/LearningStatistics/en/terms_and_conditions_en.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://takekapp.com/LearningStatistics/ja/app_introduction.html</loc>
@@ -266,15 +266,15 @@
   </url>
   <url>
     <loc>https://takekapp.com/LearningStatistics/ja/privacy_policy_ja.html</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://takekapp.com/LearningStatistics/ja/terms_and_conditions_ja.html</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://takekapp.com/LearningStatistics/privacy_policy_en.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://takekapp.com/LoanManagement/ja/columns/</loc>
@@ -2362,6 +2362,18 @@
   </url>
   <url>
     <loc>https://takekapp.com/LearningStatistics/ja/mean-and-median.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://takekapp.com/LearningStatistics/es/app_introduction.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://takekapp.com/LearningStatistics/es/privacy_policy_es.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://takekapp.com/LearningStatistics/es/terms_and_conditions_es.html</loc>
     <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>
