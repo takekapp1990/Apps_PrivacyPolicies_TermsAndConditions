@@ -21,7 +21,8 @@
   function revealResponse(panel) {
     requestAnimationFrame(() => {
       const bottom = panel.getBoundingClientRect().bottom;
-      if (bottom > innerHeight) window.scrollBy(0, bottom - innerHeight + 10);
+      const available = innerHeight - (document.querySelector('.store-dock')?.offsetHeight || 0);
+      if (bottom > available) window.scrollBy(0, bottom - available + 10);
     });
   }
   function quiz(id, correct, explain) {

@@ -1,0 +1,28 @@
+.store-dock { display: none }
+
+@media screen and (max-width: 767px) {
+  html:has(.store-dock:not([hidden])) {
+    scroll-padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+  .store-dock:not([hidden]) {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: #fff;
+    border-top: 1px solid #d3e6f4;
+    box-shadow: 0 -4px 16px #142e5210;
+  }
+  .store-dock a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    border-radius: 7px;
+  }
+  .store-dock img { width: auto; height: min(13vw, 42px) }
+  body:has(dialog[open]) .store-dock { display: none }
+}

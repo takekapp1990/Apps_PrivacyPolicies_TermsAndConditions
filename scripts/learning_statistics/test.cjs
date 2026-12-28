@@ -234,6 +234,39 @@ async function checkArticle(p,lang,other,name) {
   await p.locator('label[for=graph]').click();
 }
 
+async function checkStoreDock(p, width) {
+  const dock = p.locator('.store-dock');
+  assert.equal(await dock.count(), 1);
+  assert(await dock.isHidden());
+  await p.locator('.hero + section').evaluate(section => section.scrollIntoView());
+  await p.waitForSelector('.store-dock:not([hidden])', {state:'attached'});
+  if (width < 768) {
+    await dock.waitFor();
+    const rect = await dock.boundingBox();
+    assert.equal(rect.y + rect.height, p.viewportSize().height);
+    assert.equal(rect.width, width);
+    const destinations = links => links.map(a => a.href);
+    assert.deepEqual(await dock.locator('a').evaluateAll(destinations),
+      await p.locator('.hero .stores a').evaluateAll(destinations));
+    for (const link of await dock.locator('a').all()) {
+      await link.evaluate(a => a.addEventListener('click', e => e.preventDefault(), {once:true}));
+      await link.click();
+    }
+    const clicks = await p.evaluate(() => window.dataLayer.filter(
+      e => e[1] === 'app_store_click' && e[2].link_position === 'mobile_dock'
+    ).map(e => e[2].store_name));
+    assert.deepEqual(clicks, ['app_store','google_play']);
+  } else {
+    assert(await dock.isHidden());
+  }
+  await p.locator('#download').evaluate(section => section.scrollIntoView());
+  await dock.waitFor({state:'hidden'});
+  await p.locator('#tour').evaluate(section => section.scrollIntoView());
+  if (width < 768) await dock.waitFor();
+  await p.evaluate(() => scrollTo(0, 0));
+  await dock.waitFor({state:'hidden'});
+}
+
 async function check(browser,lang,width) {
   const ja = lang === 'ja', other = ja?'en':'ja';
   const name = lang+' '+width;
@@ -296,6 +329,7 @@ async function check(browser,lang,width) {
   assert.deepEqual(events.map(e=>e.link_position),['hero','hero','download','download']);
   assert.deepEqual(events.map(e=>e.store_name),['app_store','google_play','app_store','google_play']);
   assert(events.every(e=>e.lp_language===lang && e.app_name==='LearningStatistics'));
+  await checkStoreDock(p,width);
   await checkLibrary(p,lang,other,name);
   await p.locator('.hero .read').click();
   assert.equal(p.url(),url+'#path');
@@ -366,6 +400,10 @@ async function check(browser,lang,width) {
   await p.locator('#purchases[open]').waitFor();
   await p.goto(url+'#experiment');
   await p.locator('#flip').waitFor();
+  if (lang === 'ja' && [320,390,768].includes(width)) {
+    await p.goto(base+'es/app_introduction.html');
+    await checkStoreDock(p,width);
+  }
   console.log(name,'OK, initial images (bytes)', initial);
   await p.close();
 }

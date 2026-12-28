@@ -106,3 +106,10 @@ NODE_PATH="$APP/marketing/node_modules" node scripts/learning_statistics/cards.c
 ## スペイン語の紹介ページ
 
 日英の紹介ページからスペイン語の紹介ページに移動できます。入門記事は日英だけです。スペイン語の紹介ページは Flutter 側の `node marketing/landing/build.cjs` で生成し、`build/landing/site/LearningStatistics/` の `es/app_introduction.html`、`images/es/`、`landing.css`、`coins.js` を反映します。規約・ポリシーはサイト側で管理します。両OSで3言語版の一般配信を確認後に、日英とスペイン語の生成コマンドの両方で `--released` を指定してください。
+
+## スマートフォンの固定ストアバッジ
+
+3言語の紹介ページで、幅767px以下のときに冒頭のセクションを通過すると、画面下にストアバッジを表示します。ダウンロード欄が見えたときと、画面の拡大表示中は非表示です。コラムは対象外です。
+
+- `LearningStatistics/store-dock.js` が冒頭のリンクを再利用します。共通計測の `app_store_click` の `link_position` は `mobile_dock` です。表示幅やホームバーの余白は `store-dock.css`、ミニ体験の回答後のスクロールは `statistics.js` にあります。
+- スペイン語の紹介ページをFlutter側から更新した後も、サイト側の `build.cjs` を実行してください。3言語の紹介ページに共通のCSSとJSを組み込みます。再生成後に同じオプションと `--check` で確認できます。

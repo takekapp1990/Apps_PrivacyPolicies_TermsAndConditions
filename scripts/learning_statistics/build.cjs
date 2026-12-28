@@ -152,7 +152,18 @@ function save(data,kind,body) {
     articleStyle:kind==='app'?'':'<link rel="stylesheet" href="'+data.root+'article.css">',
     jsonSchema:JSON.stringify(schema(context,kind),null,2).replaceAll('<','\\u003c'),body
   }).replace(/^ +$/gm,'')+'\n';
-  const file = path.join(output,data.lang,data.filename);
+  writePage(path.join(output,data.lang,data.filename),html);
+}
+
+// The Spanish landing page comes from Flutter. Reapply the same site-only assets
+// after refreshing that page, without taking ownership of its copy.
+function writePage(file,html) {
+  if (path.basename(file) === appFile) {
+    const dock = '  <link rel="stylesheet" href="../store-dock.css">\n' +
+      '  <script defer src="../store-dock.js"></script>\n';
+    assert(html.includes('</head>'), 'Missing head in '+file);
+    html = html.replace(dock,'').replace('</head>',dock+'</head>');
+  }
   if (args.includes('--check')) assert(fs.readFileSync(file,'utf8')===html,'Stale '+file);
   else {
     fs.mkdirSync(path.dirname(file),{recursive:true});
@@ -207,3 +218,6 @@ for (const lang of Object.keys(copy)) {
     }));
   }
 }
+
+const spanish = path.join(output,'es',appFile);
+if (fs.existsSync(spanish)) writePage(spanish,fs.readFileSync(spanish,'utf8'));
