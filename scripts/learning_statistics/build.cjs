@@ -96,7 +96,7 @@ function schema(data, kind) {
   if (kind === 'app') return {
     '@context':'https://schema.org', '@type':'SoftwareApplication',
     name, alternateName:copy[data.other].brand, applicationCategory:'EducationalApplication',
-    operatingSystem:'Android, iOS', inLanguage:state==='preview'?['ja']:['ja','en','es'],
+    operatingSystem:'Android, iOS', inLanguage:state==='preview'?['ja','en']:['ja','en','es'],
     description:schemaText, url, image:base+'images/landing/icon.png',
     offers:{'@type':'Offer',price:'0',priceCurrency:currency}, author
   };
