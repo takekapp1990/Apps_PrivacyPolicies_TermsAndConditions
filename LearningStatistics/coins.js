@@ -1,7 +1,26 @@
 // Simulate one set at a time in the browser. No persistence or network requests.
 (() => {
-  const ja = document.documentElement.lang === 'ja';
-  const faces = ja ? ['表', '裏'] : ['H', 'T'];
+  const text = {
+    ja: {
+      faces: ['表', '裏'], again: 'もう一度投げる',
+      score: heads => '10回のうち、表は' + heads + '回',
+      chance: '表がちょうど5回出る確率は約25%です。',
+      sets: (matches, rounds) => rounds + 'セット中、表が5回出たのは' + matches + 'セットです。',
+    },
+    en: {
+      faces: ['H', 'T'], again: 'Flip again',
+      score: heads => heads + (heads === 1 ? ' head' : ' heads') + ' out of 10',
+      chance: 'With a fair coin, you get exactly five heads in about 1 out of 4 sets of ten. ',
+      sets: (matches, rounds) => 'You got five in ' + matches + ' of ' + rounds + ' sets.',
+    },
+    es: {
+      // "Cara" and "cruz" share their first letter.
+      faces: ['C', 'X'], again: 'Lanzar otra vez',
+      score: heads => heads + (heads === 1 ? ' cara' : ' caras') + ' en 10 lanzamientos',
+      chance: 'Con una moneda equilibrada, salen justo 5 caras en aproximadamente 1 de cada 4 series de 10 lanzamientos. ',
+      sets: (matches, rounds) => 'Te salieron 5 caras en ' + matches + ' de ' + rounds + ' series.',
+    },
+  }[document.documentElement.lang];
   const button = document.getElementById('flip');
   const result = document.getElementById('result');
   const coins = Array.from({length: 10}, () => {
@@ -16,19 +35,16 @@
     let heads = 0;
     for (const coin of coins) {
       const head = Math.random() < 0.5;
-      coin.textContent = head ? faces[0] : faces[1];
+      coin.textContent = head ? text.faces[0] : text.faces[1];
       coin.classList.toggle('tails', !head);
       if (head) heads++;
     }
     rounds++;
     if (heads === 5) matches++;
     const score = document.createElement('strong');
-    score.textContent = ja ? '10回のうち、表は' + heads + '回'
-      : heads + (heads === 1 ? ' head' : ' heads') + ' out of 10';
-    result.replaceChildren(score, ja ? '表がちょうど5回出る確率は約25%です。'
-      : 'With a fair coin, you get exactly five heads in about 1 out of 4 sets of ten. ');
-    if (rounds > 1) result.append(ja ? rounds + 'セット中、表が5回出たのは' + matches + 'セットです。'
-      : 'You got five in ' + matches + ' of ' + rounds + ' sets.');
-    button.textContent = ja ? 'もう一度投げる' : 'Flip again';
+    score.textContent = text.score(heads);
+    result.replaceChildren(score, text.chance);
+    if (rounds > 1) result.append(text.sets(matches, rounds));
+    button.textContent = text.again;
   });
 })();

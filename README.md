@@ -96,10 +96,10 @@ SNS投稿の下書き管理を効率化。文字数カウント、ハッシュ�
   * takekapp1990@gmail.com
 
 ## 楽しい統計学
-<img src="https://takekapp.com/LearningStatistics/images/512.png" width="100" alt="アプリアイコン">
-無料で統計学が楽しく学べるアプリ
+<img src="https://takekapp.com/LearningStatistics/images/landing/icon.png" width="100" alt="アプリアイコン">
+身近な例と図解で統計学の考え方を学び、練習問題や実験で確かめられます。
 
-* [アプリストアページ(android/iOS)](https://funlearningstatistics.page.link/85Up)
+* [App Store](https://apps.apple.com/app/id1563891317?l=ja) ・ [Google Play](https://play.google.com/store/apps/details?id=com.learning_statistics_takekapp.takekapp1990.prod&hl=ja)
 * [アプリ紹介ページ](https://takekapp.com/LearningStatistics/ja/app_introduction.html)
 * [利用規約](https://takekapp.com/LearningStatistics/ja/terms_and_conditions_ja.html)
 * [プライバシーポリシー](https://takekapp.com/LearningStatistics/ja/privacy_policy_ja.html)
@@ -149,6 +149,24 @@ SNS投稿の下書き管理を効率化。文字数カウント、ハッシュ�
 
 
 # Apps of English or Other Language
+
+## Fun Statistics: Learn Visually
+<img src="https://takekapp.com/LearningStatistics/images/landing/icon.png" width="100" alt="Fun Statistics app icon">
+Learn statistics with illustrated lessons, practice questions and hands-on experiments.
+
+* [App Introduction](https://takekapp.com/LearningStatistics/en/app_introduction.html)
+* [Terms of Use](https://takekapp.com/LearningStatistics/en/terms_and_conditions_en.html)
+* [Privacy Policy](https://takekapp.com/LearningStatistics/privacy_policy_en.html)
+* [Contact TakeKApp](mailto:takekapp1990@gmail.com)
+
+## Estadística divertida
+<img src="https://takekapp.com/LearningStatistics/images/landing/icon.png" width="100" alt="Icono de Estadística divertida">
+Aprende estadística con lecciones ilustradas, ejercicios y experimentos.
+
+* [Presentación de la app](https://takekapp.com/LearningStatistics/es/app_introduction.html)
+* [Términos de uso](https://takekapp.com/LearningStatistics/es/terms_and_conditions_es.html)
+* [Política de privacidad](https://takekapp.com/LearningStatistics/es/privacy_policy_es.html)
+* [Contacto](mailto:takekapp1990@gmail.com)
 
 ## Tificat
 <img src="https://takekapp.com/Tificat/images/app_icon.png" width="100" alt="app icon">
@@ -290,7 +308,7 @@ A collection of handy web tools. Various tools to streamline your daily tasks.
 
 ## 規約ページの共通ナビゲーション・他アプリ紹介
 
-既存の利用規約・プライバシーポリシーに、ホームへの案内と他アプリの紹介カードを静的HTMLで追加しています。規約本文は翻訳せず、日英・韓国語・簡体字・繁体字の既存ページを対象にします。転送専用ページ、legacy文書、公開前のPartyAmidaは対象外です。
+既存の利用規約・プライバシーポリシーに、ホームへの案内と他アプリの紹介カードを静的HTMLで追加しています。規約本文は翻訳せず、日英・韓国語・簡体字・繁体字の既存ページを対象にします。スペイン語は「楽しい統計学」だけで、対象のアプリは `scripts/app_discovery.json` の `limited_languages` で決めます。転送専用ページ、legacy文書、公開前のPartyAmidaは対象外です。
 
 ```sh
 python3 scripts/build_app_discovery.py

@@ -107,6 +107,7 @@ footer nav { margin-bottom: 1rem; }
 }
 @media (max-width: 48rem) {
   header nav :not([lang]) { display: none; }
+  header nav { gap: .5rem; }
   .split { grid-template-columns: 1fr; gap: 2rem; }
   .hero { background-size: auto, 24px 24px, 24px 24px, auto; }
   .intro { text-align: center; }
@@ -124,9 +125,12 @@ footer nav { margin-bottom: 1rem; }
   .tour figure { margin-top: 1.6rem; }
   footer nav { gap: .5rem 1rem; }
 }
+/* Two language buttons beside the app name. */
+@media (max-width: 30rem) {
+  header nav [lang] { padding: .45rem .7rem; }
+}
 @media (max-width: 24rem) {
   header { padding-block: .75rem; }
-  header nav [lang] { padding: .45rem .7rem; }
   .brand { font-size: 1.1rem; }
   .brand img { width: 2.2rem; }
   .small { font-size: .8rem; }

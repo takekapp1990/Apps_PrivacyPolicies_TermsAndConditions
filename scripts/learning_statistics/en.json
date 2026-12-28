@@ -89,25 +89,25 @@
   "blog": "Development Blog",
   "preview": {
     "description": "Preview Fun Statistics 1.1. Start with illustrated examples, learn to explain averages and read graphs, then try guided exercises. The current app is in Japanese.",
-    "schemaText": "A free, ad-supported app for learning statistics. English lessons and optional Premium purchases are coming in version 1.1.",
+    "schemaText": "A free, ad-supported app for learning statistics. English and Spanish lessons and optional Premium purchases are coming in version 1.1.",
     "priceInfo": "Version 1.1 preview. ",
     "questions": "Questions about version 1.1",
     "download": "Get the current Japanese version",
-    "downloadNote": "English lessons and optional Premium purchases are coming in version 1.1.",
+    "downloadNote": "English and Spanish lessons and optional Premium purchases are coming in version 1.1.",
     "availability": "The current app is free and in Japanese only.",
     "toolLabel": "Version 1.1 preview",
-    "storeNote": "English is coming in version 1.1. The current free app is in Japanese only."
+    "storeNote": "English and Spanish are coming in version 1.1. The current free app is in Japanese only."
   },
   "released": {
-    "description": "Learn statistics for beginners with pictures and everyday examples. Explore 194 lessons, 313 questions with explanations and 18 experiments in English or Japanese.",
+    "description": "Learn statistics for beginners with pictures and everyday examples. Explore 194 lessons, 313 questions with explanations and 18 experiments in English, Japanese or Spanish.",
     "schemaText": "Learn statistics through illustrated lessons, exercises and experiments. Free with ads and optional Premium purchases.",
     "priceInfo": "Free with ads · Optional in-app purchases",
     "questions": "Frequently asked questions",
     "download": "Try Fun Statistics",
-    "downloadNote": "Free with ads · Optional in-app purchases · English and Japanese",
-    "availability": "English and Japanese",
+    "downloadNote": "Free with ads · Optional in-app purchases · English, Japanese and Spanish",
+    "availability": "English, Japanese and Spanish",
     "toolLabel": "Try it in the app",
-    "storeNote": "Free with ads and optional purchases. Available in English and Japanese."
+    "storeNote": "Free with ads and optional purchases. Available in English, Japanese and Spanish."
   },
   "awardsEnd": "progress grow",
   "showTrial": "A sample result with six heads in ten flips",

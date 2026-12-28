@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estadística divertida: probabilidad y datos desde cero | TakeKApp</title>
+  <meta name="description" content="Conoce la próxima versión de Estadística divertida en español. Prueba el experimento de la moneda y explora las lecciones y los ejercicios.">
+  <link rel="canonical" href="https://takekapp.com/LearningStatistics/es/app_introduction.html">
+  <link rel="alternate" hreflang="en" href="https://takekapp.com/LearningStatistics/en/app_introduction.html">
+  <link rel="alternate" hreflang="ja" href="https://takekapp.com/LearningStatistics/ja/app_introduction.html">
+  <link rel="alternate" hreflang="es" href="https://takekapp.com/LearningStatistics/es/app_introduction.html">
+  <link rel="icon" type="image/png" href="../images/landing/icon.png">
+  <link rel="apple-touch-icon" href="../images/landing/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:title" content="Estadística divertida">
+  <meta property="og:description" content="¿Saldrán justo 5 caras en 10 lanzamientos? Haz tu predicción y pruébalo.">
+  <meta property="og:url" content="https://takekapp.com/LearningStatistics/es/app_introduction.html">
+  <meta property="og:image" content="https://takekapp.com/LearningStatistics/images/es/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Estadística divertida y su mascota azul, que lleva birrete">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Estadística divertida">
+  <meta name="twitter:description" content="Aprende estadística desde lo básico con ejemplos cotidianos y experimentos que puedes probar.">
+  <meta name="twitter:image" content="https://takekapp.com/LearningStatistics/images/es/share.png">
+  <meta name="twitter:image:alt" content="Estadística divertida y su mascota azul, que lleva birrete">
+  <link rel="stylesheet" href="../landing.css">
+  <link rel="stylesheet" href="/css/site_navigation.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org", "@type": "SoftwareApplication",
+    "name": "Estadística divertida", "alternateName": ["Fun Statistics", "楽しい統計学"],
+    "applicationCategory": "EducationalApplication", "operatingSystem": "Android, iOS",
+    "inLanguage": ["ja"],
+    "description": "La app gratuita está disponible en japonés. La versión 1.1 incluirá español, inglés y compras opcionales.",
+    "url": "https://takekapp.com/LearningStatistics/es/app_introduction.html",
+    "image": "https://takekapp.com/LearningStatistics/images/landing/icon.png",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    "author": {"@type": "Organization", "name": "TakeKApp", "url": "https://takekapp.com/"}
+  }
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VCS46ZTHC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-0VCS46ZTHC');
+  </script>
+  <script defer src="/js/app_store_analytics.js"></script>
+  <script defer src="../coins.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ir al contenido</a>
+  <header class="wrap">
+    <a class="brand" href="#main"><img src="../images/landing/icon.png" alt="" width="42" height="42">Estadística divertida</a>
+    <nav aria-label="Menú principal">
+      <a href="#experiment">Pruébalo</a>
+      <a href="#tour">La app por dentro</a>
+      <a href="#questions">Preguntas frecuentes</a>
+      <a href="../en/app_introduction.html" hreflang="en" lang="en">English</a>
+      <a href="../ja/app_introduction.html" hreflang="ja" lang="ja">日本語</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap split">
+        <div class="intro">
+          <h1>Empieza a entender la <span>estadística.</span></h1>
+          <p>¿Cuándo se vende más el café helado que el café caliente? Aprende paso a paso a leer un gráfico, resolver un ejercicio y poner a prueba una predicción.</p>
+          <div class="stores">
+            <a href="https://apps.apple.com/app/id1563891317?l=es-MX"><img src="/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Descargar en el App Store" width="144" height="48"></a>
+            <a href="https://play.google.com/store/apps/details?id=com.learning_statistics_takekapp.takekapp1990.prod&amp;hl=es"><img src="/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png" alt="Disponible en Google Play" width="162" height="48"></a>
+          </div>
+          <p class="small">Vista previa de la versión 1.1. El español llegará con esta actualización. Por ahora, la app solo está disponible en japonés.</p>
+        </div>
+        <div class="illustration">
+          <svg viewBox="0 0 500 500" aria-hidden="true">
+            <circle cx="262" cy="258" r="212" fill="#a9dfff"/>
+            <path d="M8 356 116 268 231 322 376 162 477 116" stroke="#fff" stroke-width="6" stroke-linejoin="round" fill="none"/>
+            <g stroke="#fff" stroke-width="5" fill="#4195d0">
+              <circle cx="8" cy="356" r="8"/><circle cx="116" cy="268" r="8"/><circle cx="477" cy="116" r="8"/>
+            </g>
+            <path fill="#ffb832" d="M76 87Q78 112 99 114Q78 117 76 142Q73 117 53 114Q73 112 76 87M446 330Q450 364 477 366Q449 368 446 400Q442 368 415 366Q443 364 446 330"/>
+            <path d="M40 215h20m-10-10v20m412-10h20m-10-10v20" stroke="#4788af" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <img class="screen" src="../images/es/learn.webp" width="975" height="1520" fetchpriority="high" alt="Gráfico de líneas de ejemplo: en abril, las ventas de café helado superan por primera vez a las de café caliente">
+          <div class="mascot"><img src="../images/landing/mascot.webp" width="480" height="480" alt=""></div>
+        </div>
+      </div>
+    </section>
+    <section id="experiment" class="wrap split block">
+      <div>
+        <p class="label">Prueba un experimento</p>
+        <h2>Lanza una moneda 10 veces.<br>¿Saldrán justo 5 caras?</h2>
+        <p>En cada lanzamiento, la probabilidad de que salga cara es del 50%. ¿Qué crees que pasará en 10 lanzamientos?</p>
+      </div>
+      <div class="lab">
+        <div id="coins" aria-hidden="true"></div>
+        <button type="button" id="flip" hidden>Lanzar 10 veces</button>
+        <div role="status" aria-atomic="true" id="result"></div>
+        <noscript>Con una moneda equilibrada, salen justo 5 caras en aproximadamente 1 de cada 4 series de 10 lanzamientos. Prueba el experimento en la app.</noscript>
+      </div>
+    </section>
+    <section id="tour">
+      <div class="wrap block">
+        <h2>Mira la app por dentro</h2>
+        <div class="tour" role="group" aria-label="Elige una pantalla de la app">
+          <input class="radio" name="screen" type="radio" id="learn" checked><label for="learn">Aprender</label>
+          <input class="radio" name="screen" type="radio" id="exercises"><label for="exercises">Ejercicios</label>
+          <input class="radio" name="screen" type="radio" id="experiments"><label for="experiments">Experimentos</label>
+          <input class="radio" name="screen" type="radio" id="progress"><label for="progress">Mis datos</label>
+          <input class="radio" name="screen" type="radio" id="awards"><label for="awards">Insignias</label>
+          <figure class="split">
+            <figcaption>
+              <p class="label">194 lecciones en 17 categorías</p>
+              <h3>Sigue la línea azul</h3>
+              <p>En este ejemplo de Japón, las ventas de café helado superan a las de café caliente en abril. Sigue la línea y encuentra el mes en que más se vende. Con lecciones cortas e ilustradas, pasarás de leer tu primer gráfico a hacer una prueba de hipótesis.</p>
+            </figcaption>
+            <a href="../images/es/learn.webp"><img class="screen" src="../images/es/learn.webp" alt="Ampliar el gráfico de ventas mensuales de café caliente y café helado" width="975" height="1520"></a>
+          </figure>
+          <figure class="split">
+            <figcaption>
+              <p class="label">Más de 300 ejercicios con explicación</p>
+              <h3>¿Por qué la media es 4?</h3>
+              <p>Suma 2, 3 y 7. Divide el total entre 3. Después de responder verás cada paso, y luego puedes volver a la lección o hacer el examen general.</p>
+            </figcaption>
+            <a href="../images/es/exercises.webp"><img class="screen" loading="lazy" src="../images/es/exercises.webp" alt="Ampliar el ejercicio de la media y su explicación" width="975" height="1520"></a>
+          </figure>
+          <figure class="split">
+            <figcaption>
+              <p class="label">18 experimentos y 7 herramientas</p>
+              <h3>¿Y si lo intentan 100 personas?</h3>
+              <p>En la simulación, 100 personas lanzan una moneda 10 veces cada una. ¿A cuántas les saldrán justo 5 caras? También hay experimentos sobre cumpleaños repetidos y medias muestrales.</p>
+            </figcaption>
+            <a href="../images/es/experiments.webp"><img class="screen" loading="lazy" src="../images/es/experiments.webp" alt="Ampliar el resultado de 10 lanzamientos con 6 caras" width="975" height="1520"></a>
+          </figure>
+          <figure class="split">
+            <figcaption>
+              <p class="label">Tu calendario de estudio</p>
+              <h3>¿Cuántos días estudiaste esta semana?</h3>
+              <p>Mira qué días estudiaste y cuántas lecciones entendiste. Los nuevos registros de estudio se guardan en tu dispositivo.</p>
+              <small>Los datos de la pantalla son un ejemplo.</small>
+            </figcaption>
+            <a href="../images/es/progress.webp"><img class="screen" loading="lazy" src="../images/es/progress.webp" alt="Ampliar el ejemplo del calendario de estudio y los gráficos de avance" width="975" height="1520"></a>
+          </figure>
+          <figure class="split">
+            <figcaption>
+              <p class="label">Insignias y certificados</p>
+              <h3>Gana tu primer avión de papel</h3>
+              <p>Responde bien 3 ejercicios distintos de la lista para conseguir esta insignia. Toca “¡Entendido!” en todas las lecciones de “Estadística descriptiva” y recibirás un certificado en la app. Puedes guardar o compartir las insignias y los certificados como imágenes.</p>
+              <small>Las insignias de la pantalla son un ejemplo.</small>
+            </figcaption>
+            <a href="../images/es/awards.webp"><img class="screen" loading="lazy" src="../images/es/awards.webp" alt="Ampliar el ejemplo de la colección de insignias" width="975" height="1520"></a>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="wrap block questions" id="questions">
+      <h2>Antes de empezar</h2>
+      <details>
+        <summary>¿Necesito saber algo de estadística?</summary>
+        <p>No. Empiezas con ejemplos cotidianos y cálculos sencillos. Puedes escuchar las páginas en voz alta y guardar notas sobre lo que te llame la atención. No hace falta crear una cuenta en la app.</p>
+      </details>
+      <details>
+        <summary>¿Qué puedo usar gratis?</summary>
+        <p>Las lecciones de “Introducción” y las 7 herramientas no tienen límite diario. Cada día puedes abrir gratis 1 lección de las demás categorías y 1 experimento. Si ves completo un anuncio en video, sumas 3 lecciones o 3 experimentos para ese día.</p>
+        <p>El examen general de 3, 5 o 10 preguntas es gratis. Con un anuncio en video puedes hacer uno de 20 preguntas, una vez al día. Puedes guardar hasta 10 notas y citas en total. Una vez al día, un anuncio en video te permite agregar 3 más hasta la medianoche.</p>
+      </details>
+      <details>
+        <summary>¿Qué incluye Premium?</summary>
+        <p>Premium quita los anuncios y los límites diarios de lecciones y experimentos. Puedes guardar notas y citas sin límite, hacer exámenes generales de 20 o 30 preguntas todas las veces que quieras, repasar las preguntas que fallaste y ver tu porcentaje de aciertos por categoría.</p>
+        <p>Elige una suscripción mensual, una suscripción anual o una compra de pago único. Verás el precio en la app antes de comprar. Las suscripciones se renuevan automáticamente hasta que las canceles.</p>
+      </details>
+      <details>
+        <summary>¿Cómo cancelo la suscripción o restauro una compra?</summary>
+        <p id="purchases">Administra o cancela la suscripción en la tienda donde la compraste. Consulta los pasos para <a href="https://support.apple.com/es-lamr/118428">App Store</a> o <a href="https://support.google.com/googleplay/answer/7018481?hl=es">Google Play</a>. La suscripción no se cancela al eliminar la app.</p>
+        <p>Para recuperar Premium, inicia sesión en la tienda con la cuenta que usaste para comprar y toca <strong>Restaurar compras</strong> en la pantalla de Premium. Al restaurar una compra no se transfiere tu historial de estudio.</p>
+      </details>
+    </section>
+    <section id="download" class="block">
+      <img src="../images/landing/icon.png" alt="" width="76" height="76">
+      <h2>Descarga la versión actual en japonés</h2>
+      <div class="stores">
+        <a href="https://apps.apple.com/app/id1563891317?l=es-MX"><img src="/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Descargar en el App Store" width="144" height="48"></a>
+        <a href="https://play.google.com/store/apps/details?id=com.learning_statistics_takekapp.takekapp1990.prod&amp;hl=es"><img src="/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png" alt="Disponible en Google Play" width="162" height="48"></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <nav aria-label="Ayuda">
+      <a href="terms_and_conditions_es.html">Términos de uso</a>
+      <a href="privacy_policy_es.html">Política de privacidad</a>
+      <a href="mailto:takekapp1990@gmail.com">Contacto</a>
+    </nav>
+    <nav class="takekapp-site-nav" data-takekapp-site-nav aria-label="TakeKApp">
+      <a href="/?lang=es#apps">Aplicaciones de TakeKApp</a>
+      <a href="/blog/">Diario de desarrollo</a>
+    </nav>
+    <small>© TakeKApp</small>
+  </footer>
+</body>
+</html>

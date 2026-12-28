@@ -20,7 +20,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((Path(__file__).with_name("app_discovery.json")).read_text())
-LANG_NAMES = {"ja": "日本語", "en": "English", "ko": "한국어", "zh-Hans": "简体中文", "zh-Hant": "繁體中文"}
+LANG_NAMES = {"ja": "日本語", "en": "English", "es": "Español", "ko": "한국어", "zh-Hans": "简体中文", "zh-Hant": "繁體中文"}
 HUB_LANGS = {"zh-Hans": "zh_CN", "zh-Hant": "zh_TW"}
 LANG_ALIASES = {"zh-CN": "zh-Hans", "zh-TW": "zh-Hant", "zh_CN": "zh-Hans", "zh_TW": "zh-Hant"}
 
@@ -86,6 +86,8 @@ def legal_pages():
                 continue
             meta = Metadata(path.read_text())
             if meta.redirect or meta.lang not in DATA["ui"]:
+                continue
+            if app not in DATA["limited_languages"].get(meta.lang, [app]):
                 continue
             result.append(Page(path, app, meta.lang, "privacy" if path.name.startswith("privacy") else "terms"))
     return result

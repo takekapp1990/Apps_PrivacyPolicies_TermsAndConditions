@@ -267,7 +267,8 @@ async function check(browser,lang,width) {
     links:[...document.links].map(a=>a.href)
   }));
   assert.deepEqual(metadata.canonical,[url]);
-  assert.deepEqual(metadata.alternates,['en','ja'].map(l=>l+' '+base+l+'/app_introduction.html'));
+  assert.deepEqual(metadata.alternates,['en','es','ja'].map(l=>l+' '+base+l+'/app_introduction.html'));
+  assert(metadata.links.includes(base+'es/app_introduction.html'));
   assert.equal(metadata.schema.url,url);
   assert.equal(metadata.og,base+'images/'+lang+'/share.png');
   assert(metadata.links.includes('https://apps.apple.com/app/id1563891317?l='+(ja?'ja':'en-US')));

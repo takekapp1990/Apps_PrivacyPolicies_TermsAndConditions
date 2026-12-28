@@ -28,6 +28,20 @@
       "legal_nav": "Legal pages",
       "english": "App page in English"
     },
+    "es": {
+      "skip": "Ir al contenido",
+      "nav": "Navegación del sitio",
+      "own": "Acerca de la app",
+      "more": "Más aplicaciones",
+      "heading": "Un poco más de alegría, cada día.",
+      "intro": "Descubre otras aplicaciones de TakeKApp para compartir con los demás o disfrutar de un momento para ti.",
+      "all": "Ver todas las aplicaciones",
+      "cta": "Más información",
+      "terms": "Términos de uso",
+      "privacy": "Política de privacidad",
+      "legal_nav": "Términos y políticas",
+      "english": "Página en inglés"
+    },
     "ko": {
       "skip": "본문으로 이동",
       "nav": "사이트 탐색",
@@ -71,6 +85,11 @@
       "english": "英文應用程式介紹頁面"
     }
   },
+  "limited_languages": {
+    "es": [
+      "LearningStatistics"
+    ]
+  },
   "apps": {
     "SharedDice": {
       "icon": "/SharedDice/images/icon_512512_app_store.png",
@@ -83,6 +102,10 @@
         "en": {
           "name": "Smart Dice",
           "description": "Roll dice together and explore your roll history with charts."
+        },
+        "es": {
+          "name": "Dados Smart",
+          "description": "Lanza dados en grupo y mira tu historial de tiradas en gráficos."
         },
         "ko": {
           "name": "스마트 주사위",
@@ -110,6 +133,10 @@
           "name": "Fun Topics",
           "description": "Discover random conversation topics to enjoy with friends and family."
         },
+        "es": {
+          "name": "Temas divertidos",
+          "description": "Saca un tema al azar para conversar con amigos o familiares."
+        },
         "ko": {
           "name": "재미있는 대화 주제",
           "description": "친구나 가족과 나눌 대화 주제를 무작위로 만나보세요."
@@ -135,6 +162,10 @@
         "en": {
           "name": "Awa Pop",
           "description": "Play bite-sized memory and focus games with lovable characters."
+        },
+        "es": {
+          "name": "Awa Pop",
+          "description": "Juegos cortos de memoria y atención con personajes adorables."
         }
       }
     },

@@ -43,8 +43,8 @@ header a { color: var(--ink); text-decoration: none; min-height: 44px }
 header a:hover { color: var(--blue) }
 .brand { gap: .5em; font-size: 1.52rem; letter-spacing: -.03em }
 .brand img,#download > img { border-radius: 23% }
-.language { gap: .45em; border: 1.5px solid #b2cae2; padding: .35em 1.15em; border-radius: 100px; color: var(--ink) }
-.language:hover { background: #eaf7ff; border-color: var(--blue) }
+.language, .spanish { gap: .45em; border: 1.5px solid #b2cae2; padding: .35em 1.15em; border-radius: 100px; color: var(--ink) }
+.language:hover, .spanish:hover { background: #eaf7ff; border-color: var(--blue) }
 .paper {
   background-color: var(--paper);
   background-image: linear-gradient(#aed9f34d 1px,transparent 1px),linear-gradient(90deg,#aed9f34d 1px,transparent 1px);
@@ -195,10 +195,10 @@ h1 em::before {
 .blocks div:nth-child(3) { --count: 7; --tile: #1da698 }
 .blocks.equal div { --count: 4 }
 .blocks span { position: absolute; top: 100%; left: 0; width: 100%; text-align: center; font-size: 1.45rem }
-#coins { background: var(--wash); padding: 9% 6%; border-radius: 24px; display: grid; grid-template-columns: repeat(5,1fr); gap: 20px 3% }
+#coins { container-type: inline-size; background: var(--wash); padding: 9% 6%; border-radius: 24px; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 20px 3% }
 #coins span {
   display: grid; place-items: center; border-radius: 50%; aspect-ratio: 1;
-  color: #63507e; background: #fff; border: 3px dashed #c2addc; font-size: clamp(1rem,2vw,1.6rem);
+  color: #63507e; background: #fff; border: 3px dashed #c2addc; font-size: min(10cqw, clamp(1rem,2vw,1.6rem)); line-height: 1;
 }
 #coins.played span { color: #704200; background: #ffda5b; border: 3px solid #e9a01d; box-shadow: 0 4px #bf721d }
 #coins.played .tails { background: #f0f6ff; color: #324460; border-color: #aabedb; box-shadow: 0 4px #798fb6 }
@@ -285,11 +285,11 @@ footer .takekapp-site-nav { background: white; color: var(--muted); padding-bott
   .depth img { max-width: 365px }
   .study h2,.study .overline { margin-inline: auto; text-align: center }
   .study a { display: block; width: fit-content; margin: 18px auto 0 }
-  header nav a:not(.language) { display: none }
+  header nav a:not(.language,.spanish) { display: none }
   header { min-height: 64px; gap: 6px; padding: 9px 0 }
   .brand { font-size: 1.22rem; gap: .4em }
   .brand img { width: 38px }
-  .language { padding: .3em .8em; min-height: 40px }
+  .language, .spanish { padding: .3em .8em; min-height: 40px }
   .intro { display: flex; flex-direction: column; text-align: center }
   h1,.invitation { align-self: center }
   h1 { font-size: min(10.65vw,3.5rem); line-height: 1.32 }
@@ -329,7 +329,7 @@ footer .takekapp-site-nav { background: white; color: var(--muted); padding-bott
 }
 @media (max-width: 370px) {
   .brand { font-size: 1.03rem }
-  .language { font-size: .8rem }
+  .language, .spanish { font-size: .8rem }
   .lead { font-size: 3.95vw }
   .proof { font-size: max(.77rem,3.7vw) }
   .action { padding-inline: 1em }
@@ -409,4 +409,10 @@ footer .takekapp-site-nav { background: white; color: var(--muted); padding-bott
 @media (max-width:360px) {
   .story-card { grid-template-columns: 25% 1fr }
   .story-card > div { padding: 12px 10px }
+}
+
+/* Keep both language choices together above the introduction on small screens. */
+@media (max-width: 640px) {
+  header:has(.spanish) { flex-wrap: wrap; justify-content: center }
+  header:has(.spanish) nav { justify-content: center; gap: 6px }
 }

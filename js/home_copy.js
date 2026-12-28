@@ -230,8 +230,9 @@ const homePitches = {
         "zh_TW": "用語音設定提醒，AI 會為每件事附上一句話。"
     },
     "LearningStatistics": {
-        "ja": "仮説検定って何だろう？|解説を読んで、演習問題に挑戦。",
-        "en": "Ten coin flips. Exactly five heads? |Try it and explore the odds."
+        "ja": "コインを10回投げたら、表はちょうど5回？|予想して、実験してみよう。",
+        "en": "Ten coin flips. Exactly five heads? |Try it and explore the odds.",
+        "es": "Lanza una moneda 10 veces. ¿Justo 5 caras? |Haz la prueba."
     }
 };
 

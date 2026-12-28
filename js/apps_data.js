@@ -485,19 +485,24 @@ const appsData = [
     },
     {
         id: 'LearningStatistics',
-        icon: 'https://takekapp.com/LearningStatistics/images/512.png',
+        icon: 'https://takekapp.com/LearningStatistics/images/landing/icon.png',
         android: 'https://play.google.com/store/apps/details?id=com.learning_statistics_takekapp.takekapp1990.prod',
         ios: 'https://apps.apple.com/jp/app/%E6%A5%BD%E3%81%97%E3%81%84%E7%B5%B1%E8%A8%88%E5%AD%A6/id1563891317',
         locales: {
             ja: {
                 title: '楽しい統計学',
-                description: '無料で統計学が楽しく学べるアプリ',
+                description: '身近な例と図解で統計学の考え方を学び、練習問題や実験で確かめられます。',
                 lp: 'https://takekapp.com/LearningStatistics/ja/app_introduction.html'
             },
             en: {
                 title: 'Fun Statistics: Learn Visually',
                 description: 'Learn statistics with everyday examples, practice questions and experiments you can try yourself.',
                 lp: 'https://takekapp.com/LearningStatistics/en/app_introduction.html'
+            },
+            es: {
+                title: 'Estadística divertida',
+                description: 'Aprende estadística con ejemplos cotidianos, ejercicios y experimentos que puedes probar.',
+                lp: 'https://takekapp.com/LearningStatistics/es/app_introduction.html'
             }
         }
     },

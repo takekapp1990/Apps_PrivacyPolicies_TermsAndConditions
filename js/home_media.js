@@ -571,7 +571,7 @@ const homeMedia = {
         }
     },
     "LearningStatistics": {
-        "short": "データの見方や仮説検定を解説で学び、クイズや演習問題で理解を確かめられます。",
+        "short": "身近な例と図解で学び、練習問題や実験で統計学の考え方を確かめられます。",
         "stores": {
             "ja": {
                 "android": "https://play.google.com/store/apps/details?id=com.learning_statistics_takekapp.takekapp1990.prod",
@@ -584,11 +584,18 @@ const homeMedia = {
                 "ios": "https://apps.apple.com/app/id1563891317?l=en-US",
                 "terms": "https://takekapp.com/LearningStatistics/en/terms_and_conditions_en.html",
                 "privacy": "https://takekapp.com/LearningStatistics/privacy_policy_en.html"
+            },
+            "es": {
+                "android": "https://play.google.com/store/apps/details?id=com.learning_statistics_takekapp.takekapp1990.prod&hl=es",
+                "ios": "https://apps.apple.com/app/id1563891317?l=es-MX",
+                "terms": "https://takekapp.com/LearningStatistics/es/terms_and_conditions_es.html",
+                "privacy": "https://takekapp.com/LearningStatistics/es/privacy_policy_es.html"
             }
         },
         "images": {
             "ja": "",
-            "en": ""
+            "en": "",
+            "es": ""
         }
     }
 };

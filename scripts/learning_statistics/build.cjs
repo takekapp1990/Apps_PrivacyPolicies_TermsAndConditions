@@ -96,7 +96,7 @@ function schema(data, kind) {
   if (kind === 'app') return {
     '@context':'https://schema.org', '@type':'SoftwareApplication',
     name, alternateName:copy[data.other].brand, applicationCategory:'EducationalApplication',
-    operatingSystem:'Android, iOS', inLanguage:state==='preview'?['ja']:['ja','en'],
+    operatingSystem:'Android, iOS', inLanguage:state==='preview'?['ja']:['ja','en','es'],
     description:schemaText, url, image:base+'images/landing/icon.png',
     offers:{'@type':'Offer',price:'0',priceCurrency:currency}, author
   };
@@ -146,6 +146,8 @@ function save(data,kind,body) {
     {shareImage:'columns/'+(data.id||'index')+'.png',imageAlt:data.shareTitle,cardWidth:'1200',cardHeight:'630'};
   const context={...data,...cardImage,entryLabel:kind==='app'?data.getApp:data.appEntry};
   const html = fill(layout,context,{
+    esAlternate:kind==='app'?'\n  <link rel="alternate" hreflang="es" href="'+base+'es/'+appFile+'">':'',
+    esLink:kind==='app'?'\n      <a class="spanish" href="../es/'+appFile+'" hreflang="es" lang="es">Español</a>':'',
     viewer:fill(viewer,context),
     articleStyle:kind==='app'?'':'<link rel="stylesheet" href="'+data.root+'article.css">',
     jsonSchema:JSON.stringify(schema(context,kind),null,2).replaceAll('<','\\u003c'),body

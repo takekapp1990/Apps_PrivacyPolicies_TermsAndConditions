@@ -101,4 +101,8 @@ NODE_PATH="$APP/marketing/node_modules" node scripts/learning_statistics/cards.c
 NODE_PATH="$APP/marketing/node_modules" node scripts/learning_statistics/cards.cjs --check
 ```
 
-検査は一覧、LPと各記事の2言語・9画面幅で、通常時と文字拡大時の横幅、記事のグラフ操作、言語切替、ストア計測、LPの各体験、記事からの復帰を確認します。公開URLをローカルファイルに割り当て、外部通信を遮断します。ストアクリックの計測は送信前のイベントを照合します。Flutter 側の旧ブラウザテストは旧版の画面切替を前提とするため、このLPにはサイト側の `test.cjs` を使います。規約・サイトマップを含む1.1原稿と統合する際は、`python3 -B "$APP/tool/check_release_website.py" "$PWD"` でも6ページを照合できます。
+検査は一覧、LPと各記事の2言語・9画面幅で、通常時と文字拡大時の横幅、記事のグラフ操作、言語切替、ストア計測、LPの各体験、記事からの復帰を確認します。公開URLをローカルファイルに割り当て、外部通信を遮断します。ストアクリックの計測は送信前のイベントを照合します。Flutter 側の `node marketing/landing/test.cjs "$SITE"` でも3言語の紹介ページを確認します。規約・サイトマップを含む1.1原稿と統合する際は、`python3 -B "$APP/tool/check_release_website.py" "$PWD"` で9ページを照合します。
+
+## スペイン語の紹介ページ
+
+日英の紹介ページからスペイン語の紹介ページに移動できます。入門記事は日英だけです。スペイン語の紹介ページは Flutter 側の `node marketing/landing/build.cjs` で生成し、`build/landing/site/LearningStatistics/` の `es/app_introduction.html`、`images/es/`、`landing.css`、`coins.js` を反映します。規約・ポリシーはサイト側で管理します。両OSで3言語版の一般配信を確認後に、日英とスペイン語の生成コマンドの両方で `--released` を指定してください。
