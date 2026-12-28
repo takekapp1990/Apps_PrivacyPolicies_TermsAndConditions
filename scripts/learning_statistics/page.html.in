@@ -1,0 +1,217 @@
+<section class="hero paper">
+  <div class="wrap intro">
+    <h1><span>{{headline}}</span><br><em>{{accent}}</em>{{ending}}</h1>
+    <div class="art" aria-hidden="true">
+      <img class="prof" src="../images/landing/teacher.webp" width="1024" height="1024" alt="" fetchpriority="high">
+      <img class="doodles" src="../images/landing/statistics.svg" width="580" height="480" alt="">
+    </div>
+    <div class="invitation">
+      <p class="lead">{{intro}}<span>{{introEnd}}</span></p>
+      <p class="proof">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+          <path d="m3 12 13-6 13 6-13 6-13-6Z" fill="#ffdb53"/>
+          <path d="M8 15v7q8 6 16 0v-7M28 12v9m-2 3 2-3 2 3" fill="none" stroke-linecap="round"/>
+        </svg>
+        {{proof}}
+      </p>
+      {{stores}}
+      <p class="note"><span>{{priceInfo}}</span> <span>{{availability}}</span></p>
+      <a class="read" href="#path">
+        <svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">
+          <path d="M14 7q-5-3-11-2v16q5-1 11 2 6-3 11-2V5q-6-1-11 2v16"/>
+          <path d="M7 10l4 1M7 14l4 1m6-4 4-1m-4 5 4-1"/>
+        </svg>
+        {{read}}
+        <svg viewBox="0 0 22 22" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg>
+      </a>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 35Q160 -6 387 26T867 28T1210 17T1440 32V60H0Z"/></svg>
+</section>
+
+<section class="wrap path" id="path">
+  <h2 class="rays">{{goals}}</h2>
+  <div class="goals">
+    <div>
+      <img src="../images/landing/chart.svg" width="220" height="152" alt="">
+      <h3>{{readGoal}}</h3><p>{{readPoint}}</p>
+    </div>
+    <div>
+      <img src="../images/landing/spread.svg" width="220" height="152" alt="">
+      <h3>{{compareGoal}}</h3><p>{{comparePoint}}</p>
+    </div>
+    <div>
+      <img src="../images/landing/coin.svg" width="220" height="152" alt="">
+      <h3>{{randomGoal}}</h3><p>{{randomPoint}}</p>
+    </div>
+  </div>
+</section>
+<section class="sample wrap" id="sample">
+  <p class="overline">{{sample}}</p>
+  <h2><span>{{sampleHeading}}</span><span>{{sampleEnd}}</span></h2>
+  <div class="lesson">
+    <div class="bags" role="img" aria-label="{{bagAlt}}">
+      <p>{{before}}</p>
+      {{backpacks}}
+      <p class="divider">↓ {{equal}}</p>
+      {{shared}}
+    </div>
+    <div class="story">
+      <p>{{sampleStory}}</p>
+      <p class="formula">{{formula}}</p>
+      <p>{{insight}}</p>
+      <a class="guide" href="mean-and-median.html">
+        <span>{{teaser}}</span>
+        <strong>{{articleLink}} →</strong>
+      </a>
+    </div>
+  </div>
+</section>
+<section class="depth" id="analysis">
+  <div class="wrap">
+    <div class="study">
+      <p class="overline">{{lessons}}</p>
+      <h2>{{depth}}<span>{{depthEnd}}</span></h2>
+      <p>{{regression}}</p>
+      <p><strong>{{help}}</strong></p>
+      <a class="link" href="#tour">{{jump}} →</a>
+    </div>
+    <img src="../images/{{lang}}/line.webp" loading="lazy" width="1081" height="987" alt="{{graphAlt}}">
+  </div>
+</section>
+<section class="wrap block" id="try">
+  <h2 class="rays">{{demo}}</h2>
+  <div class="workbook" role="group" aria-label="{{demo}}">
+    <input class="sr" type="radio" id="graph" name="activity" checked>
+    <label for="graph"><img src="../images/landing/grades.svg" width="40" height="40" alt="">{{learnTab}}</label>
+    <input class="sr" type="radio" id="average" name="activity">
+    <label for="average"><img src="../images/landing/test.svg" width="40" height="40" alt="">{{exercisesTab}}</label>
+    <input class="sr" type="radio" id="toss" name="activity">
+    <label for="toss"><img src="../images/landing/toss.svg" width="40" height="40" alt="">{{experimentsTab}}</label>
+
+    <div class="activity" id="coffee">
+      <h3>{{graphQ}}<wbr>{{graphEnd}}</h3>
+      <div class="plot">
+        <div class="legend"><span>{{iced}}</span><span>{{hot}}</span></div>
+        {{chart}}
+      </div>
+      <div class="controls">
+        <p>{{graphHint}}</p>
+        <div class="choices" hidden>
+          <button type="button" value="6">{{jun}}</button>
+          <button type="button" value="7">{{jul}}</button>
+          <button type="button" value="8">{{aug}}</button>
+        </div>
+        <div class="feedback" role="status"></div>
+        <button class="next" type="button" data-next="average" hidden>{{toAverage}} →</button>
+        <noscript>{{graphAnswer}}</noscript>
+      </div>
+    </div>
+    <div class="activity" id="mean">
+      <h3>{{meanQ}}</h3>
+      <div class="blocks" role="img" aria-label="{{meanAlt}}">
+        <div><span>2</span></div><div><span>3</span></div><div><span>7</span></div>
+      </div>
+      <div class="controls">
+        <p>{{meanHint}}</p>
+        <div class="choices" hidden>
+          <button type="button" value="3">3</button>
+          <button type="button" value="4">4</button>
+          <button type="button" value="4.5">4.5</button>
+        </div>
+        <div class="feedback" role="status"></div>
+        <button class="next" type="button" data-next="toss" hidden>{{toToss}} →</button>
+        <noscript>{{meanAnswer}}</noscript>
+      </div>
+    </div>
+    <div class="activity" id="experiment">
+      <h3>{{coinTitle}}<br>{{coinQuestion}}</h3>
+      <div id="coins" aria-hidden="true"></div>
+      <div class="controls">
+        <p>{{coinText}}</p>
+        <div class="predict" hidden>
+          <label><input type="radio" name="prediction" value="yes" checked>{{yes}}</label>
+          <label><input type="radio" name="prediction" value="no">{{no}}</label>
+        </div>
+        <button type="button" class="action" id="flip" hidden>{{flip}}</button>
+        <div role="status" aria-atomic="true" id="result"></div>
+        <a class="next" href="#download" hidden>{{toStore}} →</a>
+        <noscript>{{noScript}}</noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tour">
+  <div class="wrap block">
+    <h2 class="rays">{{explore}}</h2>
+    <div class="screens">
+      <article>
+        <h3>{{learnTab}}</h3>
+        <h4>{{lessons}}</h4>
+        <p>{{learnText}}</p>
+        <a class="zoom" href="../images/{{lang}}/learn.webp"><img loading="lazy" src="../images/{{lang}}/learn.webp" alt="{{learnAlt}}" width="975" height="1520"></a>
+      </article>
+      <article>
+        <h3>{{exercisesTab}}</h3>
+        <h4>{{practice}}</h4>
+        <p>{{exercisesText}}</p>
+        <a class="zoom" href="../images/{{lang}}/exercises.webp"><img loading="lazy" src="../images/{{lang}}/exercises.webp" alt="{{exerciseAlt}}" width="975" height="1520"></a>
+      </article>
+      <article>
+        <h3>{{experimentsTab}}</h3>
+        <h4>{{tools}}</h4>
+        <p>{{experimentsText}}</p>
+        <a class="zoom" href="../images/{{lang}}/lab.webp"><img loading="lazy" src="../images/{{lang}}/lab.webp" alt="{{labAlt}}" width="975" height="1520"></a>
+      </article>
+    </div>
+    <p class="shot-note">{{enlarge}} <a class="zoom" href="../images/{{lang}}/experiments.webp"><template><img loading="lazy" src="../images/{{lang}}/experiments.webp" alt="{{showTrial}}" width="975" height="1520"></template>{{experimentsAlt}}</a></p>
+  </div>
+</section>
+<section class="wrap block achievements">
+  <div>
+    <img src="../images/landing/plane.svg" width="80" height="80" loading="lazy" alt="">
+    <h2>{{awardsTitle}}<br>{{awardsEnd}}</h2>
+    <p>{{progressText}}</p>
+    <p>{{awardsText}}</p>
+    <a class="zoom link" href="../images/{{lang}}/awards.webp"><template><img loading="lazy" src="../images/{{lang}}/awards.webp" alt="{{showAwards}}" width="975" height="1520"></template>{{badgesAlt}} →</a>
+  </div>
+  <div class="keepsakes">
+    <a class="zoom" href="../images/{{lang}}/progress.webp"><img loading="lazy" src="../images/{{lang}}/progress.webp" alt="{{calendarAlt}}" width="975" height="1520"></a>
+    <a class="zoom" href="../images/{{lang}}/certificate.webp"><img loading="lazy" src="../images/{{lang}}/certificate.webp" alt="{{certificateAlt}}" width="864" height="1080"></a>
+  </div>
+  <p class="note">{{samples}}</p>
+</section>
+<section class="wrap shelf" id="columns">
+  <h2>{{shelfTitle}}</h2>
+  {{picks}}
+  <a class="action" href="columns/index.html">{{allGuides}} →</a>
+</section>
+<section class="wrap block questions" id="questions">
+  <h2>{{questions}}</h2>
+  <details>
+    <summary>{{introQ}}</summary>
+    <p>{{introA}}</p>
+  </details>
+  <details>
+    <summary>{{freeQ}}</summary>
+    <p>{{freeA}}</p>
+    <p>{{freeB}}</p>
+  </details>
+  <details>
+    <summary>{{premiumQ}}</summary>
+    <p>{{premiumA}}</p>
+    <p>{{premiumB}}</p>
+  </details>
+  <details id="purchases">
+    <summary>{{cancelQ}}</summary>
+    <p>{{manage}}<a href="https://support.apple.com/{{appleSupport}}/118428">App Store</a>{{or}}<a href="https://support.google.com/googleplay/answer/7018481?hl={{lang}}">Google Play</a>{{cancel}}</p>
+    <p>{{restoreBefore}}<strong>{{restore}}</strong>{{restoreAfter}}</p>
+  </details>
+</section>
+<section id="download" class="block">
+  <img src="../images/landing/icon.png" alt="" width="76" height="76">
+  <h2>{{download}}</h2>
+  <p>{{downloadNote}}</p>
+  {{stores}}
+</section>

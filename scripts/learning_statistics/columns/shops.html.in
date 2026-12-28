@@ -1,0 +1,17 @@
+<figure class="shops">
+  <figcaption>{{units}}</figcaption>
+  <div class="pair" role="img" aria-label="{{chartAlt}}">
+    <div>
+      <div class="bars">
+        <b style="--value:9">9</b><b style="--value:11">11</b><b style="--value:10">10</b>
+      </div>
+      {{shopA}}
+    </div>
+    <div>
+      <div class="bars">
+        <b style="--value:5">5</b><b class="peak" style="--value:24">24</b><b style="--value:7">7</b><b style="--value:8">8</b>
+      </div>
+      {{shopB}}
+    </div>
+  </div>
+</figure>

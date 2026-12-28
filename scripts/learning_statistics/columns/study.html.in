@@ -1,0 +1,36 @@
+<section>
+  <h2><span>1</span>{{step1}}</h2>
+  <p>{{why}}</p>
+  <figure class="journal">
+    <figcaption>{{daily}}</figcaption>
+    <ol>
+      <li><span>{{day1}}</span><b>4</b></li>
+      <li><span>{{day2}}</span><b>6</b></li>
+      <li><span>{{day3}}</span><b>8</b></li>
+    </ol>
+    <p>(4 + 6 + 8) ÷ 3 = 6</p>
+  </figure>
+  <p>{{sentence}}</p>
+</section>
+<section>
+  <h2><span>2</span>{{step2}}</h2>
+  <p>{{question}}</p>
+  <details class="answer">
+    <summary>{{reveal}}</summary>
+    <p>{{explanation}}</p>
+    <p>{{lesson}}</p>
+  </details>
+  <p class="takeaway">{{goal}}</p>
+  <a class="try-in-app" href="#download">{{appHint}} <span aria-hidden="true">↓</span></a>
+</section>
+<section>
+  <h2><span>3</span>{{step3}}</h2>
+  <p>{{plan}}</p>
+  <dl class="week">
+    <dt>{{pair1}}</dt><dd>{{idea1}}</dd>
+    <dt>{{pair2}}</dt><dd>{{idea2}}</dd>
+    <dt>{{pair3}}</dt><dd>{{idea3}}</dd>
+    <dt>{{lastDay}}</dt><dd>{{idea4}}</dd>
+  </dl>
+  <p>{{next}}</p>
+</section>

@@ -1,0 +1,63 @@
+<section>
+  <h2><span>1</span>{{step1}}</h2>
+  <p>{{first}}</p>
+  <figure class="spread-routes">
+    <figcaption>{{spreadCaption}}</figcaption>
+    <div>
+      <b>{{spreadA}}</b>
+      <span class="numbers"><span>19</span> <span>19</span> <span>21</span> <span>21</span></span>
+      <strong>{{spreadMean}}</strong>
+    </div>
+    <div>
+      <b>{{spreadB}}</b>
+      <span class="numbers"><span>15</span> <span>15</span> <span>25</span> <span>25</span></span>
+      <strong>{{spreadMean}}</strong>
+    </div>
+  </figure>
+  <p>{{spreadCompare}}</p>
+  <a class="try-in-app" href="#download">{{appHint}} <span aria-hidden="true">↓</span></a>
+</section>
+<section>
+  <h2><span>2</span>{{step2}}</h2>
+  <p>{{spreadOffset}}</p>
+  <p>{{spreadSquare}}</p>
+  <figure class="spread-work">
+    <figcaption>{{spreadVariance}}</figcaption>
+    <strong>{{spreadVarFormula}}</strong>
+  </figure>
+  <p>{{spreadRoot}}</p>
+  <figure class="spread-work">
+    <figcaption>{{spreadRootB}}</figcaption>
+    <strong>{{spreadAnswerB}}</strong>
+  </figure>
+  <p>{{spreadAnswerA}}</p>
+</section>
+<section id="spread">
+  <h2><span>3</span>{{step3}}</h2>
+  <p class="spread-how" hidden>{{spreadHow}}</p>
+  <div class="trial spread-lab" hidden>
+    <b>{{spreadAxis}}</b>
+    <div class="spread-plot">
+      <div class="spread-axis" aria-hidden="true"><span>10</span><span>15</span><b>20</b><span>25</span><span>30</span></div>
+      <div class="spread-day"><span>{{spreadDay1}}</span><div><b>15</b></div></div>
+      <div class="spread-day"><span>{{spreadDay2}}</span><div><b>15</b></div></div>
+      <div class="spread-day"><span>{{spreadDay3}}</span><div><b>25</b></div></div>
+      <div class="spread-day"><span>{{spreadDay4}}</span><div><b>25</b></div></div>
+    </div>
+    <label for="spread-gap">{{spreadGap}} <b><span id="spread-chosen">5</span>{{spreadUnit}}</b></label>
+    <input type="range" id="spread-gap" min="0" max="10" step="1" value="5" data-unit="{{spreadUnit}}">
+    <div class="ends" aria-hidden="true"><span>0{{spreadUnit}}</span><span>10{{spreadUnit}}</span></div>
+    <div class="values" role="status" aria-atomic="true">
+      <div>{{spreadMeanLabel}} <b>20{{spreadUnit}}</b></div>
+      <div>{{spreadSdLabel}} <b><span id="spread-sd">5</span>{{spreadUnit}}</b></div>
+    </div>
+    <button type="button" id="spread-reset">{{spreadReset}}</button>
+  </div>
+  <p>{{spreadResult}}</p>
+  <p>{{spreadCaution}}</p>
+</section>
+<section>
+  <h2><span>4</span>{{step4}}</h2>
+  <p>{{spreadUse}}</p>
+  <p class="takeaway">{{spreadTakeaway}}</p>
+</section>

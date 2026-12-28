@@ -1,0 +1,53 @@
+<section>
+  <h2><span>1</span>{{step1}}</h2>
+  <p>{{histMethod}}</p>
+  <figure class="hist-method">
+    <figcaption>{{histCategoryTitle}}</figcaption>
+    <ul>
+      <li style="--students:7"><b>7</b>{{histWalk}}</li>
+      <li style="--students:3"><b>3</b>{{histBike}}</li>
+      <li style="--students:2"><b>2</b>{{histBus}}</li>
+    </ul>
+  </figure>
+  <p>{{histTime}}</p>
+</section>
+<section id="histogram">
+  <h2><span>2</span>{{step2}}</h2>
+  <p>{{histTerms}}</p>
+  <p>{{histBoundary}}</p>
+  <div class="hist-lab" data-range="{{histRange}}" data-one="{{histOne}}" data-many="{{histPeople}}">
+    <b>{{histList}}</b>
+    <ol class="hist-data">
+      <li>3</li><li>5</li><li>6</li><li>8</li><li>9</li><li>10</li>
+      <li>12</li><li>14</li><li>16</li><li>19</li><li>20</li><li>26</li>
+    </ol>
+    <div class="hist-switch" role="group" aria-label="{{histWidth}}" hidden>
+      <button type="button" data-width="5" aria-pressed="true">{{histFive}}</button>
+      <button type="button" data-width="10" aria-pressed="false">{{histTen}}</button>
+    </div>
+    <p class="hist-hint" hidden>{{histHint}}</p>
+    <div class="hist-chart">
+      <b>{{histCount}}</b>
+      <div class="hist-bins" role="img" aria-label="{{histAlt}}" data-label="{{histCount}}">
+        <span style="--count:1">1</span><span style="--count:4">4</span><span style="--count:3">3</span>
+        <span style="--count:2">2</span><span style="--count:1">1</span><span style="--count:1">1</span>
+      </div>
+      <div class="hist-ticks" aria-hidden="true">
+        <span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span>
+      </div>
+    </div>
+    <b>{{histAxis}}</b>
+    <p class="hist-result" role="status" aria-atomic="true">{{histSummary}}</p>
+    <a class="try-in-app" href="#download">{{appHint}} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+<section>
+  <h2><span>3</span>{{step3}}</h2>
+  <p>{{histMerge}}</p>
+  <p>{{histCompare}}</p>
+</section>
+<section>
+  <h2><span>4</span>{{step4}}</h2>
+  <p>{{histArea}}</p>
+  <p class="takeaway">{{takeaway}}</p>
+</section>

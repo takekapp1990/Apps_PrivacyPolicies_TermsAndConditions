@@ -1,0 +1,7 @@
+<dialog aria-label="{{inside}}">
+  <form method="dialog">
+    <button type="button" id="zoom" data-in="{{zoomIn}}" data-out="{{zoomOut}}">{{zoomIn}}</button>
+    <button aria-label="{{close}}">×</button>
+  </form>
+  <div class="viewer" tabindex="0"></div>
+</dialog>

@@ -1,0 +1,31 @@
+<article class="column">
+  <div class="paper">
+    <nav class="wrap crumb" aria-label="{{crumb}}">
+      <a href="{{lp}}">{{brand}}</a> <span aria-hidden="true">›</span>
+      <a href="{{index}}">{{hubTitle}}</a> <span aria-hidden="true">›</span> {{headline}}
+    </nav>
+    <div class="wrap opening">
+      <div>
+        <p class="overline">{{by}}</p>
+        <h1>{{headline}}</h1>
+        {{opening}}
+        <p>{{leadIn}}</p>
+        {{jump}}
+      </div>
+      {{illustration}}
+    </div>
+  </div>
+  <div class="reading">
+    {{lesson}}
+  </div>
+  {{appPanel}}
+  <div class="reading follow">
+    <a class="link practice" href="{{lp}}#{{practiceId}}">{{practiceLink}} →</a>
+    <p class="source">{{source}}{{reference}}</p>
+  </div>
+</article>
+<aside class="wrap more" aria-labelledby="related">
+  <h2 id="related">{{related}}</h2>
+  {{cards}}
+  <a class="link" href="{{index}}">{{allGuides}} →</a>
+</aside>

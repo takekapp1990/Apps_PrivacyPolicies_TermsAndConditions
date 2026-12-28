@@ -1,0 +1,54 @@
+<section>
+  <h2><span>1</span>{{step1}}</h2>
+  <p>{{independent}}</p>
+  <figure class="coin-pattern">
+    <figcaption>{{pairCaption}}</figcaption>
+    <ol class="coin-pairs">
+      <li><b>{{heads}}</b><b>{{heads}}</b></li>
+      <li><b>{{heads}}</b><i>{{tails}}</i></li>
+      <li><i>{{tails}}</i><b>{{heads}}</b></li>
+      <li><i>{{tails}}</i><i>{{tails}}</i></li>
+    </ol>
+  </figure>
+  <p>{{oneOfTwo}}</p>
+</section>
+<section>
+  <h2><span>2</span>{{step2}}</h2>
+  <p>{{total}}</p>
+  <p>{{choose}}</p>
+  <figure class="coin-pattern">
+    <figcaption>{{slotsCaption}}</figcaption>
+    <ol class="coin-slots">
+      <li><b>{{heads}}</b>1</li><li><b>{{heads}}</b>2</li><li><i>{{tails}}</i>3</li><li><b>{{heads}}</b>4</li><li><i>{{tails}}</i>5</li>
+      <li><i>{{tails}}</i>6</li><li><b>{{heads}}</b>7</li><li><i>{{tails}}</i>8</li><li><i>{{tails}}</i>9</li><li><b>{{heads}}</b>10</li>
+    </ol>
+  </figure>
+  <p>{{count}}</p>
+  <p>{{deduplicate}}</p>
+  <p class="coin-equation">{{formula}}<strong>{{answer}}</strong></p>
+  <a class="try-in-app" href="#download">{{appHint}} <span aria-hidden="true">↓</span></a>
+</section>
+<section id="coin-distribution">
+  <h2><span>3</span>{{step3}}</h2>
+  <p>{{compare}}</p>
+  <div class="coin-lab" hidden>
+    <p id="coin-tip">{{chartHint}}</p>
+    <div class="coin-columns" role="radiogroup" aria-label="{{chartLabel}}" aria-describedby="coin-tip"></div>
+    <div class="coin-adjust">
+      <button type="button" aria-label="{{previousCount}}" data-delta="-1">−</button>
+      <strong>{{chartLabel}}</strong>
+      <button type="button" aria-label="{{nextCount}}" data-delta="1">+</button>
+    </div>
+    <div class="coin-results" role="status" aria-atomic="true">
+      <div data-label="{{exactLabel}}"><span></span><strong></strong><small></small></div>
+      <div data-label="{{atLeastLabel}}"><span></span><strong></strong><small></small></div>
+    </div>
+  </div>
+  <p>{{compareText}}</p>
+  <p>{{distribution}}</p>
+</section>
+<section>
+  <h2><span>4</span>{{step4}}</h2>
+  <p>{{test}}</p>
+  <p class="takeaway">{{conclusion}}</p>
+</section>

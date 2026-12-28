@@ -1,0 +1,58 @@
+<section>
+  <h2><span>1</span>{{step1}}</h2>
+  <p>{{first}}</p>
+  <figure class="worked">
+    <figcaption>{{units}}</figcaption>
+    <div><b>{{shopA}}</b><span>{{aSum}} = 10</span><strong>{{aMean}}</strong></div>
+    <div><b>{{shopB}}</b><span>{{bSum}} = 11</span><strong>{{bMean}}</strong></div>
+  </figure>
+  <p>{{explainMean}}</p>
+</section>
+<section>
+  <h2><span>2</span>{{step2}}</h2>
+  <p>{{second}}</p>
+  <figure class="ordered">
+    <figcaption>{{sortCaption}}</figcaption>
+    <div>
+      <b>{{shopA}}</b>
+      <span class="numbers"><span>9</span> <mark>10</mark> <span>11</span></span>
+      <strong>{{aMean}}</strong>
+      <span class="calculation">{{odd}}</span>
+    </div>
+    <div>
+      <b>{{shopB}}</b>
+      <span class="numbers"><span>5</span> <mark>7</mark> <mark>8</mark> <span>24</span></span>
+      <strong>{{bMedian}}</strong>
+      <span class="calculation">{{even}}</span>
+    </div>
+  </figure>
+  <p>{{explainMedian}}</p>
+</section>
+<section id="change">
+  <h2><span>3</span>{{experiment}}</h2>
+  <p class="how" hidden>{{how}}</p>
+  <div class="trial" hidden>
+    <div class="bars" role="group" aria-label="{{trialLabel}}">
+      <b style="--value:5">5</b><b class="peak" style="--value:24">24</b><b style="--value:7">7</b><b style="--value:8">8</b>
+    </div>
+    <label for="sales">{{slider}} <b><span id="chosen">24</span>{{unit}}</b></label>
+    <input type="range" min="8" max="40" step="4" value="24" id="sales">
+    <div class="ends"><span>8{{unit}}</span><span>40{{unit}}</span></div>
+    <div class="values" role="status" aria-atomic="true">
+      <div>{{mean}} <b><span id="trial-mean">11</span>{{unit}}</b></div>
+      <div>{{median}} <b>7.5{{unit}}</b></div>
+    </div>
+    <button type="button" id="reset">{{reset}}</button>
+  </div>
+  <p>{{result}}</p>
+  <a class="try-in-app" href="#download">{{appHint}} <span aria-hidden="true">↓</span></a>
+  <p>{{caveat}}</p>
+</section>
+<section>
+  <h2>{{when}}</h2>
+  <h3>{{whyMean}}</h3>
+  <p>{{useMean}}</p>
+  <h3>{{whyMedian}}</h3>
+  <p>{{useMedian}}</p>
+  <p class="takeaway">{{takeaway}}</p>
+</section>

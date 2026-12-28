@@ -1,0 +1,7 @@
+<a class="story-card" href="{{href}}" data-topic="{{id}}">
+  <img src="{{root}}images/landing/{{id}}.svg" width="220" height="152" alt="" loading="lazy">
+  <div>
+    <h3>{{headline}}</h3>
+    <p>{{summary}}</p>
+  </div>
+</a>

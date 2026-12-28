@@ -1,0 +1,37 @@
+<section>
+  <h2><span>1</span>{{step1}}</h2>
+  <p>{{records}}</p>
+  <table class="evidence">
+    <caption>{{sales}}</caption>
+    <thead><tr><th scope="col">{{weather}}</th><th scope="col">{{with}}</th><th scope="col">{{without}}</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">{{hotDay}}</th><td>50, 50</td><td>50</td></tr>
+      <tr><th scope="row">{{coolDay}}</th><td>20</td><td>20, 20</td></tr>
+    </tbody>
+  </table>
+  <p>{{overall}}</p>
+  <a class="try-in-app" href="#download">{{appHint}} <span aria-hidden="true">↓</span></a>
+</section>
+<section>
+  <h2><span>2</span>{{step2}}</h2>
+  <div class="weather-lab" hidden>
+    <div class="temperatures">
+      <button type="button" aria-pressed="true" data-scope="all">{{allDays}}</button>
+      <button type="button" aria-pressed="false" data-scope="hot">{{hotDay}}</button>
+      <button type="button" aria-pressed="false" data-scope="cool">{{coolDay}}</button>
+    </div>
+    <div class="comparison" role="status" aria-atomic="true">
+      <p>{{average}}</p>
+      <div>{{with}} <b>40</b></div><div>{{without}} <b>30</b></div>
+    </div>
+  </div>
+  <p>{{within}}</p>
+  <div class="arrows"><b>{{heat}}</b><span aria-hidden="true">↙　　　↘</span><p>{{posters}}</p><p>{{demand}}</p></div>
+  <p>{{explanation}}</p>
+</section>
+<section>
+  <h2><span>3</span>{{step3}}</h2>
+  <p>{{next}}</p>
+  <p>{{experiment}}</p>
+  <p class="takeaway">{{lesson}}</p>
+</section>

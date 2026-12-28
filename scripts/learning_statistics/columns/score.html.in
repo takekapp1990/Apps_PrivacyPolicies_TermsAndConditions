@@ -1,0 +1,50 @@
+<section>
+  <h2><span>1</span>{{step1}}</h2>
+  <p>{{first}}</p>
+  <p>{{spread}}</p>
+  <figure class="score-work">
+    <figcaption>{{formulaLabel}}</figcaption>
+    <strong>{{formulaBase}} <span class="score-fraction"><span>{{numerator}}</span><span class="sr"> ÷ </span><span>{{denominator}}</span></span></strong>
+    <p>{{worked}}</p>
+  </figure>
+  <p>{{explain}}</p>
+</section>
+<section>
+  <h2><span>2</span>{{step2}}</h2>
+  <p>{{compare}}</p>
+  <div id="score" class="trial" hidden>
+    <h3>{{calculator}}</h3>
+    <p>{{hint}}</p>
+    <div class="score-examples">
+      <button type="button" data-sd="15">{{firstTest}}</button>
+      <button type="button" data-sd="10">{{secondTest}}</button>
+    </div>
+    <div class="score-fields">
+      <label>{{scoreLabel}}<input type="number" inputmode="decimal" step="any" id="score-raw" value="75"></label>
+      <label>{{meanLabel}}<input type="number" inputmode="decimal" step="any" id="score-mean" value="60"></label>
+      <label>{{sdLabel}}<input type="number" inputmode="decimal" step="any" id="score-sd" value="15"></label>
+    </div>
+    <div role="status" aria-atomic="true">
+      <div class="values">
+        <div>{{zLabel}} <b id="score-z">1</b></div>
+        <div>{{tLabel}} <b id="score-t">60</b></div>
+      </div>
+      <p class="score-warning" data-input="{{inputError}}" data-sd-error="{{zeroError}}" hidden></p>
+    </div>
+    <div class="score-ruler" aria-hidden="true">
+      <span>−2</span><span>−1</span><span>0</span><span>1</span><span>2</span>
+      <span>30</span><span>40</span><span>50</span><span>60</span><span>70</span>
+    </div>
+    <small>{{rounding}}</small>
+    <a class="try-in-app" href="#download">{{appHint}} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+<section>
+  <h2><span>3</span>{{step3}}</h2>
+  <p>{{needed}}</p>
+</section>
+<section>
+  <h2><span>4</span>{{step4}}</h2>
+  <p>{{percent}}</p>
+  <p class="takeaway">{{takeaway}}</p>
+</section>

@@ -1,0 +1,75 @@
+<section>
+  <h2><span>1</span>{{step1}}</h2>
+  <p>{{first}}</p>
+  <figure class="box-basic">
+    <figcaption>{{boxCaption}}</figcaption>
+    <ol>
+      <li>10</li><li>12</li><li>12</li><li>12</li><li>16</li><li>20</li><li>20</li><li>20</li><li>22</li><li>35</li>
+    </ol>
+    <svg class="box-plot" viewBox="0 0 319 122" role="img" aria-label="{{boxBasicAlt}}">
+      <path d="M22 46v32M22 62H297M297 46v32"/>
+      <rect x="44" y="34" width="88" height="56" rx="3"/>
+      <path class="box-mid" d="M110 34v56"/>
+      <path class="box-guides" d="M44 23v11M132 23v11M110 90v10M22 78v22M297 78v22"/>
+      <text x="44" y="18">Q1 12</text><text x="132" y="18">Q3 20</text>
+      <text x="22" y="116">10</text><text class="box-center" x="110" y="116">{{boxMedian}}</text><text x="297" y="116">35</text>
+    </svg>
+  </figure>
+  <p>{{boxEdges}}</p>
+  <p>{{boxWidth}}</p>
+  <p class="takeaway">{{boxMean}}</p>
+  <a class="try-in-app" href="#download">{{appHint}} <span aria-hidden="true">↓</span></a>
+</section>
+<section id="box-lab">
+  <h2><span>2</span>{{step2}}</h2>
+  <p>{{boxRule}}</p>
+  <p>{{boxLimit}}</p>
+  <p class="mathline">{{boxBoundary}}</p>
+  <figure class="box-experiment">
+    <figcaption>{{boxTrialHeading}}</figcaption>
+    <svg class="box-plot" viewBox="0 0 319 122" role="img" aria-label="{{boxChartAlt}}" aria-describedby="box-status">
+      <path d="M22 46v32M22 62H44"/>
+      <path id="box-right" d="M132 62H154M154 46v32"/>
+      <rect x="44" y="34" width="88" height="56" rx="3"/>
+      <path class="box-mid" d="M110 34v56"/>
+      <path class="box-guides" d="M44 23v11M132 23v11M110 90v10M22 78v22"/>
+      <path class="box-fence" d="M264 24v73"/>
+      <text x="44" y="18">Q1 12</text><text x="132" y="18">Q3 20</text>
+      <text x="22" y="116">10</text><text class="box-center" x="110" y="116">18</text>
+      <text class="box-bound" x="264" y="18">{{boxLimitTag}}</text>
+      <text id="box-tip" x="154" y="116">22</text>
+      <g id="box-outlier" transform="translate(297 0)">
+        <circle cx="0" cy="62" r="6"/>
+        <text x="0" y="116">35</text>
+      </g>
+    </svg>
+    <fieldset hidden>
+      <legend>{{boxMax}}</legend>
+      <p>{{boxPrompt}}</p>
+      <button type="button" data-max="32" data-result="{{boxAt32}}" aria-pressed="false">{{boxPick32}}</button>
+      <button type="button" data-max="33" data-result="{{boxAt33}}" aria-pressed="false">{{boxPick33}}</button>
+      <button type="button" data-max="35" data-result="{{boxAt35}}" aria-pressed="true">{{boxPick35}}</button>
+    </fieldset>
+    <p id="box-status" role="status" aria-atomic="true">{{boxAt35}}</p>
+  </figure>
+  <p>{{boxTip}}</p>
+</section>
+<section>
+  <h2><span>3</span>{{step3}}</h2>
+  <p>{{boxSchool}}</p>
+  <figure class="box-halves">
+    <figcaption>{{boxCaption}}</figcaption>
+    <div>
+      <b>{{boxLower}}</b>
+      <span class="numbers"><span>10</span> <span>12</span> <mark>12</mark> <span>12</span> <span>16</span></span>
+      <strong>{{boxLowerResult}}</strong>
+    </div>
+    <div>
+      <b>{{boxUpper}}</b>
+      <span class="numbers"><span>20</span> <span>20</span> <mark>20</mark> <span>22</span> <span>35</span></span>
+      <strong>{{boxUpperResult}}</strong>
+    </div>
+  </figure>
+  <p>{{boxMethod}}</p>
+  <p class="takeaway">{{boxTakeaway}}</p>
+</section>

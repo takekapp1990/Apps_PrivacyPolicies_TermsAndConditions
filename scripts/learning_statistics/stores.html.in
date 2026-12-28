@@ -1,0 +1,4 @@
+<div class="stores">
+  <a href="https://apps.apple.com/app/id1563891317?l={{appleLang}}"><img src="/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_{{appleBadge}}.svg" alt="{{appleAlt}}" width="{{appleWidth}}" height="48"></a>
+  <a href="https://play.google.com/store/apps/details?id=com.learning_statistics_takekapp.takekapp1990.prod&amp;hl={{lang}}"><img src="/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_{{playBadge}}.png" alt="{{playAlt}}" width="162" height="48"></a>
+</div>

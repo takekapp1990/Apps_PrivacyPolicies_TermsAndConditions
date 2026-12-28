@@ -1,0 +1,37 @@
+<section>
+  <h2><span>1</span>{{step1}}</h2>
+  <p>{{sales}}</p>
+  <div class="chart-demo" id="axis">
+    <p>{{units}}</p>
+    <div class="axis-frame" role="img" aria-label="{{axisAlt}}">
+      <div class="tick"><b>110</b></div>
+      <div class="tick"><b class="middle-tick">55</b></div>
+      <div class="tick"><b class="base-tick">0</b></div>
+      <div class="columns-pair">
+        <div style="height:90.91%"><b>100</b><span>{{firstMonth}}</span></div>
+        <div style="height:95.45%"><b>105</b><span>{{secondMonth}}</span></div>
+      </div>
+    </div>
+    <div class="axis-switch" hidden>
+      <button aria-pressed="true" type="button" data-start="0">{{zero}}</button>
+      <button aria-pressed="false" type="button" data-start="95">{{crop}}</button>
+    </div>
+    <p role="status" data-zero="{{normal}}" data-crop="{{zoomed}}">{{normal}}</p>
+  </div>
+  <p>{{different}}</p>
+  <a class="try-in-app" href="#download">{{appHint}} <span aria-hidden="true">↓</span></a>
+</section>
+<section>
+  <h2><span>2</span>{{step2}}</h2>
+  <p>{{how}}</p>
+  <p class="mathline">(105 − 100) ÷ 100 × 100 = 5%</p>
+  <p>{{ratio}}</p>
+</section>
+<section>
+  <h2><span>3</span>{{step3}}</h2>
+  <dl class="week"><dt>{{scale}}</dt><dd>{{checkScale}}</dd>
+    <dt>{{unit}}</dt><dd>{{checkUnit}}</dd>
+    <dt>{{time}}</dt><dd>{{checkTime}}</dd>
+  </dl>
+  <p class="takeaway">{{takeaway}}</p>
+</section>
