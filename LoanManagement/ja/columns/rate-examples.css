@@ -1,0 +1,127 @@
+.article-hero h1 {
+  font-size: clamp(1.9rem, 4.1vw, 2.75rem);
+  text-wrap: balance;
+  line-break: strict;
+}
+.article-hero h1 span { display: inline-block; }
+.article-body h2, .experiment strong, .experiment .result, .hero-lead {
+  word-break: auto-phrase;
+  line-break: strict;
+}
+.experiment strong { text-wrap: balance; }
+.guide-links { font-size: .94rem; }
+#related, #example { scroll-margin-top: 115px; }
+.article-body { min-width: 0; }
+.article-body > h2:first-child { margin-top: 0; }
+.article-body a { text-underline-offset: .21em; }
+.article-body .note, .article-body details {
+  margin: 1.2rem 0;
+  padding: 14px 18px;
+  background: #f5f8fc;
+  border-radius: 12px;
+  font-size: .92rem;
+  color: #41566b;
+}
+.article-body .note { border-left: 4px solid var(--brand); }
+.article-body summary {
+  cursor: pointer;
+  color: var(--brand);
+  font-weight: 750;
+}
+.article-body details p:last-child { margin-bottom: 0; }
+.web-simulator-column-link a { color: white; font-weight: bold; }
+.comparison.rate-table {
+  display: table;
+  font-variant-numeric: tabular-nums;
+  line-break: strict;
+}
+.rate-table th, .rate-table td { vertical-align: middle; padding: 11px; }
+.rate-table tbody th { background: #f7faff; }
+.rate-table td { text-align: right; word-break: keep-all; }
+.rate-table td:last-child { background: #f0faf8; }
+.rule-dates td { text-align: left; word-break: normal; }
+
+.experiment {
+  margin: 2rem 0 1.4rem;
+  padding: clamp(18px, 4vw, 32px);
+  border: 1px solid #b6cde1;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #f3f8ff, #eef9f8);
+  font-variant-numeric: tabular-nums;
+}
+.experiment [hidden] { display: none; }
+.experiment .kicker {
+  font-size: .85rem;
+  color: #00665e;
+  letter-spacing: .05em;
+  font-weight: 750;
+}
+.experiment h2 {
+  padding: 0;
+  border: 0;
+  margin: 5px 0;
+  font-size: clamp(1.2rem, 3vw, 1.55rem);
+}
+.experiment p { margin: .6rem 0 1.2rem; font-size: .94rem; }
+.range, .limits {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.range {
+  justify-content: center;
+  gap: 12px;
+  color: var(--brand-dark);
+  font-weight: 800;
+  font-size: 1.45rem;
+}
+.range span { text-align: center; min-width: 6em; }
+.range button {
+  border: 1px solid #afc5dc;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  background: white;
+  color: var(--brand);
+  font-size: 1.3rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.range button:hover:enabled { background: var(--brand); color: white; }
+.range button:disabled { opacity: .45; cursor: default; }
+.experiment input {
+  display: block;
+  width: 100%;
+  margin: 2px 0 0;
+  height: 42px;
+  cursor: pointer;
+  accent-color: #00766c;
+}
+.experiment :focus-visible, summary:focus-visible {
+  outline: 3px solid #a26100;
+  outline-offset: 3px;
+}
+.limits { margin-top: -5px; color: #47596e; font-size: .83rem; }
+.experiment .result {
+  display: grid;
+  gap: .5rem;
+  padding: 18px;
+  border-radius: 14px;
+  background: white;
+  margin-top: 1rem;
+  font-size: .95rem;
+}
+.experiment strong { font-size: 1.2rem; line-height: 1.5; color: #00645a; }
+.side-card a:hover { text-decoration: underline; }
+@media (max-width: 600px) {
+  .article-hero h1 { font-size: clamp(1.35rem, 6.7vw, 1.65rem); }
+  .article-body h2 { font-size: 1.3rem; }
+  .article-body .rate-table { font-size: clamp(.75rem, 3.5vw, .91rem); }
+  .rate-table th, .rate-table td { padding: 9px 4px; }
+  .experiment { margin-inline: -10px; padding: 16px; }
+  .experiment .result { padding: 14px; }
+  .experiment h2, .experiment strong { font-size: 1.1rem; }
+  .range { gap: 6px; font-size: 1.25rem; }
+  .article-cta { padding: 20px 16px; }
+  .article-cta h2 { font-size: 1.16rem; }
+}
