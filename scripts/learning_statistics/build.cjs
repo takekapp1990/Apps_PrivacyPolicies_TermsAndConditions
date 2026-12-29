@@ -12,12 +12,14 @@ for (const arg of args) assert(['--check', '--released'].includes(arg), 'Unknown
 const settings = {
   ja: {
     other: 'en', locale: 'ja_JP', currency: 'JPY', policyPath: 'privacy_policy_ja.html',
-    appleBadge: 'JP_RGB_blk_100317', appleLang: 'ja', appleSupport: 'ja-jp',
+    appleBadge: 'JP_RGB_blk_100317', appleUrl: 'https://apps.apple.com/jp/app/id1563891317?l=ja',
+    appleSupport: 'ja-jp',
     appleWidth: '131', playBadge: 'Japanese',
   },
   en: {
     other: 'ja', locale: 'en_US', currency: 'USD', policyPath: '../privacy_policy_en.html',
-    appleBadge: 'US-UK_RGB_blk_092917', appleLang: 'en-US', appleSupport: 'en-us',
+    appleBadge: 'US-UK_RGB_blk_092917', appleUrl: 'https://apps.apple.com/app/id1563891317?l=en-US',
+    appleSupport: 'en-us',
     appleWidth: '144', playBadge: 'English',
   },
 };

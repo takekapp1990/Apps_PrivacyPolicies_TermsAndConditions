@@ -9,6 +9,15 @@ const base = origin + '/LearningStatistics/';
 const widths = [320,375,390,430,768,820,1024,1280,1440];
 const errors = [];
 
+// Without /jp/, the Japanese badge can open the US storefront in English.
+function storeUrls(lang) {
+  return [
+    lang === 'ja' ? 'https://apps.apple.com/jp/app/id1563891317?l=ja'
+                  : 'https://apps.apple.com/app/id1563891317?l=en-US',
+    'https://play.google.com/store/apps/details?id=com.learning_statistics_takekapp.takekapp1990.prod&hl='+lang
+  ];
+}
+
 async function layout(p, context) {
   const dims = await p.evaluate(() => [document.documentElement.scrollWidth,innerWidth]);
   assert(dims[0] <= dims[1], context+' scroll width '+dims);
@@ -65,10 +74,7 @@ async function checkLibrary(p,lang,other,name) {
       return window.dataLayer.filter(e=>e[1]==='app_store_click').map(e=>e[2]);
     });
     assert.deepEqual(actions.map(a=>a.store_name),['app_store','google_play']);
-    assert.deepEqual(actions.map(a=>a.link_url),[
-      'https://apps.apple.com/app/id1563891317?l='+(lang==='ja'?'ja':'en-US'),
-      'https://play.google.com/store/apps/details?id=com.learning_statistics_takekapp.takekapp1990.prod&hl='+lang
-    ]);
+    assert.deepEqual(actions.map(a=>a.link_url),storeUrls(lang));
     assert(actions.every(a=>a.lp_path===new URL(root+canonical).pathname &&
       a.lp_language===lang && a.app_name==='LearningStatistics' && a.link_position==='download'));
     if (p.viewportSize().width===390 || p.viewportSize().width===1280) {
@@ -304,8 +310,8 @@ async function check(browser,lang,width) {
   assert(metadata.links.includes(base+'es/app_introduction.html'));
   assert.equal(metadata.schema.url,url);
   assert.equal(metadata.og,base+'images/'+lang+'/share.png');
-  assert(metadata.links.includes('https://apps.apple.com/app/id1563891317?l='+(ja?'ja':'en-US')));
-  assert(metadata.links.includes('https://play.google.com/store/apps/details?id=com.learning_statistics_takekapp.takekapp1990.prod&hl='+lang));
+  const destinations = await p.locator('.stores a').evaluateAll(links=>links.map(a=>a.href));
+  assert.deepEqual(destinations,[...storeUrls(lang),...storeUrls(lang)]);
   assert(metadata.links.includes(base+lang+'/terms_and_conditions_'+lang+'.html'));
   assert(metadata.links.includes(base+(ja?'ja/privacy_policy_ja.html':'privacy_policy_en.html')));
   for(const href of metadata.links){
