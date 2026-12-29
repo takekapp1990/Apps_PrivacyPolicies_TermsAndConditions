@@ -146,9 +146,7 @@ function modelList(){
  const lines=providers.map((r,i)=>'<div><dt>'+mascot(i)+safe(r.service)+'</dt><dd>'+safe(r.visibleModelLabel)+'<span>'+safe(r.method)+'</span></dd></div>').join('')
  const people=homeIcon('M16 20v-2a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v2M13 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16.5 4.5a3.5 3.5 0 0 1 0 6.3M18 13.5a5 5 0 0 1 3 4.5v2')
  return '<details class="roster"><summary>'+people+'参加AIと使用モデル<span class="nav-caret"></span></summary>'+
-   '<dl>'+lines+'</dl><small>全'+bank.length+'題から毎回7問を出題。文末の「。」は答え合わせで表示します。</small>'+
-   '<small>2026年12月29日に各モデルで生成した回答を使用しています。ChatGPT枠はCodexで収録しました。各社の公式サービスとは異なる回答になることがあります。</small>'+
-   '<small>TakeKAppが制作した非公式のクイズです。キャラクターはこのゲームのオリジナルです。</small></details>'
+   '<dl>'+lines+'</dl><small>全'+bank.length+'題から毎回7問を出題。</small></details>'
 }
 const action=(key,txt,cls='primary')=>'<button class="'+cls+'" data-action="'+key+'">'+txt+'</button>'
 function display(html,homePage=false,scene="enter"){
@@ -191,7 +189,7 @@ function answerGuide(q){
   return '<section class="answer-guide"><h3>'+q.id+'　'+safe(q.q)+'</h3>'+
     '<dl>'+q.ans.map((a,i)=>'<div><dt>'+modelName(q,i)+' · '+safe(providers[i].method)+' · '+safe(providers[i].generatedOn||'日付不明')+'</dt><dd>'+a+'</dd></div>').join('')+'</dl>'+
     '<h4>回答時の共通指示（抜粋）</h4><p>'+safe(source.prompt)+'</p>'+
-    '<p class="source-note">同じ100題をまとめて各モデルに依頼し、その中から32題を選びました。解答前は文末の「。」を隠し、答え合わせでは回答本文を原文で表示します。</p></section>'
+    '<p class="source-note">同じ100題をまとめて各モデルに依頼し、その中から32題を選びました。</p></section>'
 }
 function sources(q){
   return '<details><summary>お題の聞き方・回答・モデル</summary>'+answerGuide(q)+'</details>'
