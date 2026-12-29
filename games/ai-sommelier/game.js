@@ -1,0 +1,617 @@
+'use strict'
+// Decode the sound clips bundled in the page after the first tap.
+const effectFiles=JSON.parse(document.getElementById('sound-data').textContent)
+const soundSwitch=document.getElementById('sfx')
+const soundBuffers=new Map()
+let fxContext=null,fxBus=null,enabled=true,playID=0
+function changeSound(on){
+  enabled=on
+  soundSwitch.setAttribute('aria-pressed',String(on))
+  soundSwitch.querySelector('b').textContent='効果音 '+(on?'オン':'オフ')
+  if(!on)playID++
+  if(fxBus)fxBus.gain.setTargetAtTime(on ? .8 : 0,fxContext.currentTime,.009)
+}
+async function effect(name,delay=0,rate=1,level=1){
+  if(!enabled)return
+  const id=++playID
+  try{
+    if(!fxContext){
+      const Context=window.AudioContext||window.webkitAudioContext
+      fxContext=new Context()
+      fxBus=fxContext.createGain()
+      fxBus.gain.value=.8
+      fxBus.connect(fxContext.destination)
+    }
+    const ctx=fxContext
+    if(ctx.state!=='running')await ctx.resume()
+    if(!soundBuffers.has(name)){
+      const bytes=Uint8Array.from(atob(effectFiles[name]),s=>s.charCodeAt(0))
+      soundBuffers.set(name,ctx.decodeAudioData(bytes.buffer))
+    }
+    const clip=await soundBuffers.get(name)
+    if(!enabled||id!==playID||document.hidden)return
+    const sound=ctx.createBufferSource()
+    sound.buffer=clip
+    sound.playbackRate.value=rate
+    const gain=ctx.createGain()
+    gain.gain.value=level
+    sound.connect(gain)
+    gain.connect(fxBus)
+    sound.onended=()=>{sound.disconnect();gain.disconnect()}
+    sound.start(ctx.currentTime+(matchMedia('(prefers-reduced-motion: reduce)').matches?0:delay))
+  }catch{
+    changeSound(false)
+    soundSwitch.querySelector('b').textContent='音声なし'
+  }
+}
+soundSwitch.onclick=()=>{
+  changeSound(!enabled)
+  if(enabled)effect('pop')
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&fxContext){
+    playID++
+    fxBus.gain.setTargetAtTime(0,fxContext.currentTime,.006)
+  }else if(enabled&&fxContext)fxBus.gain.setTargetAtTime(.8,fxContext.currentTime,.006)
+})
+
+const source=JSON.parse(document.getElementById('pack').textContent)
+const providers=source.runs
+const models=providers.map(r=>r.service)
+const bank=source.items
+const gameSize=7
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+for(const q of bank)q.ans=q.ans.map(safe)
+// Keep the exact source for the answer guide. A final Japanese full stop
+// alone otherwise identifies one provider on almost every question.
+const blindText=answer=>answer.replace(/。$/,'')
+function topicLines(q){
+ if(!q.split)return safe(q.q)
+ return safe(q.q.slice(0,-q.split.length))+'<br>'+safe(q.split)
+}
+const screenArea=document.querySelector('#screen'), reset=document.querySelector('#reset')
+let previousIDs=[]
+const seenThisCycle=new Set()
+const roundMode=i=>i%2===0?'find':'third'
+let historyRows=[], previous=null, rounds=[], at=0
+const Q=()=>rounds[at], title=()=>'AIソムリエ検定'
+const nextLabel=()=>at===gameSize-1?'称号を見る':'次のお題へ'
+const positionLabel=()=>(previous?'2人目　':'')+'第 '+(at+1)+' 問 / '+gameSize
+const count=rows=>rows.filter(r=>r.right).length
+const votes=rows=>models.map((_,i)=>rows.filter(r=>r.id===i).length)
+function shuffled(list){
+  const copy=[...list]
+  for(let i=copy.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1))
+    ;[copy[i],copy[j]]=[copy[j],copy[i]]
+  }
+  return copy
+}
+// Draw once per game. Passing the phone to a friend reuses the entire draw.
+function drawRounds(){
+  const ids=models.map((_,i)=>i)
+  // A different AI gets the extra turns on each draw. Shuffle the entire
+  // sequence so the third question in a group cannot be inferred by rotation.
+  const extraOrder=shuffled(ids)
+  const targets=shuffled(Array.from({length:gameSize},(_,i)=>extraOrder[i%ids.length]))
+  // Finish a question cycle before filling from the next cycle.
+  // Never offer the previous seven again on the very next draw.
+  const prev=new Set(previousIDs)
+  const questions=[]
+  while(questions.length<gameSize){
+    if(seenThisCycle.size===bank.length)seenThisCycle.clear()
+    const fresh=bank.filter(q=>!seenThisCycle.has(q.id)&&!questions.includes(q)&&!prev.has(q.id))
+    if(!fresh.length)throw new Error('No unseen questions')
+    const slots=Math.min(fresh.length,gameSize-questions.length)
+    // Prefer a mix of genres and both kinds of clues, even late in a cycle.
+    const cost=items=>{
+      const genres=new Set(items.map(q=>q.icon))
+      const ideas=items.filter(q=>q.focus==='発想').length
+      const downbeat=items.filter(q=>['Q31','Q35','Q70','Q72'].includes(q.id)).length
+      const longest=items.filter(q=>['Q60','Q72'].includes(q.id)).length
+      return -5*genres.size+Math.abs(2*ideas-items.length)+6*Math.max(0,downbeat-1)+9*Math.max(0,longest-1)
+    }
+    let best,low=Infinity
+    for(let n=0;n<(fresh.length<=slots?1:80);n++){
+      const trial=shuffled(fresh).slice(0,slots)
+      const penalty=cost(questions.concat(trial))
+      if(penalty<low){low=penalty;best=trial}
+    }
+    for(const q of best){seenThisCycle.add(q.id);questions.push(q)}
+  }
+  previousIDs=questions.map(q=>q.id)
+  const firstSeven=questions.slice(0,gameSize)
+  const penalty=xs=>xs.slice(1).reduce((s,q,i)=>s+Number(q.icon===xs[i].icon),0)
+  let best=shuffled(firstSeven)
+  for(let attempt=0;attempt<24&&penalty(best);attempt++){
+    const next=shuffled(firstSeven)
+    if(penalty(next)<penalty(best))best=next
+  }
+  questions.splice(0,gameSize,...best)
+  return questions.map((q,i)=>{
+    const target=targets[i]
+    let order=shuffled(ids)
+    if(roundMode(i)==='third')order=[...order.filter(id=>id!==target),target]
+    return {...q,target,order}
+  })
+}
+// Anonymous bubbles must never carry a model-specific icon or class.
+function mascot(i){
+ return '<span class="mascot cast-'+i+'" aria-hidden="true"></span>'
+}
+function homeIcon(path){
+ return '<svg class="nav-symbol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'
+}
+function modelList(){
+ const lines=providers.map((r,i)=>'<div><dt>'+mascot(i)+safe(r.service)+'</dt><dd>'+safe(r.visibleModelLabel)+'<span>'+safe(r.method)+'</span></dd></div>').join('')
+ const people=homeIcon('M16 20v-2a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v2M13 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16.5 4.5a3.5 3.5 0 0 1 0 6.3M18 13.5a5 5 0 0 1 3 4.5v2')
+ return '<details class="roster"><summary>'+people+'参加AIと使用モデル<span class="nav-caret"></span></summary>'+
+   '<dl>'+lines+'</dl><small>全'+bank.length+'題から毎回7問を出題。文末の「。」は答え合わせで表示します。</small>'+
+   '<small>2026年12月29日に各モデルで生成した回答を使用しています。ChatGPT枠はCodexで収録しました。各社の公式サービスとは異なる回答になることがあります。</small>'+
+   '<small>TakeKAppが制作した非公式のクイズです。キャラクターはこのゲームのオリジナルです。</small></details>'
+}
+const action=(key,txt,cls='primary')=>'<button class="'+cls+'" data-action="'+key+'">'+txt+'</button>'
+function display(html,homePage=false,scene="enter"){
+  clearTimeout(questionTimer)
+  const onStage=scene.includes('showcase')
+  document.body.classList.toggle('in-show',onStage)
+  document.body.classList.toggle('playing',scene.includes('table-scene'))
+  reset.hidden=homePage
+  screenArea.innerHTML='<div class="'+scene+'">'+html+'</div>'
+  screenArea.focus({preventScroll:true})
+  window.scrollTo(0,0)
+}
+function home(){
+ at=0;historyRows=[];previous=null;rounds=[]
+ display('<div class="center welcome">'+gameLogo()+'<p class="lede">このひと言、誰が書いた？</p>'+
+  '<p class="small">同じお題に、3つのAIが回答。<br>発想や言い回しから、書いたAIを見抜こう。</p>'+
+  action('start','利きAIに挑戦')+
+  '<div class="home-links">'+modelList()+
+  '</div></div>',true)
+ const panel=screenArea.querySelector('.roster')
+ panel.ontoggle=()=>{
+   if(panel.open&&panel.isConnected){
+     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+     panel.scrollIntoView({block:'nearest',behavior:reduced?'instant':'smooth'})
+   }
+ }
+}
+function newRun(){
+  if(bank.length<gameSize)return home()
+  at=0;historyRows=[];previous=null
+  rounds=drawRounds()
+  question()
+}
+function question(){effect('slide',.04);beginShow()}
+const letterOf=(round,id)=>(rounds[round].order.indexOf(id)+1)+'人目'
+function modelName(q,id){
+  return models[id]+' '+(providers[id].visibleModelLabel||'（版不明）')
+}
+function answerGuide(q){
+  return '<section class="answer-guide"><h3>'+q.id+'　'+safe(q.q)+'</h3>'+
+    '<dl>'+q.ans.map((a,i)=>'<div><dt>'+modelName(q,i)+' · '+safe(providers[i].method)+' · '+safe(providers[i].generatedOn||'日付不明')+'</dt><dd>'+a+'</dd></div>').join('')+'</dl>'+
+    '<h4>回答時の共通指示（抜粋）</h4><p>'+safe(source.prompt)+'</p>'+
+    '<p class="source-note">同じ100題をまとめて各モデルに依頼し、その中から32題を選びました。解答前は文末の「。」を隠し、答え合わせでは回答本文を原文で表示します。</p></section>'
+}
+function sources(q){
+  return '<details><summary>お題の聞き方・回答・モデル</summary>'+answerGuide(q)+'</details>'
+}
+function showLibrary(){
+  openSheet('全'+bank.length+'題と回答',
+    '<p class="small">回答を見たいお題を開いてください。</p>'+
+    '<div class="library">'+bank.map((q,i)=>'<details><summary>'+q.id+'　'+safe(q.q)+'</summary>'+answerGuide(q)+'</details>').join('')+'</div>')
+}
+
+const cardTarget=()=>Q().target
+const cardOrder=()=>Q().order
+function hostFace(level=-1){
+  const eyes=[
+    '<path d="M33 43l9 5-9 4m30-9-9 5 9 4" fill="none"/><path fill="#72ddf2" d="M32 53Q22 67 31 68Q41 68 32 53Z"/>',
+    '<path d="M35 46h6m14 3 7-5" fill="none"/>',
+    '<path d="M32 45q6-7 12 0m10 0q6-7 12 0" fill="none"/><circle cx="41" cy="48" r="2"/><circle cx="63" cy="48" r="2"/>',
+    '<path d="M30 49q7-12 14 0m8 0q7-12 14 0" fill="none"/>',
+    '<g fill="none" stroke-width="2.5"><path d="M36 45a2.5 2.5 0 0 1 5 1c0 6-10 6-10 0 0-9 15-10 15 0m11-1a2.5 2.5 0 0 1 5 1c0 6-10 6-10 0 0-9 15-10 15 0"/></g>'
+  ]
+  const hidden='<path d="M43 40c0-7 13-7 13 0 0 5-7 4-7 9" fill="none"/><circle cx="49" cy="55" r="1.5"/>'
+  const mouth=level===4?'<ellipse cx="49" cy="67" rx="5" ry="4" fill="#fb9969" stroke-width="2.5"/>':level===0?'<path d="M42 69q5-5 12 0"/>':'<path d="M40 64q8 4 17-1q-4 15-17 1Z" fill="#fa6a91" stroke-width="2.2"/>'
+  const top=level===3?'<path fill="#ffdb46" d="m29 24-3-16 14 7 8-12 9 12 14-7-3 16Z"/>':'<path d="M48 26V13"/><circle cx="48" cy="11" r="7" fill="#ec7987"/>'
+  return '<svg viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="#201331" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">'+
+    top+'<path d="M24 90q3-18 24-18t24 18Z" fill="#76acda"/><path d="m35 76 13 4 13-4v14l-13-5-13 5Z" fill="#ed7746"/>'+
+    '<rect x="5" y="39" width="86" height="23" rx="8" fill="#618fc8"/><rect x="13" y="21" width="70" height="56" rx="23" fill="#ffda7e"/>'+
+    '<path d="M22 36Q25 28 39 28" stroke="#fff5b9" stroke-width="4"/>'+
+    '<rect x="19" y="32" width="58" height="28" rx="13" fill="#26173b"/><path d="m24 45 6-8m0 5 4-5" stroke="#574776" stroke-width="2.8"/>'+
+    '<g fill="#fffcdc" stroke="#fffcdc" stroke-width="3.2">'+(eyes[level]||hidden)+'</g>'+
+    '<g stroke="#f6a24a" stroke-width="3"><path d="m24 66 2-4m3 4 2-4m34 4 2-4m3 4 2-4"/></g>'+mouth+'</svg>'
+}
+function gameLogo(){
+  const cast=[0,1,2].map(i=>'<span class="cast-member">'+mascot(i)+'</span>').join('')
+  return '<div class="tv-logo">'+
+    '<div class="cast" aria-hidden="true">'+cast+'<i>✦</i><i>✦</i><i>✦</i><i>✦</i></div>'+
+    '<h1><span>AIソムリエ</span><b>検定</b></h1></div>'
+}
+let stageStep=0,questionTimer
+function answerMark(correct,third){
+  const path=correct?'<circle cx="10" cy="10" r="7.25"/>':'<path d="M4 4L16 16M4 16L16 4"/>'
+  const label=correct?'正解':(third?'予想したAI':'あなたの予想')
+  return '<span class="mark-flag" aria-hidden="true"><svg viewBox="0 0 20 20" stroke-width="3.5" stroke="currentColor" fill="none" stroke-linecap="round">'+path+'</svg>'+label+'</span>'
+}
+function voiceBubble(i,state,result=null){
+  const id=cardOrder()[i], target=cardTarget(), third=roundMode(at)==='third'
+  const answer=result?Q().ans[id]:blindText(Q().ans[id]), selectable=state==='option'&&!result&&!third
+  const correct=result&&id===target, wrong=result&&!result.right&&id===result.guess
+  const tag=selectable?'button':'div'
+  const name=result?models[id]:third&&i===2&&state==='option'?'3人目　？？？':'？？？'
+  const flag=correct?(result.right?'○ 正解！':'○ 正解'):wrong?(third?'× 予想したAI':'× あなたの予想'):''
+  const line=answer
+  const ord=state==='option'&&(!third||result)?'<small>'+(i+1)+'人目</small>':''
+  const classes=['speaker',state,third&&i===2?'target':'',correct?'actual':wrong?'wrong':''].join(' ')
+  return '<'+tag+' class="'+classes+'" style="--i:'+i+'" data-place="'+i+'"'+(selectable?' data-action="choose'+i+'"':'')+'>'+
+    '<span class="face-icon">'+(result?mascot(id):hostFace(-1))+(correct?'<i class="mark-star" aria-hidden="true">✦</i>':'')+'</span><span class="speech"><span class="speaker-name">'+ord+name+'</span>'+
+    (state==='live'?'<span class="ordinal">'+(i+1)+'人目</span>':'')+
+    '<span class="saying'+(answer.length>27?' long extended':answer.length>21?' long':'')+'">'+line+'</span>'+
+    (flag?'<span class="flag">'+flag+'</span>'+answerMark(correct,third):'')+'</span></'+tag+'>'
+}
+function showFrame(inner,style){
+  const q=Q()
+  const label=positionLabel()
+  const lines=topicLines(q)
+  const topic='<div class="subject'+(Math.max(q.split.length,q.q.length-q.split.length)>15?' long-title':'')+'">'+(style==='solo'?genreIcon(q.icon)+'<svg class="spark-lines" viewBox="0 0 200 66" fill="none" stroke="#ffdb66" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path pathLength="1" d="M51 48L28 38M149 48l23-10"/><path pathLength="1" stroke="#fffcba" d="M55 33L39 16M145 33l16-17"/><path pathLength="1" d="M66 21l-6-14M134 21l6-14"/></svg><span class="stars" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i></span><span class="plate">お題</span>':'')+'<h2>'+lines+'</h2></div>'
+  display('<div class="scenery"><div class="q-number">'+label+' <span aria-hidden="true">✦</span> '+q.cat+'</div>'+topic+inner+'</div>',false,'table-scene showcase '+style)
+}
+function lineCTA(i){
+  return (i+1)+'人目の回答を見る'
+}
+function beginShow(){
+  stageStep=0
+  showFrame('<p class="scene-tip">同じお題に、どう答える？<br>3つの回答を読み比べよう。</p>'+action('line',lineCTA(0),'go'),'solo')
+}
+function rememberLine(){
+  const el=screenArea.querySelector('.live')
+  if(!el)return null
+  return ['.face-icon','.speech'].map(s=>el.querySelector(s).getBoundingClientRect())
+}
+function settle(el,from){
+  if(!el||!from||!from.width||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  const to=el.getBoundingClientRect()
+  const dx=from.left+from.width/2-to.left-to.width/2, dy=from.top+from.height/2-to.top-to.height/2
+  el.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+from.width/to.width+','+from.height/to.height+')'},{transform:'none'}],{duration:510,easing:'cubic-bezier(.21,.74,.27,1)'})
+}
+function showLine(){
+  if(stageStep>=3||!screenArea.querySelector('.showcase'))return
+  const old=rememberLine(), topic=screenArea.querySelector('.subject').getBoundingClientRect()
+  const i=stageStep++
+  const motion=matchMedia('(prefers-reduced-motion:no-preference)').matches
+  if(motion)effect('pop',.12,.79,.36)
+  else effect('pop',0,[.97,1,1.06][i])
+  const prior=Array.from({length:i},(_,j)=>voiceBubble(j,'past')).join('')
+  const lines=prior+voiceBubble(i,'live')
+  const beat='<div class="question-beat" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i></div>'
+  showFrame(i===2?'<div class="last-lines">'+lines+beat+'</div>':lines+action('line',lineCTA(i+1),'go'),'reading')
+  if(!i)settle(screenArea.querySelector('.subject'),topic)
+  if(old)['.face-icon','.speech'].forEach((part,k)=>settle(screenArea.querySelector('[data-place="'+(i-1)+'"] '+part),old[k]))
+  if(i===2)queueQuestion()
+}
+// Start the reading pause only once the last bubble has actually opened.
+async function queueQuestion(){
+  const beat=screenArea.querySelector('.reading .question-beat')
+  if(!beat)return
+  clearTimeout(questionTimer)
+  beat.classList.remove('ready')
+  if(document.hidden)return
+  const speech=screenArea.querySelector('.live .speech')
+  await Promise.allSettled(speech.getAnimations().map(a=>a.finished))
+  if(!beat.isConnected||beat.classList.contains('ready')||document.hidden)return
+  const length=blindText(Q().ans[cardOrder()[2]]).length
+  const hold=length>27?2200:length>20?1800:1500
+  beat.style.setProperty('--hold',hold+'ms')
+  beat.classList.add('ready')
+  questionTimer=setTimeout(poseQuestion,hold)
+}
+document.addEventListener('visibilitychange',queueQuestion)
+function askPanel(html){
+  return '<div class="flash" aria-hidden="true"></div><div class="ask-panel" tabindex="-1"><div class="ribbon"><p>'+html+'</p></div></div>'
+}
+function poseQuestion(){
+  const stage=screenArea.querySelector('.reading')
+  if(stageStep!==3||!stage||document.hidden)return
+  stageStep=4
+  effect('question',.035)
+  const third=roundMode(at)==='third'
+  const prompt=third?'3人目はどのAI？':mascot(cardTarget())+'<strong>'+models[cardTarget()]+'</strong>のひと言はどれ？'
+  const choices=third?'<div class="model-row">'+models.map((m,j)=>action('choose'+j,mascot(j)+'<span>'+m+'</span>','author')).join('')+'</div>':'<p class="answer-tip">ひと言をタップして選ぶ</p>'
+  const lines=stage.querySelector('.last-lines')
+  lines.setAttribute('aria-hidden','true')
+  delete stage.dataset.skipped
+  stage.classList.replace('reading','testing')
+  if(third)stage.classList.add('by-name')
+  lines.insertAdjacentHTML('afterend',askPanel(prompt)+[0,1,2].map(j=>voiceBubble(j,'option')).join('')+choices)
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)lines.remove()
+  else lines.animate([{opacity:1},{opacity:0}],{duration:260,easing:'ease-in',fill:'forwards'}).onfinish=()=>lines.remove()
+}
+// お題を読む前に、日常の場面が目に入るようにする。
+function genreIcon(i){
+  const art=[
+    '<path d="M48 87 14 54C-10 24 24 1 50 27 76 1 110 24 86 54L52 87Z" fill="#ff8893"/><path d="M17 36q3-10 14-10" stroke="#fff1dc" stroke-width="6"/><path d="M34 48v4m32-4v4m-23 7q7 7 14 0"/><path d="M80 7v16m-8-8h16" stroke="#ffe484" stroke-width="6"/>',
+    '<path fill="#ffda74" d="M49 26V12"/><circle cx="49" cy="11" r="7" fill="#ff748f"/><rect x="10" y="23" width="80" height="64" rx="23" fill="#ffd66f"/><rect x="19" y="34" width="62" height="33" rx="13" fill="#25344f"/><path d="M33 52q7-10 13 0m8 0q7-10 13 0" stroke="#fff6db"/><path d="M43 75q8 6 14 0"/>',
+    '<g transform="rotate(-20 52 55)"><path d="M22 56h17v34H23Z" fill="#ffcc5d"/><path d="M31 29q24 0 41-14v58Q52 58 31 58Z" fill="#fff3d3"/><rect x="8" y="28" width="28" height="31" rx="8" fill="#64d4ce"/><rect x="66" y="10" width="11" height="67" rx="6" fill="#fb836f"/><path d="M85 42h10m-9-17 6-5m-6 39 6 5" stroke="#ffe592" stroke-width="6"/></g>',
+    '<path fill="#ffda55" d="M37 75c-1-14-18-18-18-40a31 31 0 0 1 62 0c0 21-17 26-18 40Z"/><path d="M37 74h26v12l-6 7H43l-6-7Z" fill="#8cd7ef"/><path d="M50 72V50L38 38m12 12 12-12"/><path d="M29 31q2-10 12-14" stroke="#fffde3" stroke-width="6"/>',
+    '<path d="M32 33h54a8 8 0 0 1 8 8v33a8 8 0 0 1-8 8h-4l3 12-20-12H33Z" fill="#ffca61"/><path fill="#9ff2df" d="M8 15a8 8 0 0 1 8-8h50a8 8 0 0 1 8 8v37a8 8 0 0 1-8 8H39L19 73l3-13h-5a9 9 0 0 1-9-9Z"/><path d="M23 26h34M23 39h21"/>',
+    '<circle cx="50" cy="51" r="41" fill="#ffce55"/><path d="m24 36 13 7-13 6m52-13-13 7 13 6" stroke-width="6"/><path d="M25 58h50c-5 33-45 33-50 0Z" fill="#272744"/><path d="M35 73q15-15 30 0Q50 87 35 73Z" fill="#ff95a2" stroke="none"/><path d="M10 48q-15 19-1 20t1-20m80 0q15 19 1 20t-1-20" fill="#8cdaf4"/>'
+  ]
+  return '<svg class="scene-art" aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="#142b46" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+art[i]+'</svg>'
+}
+
+function celebration(r){
+  const order=cardOrder(),pos=order.indexOf(r.id)+1
+  const hero=r.right?hostFace(3):hostFace(4)
+  const ribbons=['#ffce50','#ff876d','#92edff','#7af1cf','#fff5dd']
+  const paper=Array.from({length:34},(_,i)=>{
+    const side=i%2?1:-1, x=side*(12+((i*19)%41)), y=14+((i*29)%65)
+    return '<i style="--x:'+x+'%;--y:'+y+'%;--twist:'+side*(190+(i%5)*97)+'deg;--wait:'+(55+(i*73)%287)+'ms;--tone:'+ribbons[i%5]+'"></i>'
+  }).join('')
+  const motion=r.right?'<div class="sunwheel"></div><div class="confetti">'+paper+'</div>':
+    '<div class="swoops"><i></i><i></i><i></i></div>'
+  const accents=r.right?'<b>✦</b><b>✦</b><b>✦</b>':'<b>?</b><b>!</b><b>?</b>'
+  const hint=r.right?pos+'人目は '+models[r.id]+'！':(r.mode==='third'?'3人目は '+models[r.id]+' でした！':models[r.id]+' は '+pos+'人目！')
+  return '<div class="reveal" aria-hidden="true">'+motion+
+    '<div class="cheer-bot"><div class="bot-pal"><i></i><i></i>'+hero+'</div>'+accents+'</div>'+
+    '<div class="splash"><span>'+(r.right?'':'×')+'</span>'+(r.right?'正解！':'不正解')+'</div>'+
+    '<div class="payoff">'+hint+'</div></div>'
+}
+// 答え合わせの判定と正答の位置は、次のお題に進むまで残す。
+function resultBadge(right){
+  const ink=right?'#113c40':'#63253c', light=right?'#ffec89':'#ffdec0'
+  const ring=right?'#ffbd31':'#ff8056', face=right?'#008268':'#bf3949'
+  const symbol=right?'<circle cx="48" cy="48" r="17" />':'<path d="M35 35l26 26m0-26L35 61"/>'
+  return '<svg class="verdict-pin" viewBox="0 0 96 96" fill="none" stroke="'+ink+'" stroke-width="3" stroke-linejoin="round" aria-hidden="true">'+
+    '<path fill="'+ring+'" d="M48 2l11 6 12 1 6 10 10 6 1 12 6 11-6 11-1 12-10 6-6 10-12 1-11 6-11-6-12-1-6-10-10-6-1-12-6-11 6-11 1-12 10-6 6-10 12-1Z"/>'+
+    '<circle cx="48" cy="48" r="36" fill="'+light+'" stroke-width="2"/>'+
+    '<circle cx="48" cy="48" r="31" fill="'+face+'" stroke-width="2"/>'+
+    '<path d="M19 19l6-10 12-1 11-6 11 6" stroke="'+light+'" stroke-width="2" transform="translate(1 3)"/>'+
+    '<path d="M21 48q2-21 23-26" stroke="white" opacity=".4" stroke-linecap="round"/>'+
+    '<g stroke-width="9" stroke-linecap="round" transform="translate(0 2)">'+symbol+'</g>'+
+    '<g stroke="#fffdf0" stroke-width="8" stroke-linecap="round">'+symbol+'</g></svg>'
+}
+function answerPanel(r){
+  const order=cardOrder(), third=r.mode==='third'
+  const who=third?'3人目':(order.indexOf(r.id)+1)+'人目'
+  const mine=third?models[r.guess]:(order.indexOf(r.guess)+1)+'人目'
+  const answer=third?models[r.id]:who
+  const detail=r.right?who+'は <b>'+models[r.id]+'</b>':'予想 '+mine+' <span>→</span> 正解 <b>'+answer+'</b>'
+  return celebration(r)+'<div class="outcome-box" role="status">'+resultBadge(r.right)+
+    '<div class="outcome-sign"><strong>'+(r.right?'正解！':'不正解')+'</strong></div>'+
+    '<span class="outcome-detail'+(!r.right&&third&&[r.id,r.guess].includes(0)?' wide':'')+'">'+detail+'</span><i class="spark-pair" aria-hidden="true">✦</i></div>'
+}
+function guessLine(choice){
+  const stage=screenArea.querySelector('.testing')
+  if(!stage||stageStep!==4)return
+  if(getComputedStyle(stage.querySelector('[data-action="choose'+choice+'"]')).visibility!=='visible'){finishMotion();return}
+  stageStep=5
+  const mode=roundMode(at), id=cardTarget(), guess=mode==='third'?choice:cardOrder()[choice]
+  const r={id,guess,right:id===guess,mode}
+  effect(r.right?'yes':'no',.12)
+  historyRows.push(r)
+  const next=action('next',nextLabel(),'go')
+  showFrame(answerPanel(r)+[0,1,2].map(j=>voiceBubble(j,'option',r)).join('')+next,'recap '+(r.right?'hit':'miss'))
+  screenArea.querySelector('.showcase').insertAdjacentHTML('beforeend','<div class="notes"><details><summary>テイスティングメモを見る</summary><p>'+safe(Q().read)+'</p></details>'+sources(Q())+'</div>')
+}
+// Tie the extra taps to visible entrances, so skipping a reveal cannot queue sounds.
+screenArea.addEventListener('animationstart',event=>{
+  const el=event.target
+  if(!el.isConnected||document.hidden||el.closest('[data-skipped]'))return
+  if(event.animationName==='voiceIn'&&el.matches('.live .speech')){
+    const i=Number(el.closest('.speaker').dataset.place)
+    effect('pop',0,[.97,1,1.06][i])
+  }
+  if(event.animationName==='choicePop'){
+    const i=Number(el.dataset.action.slice(-1))
+    effect('pop',0,[.94,1.09,1.24][i],.46)
+  }
+})
+function finishMotion(){
+  const stage=screenArea.querySelector('.showcase')
+  if(stage)stage.dataset.skipped=''
+  screenArea.getAnimations({subtree:true}).forEach(a=>a.finish())
+}
+function compareFriends(a,b){
+  const heading='ふたりの予想を比べる'
+  return '<p class="instruction">'+heading+'</p>'+a.map((x,i)=>{
+    const label=id=>x.mode==='third'?models[id]:letterOf(i,id)
+    return '<div class="review"><b>'+rounds[i].cat+'</b><span>① '+label(x.guess)+(x.right?' ○':' ×')+
+      '　② '+label(b[i].guess)+(b[i].right?' ○':' ×')+'　<span style="white-space:nowrap">正解 '+label(x.id)+'</span></span></div>'
+  }).join('')
+}
+const shareIcon='<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg>'
+const awards=[["人間代表","７杯とも「うん、AIだ」。",0],["一発屋ソムリエ","その一問の話、もう三回目です。",1],["直感派エキスパート","根拠は、当たってから考えます。",2],["ほろ酔い鑑定士","違いはわかる。名前が出ない。",6],["利きAI四段","「なるほど」の産地がわかる。",3],["文体偏愛家","推しのAI、口ぐせまで愛おしい。",7],["特級AIソムリエ","語尾だけで、もう一杯いける。",4],["名誉AIソムリエ","全問正解。…人間ですよね？",5]]
+const getAward=rows=>{
+  const [rank,quip,art]=awards[count(rows)]
+  return {rank,quip,art}
+}
+function socialText(rows){
+  const {rank,quip}=getAward(rows)
+  return rows.length+'問中'+count(rows)+'問正解「'+rank+'」\n'+quip+'\n#'+title()+'\n'+document.querySelector('link[rel=canonical]').href
+}
+
+// One self-contained design for the result screen and the 1080px PNG.
+// Only the title, the score and original captions travel with the image.
+function awardCard(rows){
+  const n=count(rows),total=rows.length,{rank,quip,art}=getAward(rows)
+  const [dark,base,bright]=[
+    ['#473583','#6750ac','#a485ed'],['#104a81','#1477b8','#51b8f2'],
+    ['#1e5068','#24788e','#55ced9'],['#095847','#158162','#58ce9e'],
+    ['#834207','#c26009','#ffb842'],['#9d2d43','#d54441','#ff9052'],
+    ['#243c8a','#3b59b9','#839cff'],['#824124','#ae5941','#ffab6b']
+  ][art]
+  const ink='#122741',cream='#fff8e0'
+  const star=(x,y,r,c)=>'<path transform="translate('+x+' '+y+') scale('+r+')" d="M0-1Q.13-.13 1 0Q.13.13 0 1Q-.13.13-1 0Q-.13-.13 0-1" fill="'+c+'"/>'
+  const rays=Array.from({length:18},(_,i)=>'<path d="M200 153 170 -136 231 -136Z" transform="rotate('+i*20+' 200 153)"/>').join('')
+  const leaves=Array.from({length:5},(_,i)=>'<path d="M107 156q-28 1-33-14 21-1 33 14M107 156q-2-16-18-23 0 17 18 23" transform="rotate('+(i*12+3)+' 200 115)"/>').join('')
+  const bits=[[35,87,9],[88,54,6],[144,65,12],[59,149,5],[261,62,6],[319,50,10],[369,121,8],[296,147,5]]
+    .map(([x,y,r],j)=>star(x,y,r,j%2?'#ffdf68':cream)).join('')
+  const accents=[
+    '<path d="M279 68q14 16 11 24c-4 13-22 8-21-2q0-7 10-22Z" fill="#87e8ff" stroke="#25163c" stroke-width="3"/><path d="M274 89l2-5" stroke="white" stroke-width="3" stroke-linecap="round"/>',
+    '<g fill="#ffec99" stroke="#301941" stroke-width="2.6"><path d="M269 65l8 12 14 2-10 10 2 14-14-7-12 7 2-14-10-10 14-2Z"/></g>',
+    '<g transform="rotate(13 274 82)" stroke="#17283c" stroke-width="3" stroke-linejoin="round"><path d="M267 93c0-8-8-9-8-18a15 15 0 0 1 30 0c0 9-8 10-8 18Z" fill="#ffe775"/><path d="M267 92h14v6l-4 4h-6l-4-4Z" fill="#c2e8fd"/><path d="M265 75q1-7 7-8" stroke="#fff" fill="none" stroke-linecap="round"/></g>'+star(249,64,7,'#ffec98'),
+    '<g stroke="#19213e" stroke-linecap="round"><path d="M124 86l13 15" stroke-width="11"/><path d="M124 86l13 15" stroke="#ffb056" stroke-width="5"/><circle cx="114" cy="76" r="16" fill="#91eafa" stroke-width="4"/><path d="M105 75q1-7 8-8" fill="none" stroke="#fff" stroke-width="4"/></g>',
+    '<g transform="rotate(12 276 82)" stroke="#251338" stroke-width="3" stroke-linejoin="round"><path d="M261 59h12l9 16-10 9Z" fill="#64b2ff"/><path d="M279 59h12l-12 25-9-7Z" fill="#f76d63"/><circle cx="276" cy="90" r="16" fill="#ffce43"/><path d="M276 79l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#fff9cf" stroke="#b97013" stroke-width="1.5"/></g>'+star(115,82,11,'#ffeb96'),
+    star(116,80,18,'#fff6b2')+star(282,82,17,'#fff6b2')+star(267,58,8,'#fff6dd'),
+    '<g stroke="#19213e" stroke-width="3"><circle cx="119" cy="85" r="16" fill="#89eff1"/><path d="M262 72l24 24m0-24-24 24" stroke-width="10" stroke-linecap="round"/><path d="M262 72l24 24m0-24-24 24" stroke="#ff9587" stroke-width="5" stroke-linecap="round"/></g>',
+    '<g transform="rotate(14 276 83)" stroke="#142b46" stroke-linejoin="round" stroke-width="3"><path d="M261 64l15 9 15-9v28l-15 10-15-10Z" fill="#ffde54"/><path d="M276 73l15-9v28l-15 10Z" fill="#53dbab"/></g>'+star(117,79,12,'#fff3ad')
+  ][art]
+  const face=hostFace([0,1,4,2,1,3,1,2][art]).replace('<svg ','<svg x="134" y="49" width="132" height="132" ')
+  const stars=Array.from({length:total},(_,i)=>{
+    const x=total===7?204+25*i:213+34*(i%5)
+    const y=total===10?251+23*Math.floor(i/5):263
+    const scale=total===5 ? .82 : total===7 ? .62 : .54
+    return '<g transform="translate('+x+' '+y+') scale('+scale+')"><path d="M0 -18 5 -6 18 -5 8 4 11 17 0 10 -11 17 -8 4 -18 -5 -5 -6Z" fill="'+(i<n?'#ffbe2b':'#f3e8d6')+'" stroke="'+(i<n?'#87410d':'#b9aa90')+'" stroke-width="2.5" stroke-linejoin="round"/>'+
+      (i<n?'<path d="m-8-2 6-1 2-6" stroke="#fff7c8" fill="none" stroke-width="3" stroke-linecap="round"/>':'')+'</g>'
+  }).join('')
+
+  return `<svg class="award-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="${title()}。称号、${rank}。${total}問中${n}問正解。${quip}" text-anchor="middle" font-family="Hiragino Sans, Hiragino Kaku Gothic ProN, Yu Gothic, Meiryo, sans-serif" font-weight="800" fill="${ink}">
+    <defs>
+      <clipPath id="inside"><rect x="11" y="11" width="378" height="378" rx="22"/></clipPath>
+      <linearGradient id="award-gold" x2="0" y2="1"><stop stop-color="#fff1a5"/><stop offset=".62" stop-color="#ffcf45"/><stop offset="1" stop-color="#ffae32"/></linearGradient>
+    </defs>
+    <rect width="400" height="400" rx="29" fill="${ink}"/>
+    <rect x="4" y="4" width="392" height="392" rx="26" fill="#ffda73" stroke="#fff0bd" stroke-width="2"/>
+    <g clip-path="url(#inside)">
+      <rect width="400" height="400" fill="${base}"/>
+      <g fill="${bright}" opacity=".38">${rays}</g>
+      <path d="M0 227 Q200 163 400 227 V400H0Z" fill="${cream}"/>
+      <path d="M0 350H400V400H0Z" fill="${dark}"/>
+      <g fill="#fffbed" font-size="19" letter-spacing="1.2"><text x="200" y="39">${title()}</text></g>
+      <path d="M43 32h44m226 0h44" stroke="#fff0ab" stroke-width="3" stroke-linecap="round"/>
+      ${star(98,32,6,'#ffe276')}${star(302,32,6,'#ffe276')}
+      <g class="prize-burst">${bits}
+        <path stroke="#ffe069" d="m47 55 6 8m71 22 3 6m220-31-4 8m-20 60 8-7M68 110l-6-6" stroke-width="6" stroke-linecap="round"/>
+        <g fill="#ffdc62" stroke="${dark}" stroke-width="1.5">${leaves}<g transform="translate(400 0) scale(-1 1)">${leaves}</g></g>
+      </g>
+      <g class="prize-face">${face}${accents}</g>
+      <g class="prize-ribbon" stroke="${ink}" stroke-width="3" stroke-linejoin="round">
+        <path d="M58 179 13 178 23 205 11 234 69 228 71 202M342 179 387 178 377 205 389 234 331 228 329 202" fill="#fa8727"/>
+        <path d="M38 216 69 228 68 204M362 216 331 228 332 204" fill="#b64b27"/>
+        <path d="M38 160Q200 143 362 160V216Q200 235 38 216Z" fill="url(#award-gold)"/>
+        <path d="M45 166Q200 150 355 166" stroke="#fffad8" fill="none"/>
+        ${rank.length<=5?'<g stroke="none">'+star(69,187,10,dark)+star(331,187,10,dark)+'</g>':''}
+        <text x="200" y="${rank.length>=9?200:203}" stroke="none" font-weight="900" fill="${ink}" font-size="${rank.length<=5?43:Math.min(39,Math.floor(296/rank.length))}" letter-spacing="${rank.length<=5?1.4:-.55}">${rank}</text>
+      </g>
+      <g class="prize-score">
+        <text x="${total===10?50:55}" y="280" font-family="Arial,sans-serif" font-size="${total===10?42:51}" fill="${dark}">${n}</text>
+        <text x="100" y="278" font-family="Arial,sans-serif" font-size="${total===10?23:29}">/ ${total}</text>
+        <text x="149" y="276" font-size="16">正解</text>
+        <path d="M181 249v30" stroke="#d5c7a8" stroke-width="2"/>
+        ${stars}
+      </g>
+      <path d="M44 296h312" stroke="#d7c6a5" stroke-width="2" stroke-dasharray="3 5"/>
+      <text class="prize-quip" x="200" y="330" font-size="${quip.length>17?17.5:20}" fill="${dark}">${quip}</text>
+      <g fill="#fffbed"><path d="M92 369h47m122 0h47" stroke="#fff0ab" stroke-width="2" stroke-linecap="round"/>
+        <text x="200" y="375" font-family="Arial,sans-serif" font-weight="bold" font-size="16">TakeKApp</text></g>
+    </g>
+    <rect x="11" y="11" width="378" height="378" rx="22" stroke="${ink}" stroke-width="3" fill="none"/>
+  </svg>`
+}
+
+const sheet=document.getElementById('sheet')
+const closeIcon='<button class="dismiss" aria-label="閉じる">×</button>'
+function openSheet(heading,body){
+  sheet.innerHTML='<div class="sheet-head"><h2 id="sheet-title">'+heading+'</h2>'+closeIcon+'</div>'+body
+  sheet.querySelector('.dismiss').onclick=()=>sheet.close()
+  sheet.showModal()
+  sheet.scrollTop=0
+}
+function cardPNG(){
+  const svg=screenArea.querySelector('.award-art')
+  const img=new Image()
+  return new Promise((resolve,reject)=>{
+    img.onerror=reject
+    img.onload=()=>{
+      try{
+        const canvas=document.createElement('canvas')
+        canvas.width=canvas.height=1080
+        const ctx=canvas.getContext('2d')
+        ctx.fillStyle='#122741'
+        ctx.fillRect(0,0,1080,1080)
+        ctx.drawImage(img,0,0,1080,1080)
+        canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('PNG')),'image/png')
+      }catch(e){reject(e)}
+    }
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.outerHTML)
+  })
+}
+// Make the image before the tap so the native share sheet can open immediately.
+function enableSharing(){
+  const trigger=document.getElementById('share-result'), save=document.getElementById('save')
+  const status=document.getElementById('share-status'),text=socialText(historyRows)
+  let files
+  function useX(){
+    trigger.innerHTML=shareIcon+'Xでシェア'
+    trigger.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(text)
+    trigger.target='_blank'
+    trigger.rel='noopener noreferrer'
+  }
+  if(navigator.share){
+    trigger.onclick=async e=>{
+      if(trigger.getAttribute('href')!=='#')return
+      e.preventDefault()
+      try{await navigator.share(files?{files,text}:{text})}
+      catch(error){
+        if(error.name!=='AbortError'){
+          useX()
+          status.textContent='端末の共有を開けませんでした。Xで文章をシェアできます。'
+        }
+      }
+    }
+  }else useX()
+  cardPNG().then(blob=>{
+    if(!save.isConnected)return
+    const fileName='AI-sommelier-'+count(historyRows)+'of'+gameSize+'.png'
+    save.download=fileName
+    const reader=new FileReader()
+    reader.onload=()=>{save.href=reader.result;save.hidden=false}
+    reader.readAsDataURL(blob)
+    if(navigator.share&&navigator.canShare&&window.File){
+      const images=[new File([blob],fileName,{type:'image/png'})]
+      if(navigator.canShare({files:images,text}))files=images
+    }
+  }).catch(()=>{status.textContent='画像を作れませんでした。文章のみシェアできます。'})
+}
+function result(celebrate=false){
+  if(celebrate)effect('prize',.12)
+  const v=votes(historyRows)
+  let html='<div class="award">'+awardCard(historyRows)+'</div><div class="result-body">'+
+    '<div class="share-bar"><a id="share-result" class="primary share-main" href="#" role="button">'+shareIcon+'結果をシェア</a>'+
+    '<a id="save" class="save-image" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>画像保存</a></div>'+
+    '<p id="share-status" role="status"></p>'+
+    '<div class="another-run">'+action('again','もう一度、利きAIに挑戦','secondary')+
+    '</div>'
+  const hit=historyRows.filter(r=>r.right)
+  {
+    const right=votes(hit)
+    html+='<div class="model-stats" aria-label="AI別の正解数">'+models.map((m,i)=>'<div><span class="stat-name">'+mascot(i)+m+'</span><strong>'+(v[i]?right[i]+' / '+v[i]:'—')+'</strong></div>').join('')+'</div>'
+  }
+
+  if(previous)html+='<h2>ふたりの結果</h2><div class="duel-ranks">'+[previous,historyRows].map((rows,i)=>
+    '<div>'+(i+1)+'人目　'+count(rows)+' / '+gameSize+'<strong>'+getAward(rows).rank+'</strong></div>').join('')+'</div>'+
+    compareFriends(previous,historyRows)
+  if(!previous)html+=action('pass','同じ'+gameSize+'問を友だちに渡す','pass-link')
+  html+='<details><summary>答えと予想を振り返る</summary>'+historyRows.map((x,i)=>x.mode==='find'?'<p><b>'+rounds[i].id+'　'+rounds[i].cat+'　'+(x.right?'正解':'不正解')+'</b><br>'+models[x.id]+'の回答は '+letterOf(i,x.id)+'「'+rounds[i].ans[x.id]+'」<br>選んだカード　'+letterOf(i,x.guess)+'（'+models[x.guess]+'）</p>':'<p><b>'+rounds[i].id+'　'+rounds[i].cat+'　'+(x.right?'正解':'不正解')+'</b><br>'+(x.mode==='third'?'最後のひと言　':'')+'「'+rounds[i].ans[x.id]+'」<br>予想 '+models[x.guess]+'　／　作者 '+models[x.id]+'</p>').join('')+
+    '<p>AI別の正解数 ／ 出題数</p>'+v.map((a,j)=>'<div>'+models[j]+'　'+(a?historyRows.filter(r=>r.id===j&&r.right).length+' / '+a:'—')+'</div>').join('')+'</details>'
+  html+=action('library','全'+bank.length+'題と回答を見る','plain')
+  display(html+'</div>',false,celebrate?'awarded':'enter')
+  enableSharing()
+}
+reset.onclick=()=>home()
+screenArea.addEventListener('click',e=>{
+  const key=e.target.closest('button')?.dataset.action
+  if(key==='again'){newRun();return}
+  if(key==='library'){showLibrary();return}
+  if(key==='line'){showLine();return}
+  if(key?.startsWith('choose')){guessLine(Number(key.slice(-1)));return}
+  if(key==='start'){newRun();return}
+  if(key==='next'){if(at===gameSize-1)result(true);else{at++;question()}}
+  if(key==='pass')display('<div class="center"><h2 class="stage">ここで交代です</h2><p>この画面のまま、次の人に渡してください。<br>'+gameSize+'問終わると、ふたりの結果が並びます。</p>'+
+    action('second','2人目が始める')+action('cancel','結果に戻る','plain')+'</div>')
+  if(key==='cancel')result()
+  if(key==='second'){previous=historyRows;historyRows=[];at=0;question()}
+})
+home()
