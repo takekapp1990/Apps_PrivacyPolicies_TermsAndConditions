@@ -475,7 +475,7 @@ function guessLine(choice){
   historyRows.push(r)
   const next=action('next',nextLabel(),'go')
   showFrame(answerPanel(r)+[0,1,2].map(j=>voiceBubble(j,'option',r)).join('')+next,'recap '+(r.right?'hit':'miss'))
-  roundNotes.innerHTML='<details><summary>テイスティングメモを見る</summary><p>'+safe(Q().read)+'</p></details>'+sources(Q())
+  roundNotes.innerHTML=sources(Q())
 }
 // Tie the extra taps to visible entrances, so skipping a reveal cannot queue sounds.
 screenArea.addEventListener('animationstart',event=>{
