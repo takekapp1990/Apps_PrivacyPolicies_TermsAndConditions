@@ -514,3 +514,31 @@ header .app-entry:hover { background: #084e9a; color: white }
   header nav .app-entry:not(.language) { padding-inline: .5em }
   header .brand img { width: 28px }
 }
+
+/* Spanish and Korean guides: the rounded font has no accented letters or Hangul. */
+:root:lang(es) { --display: system-ui, -apple-system, "Segoe UI", sans-serif }
+:root:lang(ko) { --display: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif }
+:lang(ko) body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; word-break: keep-all }
+:root:is(:lang(es),:lang(ko)) :is(h1,h2,h3,.brand,.app-brand) { font-weight: 800 }
+.column .opening h1:lang(es) { font-size: clamp(2rem,3.7vw,3.1rem); line-height: 1.18 }
+.column .opening h1:lang(ko) { font-size: clamp(1.95rem,3.5vw,2.95rem) }
+/* The Spanish app name and menu are longer. Keep the header in one row. */
+@media (min-width: 801px) {
+  header:lang(es) nav { gap: clamp(16px,2vw,28px) }
+}
+@media (min-width: 801px) and (max-width: 1240px) {
+  header:lang(es) nav a:is([href$="#tour"],[href$="#questions"]) { display: none }
+}
+@media (max-width: 800px) {
+  header.wrap:lang(es) { flex-wrap: nowrap }
+  header:lang(es) .brand { line-height: 1.15 }
+  header:lang(es) nav { flex: none; flex-wrap: nowrap }
+}
+.hist-result strong:lang(es) { display: inline-block }
+.guide-languages { gap: 6px 22px }
+.guide-languages > * { padding-block: 6px }
+.guide-languages [aria-current] { font-weight: 700; color: var(--ink) }
+@media (max-width: 800px) {
+  .column .opening h1:lang(es) { font-size: clamp(1.7rem,7.2vw,2.3rem) }
+  .column .opening h1:lang(ko) { font-size: clamp(1.6rem,7vw,2.2rem) }
+}

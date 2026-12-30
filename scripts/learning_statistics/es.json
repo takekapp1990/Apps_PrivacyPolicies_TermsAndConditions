@@ -1,0 +1,63 @@
+{
+  "name": "Estadística divertida",
+  "brand": "Estadística divertida",
+  "skip": "Ir al contenido",
+  "mainNav": "Menú principal",
+  "tryIt": "Pruébalo",
+  "inside": "La app por dentro",
+  "faq": "Preguntas frecuentes",
+  "guide": "Artículos",
+  "lpGuides": "Artículos",
+  "lpCoin": "Calcula la probabilidad exacta",
+  "appEntry": "Ver la app",
+  "language": "English",
+  "languages": "Idiomas",
+  "appleAlt": "Descargar en el App Store",
+  "playAlt": "Disponible en Google Play",
+  "close": "Cerrar",
+  "zoomIn": "Ampliar",
+  "zoomOut": "Ajustar a la pantalla",
+  "viewShot": "Ampliar",
+  "support": "Ayuda",
+  "terms": "Términos de uso",
+  "privacy": "Política de privacidad",
+  "contact": "Contacto",
+  "allApps": "Aplicaciones de TakeKApp",
+  "blog": "Diario de desarrollo",
+  "crumb": "Ruta de navegación",
+  "by": "Estadística para principiantes · Por TakeKApp",
+  "related": "Sigue leyendo",
+  "allGuides": "Ver todos los artículos de estadística",
+  "back": "Conoce la app Estadística divertida",
+  "freeRead": "Artículos gratis",
+  "hubTitle": "Estadística para principiantes",
+  "hubMeta": "Artículos gratis de estadística para principiantes | Estadística divertida",
+  "hubDesc": "Aprende estadística desde cero con ejemplos interactivos: media y mediana, desviación estándar, histogramas, diagramas de caja y una calculadora de puntuación z.",
+  "hubLead": "Nueve artículos cortos con ejemplos cotidianos. Elige una pregunta, cambia los números y mira qué pasa.",
+  "hubNext": "Practica con ejercicios",
+  "hubBenefit": "Hay más de 300 ejercicios. Después de responder, verás la explicación paso a paso y puedes volver a la lección para repasar.",
+  "currentBenefit": "",
+  "rules": {
+    "quiz": "El examen general de 3, 5 o 10 preguntas es gratis.",
+    "study": "Las lecciones de “Introducción” son gratis y puedes repasarlas cuando quieras.",
+    "tool": "Las 7 herramientas son gratis y no tienen límite diario.",
+    "learn": "“Introducción” es gratis. De las demás categorías puedes abrir 1 lección gratis al día.",
+    "experiment": "Puedes abrir 1 experimento gratis al día."
+  },
+  "screens": {
+    "summary": "Resumen de datos con tiempos de ejemplo, dos gráficos y la desviación estándar",
+    "regression": "Diagrama de dispersión y recta de regresión de la temperatura y los helados vendidos",
+    "progress": "Ejemplo del calendario con los días de estudio",
+    "exercises": "Ejercicio de ejemplo sobre la media con su explicación",
+    "learn": "Gráfico de líneas que compara las ventas mensuales de café",
+    "experiments": "Ejemplo con 6 caras en 10 lanzamientos de moneda"
+  },
+  "preview": {
+    "toolLabel": "Pruébalo en la app",
+    "storeNote": "Gratis con anuncios y compras opcionales. Disponible en español, inglés y japonés."
+  },
+  "released": {
+    "toolLabel": "Pruébalo en la app",
+    "storeNote": "Gratis con anuncios y compras opcionales. Disponible en español, inglés y japonés."
+  }
+}

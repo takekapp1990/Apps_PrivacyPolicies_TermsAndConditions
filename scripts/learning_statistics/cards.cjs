@@ -23,6 +23,10 @@ header img { width:72px; border-radius:16px }
 main { display:grid; grid-template-columns:645px 415px; align-items:center; height:362px }
 h1 { margin:0; letter-spacing:-.03em; font-size:82px; text-wrap:balance; white-space:pre-line; line-height:1.24 }
 body:lang(en) h1 { font-size:80px; letter-spacing:-.045em }
+body:lang(es),body:lang(ko) { font-family:system-ui; font-weight:800 }
+body:lang(ko) { font-family:"Apple SD Gothic Neo"; word-break:keep-all }
+body:lang(es) h1 { font-size:76px; line-height:1.14 }
+body:lang(ko) h1 { font-size:78px }
 main img { width:450px; margin-left:-10px }
 footer { display:flex; justify-content:space-between; align-items:center; font-size:34px; color:#13599f }
 #category { background:linear-gradient(transparent 67%, #ffde5a 67% 96%,transparent 96%); padding:0 6px }
@@ -34,7 +38,7 @@ async function run() {
     const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
     await page.route(/^https?:/,r=>r.abort());
     await page.setContent(html);
-    for (const lang of ['ja','en']) {
+    for (const lang of ['ja','en','es','ko']) {
       const {brand,hubTitle,freeRead}=require('./'+lang+'.json');
       const dir=path.join(site,'images',lang,'columns');
       if(mode==='--write')fs.mkdirSync(dir,{recursive:true});

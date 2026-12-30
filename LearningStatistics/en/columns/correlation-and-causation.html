@@ -6,17 +6,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preload" href="../../fonts/rounded.woff" as="font" type="font/woff" crossorigin>
   <title>Correlation vs. causation explained with ice cream sales | Fun Statistics</title>
-  <meta name="description" content="A shop sells more ice cream on days with an ad. Is the ad responsible? Group six days by temperature to explore correlation, causation and confounding.">
+  <meta name="description" content="A shop sells more ice cream on days when it puts out a sign. Is the sign responsible? Group six days by temperature to explore correlation, causation and confounding.">
   <link rel="canonical" href="https://takekapp.com/LearningStatistics/en/columns/correlation-and-causation.html">
   <link rel="alternate" hreflang="en" href="https://takekapp.com/LearningStatistics/en/columns/correlation-and-causation.html">
   <link rel="alternate" hreflang="ja" href="https://takekapp.com/LearningStatistics/ja/columns/correlation-and-causation.html">
+    <link rel="alternate" hreflang="es" href="https://takekapp.com/LearningStatistics/es/columns/correlation-and-causation.html">
+    <link rel="alternate" hreflang="ko" href="https://takekapp.com/LearningStatistics/ko/columns/correlation-and-causation.html">
   <link rel="icon" type="image/png" href="../../images/landing/icon.png">
   <link rel="apple-touch-icon" href="../../images/landing/icon.png">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ja_JP">
   <meta property="og:title" content="Correlation vs. causation">
-  <meta property="og:description" content="A shop sells more ice cream on days with an ad. Is the ad responsible? Group six days by temperature to explore correlation, causation and confounding.">
+  <meta property="og:description" content="A shop sells more ice cream on days when it puts out a sign. Is the sign responsible? Group six days by temperature to explore correlation, causation and confounding.">
   <meta property="og:url" content="https://takekapp.com/LearningStatistics/en/columns/correlation-and-causation.html">
   <meta property="og:image" content="https://takekapp.com/LearningStatistics/images/en/columns/cause.png">
   <meta property="og:image:type" content="image/png">
@@ -25,7 +27,7 @@
   <meta property="og:image:alt" content="Correlation vs. causation">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Correlation vs. causation">
-  <meta name="twitter:description" content="A shop sells more ice cream on days with an ad. Is the ad responsible? Group six days by temperature to explore correlation, causation and confounding.">
+  <meta name="twitter:description" content="A shop sells more ice cream on days when it puts out a sign. Is the sign responsible? Group six days by temperature to explore correlation, causation and confounding.">
   <meta name="twitter:image" content="https://takekapp.com/LearningStatistics/images/en/columns/cause.png">
   <meta name="twitter:image:alt" content="Correlation vs. causation">
   <link rel="stylesheet" href="../../statistics.css">
@@ -49,7 +51,7 @@
           "url": "https://takekapp.com/LearningStatistics/en/columns/"
         },
         "url": "https://takekapp.com/LearningStatistics/en/columns/correlation-and-causation.html",
-        "description": "A shop sells more ice cream on days with an ad. Is the ad responsible? Group six days by temperature to explore correlation, causation and confounding.",
+        "description": "A shop sells more ice cream on days when it puts out a sign. Is the sign responsible? Group six days by temperature to explore correlation, causation and confounding.",
         "inLanguage": "en",
         "publisher": {
           "@type": "Organization",
@@ -125,7 +127,7 @@
             <p class="overline">Statistics for beginners · By TakeKApp</p>
             <h1>Correlation vs. causation</h1>
             <p class="definition">Correlation means two variables tend to change together. Causation means changing one makes a difference to the other. A correlation alone can’t identify the cause.</p>
-            <p>An ice cream shop sold ten more cones per day on average when it displayed a sign. How much of that difference was due to the sign?</p>
+            <p>An ice cream shop put a sign outside on some days. On those days it sold ten more cones on average. That doesn’t mean the sign sold them.</p>
 
           </div>
           <img class="cover" src="../../images/landing/cause.svg" alt="" width="220" height="152">
@@ -134,7 +136,7 @@
       <div class="reading">
         <section>
           <h2><span>1</span>Compare all six days</h2>
-          <p>A shop recorded its ice cream sales and whether it put out a sign each day. Each number in the table represents one day.</p>
+          <p>The shop recorded its ice cream sales and whether the sign was out each day. Each number in the table represents one day.</p>
           <table class="evidence">
             <caption>Cones sold per day</caption>
             <thead><tr><th scope="col">Weather</th><th scope="col">With sign</th><th scope="col">No sign</th></tr></thead>
@@ -159,15 +161,15 @@
               <div>With sign <b>40</b></div><div>No sign <b>30</b></div>
             </div>
           </div>
-          <p>On hot days the shop sold 50 cones, with or without the sign. On cool days it sold 20 either way. Two of the three days with the sign were hot, which explains the difference when all six days are grouped together.</p>
+          <p>On hot days the shop sold 50 cones, with or without the sign. On cool days it sold 20 either way. The sign was out on two of the three hot days but only one of the three cool days, and that alone produces the ten-cone gap.</p>
           <div class="arrows"><b>Hot weather</b><span aria-hidden="true">↙　　　↘</span><p>Sign more likely to go up</p><p>More demand for ice cream</p></div>
-          <p>Suppose the owner is more likely to put the sign out in hot weather, and customers are also more likely to buy ice cream when it’s hot. Temperature affects both the decision to display the sign and sales. It can mask the effect of the sign itself. This is called confounding.</p>
+          <p>Suppose the owner is more likely to put the sign out in hot weather, and customers are also more likely to buy ice cream when it’s hot. Temperature then affects both the sign and the sales, so the effect of the heat gets mixed up with the effect of the sign. This is called confounding.</p>
         </section>
         <section>
           <h2><span>3</span>How could we test the effect of the sign?</h2>
-          <p>Six days of sales can’t rule out an effect either. Weekdays, discounts and the number of passersby could also vary.</p>
+          <p>Six days of sales can’t prove the sign has no effect either. Weekdays, discounts and the number of passersby could also vary.</p>
           <p>Group days by temperature and by weekday or weekend. Within each group, choose at random which days to put out the sign. Keep prices and opening hours the same and collect more days of sales for a fairer comparison.</p>
-          <p class="takeaway">When two things move together, ask what else could have influenced both. That question is a useful first step toward finding a cause.</p>
+          <p class="takeaway">When two things move together, ask what else could have influenced both. In this example, it was the weather.</p>
         </section>
       </div>
       <section id="download" class="guide-app paper" aria-labelledby="app-step">
@@ -205,7 +207,7 @@
         <img src="../../images/landing/chart.svg" width="220" height="152" alt="" loading="lazy">
         <div>
           <h3>How to read a bar chart</h3>
-          <p>Change the baseline to see how a 5% increase can look twice as tall.</p>
+          <p>Sales rose just 5%, but one bar looks twice as tall. Change the baseline and compare.</p>
         </div>
       </a>
       <a class="story-card" href="../columns/standard-deviation.html" data-topic="spread">
@@ -231,6 +233,12 @@
       <a href="../../privacy_policy_en.html">Privacy Policy</a>
       <a href="../columns/index.html">Browse all statistics guides</a>
       <a href="mailto:takekapp1990@gmail.com">Contact us</a>
+    </nav>
+    <nav class="guide-languages" aria-label="Languages">
+      <span lang="en" aria-current="true">English</span>
+      <a href="../../ja/columns/correlation-and-causation.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../../es/columns/correlation-and-causation.html" hreflang="es" lang="es">Español</a>
+      <a href="../../ko/columns/correlation-and-causation.html" hreflang="ko" lang="ko">한국어</a>
     </nav>
     <nav class="takekapp-site-nav" data-takekapp-site-nav aria-label="TakeKApp">
       <a href="/?lang=en#apps">TakeKApp Apps</a>

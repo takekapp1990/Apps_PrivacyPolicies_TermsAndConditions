@@ -67,6 +67,8 @@
   const columns = lab.querySelector('.coin-columns');
   const totals = lab.querySelectorAll('.coin-results div');
   const steps = lab.querySelectorAll('[data-delta]');
+  // Spanish writes four-digit numbers without a separator.
+  const number = n => document.documentElement.lang === 'es' ? String(n) : n.toLocaleString('en-US');
   const radios = ways.map((count, k) => {
     const label = document.createElement('label');
     const radio = document.createElement('input');
@@ -92,7 +94,7 @@
     totals.forEach((el,i) => {
       el.querySelector('span').textContent = el.dataset.label.replace('{n}',k);
       el.querySelector('strong').textContent = Number((100 * counts[i] / 1024).toFixed(1)) + '%';
-      el.querySelector('small').textContent = counts[i].toLocaleString('en-US') + ' / 1,024';
+      el.querySelector('small').textContent = number(counts[i]) + ' / ' + number(1024);
     });
   }
   steps.forEach(button => button.addEventListener('click', () => {
@@ -138,7 +140,9 @@
   const examples = lab.querySelectorAll('[data-sd]');
   const warning = lab.querySelector('.score-warning');
   const ruler = lab.querySelector('.score-ruler');
-  const format = new Intl.NumberFormat(document.documentElement.lang, {
+  // The app and the Spanish guides use a decimal point, as in Mexico.
+  const {lang} = document.documentElement;
+  const format = new Intl.NumberFormat(lang === 'es' ? 'es-MX' : lang, {
     maximumFractionDigits: 2, signDisplay: 'exceptZero'
   });
   function update() {

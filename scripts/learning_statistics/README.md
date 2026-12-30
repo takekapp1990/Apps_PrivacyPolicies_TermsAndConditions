@@ -1,10 +1,10 @@
 # 楽しい統計学 / Fun Statistics の紹介ページ
 
-日英各11ページを静的HTMLとして生成します。ストア登録済みの `LearningStatistics/{ja,en}/app_introduction.html` と前回の `mean-and-median.html` はURLを維持しています。各言語の `columns/index.html` と `columns/*.html` 8本を加えて計22ページです。規約とプライバシーは生成対象外です。
+日英の紹介ページと、日本語・英語・スペイン語・韓国語のコラム（各9本と一覧）を静的HTMLとして生成します。ストア登録済みの `LearningStatistics/{ja,en}/app_introduction.html` と前回の `mean-and-median.html` はURLを維持しています。各言語の `columns/index.html` と `columns/*.html` 8本を加えて、計42ページです。スペイン語・韓国語の紹介ページは Flutter 側で作り、コラムへの入口だけをここで組み込みます。規約とプライバシーは生成対象外です。
 
 ## 更新するファイル
 
-- 見出し、本文、FAQ、共有文は `ja.json` と `en.json` にあります。共通のヘッダー・フッターは `layout.html.in`、ストアバッジは `stores.html.in`、LPの構成は `page.html.in` で管理します。グラフの数値、言語別設定、構造化データは `build.cjs` にあります。
+- 見出し、本文、FAQ、共有文は `ja.json` と `en.json` にあります。`es.json` と `ko.json` には、コラムと一覧で使う文だけがあります。共通のヘッダー・フッターは `layout.html.in`、ストアバッジは `stores.html.in`、LPの構成は `page.html.in` で管理します。グラフの数値、言語別設定、構造化データは `build.cjs` にあります。
 - レイアウトは `LearningStatistics/statistics.css`、回答と解説の動作は `LearningStatistics/statistics.js`、キャラクターのまわりの挿絵は `LearningStatistics/images/landing/statistics.svg` を直接編集します。コーヒーの杯数は Flutter の `tool/figures/charts/lc3_800.py` の `image_2` に合わせています。
 - Flutter の `marketing/landing/` は初版の生成元です。旧テンプレートの生成物や以前のサイト差分を一括でコピーすると新しいLPが消えます。ストア原稿を更新したときは、サイト側のJSONと照合し、画像は下記のスクリプトで更新します。Flutter の `build/` をブラウザから参照する必要はありません。
 
@@ -12,7 +12,7 @@
 
 - 冒頭は数学に不安がある人に向けて、何をどのように学べるかを紹介します。グラフ、比較、確率の例を見たあと、3、4、5、6、7kgの荷物を5人で均等に分ける図に進みます。図の数字はWeb専用です。LPでは代表の3記事を案内しています。
 - 記事は1ページで1つの疑問を解決します。無料の「はじめに」や一般的な統計の考え方を出発点に、Web用の数値や図、操作、説明を加えました。アプリの本文や練習問題の一括転載はしていません。続きの学習には、アプリの体系的な教材や練習、本人のデータを入力するツールを紹介します。
-- 記事の並び、英日共通のファイル名、次に読む記事の組み合わせと練習先は `columns/catalog.cjs` で管理します。追加時は各言語に同じキーの原稿、共通の本文テンプレート、挿絵、適切な遷移先を設定します。ヘッダーは一つの生成元なので、紹介と記事で配信案内を二重管理する必要はありません。
+- 記事の並び、全言語共通のファイル名、次に読む記事の組み合わせと練習先は `columns/catalog.cjs` で管理します。追加時は各言語に同じキーの原稿、共通の本文テンプレート、挿絵、適切な遷移先を設定します。ヘッダーは一つの生成元なので、紹介と記事で配信案内を二重管理する必要はありません。
 
 | 記事 | 教材との関係 | Webで試すこと |
 | --- | --- | --- |
@@ -26,11 +26,11 @@
 | cause | lc1-200、410、460 を踏まえた架空の販売例 | 広告あり・なしの差を気温でグループに分けて比較 |
 | coin | 実験 coin_flips とつながる独自の確率計算 | 10回投げたときの「ちょうど」と「以上」を比較 |
 
-数式を変えるときは、日英の説明、図、操作、テストをまとめて確認します。コインの分布は公平で各試行が独立という仮定です。どのコラムもリンク、数値例、説明をHTMLに持ち、JavaScriptが無効でも結論まで読めます。
+数式を変えるときは、4言語の説明、図、操作、テストをまとめて確認します。コインの分布は公平で各試行が独立という仮定です。どのコラムもリンク、数値例、説明をHTMLに持ち、JavaScriptが無効でも結論まで読めます。
 
 ### 入門編の範囲
 
-当面は日英各9本を目安にします。新しい検索語が既存の疑問と同じなら、記事の例や見出しを見直します。「偏差値60の割合」は偏差値のページ内で答え、正規分布を仮定する条件を明示しました。英語では z-score を入口にして、同じものさしで日本の偏差値も読めるようにしています。
+当面は各言語9本を目安にします。新しい検索語が既存の疑問と同じなら、記事の例や見出しを見直します。「偏差値60の割合」は偏差値のページ内で答え、正規分布を仮定する条件を明示しました。英語では z-score を入口にして、同じものさしで日本の偏差値も読めるようにしています。
 
 - 偏差値とzスコアは入力値から直接計算し、表示時だけ丸めます。標準偏差が0以下の場合は計算を止めます。偏差値の計算機能はWeb用です。
 - 箱ひげ図は10件のデータで、学校でよく習う方法とアプリの四分位数が一致します。外れ値は四分位範囲の1.5倍を超えた点。上限の32分を含み、33分から右ひげは22分に戻ります。
@@ -47,9 +47,9 @@
 
 ## 記事を更新するファイル
 
-一覧は `columns.html.in`、リンクは `card.html.in`、記事の枠は `article.html.in` です。本文は `columns/{id}.html.in`、日英のテキストは `columns/{id}-{ja,en}.json` です。以前からある平均の記事のみ原稿は `article-{ja,en}.json`、冒頭のグラフは `columns/shops.html.in` です。`LearningStatistics/article.css` と `article.js` は記事で共用します。挿絵は `LearningStatistics/images/landing/{id}.svg` にあるサイト独自の9点です。
+一覧は `columns.html.in`、リンクは `card.html.in`、記事の枠は `article.html.in` です。本文は `columns/{id}.html.in`、テキストは `columns/{id}-{ja,en,es,ko}.json` です。以前からある平均の記事のみ原稿は `article-{ja,en,es,ko}.json`、冒頭のグラフは `columns/shops.html.in` です。`LearningStatistics/article.css` と `article.js` は記事で共用します。挿絵は `LearningStatistics/images/landing/{id}.svg` にあるサイト独自の9点です。
 
-言語ごとに一覧のcanonicalを `columns/` に統一します。確認用のローカルHTMLも直接開けるように、サイト内のリンクでは `columns/index.html` を明示します。日英の相互リンク、パンくず、構造化データ（CollectionPage、ItemList、Article、BreadcrumbList）を生成します。新規ページはサイトマップにも追加してください。未追跡の間は `scripts/generate_sitemap.py` の `--include-page` に各HTMLのパスを渡せます。サイト全体を生成するときは、ほかの未コミットの変更にも注意してください。
+言語ごとに一覧のcanonicalを `columns/` に統一します。確認用のローカルHTMLも直接開けるように、サイト内のリンクでは `columns/index.html` を明示します。4言語の相互リンク、パンくず、構造化データ（CollectionPage、ItemList、Article、BreadcrumbList）を生成します。新規ページはサイトマップにも追加してください。未追跡の間は `scripts/generate_sitemap.py` の `--include-page` に各HTMLのパスを渡せます。サイト全体を生成するときは、ほかの未コミットの変更にも注意してください。
 
 ## 1.1の配信状態と生成
 
@@ -94,21 +94,26 @@ cat scripts/learning_statistics/*.json scripts/learning_statistics/columns/*.jso
 pyftsubset MPLUSRounded1c-Black.ttf --text-file=/tmp/learning-statistics-characters.txt --unicodes=U+0020-007E,U+00D7,U+2192 --flavor=woff --output-file=LearningStatistics/fonts/rounded.woff
 ```
 
-一覧・記事では、本文に合わせた日英の共有画像20点を使います。題名、フォント、挿絵が変わったら、サイト側の書体を更新した後、以下のコマンドで作成します。画像のバイト比較には同じOSとChromeが必要です。LPのストア横長画像は別管理です。
+一覧・記事では、本文に合わせた4言語の共有画像40点を使います。題名、フォント、挿絵が変わったら、サイト側の書体を更新した後、以下のコマンドで作成します。画像のバイト比較には同じOSとChromeが必要です。LPのストア横長画像は別管理です。
 
 ```sh
 NODE_PATH="$APP/marketing/node_modules" node scripts/learning_statistics/cards.cjs --write
 NODE_PATH="$APP/marketing/node_modules" node scripts/learning_statistics/cards.cjs --check
 ```
 
-検査は一覧、LPと各記事の2言語・9画面幅で、通常時と文字拡大時の横幅、記事のグラフ操作、言語切替、ストア計測、LPの各体験、記事からの復帰を確認します。公開URLをローカルファイルに割り当て、外部通信を遮断します。ストアクリックの計測は送信前のイベントを照合します。Flutter 側の `node marketing/landing/test.cjs "$SITE"` でも4言語の紹介ページを確認します。規約・サイトマップを含む1.1原稿と統合する際は、`python3 -B "$APP/tool/check_release_website.py" "$PWD"` で12ページを照合します。
+検査は一覧と各記事を4言語、LPを日英の2言語、9画面幅で行い、通常時と文字拡大時の横幅、記事のグラフ操作、言語切替、ストア計測、LPの各体験、記事からの復帰を確認します。公開URLをローカルファイルに割り当て、外部通信を遮断します。`node scripts/learning_statistics/test.cjs es ko 320 390` のように言語や画面幅を指定すると、分けて同時に実行できます。ストアクリックの計測は送信前のイベントを照合します。Flutter 側の `node marketing/landing/test.cjs "$SITE"` でも4言語の紹介ページを確認します。規約・サイトマップを含む1.1原稿と統合する際は、`python3 -B "$APP/tool/check_release_website.py" "$PWD"` で12ページを照合します。
 
 ## スペイン語・韓国語の紹介ページ
 
-日英の紹介ページからスペイン語と韓国語の紹介ページに移動できます。入門記事は日英だけです。この2言語の紹介ページは Flutter 側の `node marketing/landing/build.cjs` で生成し、`build/landing/site/LearningStatistics/` の `{es,ko}/app_introduction.html`、`images/{es,ko}/`、`landing.css`、`coins.js` を反映します。規約・ポリシーはサイト側で管理します。
+日英の紹介ページからスペイン語と韓国語の紹介ページに移動できます。この2言語の紹介ページは Flutter 側の `node marketing/landing/build.cjs` で生成し、`build/landing/site/LearningStatistics/` の `{es,ko}/app_introduction.html`、`images/{es,ko}/`、`landing.css`、`coins.js` を反映します。規約・ポリシーはサイト側で管理します。
 
 - 日英のページにつなぐ言語は `build.cjs` の `imported` に書きます。リンク、hreflang、固定ストアバッジの組み込みは、この一覧を使います。
-- 韓国語のアプリは配信前なので、韓国語のページには「近日対応」の文が出ます。両OSで韓国語版の一般配信を確認したら、Flutter 側の `build.cjs` の `ko.upcoming` を消して生成し直し、サイト側の `build.cjs` の `inLanguage` に `ko` を足してください。日英の価格の下の言語名（`ja.json`・`en.json`）も同じときに直します。
+- コラムへの入口（ヘッダー、コインの実験の下、フッター）も `build.cjs` が組み込みます。Flutter 側から紹介ページを更新したら `build.cjs` を実行してください。組み込む場所が見つからないときは止まります。ヘッダーの入口は幅1200px以上だけに出します。
+- この2言語の紹介ページにあるWeb上の練習はコインの実験だけなので、記事末の「練習に戻る」リンクもコインの記事だけに出します。
+- 見出し書体のサブセットにはハングルとアクセント付きの文字がありません。この2言語のコラムと共有画像は端末の書体を使います。
+- 「数値の要約」と「相関と回帰直線」の画面は、日英と同じ確認用画像から切り出します。`SIM_PREVIEW_DIR=<出力先> SIM_PREVIEW_ONLY=data_summary,regression SIM_PREVIEW_COND=es_360x640_1.0` を付けて Flutter の `tool/simulation_preview_test.dart` を実行し（韓国語は韓国語版のブランチで `ko_360x640_1.0`）、出力先を `assets.cjs` の3つめの引数に渡してください。
+- スペイン語の小数点は「1.5」、4桁の数は区切りなし、5桁以上は空白で区切ります。アプリの表記と同じです。
+- 韓国語のアプリは配信前なので、韓国語のページには「近日対応」の文が出ます。両OSで韓国語版の一般配信を確認したら、Flutter 側の `build.cjs` の `ko.upcoming` を消して生成し直し、サイト側の `build.cjs` の `inLanguage` に `ko` を足し、`upcoming` から `ko` を外してください。韓国語のコラムのアプリ案内が、配信後の文に切り替わります。日英の価格の下の言語名（`ja.json`・`en.json`）も同じときに直します。
 - 幅801px以上では、5つの項目と3つの言語ボタンが1段に収まるように、`statistics.css` の最後の設定で間隔を詰めています。言語を足すときは、幅801〜1440pxで2段にならないかを見てください。
 
 ## スマートフォンの固定ストアバッジ

@@ -20,7 +20,7 @@
   </div>
   {{appPanel}}
   <div class="reading follow">
-    <a class="link practice" href="{{lp}}#{{practiceId}}">{{practiceLink}} →</a>
+{{practiceEntry}}
     <p class="source">{{source}}{{reference}}</p>
   </div>
 </article>

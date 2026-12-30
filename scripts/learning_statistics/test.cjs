@@ -11,9 +11,10 @@ const errors = [];
 
 // Without /jp/, the Japanese badge can open the US storefront in English.
 function storeUrls(lang) {
+  const apple = {ja:'jp/app/id1563891317?l=ja',en:'app/id1563891317?l=en-US',
+    es:'app/id1563891317?l=es-MX',ko:'kr/app/id1563891317?l=ko'};
   return [
-    lang === 'ja' ? 'https://apps.apple.com/jp/app/id1563891317?l=ja'
-                  : 'https://apps.apple.com/app/id1563891317?l=en-US',
+    'https://apps.apple.com/'+apple[lang],
     'https://play.google.com/store/apps/details?id=com.learning_statistics_takekapp.takekapp1990.prod&hl='+lang
   ];
 }
@@ -24,6 +25,19 @@ async function layout(p, context) {
 }
 
 const catalog=require('./columns/catalog.cjs');
+const languages=['en','es','ja','ko'];
+// Only the Japanese and English landing pages have the practice sections besides the coin.
+const hasLanding=lang=>['ja','en'].includes(lang);
+
+async function checkLanguages(p,lang,file) {
+  const canonical=file.replace(/index[.]html$/,'');
+  const alternates=await p.locator('link[hreflang]').evaluateAll(links=>links.map(l=>l.hreflang+' '+l.href).sort());
+  assert.deepEqual(alternates,languages.map(l=>l+' '+base+l+'/'+canonical));
+  const row=p.locator('.guide-languages');
+  assert.deepEqual(await row.locator('a').evaluateAll(links=>links.map(a=>a.lang+' '+a.href).sort()),
+    languages.filter(l=>l!==lang).map(l=>l+' '+base+l+'/'+file));
+  assert.equal(await row.locator('[aria-current]').getAttribute('lang'),lang);
+}
 const sitemap=fs.readFileSync(path.join(site,'sitemap.xml'),'utf8');
 
 async function checkLibrary(p,lang,other,name) {
@@ -38,9 +52,7 @@ async function checkLibrary(p,lang,other,name) {
     const canonical=file.replace(/index[.]html$/,'');
     assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),root+canonical);
     assert(sitemap.includes('<loc>'+root+canonical+'</loc>'));
-    for (const locale of ['ja','en']) {
-      assert.equal(await p.locator('link[hreflang='+locale+']').getAttribute('href'),base+locale+'/'+canonical);
-    }
+    await checkLanguages(p,lang,file);
     const title=await p.title();
     assert(!titles.has(title)); titles.add(title);
     const [page,breadcrumb]=JSON.parse(await p.locator('script[type="application/ld+json"]').textContent())['@graph'];
@@ -93,7 +105,7 @@ async function checkLibrary(p,lang,other,name) {
     await layout(p,name+' 200% '+file);
     await style.evaluate(el=>el.remove());
   }
-  await p.locator('.shelf .action').click();
+  await p.locator(hasLanding(lang)?'.shelf .action':'footer .guides-entry').click();
   const list=await metadata(index,'CollectionPage');
   const urls=catalog.map(({file})=>root+file);
   assert.deepEqual(list.mainEntity.itemListElement.map(item=>item.url),urls);
@@ -103,7 +115,9 @@ async function checkLibrary(p,lang,other,name) {
     await p.locator('[data-topic="'+id+'"]').click();
     const article=await metadata(file,'Article');
     assert.equal(article.headline,await p.locator('h1').textContent());
-    assert.equal(await p.locator('.practice').evaluate(a=>a.href),root+'app_introduction.html#'+practice);
+    if(hasLanding(lang) || practice==='experiment') {
+      assert.equal(await p.locator('.practice').evaluate(a=>a.href),root+'app_introduction.html#'+practice);
+    } else assert.equal(await p.locator('.practice').count(),0);
     assert.deepEqual(await p.locator('.more .story-card').evaluateAll(hrefs),
       relatedIds.map(k=>root+catalog.find(g=>g.id===k).file));
     if (id==='study') {
@@ -165,6 +179,8 @@ async function checkLibrary(p,lang,other,name) {
       assert(Math.abs(heights[0]*2-heights[1])<=1);
     } else if (id==='coin') {
       assert.deepEqual(await p.locator('.coin-results strong').allTextContents(),['24.6%','62.3%']);
+      const total=lang==='es'?'1024':'1,024';
+      assert.deepEqual(await p.locator('.coin-results small').allTextContents(),['252 / '+total,'638 / '+total]);
       await p.locator('[data-delta="1"]').click();
       assert.deepEqual(await p.locator('.coin-results strong').allTextContents(),['20.5%','37.7%']);
     } else if (id==='cause') {
@@ -195,9 +211,7 @@ async function checkArticle(p,lang,other,name) {
   await layout(p,name+' guide');
   assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),url);
   assert.equal(await p.locator('meta[property="og:type"]').getAttribute('content'),'article');
-  for (const locale of ['ja','en']) {
-    assert.equal(await p.locator('link[hreflang='+locale+']').getAttribute('href'),base+locale+'/mean-and-median.html');
-  }
+  await checkLanguages(p,lang,'mean-and-median.html');
   const schema = JSON.parse(await p.locator('script[type="application/ld+json"]').textContent())['@graph'];
   assert.equal(schema[0]['@type'],'Article');
   assert.equal(schema[0].url,url);
@@ -231,8 +245,9 @@ async function checkArticle(p,lang,other,name) {
   await layout(p,name+' article 200%');
   await p.locator('.language').click();
   assert.equal(p.url(),base+other+'/mean-and-median.html');
-  await p.locator('.language').click();
+  await p.locator('.guide-languages [lang='+lang+']').click();
   assert.equal(p.url(),url);
+  if(!hasLanding(lang)) return;
   await p.locator('.practice').click();
   assert.equal(p.url(),app+'#mean');
   await p.locator('#mean .choices').waitFor();
@@ -273,9 +288,7 @@ async function checkStoreDock(p, width) {
   await dock.waitFor({state:'hidden'});
 }
 
-async function check(browser,lang,width) {
-  const ja = lang === 'ja', other = ja?'en':'ja';
-  const name = lang+' '+width;
+async function openPage(browser,lang,width,name) {
   const p = await browser.newPage({viewport:{width,height:width<=430?844:900},
     locale:lang, isMobile:width<=430,hasTouch:width<=430, serviceWorkers:'block'});
   const requests = new Set();
@@ -292,6 +305,30 @@ async function check(browser,lang,width) {
     requests.add(file);
     return route.fulfill({path:file});
   });
+  return {p,requests};
+}
+
+// The Spanish and Korean landing pages are tested in the Flutter project. Check their guide entrances here.
+async function checkGuides(browser,lang,width) {
+  const name = lang+' '+width;
+  const {p} = await openPage(browser,lang,width,name);
+  const root = base+lang+'/';
+  await p.goto(root+'app_introduction.html');
+  await layout(p,name);
+  assert.deepEqual(await p.locator('.guides-entry').evaluateAll(links=>links.map(a=>a.href)),
+    ['columns/index.html','columns/coin-flip-probability.html','columns/index.html'].map(f=>root+f));
+  assert(await p.locator('#experiment .guides-entry').isVisible());
+  await checkLibrary(p,lang,'en',name);
+  await p.goto(root+'mean-and-median.html');
+  await checkArticle(p,lang,'en',name);
+  console.log(name,'guides OK');
+  await p.close();
+}
+
+async function check(browser,lang,width) {
+  const ja = lang === 'ja', other = ja?'en':'ja';
+  const name = lang+' '+width;
+  const {p,requests} = await openPage(browser,lang,width,name);
   const url = base+lang+'/app_introduction.html';
   await p.goto(url);
   await p.evaluate(()=>document.fonts.ready);
@@ -417,7 +454,15 @@ async function check(browser,lang,width) {
 (async()=>{
   const browser = await chromium.launch({channel:'chrome',headless:true});
   try {
-    for (const width of widths) await Promise.all(['ja','en'].map(lang=>check(browser,lang,width)));
+    // Name languages or widths to split the run between processes: node test.cjs es ko 320 390
+    const wanted = process.argv.slice(2);
+    assert(wanted.every(arg=>languages.includes(arg) || widths.includes(Number(arg))),'Unknown option '+wanted);
+    const chosen = all => all.some(item=>wanted.includes(String(item))) ? all.filter(item=>wanted.includes(String(item))) : all;
+    const run = lang => chosen(languages).includes(lang);
+    for (const width of chosen(widths)) await Promise.all([
+      ...['ja','en'].filter(run).map(lang=>check(browser,lang,width)),
+      ...['es','ko'].filter(run).map(lang=>checkGuides(browser,lang,width))
+    ]);
     assert.deepEqual(errors,[]);
   } finally { await browser.close() }
 })().catch(e=>{console.error(e);process.exitCode=1});

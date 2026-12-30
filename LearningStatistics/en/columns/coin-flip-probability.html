@@ -10,6 +10,8 @@
   <link rel="canonical" href="https://takekapp.com/LearningStatistics/en/columns/coin-flip-probability.html">
   <link rel="alternate" hreflang="en" href="https://takekapp.com/LearningStatistics/en/columns/coin-flip-probability.html">
   <link rel="alternate" hreflang="ja" href="https://takekapp.com/LearningStatistics/ja/columns/coin-flip-probability.html">
+    <link rel="alternate" hreflang="es" href="https://takekapp.com/LearningStatistics/es/columns/coin-flip-probability.html">
+    <link rel="alternate" hreflang="ko" href="https://takekapp.com/LearningStatistics/ko/columns/coin-flip-probability.html">
   <link rel="icon" type="image/png" href="../../images/landing/icon.png">
   <link rel="apple-touch-icon" href="../../images/landing/icon.png">
   <meta property="og:type" content="article">
@@ -125,7 +127,7 @@
             <p class="overline">Statistics for beginners · By TakeKApp</p>
             <h1>How likely are 5 heads in 10 flips?</h1>
             <p class="definition">Flip a fair coin 10 times, with each flip independent of the others. The probability of getting exactly five heads is about 24.6%.</p>
-            <p>Each flip has a 50% chance of heads. Why do we get an even split in only about one out of four sets of ten?</p>
+            <p>Each flip has a 50% chance of heads, yet only about one in four sets of ten flips comes out even. Count the possible sequences and you can see why.</p>
 
           </div>
           <img class="cover" src="../../images/landing/coin.svg" alt="" width="220" height="152">
@@ -148,7 +150,7 @@
         </section>
         <section>
           <h2><span>2</span>Choose five places for heads</h2>
-          <p>Every new flip gives each sequence two possible endings, heads or tails. Ten factors of 2 give us 1,024 equally likely sequences.</p>
+          <p>Every new flip doubles the number of possible sequences, because it can be heads or tails. Doubling ten times gives 2 × 2 × … × 2 = 1,024 equally likely sequences.</p>
           <p>Once you choose five places for heads, all five other flips must be tails. In this example, flips 1, 2, 4, 7 and 10 are heads.</p>
           <figure class="coin-pattern">
             <figcaption>One sequence with five heads</figcaption>
@@ -178,13 +180,13 @@
               <div data-label="At least {n}"><span></span><strong></strong><small></small></div>
             </div>
           </div>
-          <p>Four heads and six heads each have a probability of about 20.5%. Five is the most likely single count, but all the other counts together account for about 75.4% of outcomes.</p>
+          <p>Four heads and six heads each have a probability of about 20.5%. Five is the most likely count, but you’ll get some other number about 75.4% of the time.</p>
           <p>This pattern is called a binomial distribution. It describes the number of successes in a fixed number of independent trials when the chance of success stays the same each time.</p>
         </section>
         <section>
           <h2><span>4</span>What happens when you try it?</h2>
           <p>Try four sets of ten flips. You might get exactly five heads twice, or you might never get five at all.</p>
-          <p class="takeaway">The 24.6% figure comes from counting possible outcomes. In an experiment, you measure the fraction of sets that actually gave you five heads. With more sets, that fraction tends to settle closer to the theoretical probability.</p>
+          <p class="takeaway">The 24.6% figure comes from counting the possible sequences. In an experiment, you measure how many of your sets actually had five heads. The more sets you try, the closer that share tends to get to 24.6%.</p>
         </section>
       </div>
       <section id="download" class="guide-app paper" aria-labelledby="app-step">
@@ -248,6 +250,12 @@
       <a href="../../privacy_policy_en.html">Privacy Policy</a>
       <a href="../columns/index.html">Browse all statistics guides</a>
       <a href="mailto:takekapp1990@gmail.com">Contact us</a>
+    </nav>
+    <nav class="guide-languages" aria-label="Languages">
+      <span lang="en" aria-current="true">English</span>
+      <a href="../../ja/columns/coin-flip-probability.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../../es/columns/coin-flip-probability.html" hreflang="es" lang="es">Español</a>
+      <a href="../../ko/columns/coin-flip-probability.html" hreflang="ko" lang="ko">한국어</a>
     </nav>
     <nav class="takekapp-site-nav" data-takekapp-site-nav aria-label="TakeKApp">
       <a href="/?lang=en#apps">TakeKApp Apps</a>

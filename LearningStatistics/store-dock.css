@@ -26,3 +26,9 @@
   .store-dock img { width: auto; height: min(13vw, 42px) }
   body:has(dialog[open]) .store-dock { display: none }
 }
+
+/* Site-only link in the Spanish and Korean landing pages. Their menus are full below this width,
+   and the same guides are also linked from the coin experiment and the footer. */
+@media (max-width: 1199px) {
+  header .guides-entry { display: none }
+}

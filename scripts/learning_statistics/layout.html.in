@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preload" href="{{root}}fonts/rounded.woff" as="font" type="font/woff" crossorigin>
+{{fontPreload}}
   <title>{{pageTitle}}</title>
   <meta name="description" content="{{description}}">
   <link rel="canonical" href="https://takekapp.com/LearningStatistics/{{lang}}/{{canonical}}">
@@ -51,7 +51,7 @@
     <a class="brand" href="{{lp}}#main"><img src="{{root}}images/landing/icon.png" alt="" width="44" height="44">{{brand}}</a>
     <nav aria-label="{{mainNav}}">
       <a class="menu-guides" href="{{index}}">{{guide}}</a>
-      <a href="{{lp}}#try">{{tryIt}}</a>
+      <a href="{{lp}}#{{tryAnchor}}">{{tryIt}}</a>
       <a href="{{lp}}#tour">{{inside}}</a>
       <a href="{{lp}}#questions">{{faq}}</a>
       <a class="app-entry" href="#download">{{entryLabel}}</a>
@@ -73,6 +73,7 @@
       <a href="{{index}}">{{allGuides}}</a>
       <a href="mailto:takekapp1990@gmail.com">{{contact}}</a>
     </nav>
+{{guideLanguages}}
     <nav class="takekapp-site-nav" data-takekapp-site-nav aria-label="TakeKApp">
       <a href="/?lang={{lang}}#apps">{{allApps}}</a>
       <a href="/blog/">{{blog}}</a>

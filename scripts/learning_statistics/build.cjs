@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const copy = { ja: require('./ja.json'), en: require('./en.json') };
+const copy = Object.fromEntries(['ja','en','es','ko'].map(lang=>[lang,require('./'+lang+'.json')]));
 const args = process.argv.slice(2);
 const state = args.includes('--released') ? 'released' : 'preview';
 const read = name => fs.readFileSync(path.join(__dirname, name + '.html.in'), 'utf8').trim();
@@ -22,7 +22,20 @@ const settings = {
     appleSupport: 'en-us',
     appleWidth: '144', playBadge: 'English',
   },
+  es: {
+    other: 'en', locale: 'es_MX', policyPath: 'privacy_policy_es.html',
+    appleBadge: 'US-UK_RGB_blk_092917', appleUrl: 'https://apps.apple.com/app/id1563891317?l=es-MX',
+    appleWidth: '144', playBadge: 'English',
+  },
+  ko: {
+    other: 'en', locale: 'ko_KR', policyPath: 'privacy_policy_ko.html',
+    appleBadge: 'US-UK_RGB_blk_092917', appleUrl: 'https://apps.apple.com/kr/app/id1563891317?l=ko',
+    appleWidth: '144', playBadge: 'English',
+  },
 };
+// The guides announce the app until both stores deliver it in that language. Then empty this set.
+const upcoming = new Set(['ko']);
+const stateOf = lang => upcoming.has(lang) ? 'preview' : state;
 
 // Same twelve months and cup counts as the app's lc3_800.py, image_2.
 function salesChart(lang) {
@@ -89,8 +102,10 @@ const appFile = 'app_introduction.html';
 const catalog = require('./columns/catalog.cjs');
 const indexFile = 'columns/index.html';
 const base = 'https://takekapp.com/LearningStatistics/';
-// Landing pages that come from the Flutter project. The guides are only in Japanese and English.
-const imported = {es:'Español',ko:'한국어'};
+const names = {en:'English',ja:'日本語',es:'Español',ko:'한국어'};
+// These landing pages come from the Flutter project. Their guides are generated here.
+const imported = {es:names.es,ko:names.ko};
+const hasLanding = lang => !Object.hasOwn(imported,lang);
 const canonicalPath = filename => filename === indexFile ? 'columns/' : filename;
 
 function schema(data, kind) {
@@ -131,10 +146,11 @@ const viewer = read('viewer');
 function renderPanel(data, stores) {
   const {screen,rule}=data;
   const shot=toolScreens[screen] || {width:975,height:1520};
+  const height=shot.heights?.[data.lang] ?? shot.height;
   return fill(appPanel,{
     ...data,screenAlt:data.screens[screen],freeRule:data.rules[rule],
-    currentBenefit:state==='preview'?data.currentBenefit:'',
-    shotWidth:String(shot.width),shotHeight:String(shot.height)
+    currentBenefit:stateOf(data.lang)==='preview'?data.currentBenefit:'',
+    shotWidth:String(shot.width),shotHeight:String(height)
   },{stores});
 }
 const card = read('card');
@@ -150,15 +166,25 @@ function save(data,kind,body) {
   const cardImage=kind==='app' ? {shareImage:'share.png',cardWidth:'1024',cardHeight:'500'} :
     {shareImage:'columns/'+(data.id||'index')+'.png',imageAlt:data.shareTitle,cardWidth:'1200',cardHeight:'630'};
   const context={...data,...cardImage,entryLabel:kind==='app'?data.getApp:data.appEntry};
+  // Browsers may break a Korean line between a percent sign and its particle.
+  if (data.lang==='ko') body=body.replace(/%(?=[가-힣])/g,'%&NoBreak;');
+  const guideLanguages=kind==='app'?'':'    <nav class="guide-languages" aria-label="'+data.languages+'">'+
+    Object.entries(names).map(([code,name])=>'\n      '+(code===data.lang
+      ? '<span lang="'+code+'" aria-current="true">'+name+'</span>'
+      : '<a href="'+data.root+code+'/'+data.filename+'" hreflang="'+code+'" lang="'+code+'">'+name+'</a>')).join('')+'\n    </nav>';
   const html = fill(layout,context,{
-    moreAlternates:kind==='app'?Object.keys(imported).map(other=>
-      '\n  <link rel="alternate" hreflang="'+other+'" href="'+base+other+'/'+appFile+'">').join(''):'',
+    // The rounded headline font has no Hangul or accented letters. Those pages use system fonts.
+    fontPreload:hasLanding(data.lang)
+      ? '  <link rel="preload" href="'+data.root+'fonts/rounded.woff" as="font" type="font/woff" crossorigin>':'',
+    guideLanguages,
+    moreAlternates:Object.keys(imported).map(other=>
+      '\n  <link rel="alternate" hreflang="'+other+'" href="'+base+other+'/'+data.canonical+'">').join(''),
     moreLinks:kind==='app'?Object.entries(imported).map(([other,name])=>
       '\n      <a class="more-language" href="../'+other+'/'+appFile+'" hreflang="'+other+'" lang="'+other+'">'+name+'</a>').join(''):'',
     viewer:fill(viewer,context),
     articleStyle:kind==='app'?'':'<link rel="stylesheet" href="'+data.root+'article.css">',
     jsonSchema:JSON.stringify(schema(context,kind),null,2).replaceAll('<','\\u003c'),body
-  }).replace(/^ +$/gm,'')+'\n';
+  }).replace(/^ +$/gm,'').replace(/^\n(?=  <title>|    <nav class="takekapp|    <p class="source)/gm,'')+'\n';
   writePage(path.join(output,data.lang,data.filename),html);
 }
 
@@ -170,6 +196,8 @@ function writePage(file,html) {
       '  <script defer src="../store-dock.js"></script>\n';
     assert(html.includes('</head>'), 'Missing head in '+file);
     html = html.replace(dock,'').replace('</head>',dock+'</head>');
+    const lang = path.basename(path.dirname(file));
+    if (!hasLanding(lang)) html = linkGuides(html,copy[lang],file);
   }
   if (args.includes('--check')) assert(fs.readFileSync(file,'utf8')===html,'Stale '+file);
   else {
@@ -179,9 +207,27 @@ function writePage(file,html) {
   console.log(state,file);
 }
 
+// Add the same three entrances to the guides after every refresh from Flutter:
+// the header, the coin experiment and the footer.
+function linkGuides(html,{lpGuides,lpCoin,allGuides},file) {
+  const coin=catalog.find(({id})=>id==='coin').file;
+  const links=[
+    ['      <a href="../en/'+appFile+'"', '      <a class="guides-entry" href="'+indexFile+'">'+lpGuides+'</a>\n'],
+    ['      </div>\n      <div class="lab">', '        <p><a class="guides-entry" href="'+coin+'">'+lpCoin+'</a></p>\n'],
+    ['      <a href="mailto:', '      <a class="guides-entry" href="'+indexFile+'">'+allGuides+'</a>\n']
+  ];
+  html=html.replace(/^.*class="guides-entry".*\n/gm,'');
+  for (const [before,link] of links) {
+    assert.equal(html.split(before).length,2,'Check the guide entrance in '+file+': '+before.trim());
+    html=html.replace(before,link+before);
+  }
+  return html;
+}
+
 for (const lang of Object.keys(copy)) {
   const {other}=settings[lang];
-  const common = {...copy[lang], ...copy[lang][state], ...settings[lang], lang,
+  const common = {...copy[lang], ...copy[lang][stateOf(lang)], ...settings[lang], lang,
+    tryAnchor:hasLanding(lang)?'try':'experiment',
     otherLocale:settings[other].locale};
   const badges=fill(stores,common);
   const topics=new Map(catalog.map(topic=>{
@@ -195,11 +241,13 @@ for (const lang of Object.keys(copy)) {
       ogType:'website',shareTitle:common.name,script:filename===appFile?'statistics':'article',...extra};
   }
 
-  const app=context(appFile);
-  save(app,'app',fill(page,app,{
-    chart:salesChart(lang),stores:badges,backpacks:packs([3,4,5,6,7]),shared:packs([5,5,5,5,5]),
-    picks:cards(app,topics,['study','score','coin'])
-  }));
+  if (hasLanding(lang)) {
+    const app=context(appFile);
+    save(app,'app',fill(page,app,{
+      chart:salesChart(lang),stores:badges,backpacks:packs([3,4,5,6,7]),shared:packs([5,5,5,5,5]),
+      picks:cards(app,topics,['study','score','coin'])
+    }));
+  }
   const index=context(indexFile,{
     screen:'exercises',rule:'quiz',toolHeading:common.hubNext,toolInfo:common.hubBenefit,
     pageTitle:common.hubMeta,shareTitle:common.hubTitle,description:common.hubDesc,
@@ -218,8 +266,11 @@ for (const lang of Object.keys(copy)) {
     const reference=data.referenceUrl
       ? fill('<br><a class="source-link" href="{{referenceUrl}}">{{referenceTitle}}</a>',data) : '';
     const jump=id==='score' ? fill('<a class="link" id="score-jump" href="#score" hidden>{{jumpLabel}} ↓</a>',data) : '';
+    // The imported landing pages only have the coin experiment to return to.
+    const practiceEntry=hasLanding(lang)||practice==='experiment'
+      ? fill('    <a class="link practice" href="{{lp}}#{{practiceId}}">{{practiceLink}} →</a>',data) : '';
     save(data,'article',fill(article,data,{
-      reference,jump,
+      reference,jump,practiceEntry,
       appPanel:renderPanel(data,badges),opening:fill(opening,data),illustration:fill(illustration,data),
       lesson:fill(read('columns/'+id),data),cards:cards(data,topics,relatedIds)
     }));
