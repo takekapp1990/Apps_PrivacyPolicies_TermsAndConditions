@@ -68,6 +68,80 @@ function topicLines(q){
  if(!q.split)return safe(q.q)
  return safe(q.q.slice(0,-q.split.length))+'<br>'+safe(q.split)
 }
+// Only the production page sends to the existing TakeKApp web stream.
+// Analytics must never block play, including when cookies or scripts are blocked.
+const metrics=(()=>{
+  const id='G-0VCS46ZTHC'
+  const optOutKey='takekapp.ai-sommelier.analytics-off'
+  const production=location.protocol==='https:'&&['takekapp.com','www.takekapp.com'].includes(location.hostname)
+  const blocked=navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window['ga-disable-'+id]===true
+  let off=false,started=false,playType
+  try{off=localStorage.getItem(optOutKey)==='1'}catch{}
+  function init(){
+    if(!production||blocked||off||started)return
+    try{
+      window.dataLayer=window.dataLayer||[]
+      window.gtag=window.gtag||function(){window.dataLayer.push(arguments)}
+      const tag=window.gtag
+      tag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
+      tag('js',new Date())
+      // Do not send arbitrary query strings, fragments or referring page paths.
+      const page=new URL(document.querySelector('link[rel=canonical]').href)
+      const query=new URLSearchParams(location.search)
+      for(const key of ['utm_source','utm_medium','utm_campaign']){
+        const v=query.get(key)
+        if(v&&/^[a-zA-Z0-9_-]{1,64}$/.test(v))page.searchParams.set(key,v)
+      }
+      const ref=/^https?:\/\//.test(document.referrer)?new URL(document.referrer).origin+'/' : ''
+      tag('config',id,{
+        page_location:page.href,page_referrer:ref,
+        allow_google_signals:false,allow_ad_personalization_signals:false
+      })
+      const script=document.createElement('script')
+      script.async=true
+      script.src='https://www.googletagmanager.com/gtag/js?id='+id
+      document.head.appendChild(script)
+      started=true
+    }catch{}
+  }
+  function event(name,params={}){
+    if(!started||off||window['ga-disable-'+id])return
+    try{
+      window.gtag('event',name,{send_to:id,source_app:'ai_sommelier',play_type:playType,...params})
+    }catch{}
+  }
+  function start(type){
+    playType=type
+    event('level_start',{level_name:'ai_sommelier',question_count:gameSize})
+  }
+  function round(name,params={}){
+    event(name,{question_id:Q().id,question_index:at+1,mode:roundMode(at),actual_model:models[cardTarget()],...params})
+  }
+  function resultAction(name,params={}){
+    event(name,{score:count(historyRows),...params})
+  }
+  function settings(){
+    const box=document.getElementById('analytics-choice')
+    if(!box)return
+    box.checked=!off&&!blocked
+    box.disabled=blocked
+    const note=document.getElementById('analytics-state')
+    if(blocked)note.textContent='ブラウザの設定によりオフです。'
+    box.onchange=()=>{
+      off=!box.checked
+      window['ga-disable-'+id]=off
+      try{
+        if(off)localStorage.setItem(optOutKey,'1')
+        else localStorage.removeItem(optOutKey)
+        note.textContent='このブラウザに設定を保存しました。'
+      }catch{note.textContent='このページを開いている間だけ設定が適用されます。'}
+      if(!off)init()
+    }
+  }
+  init()
+  return {start,round,resultAction,settings}
+})()
+
 const screenArea=document.querySelector('#screen')
 let previousIDs=[]
 const seenThisCycle=new Set()
@@ -214,7 +288,11 @@ function home(){
   '<p class="small">同じお題に、3つのAIが回答。<br>発想や言い回しから、書いたAIを見抜こう。</p>'+
   action('start','利きAIに挑戦')+
   '<div class="home-links">'+modelList()+
-  '</div></div>')
+  '</div><details class="privacy"><summary>アクセス解析について</summary>'+
+  '<p>問題の難しさや遊びやすさを調整するため、Google Analyticsで訪問、プレイ状況、正誤、シェアボタンやアプリ紹介の利用を集計します。お題や回答の文章は送りません。</p>'+
+  '<label><input type="checkbox" id="analytics-choice">このゲームのアクセス解析を許可する</label>'+
+  '<p id="analytics-state" role="status"></p><a href="https://takekapp.com/privacy_policy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a></details></div>')
+ metrics.settings()
  const panel=screenArea.querySelector('.roster')
  panel.ontoggle=()=>{
    if(panel.open&&panel.isConnected){
@@ -297,12 +375,15 @@ const appPromo=(()=>{
 function newRun(){
   if(bank.length<gameSize)return home()
   at=0;historyRows=[];previous=null
+  const playType=firstPlay()?'first':'repeat'
   rounds=drawRounds()
+  metrics.start(playType)
   question()
 }
 function question(){
   effect('slide',.04)
   beginShow()
+  metrics.round('quiz_question')
 }
 const cardTarget=()=>Q().target
 const cardOrder=()=>Q().order
@@ -478,6 +559,7 @@ function guessLine(choice){
   const r={id,guess,right:id===guess,mode}
   effect(r.right?'yes':'no',.12)
   historyRows.push(r)
+  metrics.round('quiz_answer',{guessed_model:models[guess],correct:Number(r.right)})
   const next=action('next',nextLabel(),'go')
   showFrame(answerPanel(r)+[0,1,2].map(j=>voiceBubble(j,'option',r)).join('')+next,'recap '+(r.right?'hit':'miss'))
 }
@@ -618,6 +700,20 @@ function xIntent(text,permalink){
 const sheet=document.getElementById('share-sheet')
 const shareX=sheet.querySelector('#share-x'),more=sheet.querySelector('#share-more')
 const shareStatus=sheet.querySelector('#sheet-status'),manual=sheet.querySelector('#manual-copy')
+// Bind to the persistent links once, not each time results are rendered.
+// Keep the X intent (including the post text) out of automatic outbound-link tracking.
+shareX.addEventListener('click',event=>{
+  event.stopPropagation()
+  metrics.resultAction('share_intent',{method:'x'})
+})
+document.querySelector('footer .apps-link').addEventListener('click',()=>metrics.resultAction('app_list_click'))
+document.getElementById('result-promo').addEventListener('click',e=>{
+  const link=e.currentTarget
+  metrics.resultAction('cross_app_click',{
+    source_page_type:'game',source_path:location.pathname,destination_app:link.dataset.crossApp,
+    link_position:link.dataset.crossAppPosition,link_url:link.href,language:document.documentElement.lang
+  })
+})
 sheet.querySelector('.sheet-close').onclick=()=>sheet.close()
 sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()})
 sheet.addEventListener('close',()=>appPromo.schedule())
@@ -636,16 +732,20 @@ function enableSharing(){
   shareX.href=xIntent(text,announcementURL)
   shareX.querySelector('small').textContent=announcementURL?'告知ポストを引用（ゲームURL付き）':'結果とゲームのリンクをポスト'
   shareDestination(native,false)
+  save.onclick=e=>{e.stopPropagation();metrics.resultAction('result_image_click')}
   trigger.onclick=()=>{
+    metrics.resultAction('share_menu_open')
     shareStatus.textContent=''
     manual.hidden=true
     sheet.showModal()
     appPromo.schedule()
   }
   more.onclick=async()=>{
+    metrics.resultAction('share_intent',{method:native?'native':'copy'})
     if(native){
       try{
         await navigator.share(files?{files,text}:{text})
+        metrics.resultAction('share_handoff',{method:'native'})
         sheet.close()
       }catch(error){
         if(error.name==='AbortError')return
@@ -656,6 +756,7 @@ function enableSharing(){
     }else{
       try{
         await navigator.clipboard.writeText(text)
+        metrics.resultAction('copy_success',{method:'copy'})
         shareStatus.textContent='結果をコピーしました。'
       }catch{
         manual.value=text
@@ -685,6 +786,7 @@ function result(celebrate=false){
   if(celebrate){
     // Store only completion, never scores, answers or a player ID.
     try{localStorage.setItem(completedKey,'1')}catch{}
+    metrics.resultAction('level_end',{level_name:'ai_sommelier',question_count:gameSize})
     effect('prize',.12)
   }
   const v=votes(historyRows)
@@ -717,6 +819,6 @@ screenArea.addEventListener('click',e=>{
   if(key==='pass')display('<div class="center"><h2 class="stage">ここで交代です</h2><p>この画面のまま、次の人に渡してください。<br>'+gameSize+'問終わると、ふたりの結果が並びます。</p>'+
     action('second','2人目が始める')+action('cancel','結果に戻る','plain')+'</div>')
   if(key==='cancel')result()
-  if(key==='second'){previous=historyRows;historyRows=[];at=0;question()}
+  if(key==='second'){previous=historyRows;historyRows=[];at=0;metrics.start('friend');question()}
 })
 home()
