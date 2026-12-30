@@ -100,7 +100,7 @@ function nav(){
   <label class="language">${ic('language')}<span>${txt.language}</span>${ic('down')}
   <select aria-label="${esc(ui.languageName)}">${Object.keys(homeLocales).map(l=>`<option value="${l}" ${lang===l?'selected':''}>${homeLocales[l][0]}</option>`).join('')}</select></label>
   <button class="hamburger" aria-label="${esc(ui.menu)}" aria-expanded="false" aria-controls="menu">${ic('menu')}</button></div><nav id="menu" hidden>${links}</nav>`;
- $('footer').innerHTML=`<div class="wrap footer"><div>${brand}<p>© TakeKApp</p></div><div>${ext(blog,txt.diary)}${ext(about,txt.about)}${ext('https://handytools.takekapp.com/',txt.webTools)}${ext(live+'privacy_policy.html',txt.privacy)}</div><div><b>${txt.contact}</b><a href="mailto:takekapp1990@gmail.com">takekapp1990@gmail.com</a></div>
+ $('footer').innerHTML=`<div class="wrap footer"><div>${brand}<p>© TakeKApp</p></div><div>${ext(blog,txt.diary)}${ext(about,txt.about)}${ext('https://handytools.takekapp.com/',txt.webTools)}${ja ? ext('/games/ai-sommelier/','AIソムリエ検定') : ''}${ext(live+'privacy_policy.html',txt.privacy)}</div><div><b>${txt.contact}</b><a href="mailto:takekapp1990@gmail.com">takekapp1990@gmail.com</a></div>
   <div><b>${txt.follow}</b>${ext('https://x.com/takekapp','X')}${ext('https://github.com/takekapp1990','GitHub')}${ext('https://buymeacoffee.com/takekapp1990','Buy Me a Coffee')}</div></div>`;
 }
 function article(){

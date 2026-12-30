@@ -282,16 +282,14 @@ function display(html,scene="enter"){
   screenArea.focus({preventScroll:true})
   window.scrollTo(0,0)
 }
-function home(){
- at=0;historyRows=[];previous=null;rounds=[]
- display('<div class="center welcome">'+gameLogo()+'<p class="lede">このひと言、誰が書いた？</p>'+
-  '<p class="small">同じお題に、3つのAIが回答。<br>発想や言い回しから、書いたAIを見抜こう。</p>'+
+function setupHome(){
+ screenArea.querySelector('.welcome').insertAdjacentHTML('beforeend',
   action('start','利きAIに挑戦')+
   '<div class="home-links">'+modelList()+
   '</div><details class="privacy"><summary>アクセス解析について</summary>'+
   '<p>問題の難しさや遊びやすさを調整するため、Google Analyticsで訪問、プレイ状況、正誤、シェアボタンやアプリ紹介の利用を集計します。お題や回答の文章は送りません。</p>'+
   '<label><input type="checkbox" id="analytics-choice">このゲームのアクセス解析を許可する</label>'+
-  '<p id="analytics-state" role="status"></p><a href="https://takekapp.com/privacy_policy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a></details></div>')
+  '<p id="analytics-state" role="status"></p><a href="https://takekapp.com/privacy_policy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a></details>')
  metrics.settings()
  const panel=screenArea.querySelector('.roster')
  panel.ontoggle=()=>{
@@ -373,7 +371,7 @@ const appPromo=(()=>{
 })()
 
 function newRun(){
-  if(bank.length<gameSize)return home()
+  if(bank.length<gameSize)return
   at=0;historyRows=[];previous=null
   const playType=firstPlay()?'first':'repeat'
   rounds=drawRounds()
@@ -405,12 +403,6 @@ function hostFace(level=-1){
     '<rect x="19" y="32" width="58" height="28" rx="13" fill="#26173b"/><path d="m24 45 6-8m0 5 4-5" stroke="#574776" stroke-width="2.8"/>'+
     '<g fill="#fffcdc" stroke="#fffcdc" stroke-width="3.2">'+(eyes[level]||hidden)+'</g>'+
     '<g stroke="#f6a24a" stroke-width="3"><path d="m24 66 2-4m3 4 2-4m34 4 2-4m3 4 2-4"/></g>'+mouth+'</svg>'
-}
-function gameLogo(){
-  const cast=[0,1,2].map(i=>'<span class="cast-member">'+mascot(i)+'</span>').join('')
-  return '<div class="tv-logo">'+
-    '<div class="cast" aria-hidden="true">'+cast+'<i>✦</i><i>✦</i><i>✦</i><i>✦</i></div>'+
-    '<h1><span>AIソムリエ</span><b>検定</b></h1></div>'
 }
 let stageStep=0
 function answerMark(correct,third){
@@ -821,4 +813,4 @@ screenArea.addEventListener('click',e=>{
   if(key==='cancel')result()
   if(key==='second'){previous=historyRows;historyRows=[];at=0;metrics.start('friend');question()}
 })
-home()
+setupHome()
