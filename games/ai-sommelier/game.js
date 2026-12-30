@@ -212,7 +212,7 @@ const showAppPromo=(()=>{
     {"app":"FlagMemoryAwaAwaPon","name":"国旗クイズ あわあわポン","line":"4択クイズで世界の国旗を覚える","icon":"promo/flag_quiz_awa_pop.png","href":"/FlagMemoryAwaAwaPon/ja/landing_page_ja.html"},
     {"app":"NumberPlaceHint","name":"ナンプレのヒント","line":"ナンプレを撮って次の一手を確認","icon":"promo/sudoku_hint.png","href":"/NumberPlaceHint/ja/landing_page_ja.html"},
     {"app":"AwaAwaPon","name":"あわあわポン","line":"入れ替わったキャラを探す記憶ゲーム","icon":"promo/awa_pop.png","href":"/AwaAwaPon/ja/landing_page_ja.html"},
-    {"app":"MyDreams100","name":"やりたいこと100","line":"やりたいことをリストにして達成を記録","icon":"promo/my_dreams_100.png","href":"/MyDreams100/ja/landing_page_ja.html"},
+    {"app":"MyDreams100","name":"やりたいこと100","line":"今年のやりたいことリスト、作りませんか？","icon":"promo/my_dreams_100.png","href":"/MyDreams100/ja/landing_page_ja.html","decemberLine":"来年のやりたいことリスト、作りませんか？"},
     {"app":"NemuCue","name":"寝落ち防止","line":"仮眠の終わりをスマホの振動でお知らせ","icon":"promo/nemu_cue.png","href":"/NemuCue/ja/index.html"},
     {"app":"GoodLuckMaker","name":"絶対幸せ日記","line":"今日できたことをひとこと日記に","icon":"promo/happy_daily_journal.png","href":"/GoodLuckMaker/ja/landing_page_ja.html"},
     {"app":"MemoWinkAlbum","name":"まほうアルバム","line":"写真をタップするとハートが飛び出す","icon":"promo/memowink_album.png","href":"/MemoWinkAlbum/ja/landing_page_ja.html"},
@@ -246,13 +246,14 @@ const showAppPromo=(()=>{
     }
     elapsed=0
     const app=apps[current]
+    const line=app.decemberLine && new Date().getMonth()===11 ? app.decemberLine : app.line
     link.classList.remove('swap')
     link.href=app.href
     link.dataset.crossApp=app.app
-    link.setAttribute('aria-label',app.name+'。このゲームと同じTakeKAppが制作。'+app.line+'。紹介ページを新しいタブで開く')
+    link.setAttribute('aria-label',app.name+'。このゲームと同じTakeKAppが制作。'+line+'　紹介ページを新しいタブで開く')
     link.querySelector('img').src=app.icon
     link.querySelector('strong').textContent=app.name
-    link.querySelector('.promo-description').textContent=app.line
+    link.querySelector('.promo-description').textContent=line
     if(!first){
       void link.offsetWidth
       link.classList.add('swap')
