@@ -571,7 +571,7 @@ button.option:active .speech{box-shadow:0 2px 0 #95612c}
   .testing.by-name .option{animation:enablePick .38s 1.62s ease-out backwards}
   .testing .answer-tip{animation:enablePick .28s 2.35s ease-out backwards}
   @keyframes choicePop{0%{opacity:0;visibility:hidden;transform:translateY(12px) scale(.89)}3%{visibility:visible}70%{opacity:1;transform:translateY(-2px) scale(1.02)}}
-  .recap .go,.recap .notes{animation:enablePick .42s 1.57s ease-out backwards}
+  .recap .go{animation:enablePick .42s 1.57s ease-out backwards}
   @keyframes unseal{0%{transform:perspective(800px) scale(.64) rotateX(-36deg);opacity:0}70%{transform:scale(1.035)}}
   @keyframes hostIn{from{opacity:0;transform:translateY(24px) scale(.36) rotate(-12deg)}}
   @keyframes voiceIn{from{opacity:0;transform:translateY(-16px) scale(.77)}}
@@ -645,7 +645,6 @@ button.option:hover .speech,.by-name .option.target .speech,.recap .option.actua
 .by-name .option:not(.target) .speech,.recap .option:not(.actual):not(.wrong) .speech{color:#3f2452;background:#e9def0}
 .model-row button{font-size:clamp(14px,4vw,18px)}
 .recap .ask-panel .ribbon p{color:#241431;background:#ffd480}
-.recap .notes{color:#fff}
 .report.tv-report{position:relative;margin:24px 0 14px;padding:20px 10px 19px;overflow:visible;background:#fff5da;border:2px solid var(--ink);border-radius:20px;box-shadow:0 5px #1d1a2f}
 .tv-report .eyebrow{color:#754354;font-weight:900;letter-spacing:.08em}
 .tv-report .crest{width:100%;height:clamp(85px,13svh,119px);margin:5px auto}
@@ -813,7 +812,7 @@ button.option .speech:after{background:#137487}
  .recap .scenery .option.actual{z-index:8;--row:calc(var(--stage) * (0.205 - var(--i) * 0.1555));animation:carryAnswer 2.4s cubic-bezier(.2,.68,.2,1) both}
  .miss .scenery .option.actual{animation-name:flipAnswer}
  .recap .option:not(.actual){animation:enablePick .43s 1.84s ease-out backwards}
- .recap .go,.recap .notes{animation:enablePick .34s 2.06s ease-out backwards}
+ .recap .go{animation:enablePick .34s 2.06s ease-out backwards}
  .recap .option.wrong .speech{animation:markChoice .38s 2.03s ease-out backwards}
  .recap .option.actual .speech:before{background:inherit}
  @keyframes revealShow{0%{opacity:0;visibility:visible}6%,82%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
@@ -1153,3 +1152,46 @@ main:has(.result-body) footer .apps-link{
   color:#c3dff3;font-size:13px;font-weight:600;text-underline-offset:4px;
 }
 footer .apps-link:is(:hover,:focus-visible){color:#fff0b3}
+
+/* The banner occupies the gap before the footer. Never cover choices or resize the stage. */
+#promo{display:none}
+body.in-show #promo{
+  display:flex;align-items:center;justify-content:center;position:relative;z-index:2;
+  margin-top:0;padding-bottom:8px;min-height:64px;flex:none;
+}
+.in-show #screen{
+  margin-bottom:clamp(-56px,calc(95px - 17svh),0px);
+  min-height:calc(100svh - 168px - env(safe-area-inset-top) - env(safe-area-inset-bottom) + clamp(0px,17svh - 95px,56px));
+}
+#promo a{box-sizing:border-box;display:flex;align-items:center;gap:11px;width:100%;padding:0 13px 0 10px;
+height:56px;background:#102e49;border:1px solid #507694;border-radius:13px;color:white;
+text-align:left;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#promo a:focus-visible{outline:3px solid #8ee2ea;outline-offset:2px}
+#promo img{flex:none;display:block;width:36px;height:36px;border-radius:9px}
+#promo svg{flex:none;margin-left:auto;color:#96c5e1}
+.promo-copy{min-width:0;color:#cfe5f7}
+.promo-copy>*{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.promo-copy strong{color:white;font-size:14px;font-weight:750;line-height:1.45}
+.promo-copy span{font-size:12px;line-height:1.55}
+@media(max-width:374px){
+ #promo a{gap:7px;padding:0 8px}
+ #promo img{width:32px;height:32px;border-radius:7px}
+ .promo-copy strong{font-size:13px}
+ .promo-copy span{font-size:11px}
+ #promo svg{width:15px}
+}
+@media(hover:hover){#promo a:hover{border-color:#9ddfe6;filter:brightness(1.08)}}
+#promo a:active{filter:brightness(.92)}
+@media(prefers-reduced-motion:no-preference){
+ #promo a.swap>*:not(svg){animation:promoEnter .24s ease-out both}
+ @keyframes promoEnter{from{opacity:.25;transform:translateY(2px)}to{opacity:1;transform:none}}
+}
+
+.notes:empty{display:none}
+#round-notes{color:#fff;margin:2px 0 0;border-top:1px solid #9ebcd055}
+@media(prefers-reduced-motion:no-preference){
+ #round-notes{animation:enablePick .34s 2.06s ease-out backwards}
+}
+@media(max-height:620px){
+ .in-show #screen{margin-bottom:-9px}
+}

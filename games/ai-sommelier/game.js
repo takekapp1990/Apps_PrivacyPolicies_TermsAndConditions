@@ -178,7 +178,9 @@ function modelList(){
    '<dl>'+lines+'</dl><small>全'+bank.length+'題から毎回7問を出題。</small></details>'
 }
 const action=(key,txt,cls='primary')=>'<button class="'+cls+'" data-action="'+key+'">'+txt+'</button>'
+const roundNotes=document.getElementById('round-notes')
 function display(html,homePage=false,scene="enter"){
+  roundNotes.replaceChildren()
   clearTimeout(questionTimer)
   const onStage=scene.includes('showcase')
   document.body.classList.toggle('in-show',onStage)
@@ -203,13 +205,73 @@ function home(){
    }
  }
 }
+// Draw one app for each player. Rotate only between questions after 30 s in view.
+const showAppPromo=(()=>{
+  const apps=[
+    {"app":"FunTopics","name":"楽しい話題","line":"「何か話して」に、もう困らない。","icon":"promo/fun_topics.png","href":"/FunTopics/ja/landing_page_ja.html"},
+    {"app":"FutariKotae","name":"ふたりの答え","line":"同じ質問、ふたりの答えはそろう？","icon":"promo/futari_kotae.png","href":"/FutariKotae/ja/landing_page_ja.html"},
+    {"app":"FlagMemoryAwaAwaPon","name":"国旗クイズ あわあわポン","line":"この国旗、どこの国かわかる？","icon":"promo/flag_quiz_awa_pop.png","href":"/FlagMemoryAwaAwaPon/ja/landing_page_ja.html"},
+    {"app":"NumberPlaceHint","name":"ナンプレのヒント","line":"解けないナンプレ、撮れば次の一手。","icon":"promo/sudoku_hint.png","href":"/NumberPlaceHint/ja/landing_page_ja.html"},
+    {"app":"AwaAwaPon","name":"あわあわポン","line":"さっきのキャラ、どこにいた？","icon":"promo/awa_pop.png","href":"/AwaAwaPon/ja/landing_page_ja.html"},
+    {"app":"MyDreams100","name":"やりたいこと100","line":"いつかやりたいこと、まずはひとつ。","icon":"promo/my_dreams_100.png","href":"/MyDreams100/ja/landing_page_ja.html"},
+    {"app":"NemuCue","name":"寝落ち防止","line":"あと5分だけ。仮眠の合図は振動で。","icon":"promo/nemu_cue.png","href":"/NemuCue/ja/index.html"},
+    {"app":"GoodLuckMaker","name":"絶対幸せ日記","line":"今日、ちょっと嬉しかったことは？","icon":"promo/happy_daily_journal.png","href":"/GoodLuckMaker/ja/landing_page_ja.html"},
+    {"app":"MemoWinkAlbum","name":"まほうアルバム","line":"家族の写真をタップ。何が起きる？","icon":"promo/memowink_album.png","href":"/MemoWinkAlbum/ja/landing_page_ja.html"},
+    {"app":"VersaMemo","name":"VersaMemo","line":"ひらめいたら、文字でも写真でも。","icon":"promo/versamemo.png","href":"/VersaMemo/ja/"}
+  ]
+  const link=document.querySelector('#promo a')
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  let current=-1,elapsed=0,since=null,inView=false
+
+  function accountForVisibility(){
+    const now=performance.now()
+    if(since!==null)elapsed+=now-since
+    since=inView&&!document.hidden?now:null
+  }
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      inView=entries[entries.length-1].intersectionRatio>=.9
+      accountForVisibility()
+    },{threshold:.9})
+    observer.observe(link)
+    document.addEventListener('visibilitychange',accountForVisibility)
+  }
+
+  return function(first){
+    accountForVisibility()
+    if(first){
+      current=Math.floor(Math.random()*apps.length)
+    }else{
+      if(elapsed<30000||document.hidden||reduced.matches||link.matches(':focus, :active'))return
+      current=(current+1)%apps.length
+    }
+    elapsed=0
+    const app=apps[current]
+    link.classList.remove('swap')
+    link.href=app.href
+    link.dataset.crossApp=app.app
+    link.setAttribute('aria-label','TakeKAppのアプリ紹介　'+app.name+'。'+app.line+'　紹介ページを新しいタブで開く')
+    link.querySelector('img').src=app.icon
+    link.querySelector('strong').textContent=app.name
+    link.querySelector('.promo-copy span').textContent=app.line
+    if(!first){
+      void link.offsetWidth
+      link.classList.add('swap')
+    }
+  }
+})()
+
 function newRun(){
   if(bank.length<gameSize)return home()
   at=0;historyRows=[];previous=null
   rounds=drawRounds()
   question()
 }
-function question(){effect('slide',.04);beginShow()}
+function question(){
+  showAppPromo(at===0)
+  effect('slide',.04)
+  beginShow()
+}
 function modelName(q,id){
   return models[id]+' '+(providers[id].visibleModelLabel||'（版不明）')
 }
@@ -413,7 +475,7 @@ function guessLine(choice){
   historyRows.push(r)
   const next=action('next',nextLabel(),'go')
   showFrame(answerPanel(r)+[0,1,2].map(j=>voiceBubble(j,'option',r)).join('')+next,'recap '+(r.right?'hit':'miss'))
-  screenArea.querySelector('.showcase').insertAdjacentHTML('beforeend','<div class="notes"><details><summary>テイスティングメモを見る</summary><p>'+safe(Q().read)+'</p></details>'+sources(Q())+'</div>')
+  roundNotes.innerHTML='<details><summary>テイスティングメモを見る</summary><p>'+safe(Q().read)+'</p></details>'+sources(Q())
 }
 // Tie the extra taps to visible entrances, so skipping a reveal cannot queue sounds.
 screenArea.addEventListener('animationstart',event=>{
