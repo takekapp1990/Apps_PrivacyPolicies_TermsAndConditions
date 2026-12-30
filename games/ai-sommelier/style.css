@@ -551,8 +551,8 @@ button.option:active .speech{box-shadow:0 2px 0 #95612c}
   .go{top:81.5%;min-height:48px;font-size:16px}
 }
 @media(prefers-reduced-motion:no-preference){
-  /* Read the centered prompt for 1.4s after it lands, then introduce the next tap. */
-  .showcase.solo{--land:.67s;--lift:calc(var(--land) + 1.4s)}
+  /* Hold the centered prompt after its entrance, then introduce the next tap. */
+  .showcase.solo{--land:.67s;--lift:calc(var(--land) + .5s)}
   .solo .subject{animation:unseal var(--land) cubic-bezier(.15,.69,.26,1.14) backwards,
     liftTopic .42s var(--lift) cubic-bezier(.22,.72,.3,1) backwards}
   @keyframes liftTopic{from{translate:0 clamp(10px,calc(10svh - 42px),40px)}to{translate:0 0}}
