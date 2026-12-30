@@ -1160,3 +1160,12 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px;paddi
 footer #reset{min-height:36px}
 .home-links .roster small{display:block;margin-top:4px}
 @supports(padding:max(0px)){body{padding-bottom:max(6px,env(safe-area-inset-bottom))}}
+
+/* Give the existing footer slot a different destination after scoring. */
+footer .apps-link{display:none}
+main:has(.result-body) footer .home-link{display:none}
+main:has(.result-body) footer .apps-link{
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;
+  color:#c3dff3;font-size:13px;font-weight:600;text-underline-offset:4px;
+}
+footer .apps-link:is(:hover,:focus-visible){color:#fff0b3}
