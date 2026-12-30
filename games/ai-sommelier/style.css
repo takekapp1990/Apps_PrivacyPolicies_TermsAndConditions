@@ -600,7 +600,7 @@ footer,.playing footer{color:#c4bfd2;border-color:#bda6ef55;margin-top:auto;padd
 footer .plain,.playing .plain,.plain,details,.playing details,details a,.playing details a,.settings summary{color:#dedbea}
 .settings{margin-bottom:16px}.settings select{color:var(--ink)}
 .small,.footnote,.settings p{color:#e1dceb}
-header+section{padding-bottom:8px}
+main > section{padding-bottom:8px}
 .tv-logo{margin:clamp(28px,7svh,76px) auto 32px}
 .idol{height:clamp(102px,15svh,136px);position:relative;width:52%;max-width:200px;margin:0 auto 16px}
 .idol svg{height:100%;transform:rotate(4deg)}
@@ -1195,3 +1195,30 @@ text-align:left;text-decoration:none;-webkit-tap-highlight-color:transparent;tou
 @media(max-height:620px){
  .in-show #screen{margin-bottom:-9px}
 }
+
+/* Keep the introduction in the page flow and clear of repeated game taps. */
+body.in-show header + #promo{
+  height:56px;min-height:0;padding:0;margin:18px 0 0;
+}
+body.in-show header + #promo + #screen{
+  margin-bottom:0;
+  min-height:0;
+}
+@media(min-height:660px){
+  body.in-show header + #promo + #screen{
+    --tail:clamp(10px,calc(15svh - 90px),36px);
+    margin-bottom:calc(-1 * var(--tail));
+  }
+  header + #promo + #screen .showcase{
+    --stage:clamp(447px,calc(100svh - 178px + var(--tail) - env(safe-area-inset-top) - env(safe-area-inset-bottom)),775px);
+  }
+}
+@media(max-height:659px){
+  body.in-show header + #promo{height:50px;margin-top:14px}
+  header + #promo a{height:50px}
+}
+@media(max-height:552px){
+  body.in-show header + #promo{display:none}
+}
+/* Only the empty tail of the artwork extends into the footer. */
+body.in-show header + #promo ~ footer{position:relative;z-index:2}
