@@ -1151,7 +1151,7 @@ main:has(.result-body) footer .apps-link{
 }
 footer .apps-link:is(:hover,:focus-visible){color:#fff0b3}
 
-/* The banner occupies the gap before the footer. Never cover choices or resize the stage. */
+/* App recommendations sit below the header, away from the answer buttons. */
 #promo{display:none}
 body.in-show #promo{
   display:flex;align-items:center;justify-content:center;position:relative;z-index:2;
@@ -1168,15 +1168,27 @@ text-align:left;text-decoration:none;-webkit-tap-highlight-color:transparent;tou
 #promo img{flex:none;display:block;width:36px;height:36px;border-radius:9px}
 #promo svg{flex:none;margin-left:auto;color:#96c5e1}
 .promo-copy{min-width:0;color:#cfe5f7}
-.promo-copy>*{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.promo-heading{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.promo-heading small{flex:none;padding:2px 5px;border-radius:4px;background:#174852;
+  color:#a7f5e1;font:700 10.5px/1.25 Arial,"Hiragino Sans","Yu Gothic",sans-serif}
+.promo-copy strong,.promo-description{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .promo-copy strong{color:white;font-size:14px;font-weight:750;line-height:1.45}
-.promo-copy span{font-size:12px;line-height:1.55}
-@media(max-width:374px){
+.promo-description{font-size:12px;line-height:1.55}
+@media(max-width:399px){
  #promo a{gap:7px;padding:0 8px}
- #promo img{width:32px;height:32px;border-radius:7px}
  .promo-copy strong{font-size:13px}
- .promo-copy span{font-size:11px}
+}
+@media(max-width:374px){
+ #promo img{width:32px;height:32px;border-radius:7px}
+ .promo-description{font-size:11px}
+ .promo-heading small{font-size:10px;padding:2px 4px}
  #promo svg{width:15px}
+}
+@media(max-width:349px){
+ #promo a{gap:5px;padding:0 6px}
+ .promo-copy strong{font-size:12px;letter-spacing:-.025em}
+ .promo-heading{gap:4px}
+ .promo-heading small{padding:2px 3px;letter-spacing:-.025em}
 }
 @media(hover:hover){#promo a:hover{border-color:#9ddfe6;filter:brightness(1.08)}}
 #promo a:active{filter:brightness(.92)}
