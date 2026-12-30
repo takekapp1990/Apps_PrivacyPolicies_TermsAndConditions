@@ -87,6 +87,28 @@ function shuffled(list){
   }
   return copy
 }
+// Keep some very different answers for later games. These still appear once per cycle.
+const unusual=new Set(['Q19','Q21','Q32','Q37','Q48','Q54','Q59','Q63','Q71','Q74','Q77','Q93','Q99'])
+const later=new Set(['Q07','Q30','Q33','Q94'])
+const groupFor=q=>unusual.has(q.id)?'unusual':q.cat==='AIとの会話'?'chat':q.cat==='キャッチコピー'?'copy':'other'
+let cyclePlan=[]
+function planCycle(){
+  const slots=Array(bank.length).fill('other')
+  const counts={chat:0,copy:0,unusual:0,other:0}
+  for(const q of bank)counts[groupFor(q)]++
+  // One conversation and one slogan in each seven. On a cycle boundary
+  // these two positions may appear twice. Shuffle the hand before playing.
+  for(let i=0;i<slots.length;i+=gameSize){
+    if(counts.chat>0){slots[i]='chat';counts.chat--}
+    if(i+1<slots.length&&counts.copy>0){slots[i+1]='copy';counts.copy--}
+    if(i>=gameSize&&i+3<slots.length&&counts.unusual>0){slots[i+3]='unusual';counts.unusual--}
+  }
+  const free=shuffled(slots.map((_,i)=>i).filter(i=>i>=gameSize&&slots[i]==='other'))
+  for(const k of ['chat','copy','unusual']){
+    for(let i=0;i<counts[k];i++)slots[free.pop()]=k
+  }
+  return slots
+}
 // Draw once per game. Passing the phone to a friend reuses the entire draw.
 function drawRounds(){
   const ids=models.map((_,i)=>i)
@@ -94,27 +116,34 @@ function drawRounds(){
   // sequence so the third question in a group cannot be inferred by rotation.
   const extraOrder=shuffled(ids)
   const targets=shuffled(Array.from({length:gameSize},(_,i)=>extraOrder[i%ids.length]))
-  // Finish a question cycle before filling from the next cycle.
-  // Never offer the previous seven again on the very next draw.
   const prev=new Set(previousIDs)
   const questions=[]
   while(questions.length<gameSize){
     if(seenThisCycle.size===bank.length)seenThisCycle.clear()
-    const fresh=bank.filter(q=>!seenThisCycle.has(q.id)&&!questions.includes(q)&&!prev.has(q.id))
-    if(!fresh.length)throw new Error('No unseen questions')
-    const slots=Math.min(fresh.length,gameSize-questions.length)
-    // Prefer a mix of genres and both kinds of clues, even late in a cycle.
-    const cost=items=>{
-      const genres=new Set(items.map(q=>q.icon))
-      const ideas=items.filter(q=>q.focus==='発想').length
-      const downbeat=items.filter(q=>['Q31','Q35','Q70','Q72'].includes(q.id)).length
-      const longest=items.filter(q=>['Q60','Q72'].includes(q.id)).length
-      return -5*genres.size+Math.abs(2*ideas-items.length)+6*Math.max(0,downbeat-1)+9*Math.max(0,longest-1)
+    if(!seenThisCycle.size)cyclePlan=planCycle()
+    const start=seenThisCycle.size
+    const plan=cyclePlan.slice(start,start+gameSize-questions.length)
+    const pools={chat:[],copy:[],other:[],unusual:[]}
+    for(const q of bank){
+      if(prev.has(q.id)||seenThisCycle.has(q.id)||questions.includes(q))continue
+      if(!previousIDs.length&&later.has(q.id))continue
+      pools[groupFor(q)].push(q)
     }
     let best,low=Infinity
-    for(let n=0;n<(fresh.length<=slots?1:80);n++){
-      const trial=shuffled(fresh).slice(0,slots)
-      const penalty=cost(questions.concat(trial))
+    for(let n=0;n<40;n++){
+      const trial=[]
+      for(const key of plan){
+        const pool=pools[key]
+        const available=pool.filter(q=>!trial.includes(q))
+        if(!available.length)throw new Error('Missing question for group '+key)
+        trial.push(available[Math.floor(Math.random()*available.length)])
+      }
+      const hand=questions.concat(trial)
+      const genres=new Set(hand.map(q=>q.icon)).size
+      const ideas=hand.filter(q=>q.focus==='発想').length
+      const heavy=hand.filter(q=>['Q06','Q30','Q31','Q35','Q65','Q70','Q72','Q83','Q86'].includes(q.id)).length
+      const long=hand.filter(q=>q.ans.some(a=>a.length>30)).length
+      const penalty=-5*genres+Math.abs(2*ideas-hand.length)+6*Math.max(0,heavy-1)+6*Math.max(0,long-1)
       if(penalty<low){low=penalty;best=trial}
     }
     for(const q of best){seenThisCycle.add(q.id);questions.push(q)}
@@ -189,7 +218,7 @@ function answerGuide(q){
   return '<section class="answer-guide"><h3>'+q.id+'　'+safe(q.q)+'</h3>'+
     '<dl>'+q.ans.map((a,i)=>'<div><dt>'+modelName(q,i)+' · '+safe(providers[i].method)+' · '+safe(providers[i].generatedOn||'日付不明')+'</dt><dd>'+a+'</dd></div>').join('')+'</dl>'+
     '<h4>回答時の共通指示（抜粋）</h4><p>'+safe(source.prompt)+'</p>'+
-    '<p class="source-note">同じ100題をまとめて各モデルに依頼し、その中から32題を選びました。</p></section>'
+    '<p class="source-note">各モデルに同じ100題をまとめて依頼しました。</p></section>'
 }
 function sources(q){
   return '<details><summary>お題の聞き方・回答・モデル</summary>'+answerGuide(q)+'</details>'
@@ -573,6 +602,14 @@ function enableSharing(){
     }
   }).catch(()=>{status.textContent='画像を作れませんでした。文章のみシェアできます。'})
 }
+// The examples describe this batch. Show them only after a full playthrough.
+function tastingGuide(){
+  return '<details class="traits"><summary>3つのAI、どこで見分ける？</summary>'+
+    '<p>今回の100題で見つけたヒントです。お題が変わると、同じAIでも話し方が変わります。</p>'+
+    '<p><b>ChatGPT は友だち口調</b><br>「ごめんね」「〜するね」と、AIに話しかけるお題ではくだけた返事が多め。キャッチコピーは18題中14題で最短でした。</p>'+
+    '<p><b>Gemini は「贅沢」や「幸せ」</b><br>キャッチコピー18題のうち9題に「贅沢」「幸せ」「優しい」などが登場。どんな気分になれるかを伝えます。</p>'+
+    '<p><b>Claude はひと息で返す</b><br>AIに話しかけた16題のうち15題で、途中に「。」を使わずに答えました。「ごめんなさい、」と続けるのもヒント。</p></details>'
+}
 function result(celebrate=false){
   if(celebrate)effect('prize',.12)
   const v=votes(historyRows)
@@ -592,6 +629,7 @@ function result(celebrate=false){
     '<div>'+(i+1)+'人目　'+count(rows)+' / '+gameSize+'<strong>'+getAward(rows).rank+'</strong></div>').join('')+'</div>'+
     compareFriends(previous,historyRows)
   if(!previous)html+=action('pass','同じ'+gameSize+'問を友だちに渡す','pass-link')
+  html+=tastingGuide()
   html+='<details><summary>答えと予想を振り返る</summary>'+historyRows.map((x,i)=>x.mode==='find'?'<p><b>'+rounds[i].id+'　'+rounds[i].cat+'　'+(x.right?'正解':'不正解')+'</b><br>'+models[x.id]+'の回答は '+letterOf(i,x.id)+'「'+rounds[i].ans[x.id]+'」<br>選んだカード　'+letterOf(i,x.guess)+'（'+models[x.guess]+'）</p>':'<p><b>'+rounds[i].id+'　'+rounds[i].cat+'　'+(x.right?'正解':'不正解')+'</b><br>'+(x.mode==='third'?'最後のひと言　':'')+'「'+rounds[i].ans[x.id]+'」<br>予想 '+models[x.guess]+'　／　作者 '+models[x.id]+'</p>').join('')+
     '<p>AI別の正解数 ／ 出題数</p>'+v.map((a,j)=>'<div>'+models[j]+'　'+(a?historyRows.filter(r=>r.id===j&&r.right).length+' / '+a:'—')+'</div>').join('')+'</details>'
   html+=action('library','全'+bank.length+'題と回答を見る','plain')
