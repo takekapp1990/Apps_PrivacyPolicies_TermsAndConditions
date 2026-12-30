@@ -62,8 +62,7 @@ const bank=source.items
 const gameSize=7
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 for(const q of bank)q.ans=q.ans.map(safe)
-// Keep the exact source for the answer guide. A final Japanese full stop
-// alone otherwise identifies one provider on almost every question.
+// A final Japanese full stop alone identifies one provider on almost every question.
 const blindText=answer=>answer.replace(/。$/,'')
 function topicLines(q){
  if(!q.split)return safe(q.q)
@@ -178,9 +177,7 @@ function modelList(){
    '<dl>'+lines+'</dl><small>全'+bank.length+'題から毎回7問を出題。</small></details>'
 }
 const action=(key,txt,cls='primary')=>'<button class="'+cls+'" data-action="'+key+'">'+txt+'</button>'
-const roundNotes=document.getElementById('round-notes')
 function display(html,scene="enter"){
-  roundNotes.replaceChildren()
   clearTimeout(questionTimer)
   const onStage=scene.includes('showcase')
   document.body.classList.toggle('in-show',onStage)
@@ -271,19 +268,6 @@ function question(){
   showAppPromo(at===0)
   effect('slide',.04)
   beginShow()
-}
-function modelName(q,id){
-  const label=providers[id].visibleModelLabel||'（版不明）'
-  return safe(label.startsWith(models[id]+' ')?label:models[id]+' '+label)
-}
-function answerGuide(q){
-  return '<section class="answer-guide"><h3>'+q.id+'　'+safe(q.q)+'</h3>'+
-    '<dl>'+q.ans.map((a,i)=>'<div><dt>'+modelName(q,i)+' · '+safe(providers[i].generatedOn||'日付不明')+'</dt><dd>'+a+'</dd></div>').join('')+'</dl>'+
-    '<h4>回答時の共通指示（抜粋）</h4><p>'+safe(source.prompt)+'</p>'+
-    '<p class="source-note">各モデルに同じ100題をまとめて依頼しました。</p></section>'
-}
-function sources(q){
-  return '<details><summary>お題の聞き方・回答・モデル</summary>'+answerGuide(q)+'</details>'
 }
 const cardTarget=()=>Q().target
 const cardOrder=()=>Q().order
@@ -476,7 +460,6 @@ function guessLine(choice){
   historyRows.push(r)
   const next=action('next',nextLabel(),'go')
   showFrame(answerPanel(r)+[0,1,2].map(j=>voiceBubble(j,'option',r)).join('')+next,'recap '+(r.right?'hit':'miss'))
-  roundNotes.innerHTML=sources(Q())
 }
 // Tie the extra taps to visible entrances, so skipping a reveal cannot queue sounds.
 screenArea.addEventListener('animationstart',event=>{
