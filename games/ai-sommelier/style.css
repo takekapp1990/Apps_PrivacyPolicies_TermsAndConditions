@@ -551,32 +551,39 @@ button.option:active .speech{box-shadow:0 2px 0 #95612c}
   .go{top:81.5%;min-height:48px;font-size:16px}
 }
 @media(prefers-reduced-motion:no-preference){
-  .solo .subject{animation:unseal .67s cubic-bezier(.15,.69,.26,1.14) backwards}
-  .solo .go,.solo .scene-tip{animation:arrive .37s .47s ease-out backwards}
+  /* Read the centered prompt for 1.4s after it lands, then introduce the next tap. */
+  .showcase.solo{--land:.67s;--lift:calc(var(--land) + 1.4s)}
+  .solo .subject{animation:unseal var(--land) cubic-bezier(.15,.69,.26,1.14) backwards,
+    liftTopic .42s var(--lift) cubic-bezier(.22,.72,.3,1) backwards}
+  @keyframes liftTopic{from{translate:0 clamp(10px,calc(10svh - 42px),40px)}to{translate:0 0}}
+  .solo .scene-tip{animation:arrive .34s calc(var(--lift) + .08s) ease-out backwards}
+  .solo .go{animation:arrive .32s calc(var(--lift) + .26s) ease-out backwards}
   .live .face-icon{animation:hostIn .56s .12s cubic-bezier(.19,.79,.28,1.18) backwards}
   .live .speech{animation:voiceIn .50s .75s cubic-bezier(.16,.8,.24,1.17) backwards}
   .reading .go{animation:arrive .32s 1.03s ease-out backwards}
+  .reading [data-action="quiz"]{animation-delay:1.32s}
 
-  .testing .ask-panel,.recap .ask-panel{animation:askIn 1.89s cubic-bezier(.27,.67,.26,1) backwards}
-  .testing .flash,.recap .flash{animation:focusDark 1.89s ease-in-out backwards}
-  .testing:not(.by-name) .option,.testing .model-row .author{animation:choicePop .42s calc(1.72s + var(--i)*.2s) cubic-bezier(.2,.79,.23,1.13) backwards}
-  .testing .model-row .author{--i:0;animation-delay:calc(2.04s + var(--i)*.2s)}
+  .testing{--ask-time:2.36s;--ask-offset:calc(var(--stage)*.165)}
+  .testing .ask-panel{animation:askIn var(--ask-time) cubic-bezier(.27,.67,.26,1) backwards}
+  .testing .flash{animation:focusDark var(--ask-time) ease-in-out backwards}
+  .testing:not(.by-name) .option,.testing .model-row .author{animation:choicePop .42s calc(var(--ask-time) - .17s + var(--i)*.2s) cubic-bezier(.2,.79,.23,1.13) backwards}
+  .testing .model-row .author{--i:0;animation-delay:calc(var(--ask-time) + .15s + var(--i)*.2s)}
   .testing .model-row .author:nth-child(2){--i:1}
   .testing .model-row .author:nth-child(3){--i:2}
-  .testing.by-name .option{animation:enablePick .38s 1.62s ease-out backwards}
-  .testing .answer-tip{animation:enablePick .28s 2.35s ease-out backwards}
+  .testing.by-name .option{animation:enablePick .38s calc(var(--ask-time) - .27s) ease-out backwards}
+  .testing .answer-tip{animation:enablePick .28s calc(var(--ask-time) + .46s) ease-out backwards}
   @keyframes choicePop{0%{opacity:0;visibility:hidden;transform:translateY(12px) scale(.89)}3%{visibility:visible}70%{opacity:1;transform:translateY(-2px) scale(1.02)}}
   .recap .go{animation:enablePick .42s 1.57s ease-out backwards}
   @keyframes unseal{0%{transform:perspective(800px) scale(.64) rotateX(-36deg);opacity:0}70%{transform:scale(1.035)}}
   @keyframes hostIn{from{opacity:0;transform:translateY(24px) scale(.36) rotate(-12deg)}}
   @keyframes voiceIn{from{opacity:0;transform:translateY(-16px) scale(.77)}}
   @keyframes askIn{
-    0%{transform:translateY(calc(var(--stage)*.21)) scale(.55);opacity:0}
-    19%{transform:translateY(calc(var(--stage)*.21)) scale(1.07);opacity:1}
-    63%{transform:translateY(calc(var(--stage)*.21)) scale(1.04)}
+    0%{transform:translateY(var(--ask-offset)) scale(.55);opacity:0}
+    15%{transform:translateY(var(--ask-offset)) scale(1.07);opacity:1}
+    21%,74%{transform:translateY(var(--ask-offset)) scale(1.03)}
     100%{transform:none}
   }
-  @keyframes focusDark{0%,100%{visibility:visible;opacity:0}20%,68%{opacity:1}}
+  @keyframes focusDark{0%,100%{visibility:visible;opacity:0}16%,74%{opacity:1}}
   @keyframes enablePick{0%{opacity:0;visibility:hidden;transform:translateY(8px)}5%{visibility:visible}}
 }
 
@@ -731,15 +738,6 @@ footer,.playing footer{color:#b7cee3;border-color:#9ebcd055}
 .past .speech{background:#244e70;color:#f5fbff;border-color:#6184a0}
 .speaker .speaker-name,.live .ordinal,.tv-report .eyebrow,.tv-report .points strong{color:#21628c}
 .past .speaker-name{color:#bdeeff}
-.question-beat{position:absolute;top:82%;left:0;width:100%;display:flex;justify-content:center;gap:12px;color:#ffdb78;line-height:1;font-size:18px;visibility:hidden}
-.question-beat.ready{visibility:visible}
-.question-beat i{font-style:normal}
-@media(prefers-reduced-motion:no-preference){
- .question-beat.ready i{animation:lightStar .32s ease-out backwards}
- .question-beat.ready i:nth-child(2){animation-delay:calc(var(--hold)*.32)}
- .question-beat.ready i:nth-child(3){animation-delay:calc(var(--hold)*.64)}
- @keyframes lightStar{0%{opacity:.2;scale:.7}65%{opacity:1;scale:1.22}100%{scale:1}}
-}
 .ask-panel .ribbon:before{background:#137984}
 .ask-panel .ribbon p{background:#076b76;color:#fff;border:2px solid #6cdec8;box-shadow:0 4px 0 #0e263f}
 .ask-panel .ribbon strong{color:#ffe382}

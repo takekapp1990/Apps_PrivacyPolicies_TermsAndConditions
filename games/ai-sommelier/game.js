@@ -175,7 +175,6 @@ function modelList(){
 }
 const action=(key,txt,cls='primary')=>'<button class="'+cls+'" data-action="'+key+'">'+txt+'</button>'
 function display(html,scene="enter"){
-  clearTimeout(questionTimer)
   const onStage=scene.includes('showcase')
   document.body.classList.toggle('in-show',onStage)
   document.body.classList.toggle('playing',scene.includes('table-scene'))
@@ -339,7 +338,7 @@ function gameLogo(){
     '<div class="cast" aria-hidden="true">'+cast+'<i>✦</i><i>✦</i><i>✦</i><i>✦</i></div>'+
     '<h1><span>AIソムリエ</span><b>検定</b></h1></div>'
 }
-let stageStep=0,questionTimer
+let stageStep=0
 function answerMark(correct,third){
   const path=correct?'<circle cx="10" cy="10" r="7.25"/>':'<path d="M4 4L16 16M4 16L16 4"/>'
   const label=correct?'正解':(third?'予想したAI':'あなたの予想')
@@ -388,36 +387,19 @@ function settle(el,from){
 }
 function showLine(){
   if(stageStep>=3||!screenArea.querySelector('.showcase'))return
-  const old=rememberLine(), topic=screenArea.querySelector('.subject').getBoundingClientRect()
+  const old=rememberLine(), topic=screenArea.querySelector('.subject h2').getBoundingClientRect()
   const i=stageStep++
   const motion=matchMedia('(prefers-reduced-motion:no-preference)').matches
   if(motion)effect('pop',.12,.79,.36)
   else effect('pop',0,[.97,1,1.06][i])
   const prior=Array.from({length:i},(_,j)=>voiceBubble(j,'past')).join('')
   const lines=prior+voiceBubble(i,'live')
-  const beat='<div class="question-beat" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i></div>'
-  showFrame(i===2?'<div class="last-lines">'+lines+beat+'</div>':lines+action('line',lineCTA(i+1),'go'),'reading')
-  if(!i)settle(screenArea.querySelector('.subject'),topic)
+  const last=i===2
+  const next=last?action('quiz','クイズへ進む','go'):action('line',lineCTA(i+1),'go')
+  showFrame((last?'<div class="last-lines">'+lines+'</div>':lines)+next,'reading')
+  if(!i)settle(screenArea.querySelector('.subject h2'),topic)
   if(old)['.face-icon','.speech'].forEach((part,k)=>settle(screenArea.querySelector('[data-place="'+(i-1)+'"] '+part),old[k]))
-  if(i===2)queueQuestion()
 }
-// Start the reading pause only once the last bubble has actually opened.
-async function queueQuestion(){
-  const beat=screenArea.querySelector('.reading .question-beat')
-  if(!beat)return
-  clearTimeout(questionTimer)
-  beat.classList.remove('ready')
-  if(document.hidden)return
-  const speech=screenArea.querySelector('.live .speech')
-  await Promise.allSettled(speech.getAnimations().map(a=>a.finished))
-  if(!beat.isConnected||beat.classList.contains('ready')||document.hidden)return
-  const length=blindText(Q().ans[cardOrder()[2]]).length
-  const hold=length>27?2200:length>20?1800:1500
-  beat.style.setProperty('--hold',hold+'ms')
-  beat.classList.add('ready')
-  questionTimer=setTimeout(poseQuestion,hold)
-}
-document.addEventListener('visibilitychange',queueQuestion)
 function askPanel(html){
   return '<div class="flash" aria-hidden="true"></div><div class="ask-panel" tabindex="-1"><div class="ribbon"><p>'+html+'</p></div></div>'
 }
@@ -430,11 +412,13 @@ function poseQuestion(){
   const prompt=third?'3人目はどのAI？':mascot(cardTarget())+'<strong>'+models[cardTarget()]+'</strong>のひと言はどれ？'
   const choices=third?'<div class="model-row">'+models.map((m,j)=>action('choose'+j,mascot(j)+'<span>'+m+'</span>','author')).join('')+'</div>':'<p class="answer-tip">ひと言をタップして選ぶ</p>'
   const lines=stage.querySelector('.last-lines')
+  stage.querySelector('[data-action="quiz"]').remove()
   lines.setAttribute('aria-hidden','true')
   delete stage.dataset.skipped
   stage.classList.replace('reading','testing')
   if(third)stage.classList.add('by-name')
   lines.insertAdjacentHTML('afterend',askPanel(prompt)+[0,1,2].map(j=>voiceBubble(j,'option')).join('')+choices)
+  stage.querySelector('.ask-panel').focus({preventScroll:true})
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)lines.remove()
   else lines.animate([{opacity:1},{opacity:0}],{duration:260,easing:'ease-in',fill:'forwards'}).onfinish=()=>lines.remove()
 }
@@ -730,6 +714,7 @@ screenArea.addEventListener('click',e=>{
   const key=e.target.closest('button')?.dataset.action
   if(key==='again'){newRun();return}
   if(key==='line'){showLine();return}
+  if(key==='quiz'){poseQuestion();return}
   if(key?.startsWith('choose')){guessLine(Number(key.slice(-1)));return}
   if(key==='start'){newRun();return}
   if(key==='next'){if(at===gameSize-1)result(true);else{at++;question()}}
