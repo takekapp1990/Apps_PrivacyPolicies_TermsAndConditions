@@ -608,8 +608,7 @@ function cardPNG(){
     img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.outerHTML)
   })
 }
-// Set this to the published announcement permalink after launch.
-const announcementURL=''
+const announcementURL='https://x.com/takekapp/status/2138206195999805616'
 function xIntent(text,permalink){
   const url=new URL('https://x.com/intent/post')
   // X decides whether the final status URL is shown as a quoted post.
