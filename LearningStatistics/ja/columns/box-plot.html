@@ -125,7 +125,7 @@
             <p class="overline">統計学入門　｜　TakeKApp</p>
             <h1>箱ひげ図の見方は？</h1>
             <p class="definition">箱ひげ図は、データの中心とばらつきを見るグラフです。箱の中の線は中央値を、箱の幅は真ん中の約半分のデータがどれくらい広がっているかを表します。</p>
-            <p>いちばん長く本を読んだ日は35分。ところが、グラフによっては右のひげが22分で止まります。どこを見れば、35分の記録を見つけられるでしょう？</p>
+            <p>いちばん長く本を読んだ日は35分。ところが、グラフによっては右のひげが22分で止まります。35分の日は消えたのではなく、ひげとは別の点で描かれています。</p>
 
           </div>
           <img class="cover" src="../../images/landing/box.svg" alt="" width="220" height="152">
@@ -149,7 +149,7 @@
               <text x="22" y="116">10</text><text class="box-center" x="110" y="116">中央値 18</text><text x="297" y="116">35</text>
             </svg>
           </figure>
-          <p>箱の左端は第1四分位数（Q1）で12分、右端は第3四分位数（Q3）で20分です。小さい方から約25％、約75％の位置を示します。</p>
+          <p>箱の左端は第1四分位数（Q1）で12分、右端は第3四分位数（Q3）で20分です。小さいほうから約25%、約75%の位置を示します。</p>
           <p>箱の幅を四分位範囲（IQR）と呼びます。今回は20 − 12 ＝ 8分です。同じ目盛りで比べると、箱が長いほど、真ん中付近のデータが広く散らばっています。</p>
           <p class="takeaway">この図の箱とひげだけでは、平均値はわかりません。元の10個の数を足して10で割ると、平均は17.9分。箱の中の線が示す18分とは少し違います。</p>
           <a class="try-in-app" href="#download">自分の記録で箱ひげ図を作るには？ <span aria-hidden="true">↓</span></a>
@@ -186,11 +186,11 @@
             </fieldset>
             <p id="box-status" role="status" aria-atomic="true">35分は境界を超えるので点で示します。範囲内で最長の記録は22分。ここが右ひげの端です。</p>
           </figure>
-          <p>ひげの端は、範囲内に実際にある記録です。32分ちょうどならひげの端に、33分なら点になります。外れ値も大事な記録です。読み始めた本が面白かったなど、その日の事情も考えてみましょう。</p>
+          <p>ひげの端は、範囲内に実際にある記録です。32分ちょうどならひげの端になり、33分なら点になります。点になった日も、消さずに理由を考えてみましょう。読み始めた本が面白かっただけかもしれません。</p>
         </section>
         <section>
           <h2><span>3</span>箱の両端はどうやって求める？</h2>
-          <p>元の10日分を、短い方から5個ずつに分けます。学校でよく習う方法では、前半の中央値がQ1、後半の中央値がQ3です。</p>
+          <p>元の10日分を、短いほうから5個ずつに分けます。学校でよく習う方法では、前半の中央値がQ1、後半の中央値がQ3です。</p>
           <figure class="box-halves">
             <figcaption>10日間の読書時間（分）</figcaption>
             <div>
@@ -205,7 +205,7 @@
             </div>
           </figure>
           <p>前半の真ん中は12分、後半の真ん中は20分です。アプリの「数値の要約」は表計算ソフトのQUARTILE.INCと同じ方法で計算します。今回の答えは同じですが、データによっては学校で習う方法と結果が異なります。</p>
-          <p class="takeaway">箱ひげ図を見比べるときは、目盛り、四分位数の求め方、ひげをどこまで伸ばすかの3つを確認しましょう。</p>
+          <p class="takeaway">2つの箱ひげ図を比べるなら、先に目盛りと四分位数の求め方、ひげの伸ばし方がそろっているかを確かめましょう。</p>
         </section>
       </div>
       <section id="download" class="guide-app paper" aria-labelledby="app-step">
@@ -235,7 +235,7 @@
       </section>
       <div class="reading follow">
         <a class="link practice" href="../app_introduction.html#mean">平均値の求め方を練習する →</a>
-        <p class="source">「楽しい統計学」の教材「箱ひげ図と五数要約」「箱ひげ図の読み方と応用」をもとに、架空の読書記録で2つの描き方を比べました。<br><a class="source-link" href="https://www.stat.go.jp/naruhodo/4_graph/shokyu/hakohige.html">総務省統計局「箱ひげ図」最小値と最大値までひげを伸ばす例</a></p>
+        <p class="source">「楽しい統計学」の教材「箱ひげ図と五数要約」「箱ひげ図の読み方と応用」をもとにしています。読書記録は架空のものです。<br><a class="source-link" href="https://www.stat.go.jp/naruhodo/4_graph/shokyu/hakohige.html">総務省統計局「箱ひげ図」最小値と最大値までひげを伸ばす例</a></p>
       </div>
     </article>
     <aside class="wrap more" aria-labelledby="related">
