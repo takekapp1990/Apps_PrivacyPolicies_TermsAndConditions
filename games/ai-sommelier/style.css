@@ -1258,3 +1258,59 @@ body.in-show header + #promo + #screen{
 
 .showcase .long-title h2{max-width:18.6em}
 .showcase.solo .long-title{padding-inline:10px}
+
+/* Keep sharing choices off the score card. */
+html:has(#share-sheet[open]){overflow:hidden}
+#share-sheet{
+  position:fixed;inset:auto 0 max(10px,env(safe-area-inset-bottom));margin:0 auto;
+  width:min(430px,calc(100% - 20px));max-width:none;
+  max-height:calc(100dvh - 24px - env(safe-area-inset-bottom) - env(safe-area-inset-top));
+  padding:0;border:0;border-radius:24px;background:#fff9eb;color:#132844;
+  box-shadow:0 12px 38px #02132766;overscroll-behavior:contain;
+}
+#share-sheet::backdrop{background:rgba(5,17,34,.58)}
+#share-sheet [hidden]{display:none}
+.share-panel{padding:14px 18px 20px}
+.sheet-head{position:relative;display:flex;align-items:center;justify-content:center;height:44px;margin-bottom:10px}
+.sheet-head h2{font-size:18px;font-weight:900;margin:0;outline:0;line-height:1.35;letter-spacing:.015em}
+.sheet-head button{position:absolute;top:0;display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.sheet-head .sheet-close{right:-6px}
+.sheet-head button:before{content:"";position:absolute;inset:6px;background:#ede8dc;border-radius:50%}
+.sheet-head button svg{position:relative;width:20px;height:20px}
+.sheet-head svg,.dest-chevron,#share-more .dest-icon{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#share-sheet :is(button,a):focus-visible{outline:3px solid #0872ba;outline-offset:2px}
+.sheet-actions{display:grid;gap:12px}
+.destination{
+  display:grid;grid-template-columns:32px minmax(0,1fr) 17px;align-items:center;gap:12px;
+  width:100%;min-height:73px;padding:12px 15px;text-align:left;color:#142b45;
+  border-radius:16px;background:#fff;border:1px solid #cbd5df;text-decoration:none;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+#share-x{background:#11151b;color:white;border-color:#11151b}
+#share-x small{color:#dce3ec}
+.destination .dest-icon{width:25px;height:25px;justify-self:center}
+.destination strong,.destination small{display:block;line-height:1.5}
+.destination strong{font-size:16px;font-weight:800}
+.destination small{color:#4b6074;font-size:12px;font-weight:500;margin-top:2px}
+.destination:active{transform:translateY(1px);filter:brightness(.93)}
+#sheet-status{font-size:13px;text-align:center;color:#174967}
+#sheet-status:empty{display:none}
+#manual-copy{resize:none;min-height:7.2em;padding:8px;font:14px/1.5 var(--serif);width:100%}
+@media(hover:hover){
+  .destination:hover{border-color:#57738b;background:#f3f9ff}
+  #share-x:hover{background:#272e36}
+  .sheet-head button:hover:before{background:#e0dccf}
+}
+@media(max-width:369px){
+  .share-panel{padding:10px 13px 16px}
+  .destination{padding:10px;grid-template-columns:26px minmax(0,1fr) 13px;gap:9px;min-height:66px}
+  .destination strong{font-size:15px}
+  .destination small{font-size:11px}
+  .destination .dest-icon{width:22px;height:22px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #share-sheet[open]{animation:sheet-in .24s cubic-bezier(.19,.84,.31,1)}
+  #share-sheet[open]::backdrop{animation:dim-in .2s ease-out}
+  @keyframes sheet-in{from{transform:translateY(35px);opacity:0}}
+  @keyframes dim-in{from{background:transparent}}
+}

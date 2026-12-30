@@ -265,7 +265,7 @@ const appPromo=(()=>{
   const hover=matchMedia('(hover: hover)')
   let active=false,visible=false,index=-1,timer
   function paused(){
-    return !active||!visible||document.hidden||reduced.matches||
+    return !active||!visible||sheet.open||document.hidden||reduced.matches||
       feature.matches(':focus-visible, :active')||(hover.matches&&feature.matches(':hover'))
   }
   function schedule(){
@@ -298,7 +298,7 @@ const appPromo=(()=>{
     }
     schedule()
   }
-  return {question,setResults}
+  return {question,setResults,schedule}
 })()
 
 function newRun(){
@@ -523,7 +523,7 @@ function finishMotion(){
   screenArea.getAnimations({subtree:true}).forEach(a=>a.finish())
 }
 const shareIcon='<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg>'
-const awards=[["人間代表","７杯とも「うん、AIだ」。",0],["一発屋ソムリエ","その一問の話、もう三回目です。",1],["直感派エキスパート","根拠は、当たってから考えます。",2],["ほろ酔い鑑定士","違いはわかる。名前が出ない。",6],["利きAI四段","「なるほど」の産地がわかる。",3],["文体偏愛家","推しのAI、口ぐせまで愛おしい。",7],["特級AIソムリエ","語尾だけで、もう一杯いける。",4],["名誉AIソムリエ","全問正解。…人間ですよね？",5]]
+const awards=[["人間代表","７杯とも「うん、AIだ」。",0],["一発屋ソムリエ","その一問の話、もう三回目です。",1],["直感派エキスパート","根拠は、当たってから考えます。",2],["ほろ酔い鑑定士","違いはわかる。名前が出ない。",6],["利きAI四段","４問は実力。３問はAIのせい。",3],["文体偏愛家","推しのAI、口ぐせまで愛おしい。",7],["特級AIソムリエ","語尾だけで、もう一杯いける。",4],["名誉AIソムリエ","全問正解。…人間ですよね？",5]]
 const getAward=rows=>{
   const [rank,quip,art]=awards[count(rows)]
   return {rank,quip,art}
@@ -631,30 +631,64 @@ function cardPNG(){
     img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.outerHTML)
   })
 }
-// Make the image before the tap so the native share sheet can open immediately.
+// Set this to the published announcement permalink after launch.
+const announcementURL=''
+function xIntent(text,permalink){
+  const url=new URL('https://x.com/intent/post')
+  // X decides whether the final status URL is shown as a quoted post.
+  url.searchParams.set('text',permalink?text+'\n'+permalink:text)
+  return url.href
+}
+const sheet=document.getElementById('share-sheet')
+const shareX=sheet.querySelector('#share-x'),more=sheet.querySelector('#share-more')
+const shareStatus=sheet.querySelector('#sheet-status'),manual=sheet.querySelector('#manual-copy')
+sheet.querySelector('.sheet-close').onclick=()=>sheet.close()
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()})
+sheet.addEventListener('close',()=>appPromo.schedule())
+function shareDestination(native,hasFile){
+  more.querySelector('strong').textContent=native?'ほかのアプリでシェア':'結果をコピー'
+  more.querySelector('small').textContent=native?(hasFile?'称号画像とゲームのリンクを送る':'結果とゲームのリンクを送る'):'結果とゲームのリンクをコピー'
+  more.querySelector('.dest-icon').innerHTML=native?
+    '<path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/>':
+    '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/>'
+}
+// Prepare the image before the tap so the native share sheet can open immediately.
 function enableSharing(){
   const trigger=document.getElementById('share-result'), save=document.getElementById('save')
   const status=document.getElementById('share-status'),text=socialText(historyRows)
-  let files
-  function useX(){
-    trigger.innerHTML=shareIcon+'Xでシェア'
-    trigger.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(text)
-    trigger.target='_blank'
-    trigger.rel='noopener noreferrer'
+  let files,native=typeof navigator.share==='function'
+  shareX.href=xIntent(text,announcementURL)
+  shareX.querySelector('small').textContent=announcementURL?'告知ポストを引用（ゲームURL付き）':'結果とゲームのリンクをポスト'
+  shareDestination(native,false)
+  trigger.onclick=()=>{
+    shareStatus.textContent=''
+    manual.hidden=true
+    sheet.showModal()
+    appPromo.schedule()
   }
-  if(navigator.share){
-    trigger.onclick=async e=>{
-      if(trigger.getAttribute('href')!=='#')return
-      e.preventDefault()
-      try{await navigator.share(files?{files,text}:{text})}
-      catch(error){
-        if(error.name!=='AbortError'){
-          useX()
-          status.textContent='端末の共有を開けませんでした。Xで文章をシェアできます。'
-        }
+  more.onclick=async()=>{
+    if(native){
+      try{
+        await navigator.share(files?{files,text}:{text})
+        sheet.close()
+      }catch(error){
+        if(error.name==='AbortError')return
+        native=false
+        shareDestination(false,false)
+        shareStatus.textContent='共有を開けませんでした。結果をコピーできます。'
+      }
+    }else{
+      try{
+        await navigator.clipboard.writeText(text)
+        shareStatus.textContent='結果をコピーしました。'
+      }catch{
+        manual.value=text
+        manual.hidden=false
+        manual.select()
+        shareStatus.textContent='選択した文章をコピーしてください。'
       }
     }
-  }else useX()
+  }
   cardPNG().then(blob=>{
     if(!save.isConnected)return
     const fileName='AI-sommelier-'+count(historyRows)+'of'+gameSize+'.png'
@@ -662,9 +696,12 @@ function enableSharing(){
     const reader=new FileReader()
     reader.onload=()=>{save.href=reader.result;save.hidden=false}
     reader.readAsDataURL(blob)
-    if(navigator.share&&navigator.canShare&&window.File){
+    if(native&&navigator.canShare&&window.File){
       const images=[new File([blob],fileName,{type:'image/png'})]
-      if(navigator.canShare({files:images,text}))files=images
+      if(navigator.canShare({files:images,text})){
+        files=images
+        shareDestination(true,true)
+      }
     }
   }).catch(()=>{status.textContent='画像を作れませんでした。文章のみシェアできます。'})
 }
@@ -672,7 +709,7 @@ function result(celebrate=false){
   if(celebrate)effect('prize',.12)
   const v=votes(historyRows)
   let html='<div class="award">'+awardCard(historyRows)+'</div><div class="result-body">'+
-    '<div class="share-bar"><a id="share-result" class="primary share-main" href="#" role="button">'+shareIcon+'結果をシェア</a>'+
+    '<div class="share-bar"><button type="button" id="share-result" class="primary share-main" aria-haspopup="dialog" aria-controls="share-sheet">'+shareIcon+'結果をシェア</button>'+
     '<a id="save" class="save-image" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>画像保存</a></div>'+
     '<p id="share-status" role="status"></p>'+
     '<div class="another-run">'+action('again','もう一度、利きAIに挑戦','secondary')+
