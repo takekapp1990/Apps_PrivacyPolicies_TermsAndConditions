@@ -69,7 +69,7 @@ function topicLines(q){
  if(!q.split)return safe(q.q)
  return safe(q.q.slice(0,-q.split.length))+'<br>'+safe(q.split)
 }
-const screenArea=document.querySelector('#screen'), reset=document.querySelector('#reset')
+const screenArea=document.querySelector('#screen')
 let previousIDs=[]
 const seenThisCycle=new Set()
 const roundMode=i=>i%2===0?'find':'third'
@@ -179,13 +179,12 @@ function modelList(){
 }
 const action=(key,txt,cls='primary')=>'<button class="'+cls+'" data-action="'+key+'">'+txt+'</button>'
 const roundNotes=document.getElementById('round-notes')
-function display(html,homePage=false,scene="enter"){
+function display(html,scene="enter"){
   roundNotes.replaceChildren()
   clearTimeout(questionTimer)
   const onStage=scene.includes('showcase')
   document.body.classList.toggle('in-show',onStage)
   document.body.classList.toggle('playing',scene.includes('table-scene'))
-  reset.hidden=homePage
   screenArea.innerHTML='<div class="'+scene+'">'+html+'</div>'
   screenArea.focus({preventScroll:true})
   window.scrollTo(0,0)
@@ -196,7 +195,7 @@ function home(){
   '<p class="small">同じお題に、3つのAIが回答。<br>発想や言い回しから、書いたAIを見抜こう。</p>'+
   action('start','利きAIに挑戦')+
   '<div class="home-links">'+modelList()+
-  '</div></div>',true)
+  '</div></div>')
  const panel=screenArea.querySelector('.roster')
  panel.ontoggle=()=>{
    if(panel.open&&panel.isConnected){
@@ -339,7 +338,7 @@ function showFrame(inner,style){
   const label=positionLabel()
   const lines=topicLines(q)
   const topic='<div class="subject'+(Math.max(q.split.length,q.q.length-q.split.length)>15?' long-title':'')+'">'+(style==='solo'?genreIcon(q.icon)+'<svg class="spark-lines" viewBox="0 0 200 66" fill="none" stroke="#ffdb66" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path pathLength="1" d="M51 48L28 38M149 48l23-10"/><path pathLength="1" stroke="#fffcba" d="M55 33L39 16M145 33l16-17"/><path pathLength="1" d="M66 21l-6-14M134 21l6-14"/></svg><span class="stars" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i></span><span class="plate">お題</span>':'')+'<h2>'+lines+'</h2></div>'
-  display('<div class="scenery"><div class="q-number">'+label+' <span aria-hidden="true">✦</span> '+q.cat+'</div>'+topic+inner+'</div>',false,'table-scene showcase '+style)
+  display('<div class="scenery"><div class="q-number">'+label+' <span aria-hidden="true">✦</span> '+q.cat+'</div>'+topic+inner+'</div>','table-scene showcase '+style)
 }
 function lineCTA(i){
   return (i+1)+'人目の回答を見る'
@@ -660,10 +659,9 @@ function result(celebrate=false){
   if(previous)html+='<h2>ふたりの結果</h2><div class="duel-ranks">'+[previous,historyRows].map((rows,i)=>
     '<div>'+(i+1)+'人目　'+count(rows)+' / '+gameSize+'<strong>'+getAward(rows).rank+'</strong></div>').join('')+'</div>'
   if(!previous)html+=action('pass','同じ'+gameSize+'問を友だちに渡す','pass-link')
-  display(html+'</div>',false,celebrate?'awarded':'enter')
+  display(html+'</div>',celebrate?'awarded':'enter')
   enableSharing()
 }
-reset.onclick=()=>home()
 screenArea.addEventListener('click',e=>{
   const key=e.target.closest('button')?.dataset.action
   if(key==='again'){newRun();return}

@@ -1059,7 +1059,6 @@ button.option .speech:after{background:#137487}
 .cast-2{background-position:100% 50%}
 
 #screen:has(.welcome){margin-block:0 auto}
-main:has(.welcome) footer{margin-top:auto}
 .welcome{margin:auto;max-width:400px;isolation:isolate;padding:clamp(24px,calc(22svh - 105px),124px) 0 clamp(20px,5svh,62px)}
 .welcome .tv-logo{margin:0 auto clamp(24px,4.4svh,42px)}
 .cast{position:relative;display:flex;align-items:end;justify-content:center;isolation:isolate;
@@ -1138,14 +1137,13 @@ main:has(.welcome) footer{margin-top:auto}
 
 
 footer a{color:inherit;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
-footer #reset{min-height:36px}
 .home-links .roster small{display:block;margin-top:4px}
 @supports(padding:max(0px)){body{padding-bottom:max(6px,env(safe-area-inset-bottom))}}
 
-/* Give the existing footer slot a different destination after scoring. */
-footer .apps-link{display:none}
-main:has(.result-body) footer .home-link{display:none}
-main:has(.result-body) footer .apps-link{
+/* Only the results screen links to the app collection. */
+footer{display:none}
+main:has(.result-body) footer{display:flex;justify-content:center}
+footer .apps-link{
   display:inline-flex;align-items:center;gap:6px;min-height:44px;
   color:#c3dff3;font-size:13px;font-weight:600;text-underline-offset:4px;
 }
@@ -1169,8 +1167,8 @@ text-align:left;text-decoration:none;-webkit-tap-highlight-color:transparent;tou
 #promo svg{flex:none;margin-left:auto;color:#96c5e1}
 .promo-copy{min-width:0;color:#cfe5f7}
 .promo-heading{display:flex;align-items:center;gap:6px;white-space:nowrap}
-.promo-heading small{flex:none;padding:2px 5px;border-radius:4px;background:#174852;
-  color:#a7f5e1;font:700 10.5px/1.25 Arial,"Hiragino Sans","Yu Gothic",sans-serif}
+.promo-heading small{flex:none;padding:1px 4px;border:1px solid #45627b;border-radius:4px;
+  color:#9db5c9;font:400 10px/1.25 Arial,"Hiragino Sans","Yu Gothic",sans-serif}
 .promo-copy strong,.promo-description{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .promo-copy strong{color:white;font-size:14px;font-weight:750;line-height:1.45}
 .promo-description{font-size:12px;line-height:1.55}
@@ -1181,14 +1179,13 @@ text-align:left;text-decoration:none;-webkit-tap-highlight-color:transparent;tou
 @media(max-width:374px){
  #promo img{width:32px;height:32px;border-radius:7px}
  .promo-description{font-size:11px}
- .promo-heading small{font-size:10px;padding:2px 4px}
  #promo svg{width:15px}
 }
 @media(max-width:349px){
  #promo a{gap:5px;padding:0 6px}
  .promo-copy strong{font-size:12px;letter-spacing:-.025em}
  .promo-heading{gap:4px}
- .promo-heading small{padding:2px 3px;letter-spacing:-.025em}
+ .promo-heading small{padding-inline:2px}
 }
 @media(hover:hover){#promo a:hover{border-color:#9ddfe6;filter:brightness(1.08)}}
 #promo a:active{filter:brightness(.92)}
@@ -1230,5 +1227,3 @@ body.in-show header + #promo + #screen{
 @media(max-height:552px){
   body.in-show header + #promo{display:none}
 }
-/* Only the empty tail of the artwork extends into the footer. */
-body.in-show header + #promo ~ footer{position:relative;z-index:2}
