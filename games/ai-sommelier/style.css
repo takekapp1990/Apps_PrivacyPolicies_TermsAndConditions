@@ -1178,6 +1178,8 @@ footer .apps-link{flex-direction:column;gap:3px;background:#1c4567;line-height:1
 
 .showcase .long-title h2{max-width:18.6em}
 .showcase.solo .long-title{padding-inline:10px}
+.showcase .wide-title h2{max-width:20.6em;letter-spacing:-.032em}
+.showcase.solo .wide-title h2{font-size:clamp(13px,4.11vw,18px)}
 
 /* Keep sharing choices off the score card. */
 html:has(#share-sheet[open]){overflow:hidden}

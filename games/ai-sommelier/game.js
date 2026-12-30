@@ -161,8 +161,8 @@ function shuffled(list){
   return copy
 }
 // Keep some very different answers for later games. These still appear once per cycle.
-const unusual=new Set(['Q19','Q21','Q32','Q37','Q48','Q54','Q59','Q63','Q71','Q74','Q77','Q93','Q99'])
-const later=new Set(['Q07','Q30','Q33','Q94'])
+const unusual=new Set(['Q19','Q21','Q32','Q37','Q111','Q54','Q59','Q63','Q71','Q74','Q77','Q93','Q99'])
+const later=new Set(['Q07','Q30','Q108','Q94'])
 // The first hand includes a conversation, a slogan and an everyday situation
 // whose replies differ in tone or approach. These are editorial picks.
 const starterIDs=new Set([
@@ -430,7 +430,9 @@ function showFrame(inner,style){
   const q=Q()
   const label=positionLabel()
   const lines=topicLines(q)
-  const topic='<div class="subject'+(Math.max(q.split.length,q.q.length-q.split.length)>15?' long-title':'')+'">'+(style==='solo'?genreIcon(q.icon)+'<svg class="spark-lines" viewBox="0 0 200 66" fill="none" stroke="#ffdb66" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path pathLength="1" d="M51 48L28 38M149 48l23-10"/><path pathLength="1" stroke="#fffcba" d="M55 33L39 16M145 33l16-17"/><path pathLength="1" d="M66 21l-6-14M134 21l6-14"/></svg><span class="stars" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i></span><span class="plate">お題</span>':'')+'<h2>'+lines+'</h2></div>'
+  const longestLine=Math.max(q.split.length,q.q.length-q.split.length)
+  const titleClass=longestLine>18?' long-title wide-title':longestLine>15?' long-title':''
+  const topic='<div class="subject'+titleClass+'">'+(style==='solo'?genreIcon(q.icon)+'<svg class="spark-lines" viewBox="0 0 200 66" fill="none" stroke="#ffdb66" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path pathLength="1" d="M51 48L28 38M149 48l23-10"/><path pathLength="1" stroke="#fffcba" d="M55 33L39 16M145 33l16-17"/><path pathLength="1" d="M66 21l-6-14M134 21l6-14"/></svg><span class="stars" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i></span><span class="plate">お題</span>':'')+'<h2>'+lines+'</h2></div>'
   display('<div class="scenery"><div class="q-number">'+label+' <span aria-hidden="true">✦</span> '+q.cat+'</div>'+topic+inner+'</div>','table-scene showcase '+style)
 }
 function lineCTA(i){
