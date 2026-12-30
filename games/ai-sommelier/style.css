@@ -45,8 +45,6 @@ details p{margin-top:9px}
 .bar{background:#ede0d4;border-radius:4px;height:8px;overflow:hidden}
 .bar div{height:100%;background:var(--wine)}
 #screen:focus{outline:0}
-.review{margin:8px 0;font-size:14px;display:grid;grid-template-columns:65px 1fr;gap:6px}
-.review b{color:var(--wine)}
 .footnote{margin-top:14px;font-size:12px;color:var(--muted)}
 @media(max-width:510px){body{padding:0;background:var(--paper)}main{width:100%;border:none;padding:calc(15px + env(safe-area-inset-top)) 5.4vw calc(16px + env(safe-area-inset-bottom));box-shadow:none}.hero{margin-top:3svh;height:min(23svh,164px)}}
 @media(max-width:370px){.card{padding:11px;gap:8px;font-size:15px;min-height:60px}.lede{font-size:15px}.hero{margin-top:6px}}
@@ -618,7 +616,7 @@ header+section{padding-bottom:8px}
 .secondary{background:#413d58;border:1px solid #a6a1be;color:white}.secondary:hover{background:#504d68}
 .card,.card:hover,.flight,.report{color:var(--ink)}
 .card:hover{background:#fff1c2}
-.instruction,.review b,.stat,.duel-ranks strong{color:#ffe48b}
+.instruction,.stat,.duel-ranks strong{color:#ffe48b}
 .duel-ranks>div{border-color:#c2a5e6}
 .showcase .q-number{color:#e9d7df;font-size:13px;font-weight:800}
 .showcase .q-number:before,.showcase .q-number:after{width:26px;height:4px;background:radial-gradient(circle,#d998ac 1.7px,transparent 2px) 0 0/9px 4px}
@@ -947,23 +945,12 @@ button.option .speech:after{background:#137487}
 }
 .another-run{display:flex;gap:9px}
 .result-body{text-align:center}
-.result-body .share-main,#sheet .primary{margin:16px 0 0;min-height:53px;text-decoration:none}
-.share-main:after,#sheet .primary:after{display:none}
-.another-run .secondary,#sheet .secondary{flex:1;line-height:1.25;min-height:45px;padding:10px 4px;font-size:14px;font-weight:800;text-decoration:none}
+.result-body .share-main{margin:16px 0 0;min-height:53px;text-decoration:none}
+.share-main:after{display:none}
+.another-run .secondary{flex:1;line-height:1.25;min-height:45px;padding:10px 4px;font-size:14px;font-weight:800;text-decoration:none}
 .pass-link{font-size:14px;font-weight:700;color:#a9f5e8;padding:6px 8px;min-height:43px;text-decoration:underline;text-underline-offset:4px}
 .result-body .tasting{line-height:1.6;font-size:14px;margin:14px 3px 2px;text-wrap:pretty}
 .result-body .outcome{font-weight:800;color:#ffdd77;margin:12px 0 -5px}
-.result-body details{margin-top:5px}
-.result-body summary{padding:10px 0}
-.result-body .plain{color:#c3dff3}
-#sheet{background:#173956;color:#fff;border:2px solid #739ab8;border-radius:20px;padding:0 16px 18px;max-height:92svh;width:min(94vw,420px);max-width:96vw;overscroll-behavior:contain;box-shadow:0 16px 52px #07173190}
-#sheet::backdrop{background:#091f37ce}
-body:has(#sheet[open]){overflow:hidden}
-#sheet [hidden]{display:none}
-.sheet-head{position:sticky;top:0;background:#173956;display:flex;justify-content:space-between;align-items:center;z-index:2;min-height:52px}
-.sheet-head h2{margin:0;font-size:18px}
-.dismiss{width:44px;height:44px;font-size:26px;line-height:1;text-align:right;padding-right:7px}
-#sheet .small{font-size:12px;line-height:1.5}
 @media(max-height:720px){
  .tv-logo{margin:15px auto}.tv-logo .idol{height:78px;margin-bottom:8px}
  .result-body .share-main{margin-top:13px;min-height:46px;padding:10px}
@@ -1021,8 +1008,6 @@ body:has(#sheet[open]){overflow:hidden}
 .answer-guide p,.notes .answer-guide p{margin:4px 0;line-height:1.6;color:#f8fbff}
 .answer-guide .source-note,.answer-guide .source-ref,.notes .answer-guide .source-ref{font-size:12px;color:#c0d6e8}
 .answer-guide .source-ref{margin-top:9px}
-.library details{border-bottom:1px solid #8acbe14a;margin:0}
-.library summary{font-size:15px;font-weight:700;padding:14px 0}
 .share-bar{display:flex;align-items:stretch;gap:8px;margin:18px 0 3px}
 .share-bar #share-result{flex:1;margin:0;padding:10px 5px;font-size:clamp(14px,4.2vw,17px);gap:6px}
 .save-image:not([hidden]){display:flex;align-items:center;justify-content:center;gap:5px;min-width:30%;padding:0 9px;text-decoration:none;color:#eefaff;font-size:14px;font-weight:750;background:#234d71;border:1px solid #8fb6cf;border-radius:12px}
@@ -1048,8 +1033,7 @@ body:has(#sheet[open]){overflow:hidden}
 @media(max-width:360px){.showcase .subject h2{font-size:15px;letter-spacing:0}.duel-ranks strong{font-size:11px}}
 @media(min-width:511px){.showcase .subject h2{letter-spacing:0}}
 .showcase .saying{overflow-wrap:anywhere;text-wrap:balance}
-#sheet .library summary{line-height:1.5;font-size:14px;white-space:normal}
-#sheet .library dd,.answer-guide dd{overflow-wrap:anywhere}
+.answer-guide dd{overflow-wrap:anywhere}
 .showcase.solo .long-title h2{font-size:clamp(14px,4.36vw,19px)}
 .showcase:not(.solo) .long-title h2{font-size:clamp(12px,3.7vw,17px)}
 .welcome .pass-link{margin-top:12px}

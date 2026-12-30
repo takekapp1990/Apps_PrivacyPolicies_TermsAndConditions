@@ -210,7 +210,6 @@ function newRun(){
   question()
 }
 function question(){effect('slide',.04);beginShow()}
-const letterOf=(round,id)=>(rounds[round].order.indexOf(id)+1)+'人目'
 function modelName(q,id){
   return models[id]+' '+(providers[id].visibleModelLabel||'（版不明）')
 }
@@ -223,12 +222,6 @@ function answerGuide(q){
 function sources(q){
   return '<details><summary>お題の聞き方・回答・モデル</summary>'+answerGuide(q)+'</details>'
 }
-function showLibrary(){
-  openSheet('全'+bank.length+'題と回答',
-    '<p class="small">回答を見たいお題を開いてください。</p>'+
-    '<div class="library">'+bank.map((q,i)=>'<details><summary>'+q.id+'　'+safe(q.q)+'</summary>'+answerGuide(q)+'</details>').join('')+'</div>')
-}
-
 const cardTarget=()=>Q().target
 const cardOrder=()=>Q().order
 function hostFace(level=-1){
@@ -440,14 +433,6 @@ function finishMotion(){
   if(stage)stage.dataset.skipped=''
   screenArea.getAnimations({subtree:true}).forEach(a=>a.finish())
 }
-function compareFriends(a,b){
-  const heading='ふたりの予想を比べる'
-  return '<p class="instruction">'+heading+'</p>'+a.map((x,i)=>{
-    const label=id=>x.mode==='third'?models[id]:letterOf(i,id)
-    return '<div class="review"><b>'+rounds[i].cat+'</b><span>① '+label(x.guess)+(x.right?' ○':' ×')+
-      '　② '+label(b[i].guess)+(b[i].right?' ○':' ×')+'　<span style="white-space:nowrap">正解 '+label(x.id)+'</span></span></div>'
-  }).join('')
-}
 const shareIcon='<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg>'
 const awards=[["人間代表","７杯とも「うん、AIだ」。",0],["一発屋ソムリエ","その一問の話、もう三回目です。",1],["直感派エキスパート","根拠は、当たってから考えます。",2],["ほろ酔い鑑定士","違いはわかる。名前が出ない。",6],["利きAI四段","「なるほど」の産地がわかる。",3],["文体偏愛家","推しのAI、口ぐせまで愛おしい。",7],["特級AIソムリエ","語尾だけで、もう一杯いける。",4],["名誉AIソムリエ","全問正解。…人間ですよね？",5]]
 const getAward=rows=>{
@@ -538,14 +523,6 @@ function awardCard(rows){
   </svg>`
 }
 
-const sheet=document.getElementById('sheet')
-const closeIcon='<button class="dismiss" aria-label="閉じる">×</button>'
-function openSheet(heading,body){
-  sheet.innerHTML='<div class="sheet-head"><h2 id="sheet-title">'+heading+'</h2>'+closeIcon+'</div>'+body
-  sheet.querySelector('.dismiss').onclick=()=>sheet.close()
-  sheet.showModal()
-  sheet.scrollTop=0
-}
 function cardPNG(){
   const svg=screenArea.querySelector('.award-art')
   const img=new Image()
@@ -602,14 +579,6 @@ function enableSharing(){
     }
   }).catch(()=>{status.textContent='画像を作れませんでした。文章のみシェアできます。'})
 }
-// The examples describe this batch. Show them only after a full playthrough.
-function tastingGuide(){
-  return '<details class="traits"><summary>3つのAI、どこで見分ける？</summary>'+
-    '<p>今回の100題で見つけたヒントです。お題が変わると、同じAIでも話し方が変わります。</p>'+
-    '<p><b>ChatGPT は友だち口調</b><br>「ごめんね」「〜するね」と、AIに話しかけるお題ではくだけた返事が多め。キャッチコピーは18題中14題で最短でした。</p>'+
-    '<p><b>Gemini は「贅沢」や「幸せ」</b><br>キャッチコピー18題のうち9題に「贅沢」「幸せ」「優しい」などが登場。どんな気分になれるかを伝えます。</p>'+
-    '<p><b>Claude はひと息で返す</b><br>AIに話しかけた16題のうち15題で、途中に「。」を使わずに答えました。「ごめんなさい、」と続けるのもヒント。</p></details>'
-}
 function result(celebrate=false){
   if(celebrate)effect('prize',.12)
   const v=votes(historyRows)
@@ -626,13 +595,8 @@ function result(celebrate=false){
   }
 
   if(previous)html+='<h2>ふたりの結果</h2><div class="duel-ranks">'+[previous,historyRows].map((rows,i)=>
-    '<div>'+(i+1)+'人目　'+count(rows)+' / '+gameSize+'<strong>'+getAward(rows).rank+'</strong></div>').join('')+'</div>'+
-    compareFriends(previous,historyRows)
+    '<div>'+(i+1)+'人目　'+count(rows)+' / '+gameSize+'<strong>'+getAward(rows).rank+'</strong></div>').join('')+'</div>'
   if(!previous)html+=action('pass','同じ'+gameSize+'問を友だちに渡す','pass-link')
-  html+=tastingGuide()
-  html+='<details><summary>答えと予想を振り返る</summary>'+historyRows.map((x,i)=>x.mode==='find'?'<p><b>'+rounds[i].id+'　'+rounds[i].cat+'　'+(x.right?'正解':'不正解')+'</b><br>'+models[x.id]+'の回答は '+letterOf(i,x.id)+'「'+rounds[i].ans[x.id]+'」<br>選んだカード　'+letterOf(i,x.guess)+'（'+models[x.guess]+'）</p>':'<p><b>'+rounds[i].id+'　'+rounds[i].cat+'　'+(x.right?'正解':'不正解')+'</b><br>'+(x.mode==='third'?'最後のひと言　':'')+'「'+rounds[i].ans[x.id]+'」<br>予想 '+models[x.guess]+'　／　作者 '+models[x.id]+'</p>').join('')+
-    '<p>AI別の正解数 ／ 出題数</p>'+v.map((a,j)=>'<div>'+models[j]+'　'+(a?historyRows.filter(r=>r.id===j&&r.right).length+' / '+a:'—')+'</div>').join('')+'</details>'
-  html+=action('library','全'+bank.length+'題と回答を見る','plain')
   display(html+'</div>',false,celebrate?'awarded':'enter')
   enableSharing()
 }
@@ -640,7 +604,6 @@ reset.onclick=()=>home()
 screenArea.addEventListener('click',e=>{
   const key=e.target.closest('button')?.dataset.action
   if(key==='again'){newRun();return}
-  if(key==='library'){showLibrary();return}
   if(key==='line'){showLine();return}
   if(key?.startsWith('choose')){guessLine(Number(key.slice(-1)));return}
   if(key==='start'){newRun();return}
