@@ -172,9 +172,9 @@ function homeIcon(path){
  return '<svg class="nav-symbol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'
 }
 function modelList(){
- const lines=providers.map((r,i)=>'<div><dt>'+mascot(i)+safe(r.service)+'</dt><dd>'+safe(r.visibleModelLabel)+'<span>'+safe(r.method)+'</span></dd></div>').join('')
+ const lines=providers.map((r,i)=>'<div><dt>'+mascot(i)+safe(r.service)+'</dt><dd>'+safe(r.visibleModelLabel)+'</dd></div>').join('')
  const people=homeIcon('M16 20v-2a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v2M13 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16.5 4.5a3.5 3.5 0 0 1 0 6.3M18 13.5a5 5 0 0 1 3 4.5v2')
- return '<details class="roster"><summary>'+people+'参加AIと使用モデル<span class="nav-caret"></span></summary>'+
+ return '<details class="roster"><summary>'+people+'参加AI<span class="nav-caret"></span></summary>'+
    '<dl>'+lines+'</dl><small>全'+bank.length+'題から毎回7問を出題。</small></details>'
 }
 const action=(key,txt,cls='primary')=>'<button class="'+cls+'" data-action="'+key+'">'+txt+'</button>'
@@ -273,11 +273,12 @@ function question(){
   beginShow()
 }
 function modelName(q,id){
-  return models[id]+' '+(providers[id].visibleModelLabel||'（版不明）')
+  const label=providers[id].visibleModelLabel||'（版不明）'
+  return safe(label.startsWith(models[id]+' ')?label:models[id]+' '+label)
 }
 function answerGuide(q){
   return '<section class="answer-guide"><h3>'+q.id+'　'+safe(q.q)+'</h3>'+
-    '<dl>'+q.ans.map((a,i)=>'<div><dt>'+modelName(q,i)+' · '+safe(providers[i].method)+' · '+safe(providers[i].generatedOn||'日付不明')+'</dt><dd>'+a+'</dd></div>').join('')+'</dl>'+
+    '<dl>'+q.ans.map((a,i)=>'<div><dt>'+modelName(q,i)+' · '+safe(providers[i].generatedOn||'日付不明')+'</dt><dd>'+a+'</dd></div>').join('')+'</dl>'+
     '<h4>回答時の共通指示（抜粋）</h4><p>'+safe(source.prompt)+'</p>'+
     '<p class="source-note">各モデルに同じ100題をまとめて依頼しました。</p></section>'
 }
