@@ -89,6 +89,18 @@ function shuffled(list){
 // Keep some very different answers for later games. These still appear once per cycle.
 const unusual=new Set(['Q19','Q21','Q32','Q37','Q48','Q54','Q59','Q63','Q71','Q74','Q77','Q93','Q99'])
 const later=new Set(['Q07','Q30','Q33','Q94'])
+// The first hand includes a conversation, a slogan and an everyday situation
+// whose replies differ in tone or approach. These are editorial picks.
+const starterIDs=new Set([
+  'Q02','Q05','Q20','Q29','Q35','Q50','Q56','Q64','Q83','Q95','Q101',
+  'Q13','Q15','Q24','Q26','Q40','Q43','Q75','Q81',
+  'Q01','Q04','Q06','Q23','Q31','Q47','Q52','Q60','Q66','Q78','Q86','Q98'
+])
+const completedKey='takekapp.ai-sommelier.completed'
+function firstPlay(){
+  if(previousIDs.length)return false
+  try{return localStorage.getItem(completedKey)!=='1'}catch{return true}
+}
 const groupFor=q=>unusual.has(q.id)?'unusual':q.cat==='AIとの会話'?'chat':q.cat==='キャッチコピー'?'copy':'other'
 let cyclePlan=[]
 function planCycle(){
@@ -110,6 +122,7 @@ function planCycle(){
 }
 // Draw once per game. Passing the phone to a friend reuses the entire draw.
 function drawRounds(){
+  const intro=firstPlay()
   const ids=models.map((_,i)=>i)
   const prev=new Set(previousIDs)
   const questions=[]
@@ -124,13 +137,17 @@ function drawRounds(){
       if(!previousIDs.length&&later.has(q.id))continue
       pools[groupFor(q)].push(q)
     }
+    // planCycle starts with chat, copy, other. Reserve those three slots
+    // before scoring candidate hands, so the guarantee never depends on luck.
+    const choices=plan.map((key,i)=>intro
+      ? pools[key].filter(q=>starterIDs.has(q.id)===(i<3))
+      : pools[key])
     let best,low=Infinity
     for(let n=0;n<40;n++){
       const trial=[]
-      for(const key of plan){
-        const pool=pools[key]
+      for(const [i,pool] of choices.entries()){
         const available=pool.filter(q=>!trial.includes(q))
-        if(!available.length)throw new Error('Missing question for group '+key)
+        if(!available.length)throw new Error('Missing question for group '+plan[i])
         trial.push(available[Math.floor(Math.random()*available.length)])
       }
       const hand=questions.concat(trial)
@@ -146,9 +163,17 @@ function drawRounds(){
   previousIDs=questions.map(q=>q.id)
   const firstSeven=questions.slice(0,gameSize)
   const penalty=xs=>xs.slice(1).reduce((s,q,i)=>s+Number(q.icon===xs[i].icon),0)
-  let best=shuffled(firstSeven)
+  function arrange(){
+    const hand=shuffled(firstSeven)
+    if(intro){
+      const i=hand.findIndex(q=>starterIDs.has(q.id))
+      hand.unshift(...hand.splice(i,1))
+    }
+    return hand
+  }
+  let best=arrange()
   for(let attempt=0;attempt<24&&penalty(best);attempt++){
-    const next=shuffled(firstSeven)
+    const next=arrange()
     if(penalty(next)<penalty(best))best=next
   }
   questions.splice(0,gameSize,...best)
@@ -198,54 +223,23 @@ function home(){
    }
  }
 }
-// One catalog for the in-game banner and the smaller results placement.
+// Show a rotating app recommendation only alongside the results.
 const appPromo=(()=>{
   const apps=[
-    {"app":"FunTopics","name":"楽しい話題","line":"会話のお題をルーレットで決める","icon":"promo/fun_topics.png","href":"/FunTopics/ja/landing_page_ja.html","short":"会話のネタをルーレットで"},
-    {"app":"FutariKotae","name":"ふたりの答え","line":"同じ質問に4択で答えて見せ合う","icon":"promo/futari_kotae.png","href":"/FutariKotae/ja/landing_page_ja.html","short":"4択の答えを見せ合おう"},
-    {"app":"FlagMemoryAwaAwaPon","name":"国旗クイズ あわあわポン","line":"4択クイズで世界の国旗を覚える","icon":"promo/flag_quiz_awa_pop.png","href":"/FlagMemoryAwaAwaPon/ja/landing_page_ja.html","short":"国旗を4択で当てよう"},
-    {"app":"NumberPlaceHint","name":"ナンプレのヒント","line":"ナンプレを撮って次の一手を確認","icon":"promo/sudoku_hint.png","href":"/NumberPlaceHint/ja/landing_page_ja.html","short":"写真で次の一手がわかる"},
-    {"app":"AwaAwaPon","name":"あわあわポン","line":"入れ替わったキャラを探す記憶ゲーム","icon":"promo/awa_pop.png","href":"/AwaAwaPon/ja/landing_page_ja.html","short":"入れ替わったのは誰？"},
-    {"app":"MyDreams100","name":"やりたいこと100","line":"今年のやりたいことリスト、作りませんか？","icon":"promo/my_dreams_100.png","href":"/MyDreams100/ja/landing_page_ja.html","decemberLine":"来年のやりたいことリスト、作りませんか？","short":"今年は何をしたい？","decemberShort":"来年は何をしたい？"},
-    {"app":"NemuCue","name":"寝落ち防止","line":"仮眠の終わりをスマホの振動でお知らせ","icon":"promo/nemu_cue.png","href":"/NemuCue/ja/index.html","short":"仮眠の終わりを振動で通知"},
-    {"app":"GoodLuckMaker","name":"絶対幸せ日記","line":"今日できたことをひとこと日記に","icon":"promo/happy_daily_journal.png","href":"/GoodLuckMaker/ja/landing_page_ja.html","short":"今日の幸せを一行日記に"},
-    {"app":"MemoWinkAlbum","name":"まほうアルバム","line":"写真をタップするとハートが飛び出す","icon":"promo/memowink_album.png","href":"/MemoWinkAlbum/ja/landing_page_ja.html","short":"タップで写真にハートが飛ぶ"},
-    {"app":"VersaMemo","name":"VersaMemo","line":"文章・写真・音声をひとつのメモに","icon":"promo/versamemo.png","href":"/VersaMemo/ja/","short":"写真も音声も残せるメモ"}
+    {"app":"FunTopics","name":"楽しい話題","icon":"promo/fun_topics.png","href":"/FunTopics/ja/landing_page_ja.html","short":"会話のネタをルーレットで"},
+    {"app":"FutariKotae","name":"ふたりの答え","icon":"promo/futari_kotae.png","href":"/FutariKotae/ja/landing_page_ja.html","short":"4択の答えを見せ合おう"},
+    {"app":"FlagMemoryAwaAwaPon","name":"国旗クイズ あわあわポン","icon":"promo/flag_quiz_awa_pop.png","href":"/FlagMemoryAwaAwaPon/ja/landing_page_ja.html","short":"国旗を4択で当てよう"},
+    {"app":"NumberPlaceHint","name":"ナンプレのヒント","icon":"promo/sudoku_hint.png","href":"/NumberPlaceHint/ja/landing_page_ja.html","short":"写真で次の一手がわかる"},
+    {"app":"AwaAwaPon","name":"あわあわポン","icon":"promo/awa_pop.png","href":"/AwaAwaPon/ja/landing_page_ja.html","short":"入れ替わったのは誰？"},
+    {"app":"MyDreams100","name":"やりたいこと100","icon":"promo/my_dreams_100.png","href":"/MyDreams100/ja/landing_page_ja.html","short":"今年は何をしたい？","decemberShort":"来年は何をしたい？"},
+    {"app":"NemuCue","name":"寝落ち防止","icon":"promo/nemu_cue.png","href":"/NemuCue/ja/index.html","short":"仮眠の終わりを振動で通知"},
+    {"app":"GoodLuckMaker","name":"絶対幸せ日記","icon":"promo/happy_daily_journal.png","href":"/GoodLuckMaker/ja/landing_page_ja.html","short":"今日の幸せを一行日記に"},
+    {"app":"MemoWinkAlbum","name":"まほうアルバム","icon":"promo/memowink_album.png","href":"/MemoWinkAlbum/ja/landing_page_ja.html","short":"タップで写真にハートが飛ぶ"},
+    {"app":"VersaMemo","name":"VersaMemo","icon":"promo/versamemo.png","href":"/VersaMemo/ja/","short":"写真も音声も残せるメモ"}
   ]
-  const link=document.querySelector('#promo a')
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-  let current=-1,elapsed=0,since=null,inView=false
-
-  function accountForVisibility(){
-    const now=performance.now()
-    if(since!==null)elapsed+=now-since
-    since=inView&&!document.hidden?now:null
-  }
-  if('IntersectionObserver' in window){
-    const observer=new IntersectionObserver(entries=>{
-      inView=entries[entries.length-1].intersectionRatio>=.9
-      accountForVisibility()
-    },{threshold:.9})
-    observer.observe(link)
-    document.addEventListener('visibilitychange',accountForVisibility)
-  }
-
-  function question(first){
-    accountForVisibility()
-    if(first){
-      current=Math.floor(Math.random()*apps.length)
-    }else{
-      if(elapsed<30000||document.hidden||reduced.matches||link.matches(':focus, :active'))return
-      current=(current+1)%apps.length
-    }
-    elapsed=0
-    render(link,apps[current],!first)
-  }
-
   function render(anchor,app,animate){
-    const key=anchor===feature?'short':'line'
-    const december=key==='short'?app.decemberShort:app.decemberLine
-    const line=december && new Date().getMonth()===11 ? december : app[key]
+    const line=app.decemberShort && new Date().getMonth()===11 ? app.decemberShort : app.short
     anchor.classList.remove('swap')
     anchor.href=app.href
     anchor.dataset.crossApp=app.app
@@ -292,12 +286,12 @@ const appPromo=(()=>{
     if(active===open)return
     active=open
     if(open){
-      index=current<0?Math.floor(Math.random()*apps.length):(current+1)%apps.length
+      index=Math.floor(Math.random()*apps.length)
       render(feature,apps[index],false)
     }
     schedule()
   }
-  return {question,setResults,schedule}
+  return {setResults,schedule}
 })()
 
 function newRun(){
@@ -307,7 +301,6 @@ function newRun(){
   question()
 }
 function question(){
-  appPromo.question(at===0)
   effect('slide',.04)
   beginShow()
 }
@@ -690,7 +683,11 @@ function enableSharing(){
   }).catch(()=>{status.textContent='画像を作れませんでした。文章のみシェアできます。'})
 }
 function result(celebrate=false){
-  if(celebrate)effect('prize',.12)
+  if(celebrate){
+    // Store only completion, never scores, answers or a player ID.
+    try{localStorage.setItem(completedKey,'1')}catch{}
+    effect('prize',.12)
+  }
   const v=votes(historyRows)
   let html='<div class="award">'+awardCard(historyRows)+'</div><div class="result-body">'+
     '<div class="share-bar"><button type="button" id="share-result" class="primary share-main" aria-haspopup="dialog" aria-controls="share-sheet">'+shareIcon+'結果をシェア</button>'+

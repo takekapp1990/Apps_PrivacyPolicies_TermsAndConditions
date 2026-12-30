@@ -446,7 +446,7 @@ body.in-show main{padding-top:calc(11px + env(safe-area-inset-top))}
 .in-show header{min-height:43px;padding-bottom:8px}
 .in-show footer{padding-bottom:0}
 .in-show #screen{padding-bottom:0}
-.showcase{--stage:clamp(440px,calc(100svh - 118px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),775px);position:relative;text-align:center;color:#fff8e6}
+.showcase{--stage:clamp(440px,calc(100svh - 72px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),860px);position:relative;text-align:center;color:#fff8e6}
 .scenery{height:var(--stage);position:relative;isolation:isolate}
 .scenery .q-number{position:absolute;inset:2.4% 0 auto;line-height:1.5}
 .subject{position:absolute;top:7%;width:100%;height:12%;display:grid;place-content:center;z-index:1}
@@ -525,7 +525,6 @@ button.option:active .speech{box-shadow:0 2px 0 #95612c}
 .speaker .flag{position:absolute;top:8px;right:11px;color:#90244a;font-size:11px;font-weight:650}
 .flash{position:absolute;inset:-12% -30% -22%;z-index:4;pointer-events:none;visibility:hidden;background:radial-gradient(ellipse,#123c32e8,#061f1deb 70%)}
 @media(max-height:710px),(max-width:360px){
-  .showcase{--stage:clamp(447px,calc(100svh - 111px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),625px)}
   .subject h2{font-size:17px;line-height:1.43}
   .solo .subject h2{font-size:19px}
   .scene-tip{font-size:13px;top:62%}
@@ -555,7 +554,7 @@ button.option:active .speech{box-shadow:0 2px 0 #95612c}
   .showcase.solo{--land:.67s;--lift:calc(var(--land) + .5s)}
   .solo .subject{animation:unseal var(--land) cubic-bezier(.15,.69,.26,1.14) backwards,
     liftTopic .42s var(--lift) cubic-bezier(.22,.72,.3,1) backwards}
-  @keyframes liftTopic{from{translate:0 clamp(10px,calc(10svh - 42px),40px)}to{translate:0 0}}
+  @keyframes liftTopic{from{translate:0 calc(var(--stage)*.055)}to{translate:0 0}}
   .solo .scene-tip{animation:arrive .34s calc(var(--lift) + .08s) ease-out backwards}
   .solo .go{animation:arrive .32s calc(var(--lift) + .26s) ease-out backwards}
   .live .face-icon{animation:hostIn .56s .12s cubic-bezier(.19,.79,.28,1.18) backwards}
@@ -563,7 +562,7 @@ button.option:active .speech{box-shadow:0 2px 0 #95612c}
   .reading .go{animation:arrive .32s 1.03s ease-out backwards}
   .reading [data-action="quiz"]{animation-delay:1.32s}
 
-  .testing{--ask-time:2.36s;--ask-offset:calc(var(--stage)*.165)}
+  .testing{--ask-time:2.36s;--ask-offset:calc(var(--stage)*.22)}
   .testing .ask-panel{animation:askIn var(--ask-time) cubic-bezier(.27,.67,.26,1) backwards}
   .testing .flash{animation:focusDark var(--ask-time) ease-in-out backwards}
   .testing:not(.by-name) .option,.testing .model-row .author{animation:choicePop .42s calc(var(--ask-time) - .17s + var(--i)*.2s) cubic-bezier(.2,.79,.23,1.13) backwards}
@@ -1166,93 +1165,14 @@ footer .apps-link{flex-direction:column;gap:3px;background:#1c4567;line-height:1
   .share-bar{margin-top:13px}
 }
 
-/* App recommendations sit below the header, away from the answer buttons. */
-#promo{display:none}
-body.in-show #promo{
-  display:flex;align-items:center;justify-content:center;position:relative;z-index:2;
-  margin-top:0;padding-bottom:8px;min-height:64px;flex:none;
-}
-.in-show #screen{
-  margin-bottom:clamp(-56px,calc(95px - 17svh),0px);
-  min-height:calc(100svh - 168px - env(safe-area-inset-top) - env(safe-area-inset-bottom) + clamp(0px,17svh - 95px,56px));
-}
-#promo a{box-sizing:border-box;display:flex;align-items:center;gap:11px;width:100%;padding:0 13px 0 10px;
-height:56px;background:#102e49;border:1px solid #507694;border-radius:13px;color:white;
-text-align:left;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#promo a:focus-visible{outline:3px solid #8ee2ea;outline-offset:2px}
-#promo img{flex:none;display:block;width:36px;height:36px;border-radius:9px}
-#promo svg{flex:none;margin-left:auto;color:#96c5e1}
+/* Compact app link on the results screen. */
 .promo-copy{flex:1;min-width:0;color:#cfe5f7}
-.promo-heading{display:flex;justify-content:space-between;align-items:center;gap:6px;white-space:nowrap}
-.promo-heading small{flex:none;padding:1px 4px;border:1px solid #45627b;border-radius:4px;
-  color:#9db5c9;font:400 10px/1.25 Arial,"Hiragino Sans","Yu Gothic",sans-serif}
+.promo-heading{display:flex;justify-content:space-between;align-items:center;white-space:nowrap}
 .promo-copy strong,.promo-description{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .promo-copy strong{color:white;font-size:14px;font-weight:750;line-height:1.45}
 .promo-description{font-size:12px;line-height:1.55}
-@media(max-width:399px){
- #promo a{gap:7px;padding:0 8px}
- .promo-copy strong{font-size:13px}
-}
-@media(max-width:374px){
- #promo img{width:32px;height:32px;border-radius:7px}
- .promo-description{font-size:11px}
- #promo svg{width:15px}
-}
-@media(max-width:349px){
- #promo a{gap:5px;padding:0 6px}
- #promo [data-cross-app="MyDreams100"] .promo-description{letter-spacing:-.04em}
-}
-/* Let the app name and credit use the full first line on phones. */
-@media(max-width:429px){
- #promo a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;row-gap:0;align-content:center}
- #promo img{grid-row:1/3}
- #promo .promo-copy{display:contents}
- .promo-heading{grid-column:2/4;min-width:0}
- .promo-heading small{padding-inline:2px}
- #promo svg{grid-row:2;grid-column:3;height:15px}
-}
-@media(max-width:359px){
- .promo-heading{gap:4px}
- .promo-copy strong{font-size:12px;letter-spacing:-.03em}
-}
-@media(max-width:329px){
- #promo [data-cross-app="FlagMemoryAwaAwaPon"] strong{font-size:11.5px;letter-spacing:-.045em}
-}
-@media(hover:hover){#promo a:hover{border-color:#9ddfe6;filter:brightness(1.08)}}
-#promo a:active{filter:brightness(.92)}
-@media(prefers-reduced-motion:no-preference){
- #promo a.swap>*:not(svg){animation:promoEnter .24s ease-out both}
- @keyframes promoEnter{from{opacity:.25;transform:translateY(2px)}to{opacity:1;transform:none}}
-}
-
-@media(max-height:620px){
- .in-show #screen{margin-bottom:-9px}
-}
-
-/* Keep the introduction in the page flow and clear of repeated game taps. */
-body.in-show header + #promo{
-  height:56px;min-height:0;padding:0;margin:18px 0 0;
-}
-body.in-show header + #promo + #screen{
-  margin-bottom:0;
-  min-height:0;
-}
-@media(min-height:660px){
-  body.in-show header + #promo + #screen{
-    --tail:clamp(10px,calc(15svh - 90px),36px);
-    margin-bottom:calc(-1 * var(--tail));
-  }
-  header + #promo + #screen .showcase{
-    --stage:clamp(447px,calc(100svh - 178px + var(--tail) - env(safe-area-inset-top) - env(safe-area-inset-bottom)),775px);
-  }
-}
-@media(max-height:659px){
-  body.in-show header + #promo{height:50px;margin-top:14px}
-  header + #promo a{height:50px}
-}
-@media(max-height:552px){
-  body.in-show header + #promo{display:none}
-}
+@media(max-width:374px){.promo-copy strong{font-size:13px}}
+@keyframes promoEnter{from{opacity:.25;transform:translateY(2px)}to{opacity:1;transform:none}}
 
 .showcase .long-title h2{max-width:18.6em}
 .showcase.solo .long-title{padding-inline:10px}
