@@ -232,7 +232,8 @@ const homePitches = {
     "LearningStatistics": {
         "ja": "コインを10回投げたら、表はちょうど5回？|予想して、実験してみよう。",
         "en": "Ten coin flips. Exactly five heads? |Try it and explore the odds.",
-        "es": "Lanza una moneda 10 veces. ¿Justo 5 caras? |Haz la prueba."
+        "es": "Lanza una moneda 10 veces. ¿Justo 5 caras? |Haz la prueba.",
+        "ko": "동전을 10번 던지면 앞면은 딱 5번? |예상하고 던져 보세요."
     }
 };
 

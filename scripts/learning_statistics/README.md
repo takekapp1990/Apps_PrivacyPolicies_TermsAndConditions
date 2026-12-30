@@ -101,15 +101,19 @@ NODE_PATH="$APP/marketing/node_modules" node scripts/learning_statistics/cards.c
 NODE_PATH="$APP/marketing/node_modules" node scripts/learning_statistics/cards.cjs --check
 ```
 
-検査は一覧、LPと各記事の2言語・9画面幅で、通常時と文字拡大時の横幅、記事のグラフ操作、言語切替、ストア計測、LPの各体験、記事からの復帰を確認します。公開URLをローカルファイルに割り当て、外部通信を遮断します。ストアクリックの計測は送信前のイベントを照合します。Flutter 側の `node marketing/landing/test.cjs "$SITE"` でも3言語の紹介ページを確認します。規約・サイトマップを含む1.1原稿と統合する際は、`python3 -B "$APP/tool/check_release_website.py" "$PWD"` で9ページを照合します。
+検査は一覧、LPと各記事の2言語・9画面幅で、通常時と文字拡大時の横幅、記事のグラフ操作、言語切替、ストア計測、LPの各体験、記事からの復帰を確認します。公開URLをローカルファイルに割り当て、外部通信を遮断します。ストアクリックの計測は送信前のイベントを照合します。Flutter 側の `node marketing/landing/test.cjs "$SITE"` でも4言語の紹介ページを確認します。規約・サイトマップを含む1.1原稿と統合する際は、`python3 -B "$APP/tool/check_release_website.py" "$PWD"` で12ページを照合します。
 
-## スペイン語の紹介ページ
+## スペイン語・韓国語の紹介ページ
 
-日英の紹介ページからスペイン語の紹介ページに移動できます。入門記事は日英だけです。スペイン語の紹介ページは Flutter 側の `node marketing/landing/build.cjs` で生成し、`build/landing/site/LearningStatistics/` の `es/app_introduction.html`、`images/es/`、`landing.css`、`coins.js` を反映します。規約・ポリシーはサイト側で管理します。両OSで3言語版の一般配信を確認後に、日英とスペイン語の生成コマンドの両方で `--released` を指定してください。
+日英の紹介ページからスペイン語と韓国語の紹介ページに移動できます。入門記事は日英だけです。この2言語の紹介ページは Flutter 側の `node marketing/landing/build.cjs` で生成し、`build/landing/site/LearningStatistics/` の `{es,ko}/app_introduction.html`、`images/{es,ko}/`、`landing.css`、`coins.js` を反映します。規約・ポリシーはサイト側で管理します。
+
+- 日英のページにつなぐ言語は `build.cjs` の `imported` に書きます。リンク、hreflang、固定ストアバッジの組み込みは、この一覧を使います。
+- 韓国語のアプリは配信前なので、韓国語のページには「近日対応」の文が出ます。両OSで韓国語版の一般配信を確認したら、Flutter 側の `build.cjs` の `ko.upcoming` を消して生成し直し、サイト側の `build.cjs` の `inLanguage` に `ko` を足してください。日英の価格の下の言語名（`ja.json`・`en.json`）も同じときに直します。
+- 幅801px以上では、5つの項目と3つの言語ボタンが1段に収まるように、`statistics.css` の最後の設定で間隔を詰めています。言語を足すときは、幅801〜1440pxで2段にならないかを見てください。
 
 ## スマートフォンの固定ストアバッジ
 
-3言語の紹介ページで、幅767px以下のときに冒頭のセクションを通過すると、画面下にストアバッジを表示します。ダウンロード欄が見えたときと、画面の拡大表示中は非表示です。コラムは対象外です。
+4言語の紹介ページで、幅767px以下のときに冒頭のセクションを通過すると、画面下にストアバッジを表示します。ダウンロード欄が見えたときと、画面の拡大表示中は非表示です。コラムは対象外です。
 
 - `LearningStatistics/store-dock.js` が冒頭のリンクを再利用します。共通計測の `app_store_click` の `link_position` は `mobile_dock` です。表示幅やホームバーの余白は `store-dock.css`、ミニ体験の回答後のスクロールは `statistics.js` にあります。
-- スペイン語の紹介ページをFlutter側から更新した後も、サイト側の `build.cjs` を実行してください。3言語の紹介ページに共通のCSSとJSを組み込みます。再生成後に同じオプションと `--check` で確認できます。
+- スペイン語・韓国語の紹介ページをFlutter側から更新した後も、サイト側の `build.cjs` を実行してください。4言語の紹介ページに共通のCSSとJSを組み込みます。再生成後に同じオプションと `--check` で確認できます。

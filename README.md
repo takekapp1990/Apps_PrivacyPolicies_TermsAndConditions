@@ -168,6 +168,15 @@ Aprende estadística con lecciones ilustradas, ejercicios y experimentos.
 * [Política de privacidad](https://takekapp.com/LearningStatistics/es/privacy_policy_es.html)
 * [Contacto](mailto:takekapp1990@gmail.com)
 
+## 재미있는 통계학
+<img src="https://takekapp.com/LearningStatistics/images/landing/icon.png" width="100" alt="재미있는 통계학 앱 아이콘">
+그림과 친숙한 예로 통계학을 배우고, 문제와 실험으로 확인할 수 있습니다.
+
+* [앱 소개](https://takekapp.com/LearningStatistics/ko/app_introduction.html)
+* [이용약관](https://takekapp.com/LearningStatistics/ko/terms_and_conditions_ko.html)
+* [개인정보 처리방침](https://takekapp.com/LearningStatistics/ko/privacy_policy_ko.html)
+* [문의하기](mailto:takekapp1990@gmail.com)
+
 ## Tificat
 <img src="https://takekapp.com/Tificat/images/app_icon.png" width="100" alt="app icon">
 Smart reminders that cheer you on. AI generates positive messages for every task notification.

@@ -503,6 +503,11 @@ const appsData = [
                 title: 'Estadística divertida',
                 description: 'Aprende estadística con ejemplos cotidianos, ejercicios y experimentos que puedes probar.',
                 lp: 'https://takekapp.com/LearningStatistics/es/app_introduction.html'
+            },
+            ko: {
+                title: '재미있는 통계학',
+                description: '친숙한 예와 그림으로 통계학을 배우고, 문제와 실험으로 확인해 보세요.',
+                lp: 'https://takekapp.com/LearningStatistics/ko/app_introduction.html'
             }
         }
     },

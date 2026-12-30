@@ -89,6 +89,8 @@ const appFile = 'app_introduction.html';
 const catalog = require('./columns/catalog.cjs');
 const indexFile = 'columns/index.html';
 const base = 'https://takekapp.com/LearningStatistics/';
+// Landing pages that come from the Flutter project. The guides are only in Japanese and English.
+const imported = {es:'Español',ko:'한국어'};
 const canonicalPath = filename => filename === indexFile ? 'columns/' : filename;
 
 function schema(data, kind) {
@@ -98,6 +100,7 @@ function schema(data, kind) {
   if (kind === 'app') return {
     '@context':'https://schema.org', '@type':'SoftwareApplication',
     name, alternateName:copy[data.other].brand, applicationCategory:'EducationalApplication',
+    // Add ko once both stores deliver the app in Korean.
     operatingSystem:'Android, iOS', inLanguage:state==='preview'?['ja','en']:['ja','en','es'],
     description:schemaText, url, image:base+'images/landing/icon.png',
     offers:{'@type':'Offer',price:'0',priceCurrency:currency}, author
@@ -148,8 +151,10 @@ function save(data,kind,body) {
     {shareImage:'columns/'+(data.id||'index')+'.png',imageAlt:data.shareTitle,cardWidth:'1200',cardHeight:'630'};
   const context={...data,...cardImage,entryLabel:kind==='app'?data.getApp:data.appEntry};
   const html = fill(layout,context,{
-    esAlternate:kind==='app'?'\n  <link rel="alternate" hreflang="es" href="'+base+'es/'+appFile+'">':'',
-    esLink:kind==='app'?'\n      <a class="spanish" href="../es/'+appFile+'" hreflang="es" lang="es">Español</a>':'',
+    moreAlternates:kind==='app'?Object.keys(imported).map(other=>
+      '\n  <link rel="alternate" hreflang="'+other+'" href="'+base+other+'/'+appFile+'">').join(''):'',
+    moreLinks:kind==='app'?Object.entries(imported).map(([other,name])=>
+      '\n      <a class="more-language" href="../'+other+'/'+appFile+'" hreflang="'+other+'" lang="'+other+'">'+name+'</a>').join(''):'',
     viewer:fill(viewer,context),
     articleStyle:kind==='app'?'':'<link rel="stylesheet" href="'+data.root+'article.css">',
     jsonSchema:JSON.stringify(schema(context,kind),null,2).replaceAll('<','\\u003c'),body
@@ -157,8 +162,8 @@ function save(data,kind,body) {
   writePage(path.join(output,data.lang,data.filename),html);
 }
 
-// The Spanish landing page comes from Flutter. Reapply the same site-only assets
-// after refreshing that page, without taking ownership of its copy.
+// The Spanish and Korean landing pages come from Flutter. Reapply the same site-only
+// assets after refreshing those pages, without taking ownership of their copy.
 function writePage(file,html) {
   if (path.basename(file) === appFile) {
     const dock = '  <link rel="stylesheet" href="../store-dock.css">\n' +
@@ -221,5 +226,7 @@ for (const lang of Object.keys(copy)) {
   }
 }
 
-const spanish = path.join(output,'es',appFile);
-if (fs.existsSync(spanish)) writePage(spanish,fs.readFileSync(spanish,'utf8'));
+for (const lang of Object.keys(imported)) {
+  const file = path.join(output,lang,appFile);
+  writePage(file,fs.readFileSync(file,'utf8'));
+}

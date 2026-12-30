@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>재미있는 통계학 - 처음 배우는 확률과 데이터 분석 | TakeKApp</title>
+  <meta name="description" content="재미있는 통계학의 한국어 버전을 미리 소개합니다. 동전 던지기 실험을 해 보고, 그림으로 배우는 레슨과 해설이 있는 문제를 살펴보세요.">
+  <link rel="canonical" href="https://takekapp.com/LearningStatistics/ko/app_introduction.html">
+  <link rel="alternate" hreflang="en" href="https://takekapp.com/LearningStatistics/en/app_introduction.html">
+  <link rel="alternate" hreflang="ja" href="https://takekapp.com/LearningStatistics/ja/app_introduction.html">
+  <link rel="alternate" hreflang="es" href="https://takekapp.com/LearningStatistics/es/app_introduction.html">
+  <link rel="alternate" hreflang="ko" href="https://takekapp.com/LearningStatistics/ko/app_introduction.html">
+  <link rel="icon" type="image/png" href="../images/landing/icon.png">
+  <link rel="apple-touch-icon" href="../images/landing/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:title" content="재미있는 통계학">
+  <meta property="og:description" content="동전을 10번 던지면 앞면은 딱 5번 나올까요? 예상한 뒤 직접 던져 보세요.">
+  <meta property="og:url" content="https://takekapp.com/LearningStatistics/ko/app_introduction.html">
+  <meta property="og:image" content="https://takekapp.com/LearningStatistics/images/ko/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="학사모를 쓴 파란색 캐릭터와 ‘재미있는 통계학, 그림과 실험으로 기초부터’라는 문구">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="재미있는 통계학">
+  <meta name="twitter:description" content="친숙한 예와 직접 해 보는 실험으로 통계학을 기초부터 배워 보세요.">
+  <meta name="twitter:image" content="https://takekapp.com/LearningStatistics/images/ko/share.png">
+  <meta name="twitter:image:alt" content="학사모를 쓴 파란색 캐릭터와 ‘재미있는 통계학, 그림과 실험으로 기초부터’라는 문구">
+  <link rel="stylesheet" href="../landing.css">
+  <link rel="stylesheet" href="/css/site_navigation.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org", "@type": "SoftwareApplication",
+    "name": "재미있는 통계학", "alternateName": ["Fun Statistics", "楽しい統計学", "Estadística divertida"],
+    "applicationCategory": "EducationalApplication", "operatingSystem": "Android, iOS",
+    "inLanguage": ["en", "ja", "es"],
+    "description": "광고가 표시되는 무료 앱입니다. 지금은 일본어·영어·스페인어로 이용할 수 있으며, 한국어는 곧 지원할 예정입니다.",
+    "url": "https://takekapp.com/LearningStatistics/ko/app_introduction.html",
+    "image": "https://takekapp.com/LearningStatistics/images/landing/icon.png",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+    "author": {"@type": "Organization", "name": "TakeKApp", "url": "https://takekapp.com/"}
+  }
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VCS46ZTHC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-0VCS46ZTHC');
+  </script>
+  <script defer src="/js/app_store_analytics.js"></script>
+  <script defer src="../coins.js"></script>
+  <link rel="stylesheet" href="../store-dock.css">
+  <script defer src="../store-dock.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="wrap">
+    <a class="brand" href="#main"><img src="../images/landing/icon.png" alt="" width="42" height="42">재미있는 통계학</a>
+    <nav aria-label="주 메뉴">
+      <a href="#experiment">실험해 보기</a>
+      <a href="#tour">앱 둘러보기</a>
+      <a href="#questions">자주 묻는 질문</a>
+      <a href="../en/app_introduction.html" hreflang="en" lang="en">English</a>
+      <a href="../ja/app_introduction.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../es/app_introduction.html" hreflang="es" lang="es">Español</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap split">
+        <div class="intro">
+          <h1>처음 배워도 이해되는 <span>통계적으로 생각하는 법</span></h1>
+          <p>아이스커피와 뜨거운 커피, 어느 쪽이 더 많이 팔릴까요? 커피 판매량 그래프를 읽는 것부터 시작해, 문제와 실험으로 한 걸음씩 배울 수 있습니다.</p>
+          <div class="stores">
+            <a href="https://apps.apple.com/kr/app/id1563891317?l=ko"><img src="/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="App Store에서 다운로드" width="144" height="48"></a>
+            <a href="https://play.google.com/store/apps/details?id=com.learning_statistics_takekapp.takekapp1990.prod&amp;hl=ko"><img src="/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png" alt="Google Play에서 다운로드" width="162" height="48"></a>
+          </div>
+          <p class="small">지금은 일본어·영어·스페인어로 이용할 수 있습니다. 한국어는 곧 지원할 예정입니다.</p>
+        </div>
+        <div class="illustration">
+          <svg viewBox="0 0 500 500" aria-hidden="true">
+            <circle cx="262" cy="258" r="212" fill="#a9dfff"/>
+            <path d="M8 356 116 268 231 322 376 162 477 116" stroke="#fff" stroke-width="6" stroke-linejoin="round" fill="none"/>
+            <g stroke="#fff" stroke-width="5" fill="#4195d0">
+              <circle cx="8" cy="356" r="8"/><circle cx="116" cy="268" r="8"/><circle cx="477" cy="116" r="8"/>
+            </g>
+            <path fill="#ffb832" d="M76 87Q78 112 99 114Q78 117 76 142Q73 117 53 114Q73 112 76 87M446 330Q450 364 477 366Q449 368 446 400Q442 368 415 366Q443 364 446 330"/>
+            <path d="M40 215h20m-10-10v20m412-10h20m-10-10v20" stroke="#4788af" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <img class="screen" src="../images/ko/learn.webp" width="975" height="1520" fetchpriority="high" alt="4월에 아이스커피 판매량이 뜨거운 커피를 앞지르는 꺾은선그래프의 예">
+          <div class="mascot"><img src="../images/landing/mascot.webp" width="480" height="480" alt=""></div>
+        </div>
+      </div>
+    </section>
+    <section id="experiment" class="wrap split block">
+      <div>
+        <p class="label">여기서 해 보는 실험</p>
+        <h2>동전을 10번 던지면<br>앞면은 딱 5번 나올까요?</h2>
+        <p>앞면이 나올 확률은 매번 50%입니다. 10번 던지면 어떻게 될지 예상해 보세요.</p>
+      </div>
+      <div class="lab">
+        <div id="coins" aria-hidden="true"></div>
+        <button type="button" id="flip" hidden>10번 던지기</button>
+        <div role="status" aria-atomic="true" id="result"></div>
+        <noscript>10번 중 앞면이 딱 5번 나오는 것은 약 4세트 중 1세트입니다. 앱에서도 해 볼 수 있습니다.</noscript>
+      </div>
+    </section>
+    <section id="tour">
+      <div class="wrap block">
+        <h2>앱을 둘러보세요</h2>
+        <div class="tour" role="group" aria-label="앱 화면 선택">
+          <input class="radio" name="screen" type="radio" id="learn" checked><label for="learn">학습</label>
+          <input class="radio" name="screen" type="radio" id="exercises"><label for="exercises">문제</label>
+          <input class="radio" name="screen" type="radio" id="experiments"><label for="experiments">실험</label>
+          <input class="radio" name="screen" type="radio" id="progress"><label for="progress">내 기록</label>
+          <input class="radio" name="screen" type="radio" id="awards"><label for="awards">배지</label>
+          <figure class="split">
+            <figcaption>
+              <p class="label">17개 분야·194레슨</p>
+              <h3>파란 선을 따라가 보세요</h3>
+              <p>아이스커피 판매량이 뜨거운 커피를 앞지르는 것은 4월입니다. 그렇다면 아이스커피가 가장 많이 팔리는 것은 몇 월일까요? 그래프 읽는 법부터 가설검정까지, 그림과 친숙한 예로 배울 수 있습니다.</p>
+            </figcaption>
+            <a href="../images/ko/learn.webp"><img class="screen" src="../images/ko/learn.webp" alt="월별 커피 판매량 그래프 확대" width="975" height="1520"></a>
+          </figure>
+          <figure class="split">
+            <figcaption>
+              <p class="label">해설이 있는 300문제 이상</p>
+              <h3>평균은 왜 4가 될까요?</h3>
+              <p>2, 3, 7을 더하면 12입니다. 값이 3개이므로 12를 3으로 나누면 4가 됩니다. 해설에서 관련 레슨으로 돌아가거나, 종합 테스트에 도전할 수 있습니다.</p>
+            </figcaption>
+            <a href="../images/ko/exercises.webp"><img class="screen" loading="lazy" src="../images/ko/exercises.webp" alt="평균을 구하는 문제와 해설 확대" width="975" height="1520"></a>
+          </figure>
+          <figure class="split">
+            <figcaption>
+              <p class="label">실험 18개와 도구 7개</p>
+              <h3>100명이 던지면 어떻게 될까요?</h3>
+              <p>100명이 각자 동전을 10번씩 던지는 상황을 시뮬레이션합니다. 앞면이 딱 5번 나온 사람은 몇 명일까요? 생일이 같은 사람이 있을 확률이나 표본평균을 알아보는 실험도 있습니다.</p>
+            </figcaption>
+            <a href="../images/ko/experiments.webp"><img class="screen" loading="lazy" src="../images/ko/experiments.webp" alt="10번 중 앞면이 6번 나온 동전 던지기 결과 확대" width="975" height="1520"></a>
+          </figure>
+          <figure class="split">
+            <figcaption>
+              <p class="label">학습 달력</p>
+              <h3>이번 주에 며칠 배웠나요?</h3>
+              <p>배운 날과 이해한 레슨의 수를 돌아볼 수 있습니다. 새로운 학습 기록은 사용하는 기기에 저장됩니다.</p>
+              <small>화면의 학습 기록은 예시입니다.</small>
+            </figcaption>
+            <a href="../images/ko/progress.webp"><img class="screen" loading="lazy" src="../images/ko/progress.webp" alt="학습 달력과 진행 상황 그래프의 예 확대" width="975" height="1520"></a>
+          </figure>
+          <figure class="split">
+            <figcaption>
+              <p class="label">배지와 수료증</p>
+              <h3>먼저 ‘종이비행기’ 배지부터</h3>
+              <p>문제 목록에서 서로 다른 3문제를 맞히면 ‘종이비행기’ 배지를 받을 수 있습니다. “기술통계”의 모든 레슨에서 “이해했어요!”를 누르면 앱 안에서 수료증이 발급됩니다. 배지와 수료증은 이미지로 저장하거나 공유할 수 있습니다.</p>
+              <small>화면의 배지는 예시입니다.</small>
+            </figcaption>
+            <a href="../images/ko/awards.webp"><img class="screen" loading="lazy" src="../images/ko/awards.webp" alt="획득한 배지의 예 확대" width="975" height="1520"></a>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="wrap block questions" id="questions">
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary>통계학이 처음이어도 사용할 수 있나요?</summary>
+        <p>네. 친숙한 예와 간단한 계산부터 시작합니다. 레슨을 소리로 듣거나, 궁금한 부분에 메모를 남길 수 있습니다. 앱에 회원으로 가입할 필요는 없습니다.</p>
+      </details>
+      <details>
+        <summary>무료로 어디까지 이용할 수 있나요?</summary>
+        <p>“들어가며” 레슨과 도구 7개는 횟수 제한이 없습니다. 그 밖의 레슨은 하루 1개, 실험도 하루 1개까지 무료로 열 수 있습니다. 동영상 광고를 끝까지 보면, 그날 열 수 있는 레슨을 3개, 또는 실험을 3개 추가할 수 있습니다.</p>
+        <p>3문제, 5문제, 10문제 종합 테스트는 무료입니다. 20문제 종합 테스트는 동영상 광고를 보고 하루에 1번 풀 수 있습니다. 레슨 메모와 인용 메모는 합쳐서 10개까지 저장할 수 있습니다. 동영상 광고를 보면 그날 3개를 더 추가할 수 있습니다(하루 1번).</p>
+      </details>
+      <details>
+        <summary>프리미엄에서는 무엇을 할 수 있나요?</summary>
+        <p>광고가 사라지고, 레슨과 실험의 하루 제한도 없어집니다. 메모는 개수 제한 없이 남길 수 있습니다. 20문제와 30문제 종합 테스트를 몇 번이든 풀 수 있고, 틀린 문제를 복습하거나 분야별 정답률을 볼 수도 있습니다.</p>
+        <p>구독(월간·연간)과 평생 이용권(1회 결제)이 있습니다. 가격은 구매하기 전에 앱에서 확인할 수 있습니다. 구독은 해지할 때까지 자동으로 갱신됩니다.</p>
+      </details>
+      <details>
+        <summary>구독 해지나 구매 복원은 어떻게 하나요?</summary>
+        <p id="purchases">구독은 구매한 스토어에서 관리하고 해지할 수 있습니다. 방법은 <a href="https://support.apple.com/ko-kr/118428">App Store</a> 또는 <a href="https://support.google.com/googleplay/answer/7018481?hl=ko">Google Play</a>의 안내를 확인하세요. 앱을 삭제해도 구독은 해지되지 않습니다.</p>
+        <p>구매할 때 사용한 스토어 계정으로 로그인한 뒤, 프리미엄 화면에서 “<strong>구매 복원</strong>”을 누르세요. 구매를 복원해도 학습 기록은 옮겨지지 않습니다.</p>
+      </details>
+    </section>
+    <section id="download" class="block">
+      <img src="../images/landing/icon.png" alt="" width="76" height="76">
+      <h2>한국어는 곧 지원할 예정입니다</h2>
+      <div class="stores">
+        <a href="https://apps.apple.com/kr/app/id1563891317?l=ko"><img src="/commonImages/badgeiOSAppStore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="App Store에서 다운로드" width="144" height="48"></a>
+        <a href="https://play.google.com/store/apps/details?id=com.learning_statistics_takekapp.takekapp1990.prod&amp;hl=ko"><img src="/commonImages/badgeAndroid/GetItOnGooglePlay_Badge_Web_color_English.png" alt="Google Play에서 다운로드" width="162" height="48"></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <nav aria-label="고객 지원">
+      <a href="terms_and_conditions_ko.html">이용약관</a>
+      <a href="privacy_policy_ko.html">개인정보 처리방침</a>
+      <a href="mailto:takekapp1990@gmail.com">문의하기</a>
+    </nav>
+    <nav class="takekapp-site-nav" data-takekapp-site-nav aria-label="TakeKApp">
+      <a href="/?lang=ko#apps">TakeKApp 앱 목록</a>
+      <a href="/blog/">개발 블로그</a>
+    </nav>
+    <small>© TakeKApp</small>
+  </footer>
+</body>
+</html>

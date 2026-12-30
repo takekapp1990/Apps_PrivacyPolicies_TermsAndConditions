@@ -43,8 +43,8 @@ header a { color: var(--ink); text-decoration: none; min-height: 44px }
 header a:hover { color: var(--blue) }
 .brand { gap: .5em; font-size: 1.52rem; letter-spacing: -.03em }
 .brand img,#download > img { border-radius: 23% }
-.language, .spanish { gap: .45em; border: 1.5px solid #b2cae2; padding: .35em 1.15em; border-radius: 100px; color: var(--ink) }
-.language:hover, .spanish:hover { background: #eaf7ff; border-color: var(--blue) }
+.language, .more-language { gap: .45em; border: 1.5px solid #b2cae2; padding: .35em 1.15em; border-radius: 100px; color: var(--ink) }
+.language:hover, .more-language:hover { background: #eaf7ff; border-color: var(--blue) }
 .paper {
   background-color: var(--paper);
   background-image: linear-gradient(#aed9f34d 1px,transparent 1px),linear-gradient(90deg,#aed9f34d 1px,transparent 1px);
@@ -285,11 +285,11 @@ footer .takekapp-site-nav { background: white; color: var(--muted); padding-bott
   .depth img { max-width: 365px }
   .study h2,.study .overline { margin-inline: auto; text-align: center }
   .study a { display: block; width: fit-content; margin: 18px auto 0 }
-  header nav a:not(.language,.spanish) { display: none }
+  header nav a:not(.language,.more-language) { display: none }
   header { min-height: 64px; gap: 6px; padding: 9px 0 }
   .brand { font-size: 1.22rem; gap: .4em }
   .brand img { width: 38px }
-  .language, .spanish { padding: .3em .8em; min-height: 40px }
+  .language, .more-language { padding: .3em .8em; min-height: 40px }
   .intro { display: flex; flex-direction: column; text-align: center }
   h1,.invitation { align-self: center }
   h1 { font-size: min(10.65vw,3.5rem); line-height: 1.32 }
@@ -329,7 +329,7 @@ footer .takekapp-site-nav { background: white; color: var(--muted); padding-bott
 }
 @media (max-width: 370px) {
   .brand { font-size: 1.03rem }
-  .language, .spanish { font-size: .8rem }
+  .language, .more-language { font-size: .8rem }
   .lead { font-size: 3.95vw }
   .proof { font-size: max(.77rem,3.7vw) }
   .action { padding-inline: 1em }
@@ -411,8 +411,26 @@ footer .takekapp-site-nav { background: white; color: var(--muted); padding-bott
   .story-card > div { padding: 12px 10px }
 }
 
-/* Keep both language choices together above the introduction on small screens. */
+/* Keep the language choices together above the introduction on small screens. */
 @media (max-width: 640px) {
-  header:has(.spanish) { flex-wrap: wrap; justify-content: center }
-  header:has(.spanish) nav { justify-content: center; gap: 6px }
+  header:has(.more-language) { flex-wrap: wrap; justify-content: center }
+  header:has(.more-language) nav { justify-content: center; gap: 6px }
+}
+
+/* The app name, five links and three languages share one line on wide screens. */
+@media (min-width: 801px) {
+  header:has(.more-language) .brand { flex: none; white-space: nowrap }
+  header:has(.more-language) nav { gap: clamp(9px,1.7vw,28px) }
+  header:has(.more-language) :is(.language,.more-language) { padding: .3em .7em }
+  header:has(.more-language) .more-language { margin-left: calc(-.5 * clamp(9px,1.7vw,28px) + 3px) }
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  header:has(.more-language) nav { font-size: .85rem }
+  header:has(.more-language) .brand { font-size: 1.15rem }
+}
+@media (min-width: 801px) and (max-width: 1000px) {
+  header:has(.more-language) nav { font-size: .8rem; gap: 9px }
+  header:has(.more-language) .more-language { margin-left: -5px }
+  header:has(.more-language) .brand { font-size: 1rem; gap: .35em }
+  header:has(.more-language) :is(.language,.more-language) { padding-inline: .55em }
 }
