@@ -1171,7 +1171,9 @@ footer .apps-link{flex-direction:column;gap:3px;background:#1c4567;line-height:1
 .promo-copy strong,.promo-description{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .promo-copy strong{color:white;font-size:14px;font-weight:750;line-height:1.45}
 .promo-description{font-size:12px;line-height:1.55}
-@media(max-width:374px){.promo-copy strong{font-size:13px}}
+@media(max-width:399px){.promo-copy strong{font-size:13px}}
+@media(max-width:374px){.promo-description{font-size:11px}}
+@media(max-width:359px){.promo-copy strong{font-size:12px;letter-spacing:-.03em}}
 @keyframes promoEnter{from{opacity:.25;transform:translateY(2px)}to{opacity:1;transform:none}}
 
 .showcase .long-title h2{max-width:18.6em}
