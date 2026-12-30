@@ -111,10 +111,6 @@ function planCycle(){
 // Draw once per game. Passing the phone to a friend reuses the entire draw.
 function drawRounds(){
   const ids=models.map((_,i)=>i)
-  // A different AI gets the extra turns on each draw. Shuffle the entire
-  // sequence so the third question in a group cannot be inferred by rotation.
-  const extraOrder=shuffled(ids)
-  const targets=shuffled(Array.from({length:gameSize},(_,i)=>extraOrder[i%ids.length]))
   const prev=new Set(previousIDs)
   const questions=[]
   while(questions.length<gameSize){
@@ -157,7 +153,8 @@ function drawRounds(){
   }
   questions.splice(0,gameSize,...best)
   return questions.map((q,i)=>{
-    const target=targets[i]
+    // Draw independently. A quota across seven rounds would give away later answers.
+    const target=ids[Math.floor(Math.random()*ids.length)]
     let order=shuffled(ids)
     if(roundMode(i)==='third')order=[...order.filter(id=>id!==target),target]
     return {...q,target,order}
@@ -247,7 +244,7 @@ const showAppPromo=(()=>{
     link.classList.remove('swap')
     link.href=app.href
     link.dataset.crossApp=app.app
-    link.setAttribute('aria-label',app.name+'。このゲームと同じTakeKAppが制作。'+line+'　紹介ページを新しいタブで開く')
+    link.setAttribute('aria-label','TakeKAppアプリ紹介。'+app.name+'。'+line+'　紹介ページを新しいタブで開く')
     link.querySelector('img').src=app.icon
     link.querySelector('strong').textContent=app.name
     link.querySelector('.promo-description').textContent=line

@@ -1167,10 +1167,23 @@ text-align:left;text-decoration:none;-webkit-tap-highlight-color:transparent;tou
 }
 @media(max-width:349px){
  #promo a{gap:5px;padding:0 6px}
- .promo-copy strong{font-size:12px;letter-spacing:-.025em}
- .promo-heading{gap:4px}
- .promo-heading small{padding-inline:2px}
  #promo [data-cross-app="MyDreams100"] .promo-description{letter-spacing:-.04em}
+}
+/* Let the app name and credit use the full first line on phones. */
+@media(max-width:429px){
+ #promo a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;row-gap:0;align-content:center}
+ #promo img{grid-row:1/3}
+ .promo-copy{display:contents}
+ .promo-heading{grid-column:2/4;min-width:0}
+ .promo-heading small{padding-inline:2px}
+ #promo svg{grid-row:2;grid-column:3;height:15px}
+}
+@media(max-width:359px){
+ .promo-heading{gap:4px}
+ .promo-copy strong{font-size:12px;letter-spacing:-.03em}
+}
+@media(max-width:329px){
+ #promo [data-cross-app="FlagMemoryAwaAwaPon"] strong{font-size:11.5px;letter-spacing:-.045em}
 }
 @media(hover:hover){#promo a:hover{border-color:#9ddfe6;filter:brightness(1.08)}}
 #promo a:active{filter:brightness(.92)}
@@ -1207,3 +1220,6 @@ body.in-show header + #promo + #screen{
 @media(max-height:552px){
   body.in-show header + #promo{display:none}
 }
+
+.showcase .long-title h2{max-width:18.6em}
+.showcase.solo .long-title{padding-inline:10px}
