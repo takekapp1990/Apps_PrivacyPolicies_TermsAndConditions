@@ -180,6 +180,7 @@ function display(html,scene="enter"){
   document.body.classList.toggle('in-show',onStage)
   document.body.classList.toggle('playing',scene.includes('table-scene'))
   screenArea.innerHTML='<div class="'+scene+'">'+html+'</div>'
+  appPromo.setResults(!!screenArea.querySelector('.result-body'))
   screenArea.focus({preventScroll:true})
   window.scrollTo(0,0)
 }
@@ -198,19 +199,19 @@ function home(){
    }
  }
 }
-// Draw one app for each player. Rotate only between questions after 30 s in view.
-const showAppPromo=(()=>{
+// One catalog for the in-game banner and the smaller results placement.
+const appPromo=(()=>{
   const apps=[
-    {"app":"FunTopics","name":"楽しい話題","line":"会話のお題をルーレットで決める","icon":"promo/fun_topics.png","href":"/FunTopics/ja/landing_page_ja.html"},
-    {"app":"FutariKotae","name":"ふたりの答え","line":"同じ質問に4択で答えて見せ合う","icon":"promo/futari_kotae.png","href":"/FutariKotae/ja/landing_page_ja.html"},
-    {"app":"FlagMemoryAwaAwaPon","name":"国旗クイズ あわあわポン","line":"4択クイズで世界の国旗を覚える","icon":"promo/flag_quiz_awa_pop.png","href":"/FlagMemoryAwaAwaPon/ja/landing_page_ja.html"},
-    {"app":"NumberPlaceHint","name":"ナンプレのヒント","line":"ナンプレを撮って次の一手を確認","icon":"promo/sudoku_hint.png","href":"/NumberPlaceHint/ja/landing_page_ja.html"},
-    {"app":"AwaAwaPon","name":"あわあわポン","line":"入れ替わったキャラを探す記憶ゲーム","icon":"promo/awa_pop.png","href":"/AwaAwaPon/ja/landing_page_ja.html"},
-    {"app":"MyDreams100","name":"やりたいこと100","line":"今年のやりたいことリスト、作りませんか？","icon":"promo/my_dreams_100.png","href":"/MyDreams100/ja/landing_page_ja.html","decemberLine":"来年のやりたいことリスト、作りませんか？"},
-    {"app":"NemuCue","name":"寝落ち防止","line":"仮眠の終わりをスマホの振動でお知らせ","icon":"promo/nemu_cue.png","href":"/NemuCue/ja/index.html"},
-    {"app":"GoodLuckMaker","name":"絶対幸せ日記","line":"今日できたことをひとこと日記に","icon":"promo/happy_daily_journal.png","href":"/GoodLuckMaker/ja/landing_page_ja.html"},
-    {"app":"MemoWinkAlbum","name":"まほうアルバム","line":"写真をタップするとハートが飛び出す","icon":"promo/memowink_album.png","href":"/MemoWinkAlbum/ja/landing_page_ja.html"},
-    {"app":"VersaMemo","name":"VersaMemo","line":"文章・写真・音声をひとつのメモに","icon":"promo/versamemo.png","href":"/VersaMemo/ja/"}
+    {"app":"FunTopics","name":"楽しい話題","line":"会話のお題をルーレットで決める","icon":"promo/fun_topics.png","href":"/FunTopics/ja/landing_page_ja.html","short":"会話のネタをルーレットで"},
+    {"app":"FutariKotae","name":"ふたりの答え","line":"同じ質問に4択で答えて見せ合う","icon":"promo/futari_kotae.png","href":"/FutariKotae/ja/landing_page_ja.html","short":"4択の答えを見せ合おう"},
+    {"app":"FlagMemoryAwaAwaPon","name":"国旗クイズ あわあわポン","line":"4択クイズで世界の国旗を覚える","icon":"promo/flag_quiz_awa_pop.png","href":"/FlagMemoryAwaAwaPon/ja/landing_page_ja.html","short":"国旗を4択で当てよう"},
+    {"app":"NumberPlaceHint","name":"ナンプレのヒント","line":"ナンプレを撮って次の一手を確認","icon":"promo/sudoku_hint.png","href":"/NumberPlaceHint/ja/landing_page_ja.html","short":"写真で次の一手がわかる"},
+    {"app":"AwaAwaPon","name":"あわあわポン","line":"入れ替わったキャラを探す記憶ゲーム","icon":"promo/awa_pop.png","href":"/AwaAwaPon/ja/landing_page_ja.html","short":"入れ替わったのは誰？"},
+    {"app":"MyDreams100","name":"やりたいこと100","line":"今年のやりたいことリスト、作りませんか？","icon":"promo/my_dreams_100.png","href":"/MyDreams100/ja/landing_page_ja.html","decemberLine":"来年のやりたいことリスト、作りませんか？","short":"今年は何をしたい？","decemberShort":"来年は何をしたい？"},
+    {"app":"NemuCue","name":"寝落ち防止","line":"仮眠の終わりをスマホの振動でお知らせ","icon":"promo/nemu_cue.png","href":"/NemuCue/ja/index.html","short":"仮眠の終わりを振動で通知"},
+    {"app":"GoodLuckMaker","name":"絶対幸せ日記","line":"今日できたことをひとこと日記に","icon":"promo/happy_daily_journal.png","href":"/GoodLuckMaker/ja/landing_page_ja.html","short":"今日の幸せを一行日記に"},
+    {"app":"MemoWinkAlbum","name":"まほうアルバム","line":"写真をタップするとハートが飛び出す","icon":"promo/memowink_album.png","href":"/MemoWinkAlbum/ja/landing_page_ja.html","short":"タップで写真にハートが飛ぶ"},
+    {"app":"VersaMemo","name":"VersaMemo","line":"文章・写真・音声をひとつのメモに","icon":"promo/versamemo.png","href":"/VersaMemo/ja/","short":"写真も音声も残せるメモ"}
   ]
   const link=document.querySelector('#promo a')
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -230,7 +231,7 @@ const showAppPromo=(()=>{
     document.addEventListener('visibilitychange',accountForVisibility)
   }
 
-  return function(first){
+  function question(first){
     accountForVisibility()
     if(first){
       current=Math.floor(Math.random()*apps.length)
@@ -239,20 +240,65 @@ const showAppPromo=(()=>{
       current=(current+1)%apps.length
     }
     elapsed=0
-    const app=apps[current]
-    const line=app.decemberLine && new Date().getMonth()===11 ? app.decemberLine : app.line
-    link.classList.remove('swap')
-    link.href=app.href
-    link.dataset.crossApp=app.app
-    link.setAttribute('aria-label','TakeKAppアプリ紹介。'+app.name+'。'+line+'　紹介ページを新しいタブで開く')
-    link.querySelector('img').src=app.icon
-    link.querySelector('strong').textContent=app.name
-    link.querySelector('.promo-description').textContent=line
-    if(!first){
-      void link.offsetWidth
-      link.classList.add('swap')
+    render(link,apps[current],!first)
+  }
+
+  function render(anchor,app,animate){
+    const key=anchor===feature?'short':'line'
+    const december=key==='short'?app.decemberShort:app.decemberLine
+    const line=december && new Date().getMonth()===11 ? december : app[key]
+    anchor.classList.remove('swap')
+    anchor.href=app.href
+    anchor.dataset.crossApp=app.app
+    anchor.setAttribute('aria-label','TakeKAppアプリ紹介。'+app.name+'。'+line+'　紹介ページを新しいタブで開く')
+    anchor.querySelector('img').src=app.icon
+    anchor.querySelector('strong').textContent=app.name
+    anchor.querySelector('.promo-description').textContent=line
+    if(animate){
+      void anchor.offsetWidth
+      anchor.classList.add('swap')
     }
   }
+
+  // Keep the link stable while it is being read, focused or pressed.
+  const feature=document.getElementById('result-promo')
+  const hover=matchMedia('(hover: hover)')
+  let active=false,visible=false,index=-1,timer
+  function paused(){
+    return !active||!visible||document.hidden||reduced.matches||
+      feature.matches(':focus-visible, :active')||(hover.matches&&feature.matches(':hover'))
+  }
+  function schedule(){
+    clearTimeout(timer)
+    if(paused())return
+    timer=setTimeout(()=>{
+      if(paused())return
+      index=(index+1)%apps.length
+      render(feature,apps[index],true)
+      schedule()
+    },10000)
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(entries=>{
+      visible=entries[entries.length-1].intersectionRatio>=.9
+      schedule()
+    },{threshold:.9}).observe(feature)
+  }else visible=true
+  document.addEventListener('visibilitychange',schedule)
+  reduced.addEventListener?.('change',schedule)
+  for(const event of ['focus','blur','pointerenter','pointerleave','pointerdown','pointerup','pointercancel']){
+    feature.addEventListener(event,schedule)
+  }
+  function setResults(open){
+    if(active===open)return
+    active=open
+    if(open){
+      index=current<0?Math.floor(Math.random()*apps.length):(current+1)%apps.length
+      render(feature,apps[index],false)
+    }
+    schedule()
+  }
+  return {question,setResults}
 })()
 
 function newRun(){
@@ -262,7 +308,7 @@ function newRun(){
   question()
 }
 function question(){
-  showAppPromo(at===0)
+  appPromo.question(at===0)
   effect('slide',.04)
   beginShow()
 }

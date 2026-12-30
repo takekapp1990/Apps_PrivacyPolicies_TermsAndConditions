@@ -1120,18 +1120,53 @@ button.option .speech:after{background:#137487}
 }
 
 
-footer a{color:inherit;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 .home-links .roster small{display:block;margin-top:4px}
 @supports(padding:max(0px)){body{padding-bottom:max(6px,env(safe-area-inset-bottom))}}
 
-/* Only the results screen links to the app collection. */
+/* Two separate links on the results screen. Only the featured app changes. */
+body:has(.result-body){padding-bottom:0}
 footer{display:none}
-main:has(.result-body) footer{display:flex;justify-content:center}
-footer .apps-link{
-  display:inline-flex;align-items:center;gap:6px;min-height:44px;
-  color:#c3dff3;font-size:13px;font-weight:600;text-underline-offset:4px;
+main:has(.result-body) footer{
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(85px,25vw,110px);
+  gap:8px;border-top:0;padding-block:8px 9px;
 }
-footer .apps-link:is(:hover,:focus-visible){color:#fff0b3}
+footer a{
+  display:flex;align-items:center;justify-content:center;min-width:0;height:58px;
+  border:1px solid #507694;border-radius:13px;background:#102e49;color:#ecf7ff;
+  text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+footer a:focus-visible{outline:3px solid #8ee2ea;outline-offset:2px}
+footer svg{color:#a1cde6;flex:none}
+footer .apps-link{flex-direction:column;gap:3px;background:#1c4567;line-height:1.3}
+.apps-link small{font:650 11px/1.25 Arial,sans-serif;color:#bbd9ef}
+.apps-link span{display:flex;align-items:center;gap:4px;font-weight:700;font-size:13px}
+#result-promo{gap:9px;padding:0 10px}
+#result-promo img{flex:none;border-radius:9px}
+#result-promo .promo-heading{gap:3px}
+@media(max-width:374px){
+  main:has(.result-body) footer{gap:6px}
+  #result-promo{gap:6px;padding:0 7px}
+  #result-promo img{width:32px;height:32px;border-radius:8px}
+  .apps-link span{font-size:12px}
+}
+@media(max-width:349px){
+  #result-promo .promo-copy strong{font-size:12px;letter-spacing:-.03em}
+  #result-promo .promo-description{font-size:11px;letter-spacing:-.025em}
+  #result-promo[data-cross-app="FlagMemoryAwaAwaPon"] strong{font-size:11.5px;letter-spacing:-.045em}
+}
+@media(hover:hover){footer a:hover{border-color:#9ddfe6;filter:brightness(1.08)}}
+@media(prefers-reduced-motion:no-preference){
+  #result-promo.swap>*{animation:promoEnter .24s ease-out both}
+}
+
+@media(max-height:775px){
+  main:has(.result-body) footer{padding-block:4px}
+  footer a{height:54px}
+  #screen:has(.result-body){padding-bottom:0}
+  .award{margin-top:12px;max-width:min(100%,clamp(264px,100svh - 392px,398px))}
+  .model-stats{padding-block:6px;margin-top:11px}
+  .share-bar{margin-top:13px}
+}
 
 /* App recommendations sit below the header, away from the answer buttons. */
 #promo{display:none}
@@ -1173,7 +1208,7 @@ text-align:left;text-decoration:none;-webkit-tap-highlight-color:transparent;tou
 @media(max-width:429px){
  #promo a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;row-gap:0;align-content:center}
  #promo img{grid-row:1/3}
- .promo-copy{display:contents}
+ #promo .promo-copy{display:contents}
  .promo-heading{grid-column:2/4;min-width:0}
  .promo-heading small{padding-inline:2px}
  #promo svg{grid-row:2;grid-column:3;height:15px}
