@@ -4,7 +4,7 @@
 
 - 日本語: `ja/landing_page_ja.html`
 - 英語: `en/landing_page_en.html`
-- 追加言語: `de/`（ドイツ語）、`es/`（スペイン語）、`it/`（イタリア語）、`ko/`（韓国語）、`pt/`（ポルトガル）、`pt_BR/`（ブラジル）、`zh/`（繁体字中国語）
+- 追加言語: `de/`（ドイツ語）、`es/`（スペイン語）、`it/`（イタリア語）、`ko/`（韓国語）、`pt/`（ポルトガル）、`pt_BR/`（ブラジル）、`zh/`（繁体字中国語）、`nl/`（オランダ語）、`pl/`（ポーランド語）、`sv/`（スウェーデン語）
 - 言語設定: `locales.json`、翻訳: `translations.json`
 - 共通デザイン: `landing.css`
 - 軽量実画面・花束アイコン・デザイン例・公式バッジ: `images/`
@@ -28,13 +28,19 @@ python3 MyDreams100/validate_landing.py
 python3 MyDreams100/validate_landing.py --app-source /Users/takekei0913/Develop/flutterWork/my_dreams_100
 ```
 
-英語HTMLをレイアウトの元として、次のコマンドで追加7言語を再生成し、全9ページのタイトル、言語切替、hreflang、構造化データ、CSSのキャッシュキーを更新します。
+英語HTMLをレイアウトの元として、次のコマンドで追加10言語を再生成し、全12ページのタイトル、言語切替、hreflang、構造化データ、CSSのキャッシュキーを更新します。
 
 ```sh
 python3 MyDreams100/build_localized_landing.py
 ```
 
-日本語・英語の本文はそれぞれのHTMLで編集します。追加7言語の本文・alt・説明文は `translations.json`、全言語の正式掲載名とタイトルの補足は `locales.json` で編集します。英語に新しい文を追加して翻訳がないと、生成処理は未翻訳箇所を示して停止します。CSSを変更した後も生成コマンドを実行してください。日本語見出し・引用を変えたら `fonts/README.txt` に従いフォントサブセットも更新してください。
+日本語・英語の本文はそれぞれのHTMLで編集します。追加10言語の本文・alt・説明文は `translations.json`、全言語の正式掲載名とタイトルの補足は `locales.json` で編集します。英語に新しい文を追加して翻訳がないと、生成処理は未翻訳箇所を示して停止します。CSSを変更した後も生成コマンドを実行してください。日本語見出し・引用を変えたら `fonts/README.txt` に従いフォントサブセットも更新してください。
+
+## オランダ語・ポーランド語・スウェーデン語（2026-12-31）
+
+3言語ともアプリの紹介ページと記事6本を相互にリンク。印刷用PDFのアプリ名とサイト名のリンク、トップのアプリ一覧、各国のストアバッジとSNS用の画像も用意。スクリーンショット、プライバシーポリシー、利用規約は英語版を使用。
+
+LPの言語切り替えとhreflangは全12地域に対応。アプリ本体の公開言語は別に管理する。3地域は現在、ストアでの掲載名が My Dreams 100: Bucket List のため、この名前を使用。アプリの対応を確認するまでは locales.json の app_language を false とし、MobileApplication の inLanguage から除外する。リリース後は掲載名の確認とあわせてこの指定を外し、再生成する。
 
 ## カードの記入例（2026-12-10）
 

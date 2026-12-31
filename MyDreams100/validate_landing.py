@@ -109,12 +109,18 @@ for locale in locales:
     assert sum('play.google.com/store/apps/details?id=com.mydreams100.takekapp1990.prod' in v for v in links) == 2
     assert 'mailto:takekapp1990+mydreams100@gmail.com' in links
     assert sum('id6751042472' in v for v in links) == 2
+    if lang not in ('ja','en'):
+        assert links.count(f"https://apps.apple.com/{locale['country']}/app/id6751042472") == 2
+        assert sum('play.google.com/' in v and v.endswith('&hl=' + locale['play']) for v in links) == 2
+    assert (ROOT / 'MyDreams100/images/ogp' / f'{lang}.jpg').is_file()
+    for article in (path.parent / 'columns').glob('*.html'):
+        assert canonical[0] in article.read_text(), f'{lang}: missing localized LP link on {article.name}'
     assert any('privacy_policy_' in v for v in links) and any('terms_and_conditions_' in v for v in links)
     assert '/js/app_store_analytics.js' in text and 'G-0VCS46ZTHC' in text
     assert len(page.scripts) == 1 and page.scripts[0]['@type'] == 'MobileApplication'
     assert page.scripts[0]['name'] == locale['store_name']
     assert page.scripts[0]['url'] == canonical[0]
-    assert page.scripts[0]['inLanguage'] == [loc['tag'] for loc in locales]
+    assert page.scripts[0]['inLanguage'] == [loc['tag'] for loc in locales if loc.get('app_language', True)]
     css_version = hashlib.sha256((ROOT / 'MyDreams100' / 'landing.css').read_bytes()).hexdigest()[:12]
     assert f'../landing.css?v={css_version}' in text, f'{lang}: stale CSS cache key'
     assert all(a.get('data-analytics-position') in {'hero', 'download'} for tag, a in elements if tag == 'a' and ('apps.apple.com/' in a.get('href', '') or 'play.google.com/' in a.get('href', '')))

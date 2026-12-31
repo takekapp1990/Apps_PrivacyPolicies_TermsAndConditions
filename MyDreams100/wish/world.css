@@ -50,7 +50,7 @@
 .international .bar button {line-height:1.25}
 .international .pitch .store-links a {display:block;max-width:100%}
 .international .pitch .store-links img {height:40px;width:auto}
-.international .pitch .store-links .badge-padded {height:58px;margin:-9px}
+.international .pitch .store-links .badge-padded {height:52px}
 .international .guide-text {max-width:740px;margin:0 auto 52px;font-size:17px;line-height:1.75}
 .international .guide-text h2 {font-size:clamp(21px,2.4vw,28px);margin:0 0 14px;line-height:1.3}
 .international .guide-text>h2 {margin-top:35px}

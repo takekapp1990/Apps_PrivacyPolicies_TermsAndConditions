@@ -173,6 +173,9 @@ const homePitches = {
         "es": "Apunta hasta 100 sueños y guarda una foto al cumplirlos.",
         "it": "Elenca fino a 100 sogni e salva una foto quando si avverano.",
         "ko": "이루고 싶은 일 100가지를 적고 이룬 순간을 사진으로 남겨요.",
+        "nl": "Zet je wensen op kaartjes en bewaar een foto als je er een afvinkt.",
+        "pl": "Zapisz marzenia na kartach i dodaj zdjęcie, gdy się spełnią.",
+        "sv": "Skriv upp det du vill göra och spara ett foto när du bockar av det.",
         "pt": "Liste até 100 sonhos e registre cada conquista com uma foto.",
         "pt_PT": "Liste até 100 sonhos e guarde uma fotografia de cada conquista.",
         "zh_TW": "寫下 100 個想做的事，用照片記錄實現的瞬間。"

@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parent
 LOCALES = json.loads((ROOT / 'locales.json').read_text())
 TRANSLATIONS = json.loads((ROOT / 'translations.json').read_text())
 BY_CODE = {loc['code']: loc for loc in LOCALES}
-TAGS = [loc['tag'] for loc in LOCALES]
+# A localized landing page can precede language support in the published app.
+APP_TAGS = [loc['tag'] for loc in LOCALES if loc.get('app_language', True)]
 
 
 def page_url(loc):
@@ -47,7 +48,7 @@ def wire_common(html, loc):
     html = re.sub(r'<details class="language-switcher">.*?</details>|<a class="language"[^>]*>.*?</a>', lambda _: language_menu(loc), html, flags=re.S)
     def schema(m):
         data = json.loads(m[1])
-        data.update(name=loc['store_name'], inLanguage=TAGS)
+        data.update(name=loc['store_name'], inLanguage=APP_TAGS)
         return '<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False)+'</script>'
     html = re.sub(r'<script type="application/ld\+json">(.*?)</script>', schema, html, flags=re.S)
     if loc['code'] in TRANSLATIONS:

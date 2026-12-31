@@ -435,6 +435,15 @@ const homeMedia = {
                 "terms": "https://takekapp.com/MyDreams100/ja/terms_and_conditions_ja.html",
                 "privacy": "https://takekapp.com/MyDreams100/ja/privacy_policy_ja.html"
             },
+            "nl": {
+                "ios": "https://apps.apple.com/nl/app/id6751042472"
+            },
+            "pl": {
+                "ios": "https://apps.apple.com/pl/app/id6751042472"
+            },
+            "sv": {
+                "ios": "https://apps.apple.com/se/app/id6751042472"
+            },
             "en": {
                 "android": "https://play.google.com/store/apps/details?id=com.mydreams100.takekapp1990.prod",
                 "ios": "https://apps.apple.com/us/app/my-dreams-100/id6751042472",

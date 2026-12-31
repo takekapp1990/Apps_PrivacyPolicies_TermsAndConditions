@@ -569,6 +569,24 @@ const appsData = [
                 lp: 'https://takekapp.com/MyDreams100/ko/landing_page_ko.html',
                 ios: 'https://apps.apple.com/kr/app/id6751042472'
             },
+            nl: {
+                title: 'My Dreams 100',
+                description: 'Zet je wensen op kaartjes en bewaar een foto als je er een afvinkt.',
+                lp: 'https://takekapp.com/MyDreams100/nl/landing_page_nl.html',
+                ios: 'https://apps.apple.com/nl/app/id6751042472'
+            },
+            pl: {
+                title: 'My Dreams 100',
+                description: 'Zapisz marzenia na kartach i dodaj zdjęcie, gdy się spełnią.',
+                lp: 'https://takekapp.com/MyDreams100/pl/landing_page_pl.html',
+                ios: 'https://apps.apple.com/pl/app/id6751042472'
+            },
+            sv: {
+                title: 'My Dreams 100',
+                description: 'Skriv upp det du vill göra och spara ett foto när du bockar av det.',
+                lp: 'https://takekapp.com/MyDreams100/sv/landing_page_sv.html',
+                ios: 'https://apps.apple.com/se/app/id6751042472'
+            },
             pt: {
                 title: 'My Dreams 100',
                 description: 'Guarde seus desejos em cartões de que goste e relembre pequenos passos e conquistas com fotos e notas.',

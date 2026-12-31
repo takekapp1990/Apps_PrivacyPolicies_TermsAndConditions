@@ -84,6 +84,36 @@
     "title_suffix": "좋아하는 카드에 하고 싶은 일을 기록하세요"
   },
   {
+    "code": "nl",
+    "tag": "nl",
+    "label": "Nederlands",
+    "short": "NL",
+    "og": "nl_NL",
+    "country": "nl",
+    "play": "nl",
+    "currency": "EUR",
+    "language": "Taal",
+    "name": "My Dreams 100",
+    "store_name": "My Dreams 100: Bucket List",
+    "title_suffix": "Maak je eigen bucketlist",
+    "app_language": false
+  },
+  {
+    "code": "pl",
+    "tag": "pl",
+    "label": "Polski",
+    "short": "PL",
+    "og": "pl_PL",
+    "country": "pl",
+    "play": "pl",
+    "currency": "PLN",
+    "language": "Język",
+    "name": "My Dreams 100",
+    "store_name": "My Dreams 100: Bucket List",
+    "title_suffix": "Twoja lista marzeń w telefonie",
+    "app_language": false
+  },
+  {
     "code": "pt",
     "tag": "pt-PT",
     "label": "Português (Portugal)",
@@ -110,6 +140,21 @@
     "name": "My Dreams 100",
     "store_name": "My Dreams 100: Sonhos",
     "title_suffix": "Uma lista de desejos com a sua cara"
+  },
+  {
+    "code": "sv",
+    "tag": "sv",
+    "label": "Svenska",
+    "short": "SV",
+    "og": "sv_SE",
+    "country": "se",
+    "play": "sv",
+    "currency": "SEK",
+    "language": "Språk",
+    "name": "My Dreams 100",
+    "store_name": "My Dreams 100: Bucket List",
+    "title_suffix": "Skapa din egen bucket list",
+    "app_language": false
   },
   {
     "code": "zh",

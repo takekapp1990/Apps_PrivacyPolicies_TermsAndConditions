@@ -1112,6 +1112,48 @@
       "access": "paid",
       "artwork_source": "assets/images/dream_cards/forest_journal/pressed-leaves.jpg",
       "artwork_source_sha256": "2974d88fc6def36ae07077c87020a252e114f2dec44b159566347454485f8f0a"
+    },
+    {
+      "asset": "badges/apple-nl.svg",
+      "source": "https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/nl-nl?size=250x83",
+      "sha256": "cfe2cffb05c5bd5112d46f175c3abfd5e4d1f70b104c8cd8ff4b55f97ad1838a",
+      "capture_type": "Official localized store badge; unchanged",
+      "sample_entries": false
+    },
+    {
+      "asset": "badges/google-nl.png",
+      "source": "https://play.google.com/intl/en_us/badges/static/images/badges/nl_badge_web_generic.png",
+      "sha256": "eee155542a2ce35619a7941837d72844beaa8ece34dbf90e958b057004c7e4de",
+      "capture_type": "Official localized store badge; unchanged",
+      "sample_entries": false
+    },
+    {
+      "asset": "badges/apple-pl.svg",
+      "source": "https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/pl-pl?size=250x83",
+      "sha256": "da8b2cc13afd456e9000a8d2d061eee9c505bd6c8e66de1b40c02c2570fb1442",
+      "capture_type": "Official localized store badge; unchanged",
+      "sample_entries": false
+    },
+    {
+      "asset": "badges/google-pl.png",
+      "source": "https://play.google.com/intl/en_us/badges/static/images/badges/pl_badge_web_generic.png",
+      "sha256": "1f9bdbc721ff7e50112b9657022150cd608b1cc4dd7782876ef885d823f1c420",
+      "capture_type": "Official localized store badge; unchanged",
+      "sample_entries": false
+    },
+    {
+      "asset": "badges/apple-sv.svg",
+      "source": "https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/sv-se?size=250x83",
+      "sha256": "eb249aaddc515873d683ea85d695896cfd7c54dbdce9b39679ed0e40f00e0158",
+      "capture_type": "Official localized store badge; unchanged",
+      "sample_entries": false
+    },
+    {
+      "asset": "badges/google-sv.png",
+      "source": "https://play.google.com/intl/en_us/badges/static/images/badges/sv_badge_web_generic.png",
+      "sha256": "acddbc72ae1dc165c78edb16bb93735272377a283fd628d7766e68f396b6e55d",
+      "capture_type": "Official localized store badge; unchanged",
+      "sample_entries": false
     }
   ],
   "screenshot_status": "Fresh Japanese and English native Simulator captures, delivered as proportional JPEG derivatives at 780px and 390px width. Native originals and capture.json remain untouched under output/raw. Actual app widgets use in-memory sample records; community is an offline fixture. No screenshot content was redrawn, removed or retouched. LP uses cropped CSS presentation windows.",
