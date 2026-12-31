@@ -6,6 +6,8 @@
   const review = get('#review');
   if (!article || !review) return;
 
+  const locale = get('#wish-locale');
+  const t = locale && JSON.parse(locale.textContent);
   const track = name => window.gtag?.('event', name);
   const number = n => String(n).padStart(paper.limit < 100 ? 2 : 3, '0');
   function el(tag, text = '', className = '') {
@@ -27,7 +29,7 @@
     for (const b of item.buttons || []) b.setAttribute('aria-pressed', on);
   }
   const chapters = [...document.querySelectorAll('.chapter')];
-  const groups = ['休日の過ごし方','旅・おでかけ','食べたいもの','趣味・ものづくり','友達・家族',
+  const groups = t?.groups || ['休日の過ごし方','旅・おでかけ','食べたいもの','趣味・ものづくり','友達・家族',
     '家・暮らし','学び・仕事','体を動かす','季節の楽しみ','これからの自分'];
   const selected = new Set();
   const check = get('#check');
@@ -37,7 +39,7 @@
   const issue = get('#issue');
   const zoomBox = get('.paperbox');
   const links = [...document.querySelectorAll('#template .plain-links a[download]')];
-  const themeName = key => get('#template [data-theme="' + key + '"]')?.textContent.trim() || 'ジャンル別';
+  const themeName = key => get('#template [data-theme="' + key + '"]')?.textContent.trim() || t?.genre || 'ジャンル別';
   let previousY = 0;
   let job = 0;
   let loading = false;
@@ -49,7 +51,7 @@
     if (!writing.hidden) countLines();
     else protectDraft();
     get('.floating').hidden = !selected.size;
-    get('#count').textContent = selected.size + '件のリスト';
+    get('#count').textContent = t ? t.mine + ' · ' + selected.size : selected.size + '件のリスト';
     document.body.classList.toggle('has-selection', !!selected.size);
   }
   function remove(item) {
@@ -63,7 +65,7 @@
       return;
     }
     if (selected.size >= 100) {
-      get('#count').textContent = '100件まで選べます';
+      get('#count').textContent = t ? '100 / 100' : '100件まで選べます';
       return;
     }
     selected.add(item);
@@ -152,7 +154,7 @@
     const amount = parseMemo().length;
     const remaining = 100 - selected.size;
     const tooMany = amount > remaining;
-    get('#line-count').textContent = tooMany
+    get('#line-count').textContent = t ? (tooMany ? '⚠ ' : '') + (amount + selected.size) + ' / 100' : tooMany
       ? 'あと' + remaining + '件まで。' + (amount-remaining) + '件減らしてください。'
       : amount+'件' + (selected.size ? '（選んだ分と合わせて'+(amount+selected.size)+'件）' : '');
     protectDraft();
@@ -185,7 +187,7 @@
 
   if (prompts) {
     // The numbers point to the original 100 public examples. No answers are logged.
-    const paths = [
+    const paths = t?.paths || [
       ['家で過ごしたい','家で何をしたい？',[
         ['時計を見ないで過ごす',[2,10,9,8]],['台所に立つ',[21,23,24,26]],['部屋の一角を変える',[51,52,53,55]]]],
       ['どこかへ出かけたい','玄関を出て、どこまで行こう？',[
@@ -212,7 +214,7 @@
             const choice = button(label, () => {
               for (const b of answers.children) b.setAttribute('aria-pressed', b === choice);
               for (const item of originals) item.buttons.length = 1;
-              const intro = el('p','＋でリストに追加できます。');
+              const intro = el('p',(t?.plus || '＋でリストに追加できます。'));
               const list = el('div','','examples');
               for (const id of ids) {
                 const item = originals[id-1];
@@ -250,8 +252,8 @@
   async function loadEditor() {
     if (composer) return;
     const [module, layout] = await Promise.all([
-      import('./print/composer.js?v=3'),
-      fetch('print/layouts.json?v=3').then(response => {
+      import('./print/composer.js?v=4'),
+      fetch(t ? '../../wish/layouts.json' : 'print/layouts.json?v=3').then(response => {
         if (!response.ok) throw Error('layouts');
         return response.json();
       })
@@ -282,8 +284,8 @@
   function browse() {
     job++;
     get('.editor').inert = false;
-    save.textContent = '記入済みPDFを保存 ↓';
-    saveImage.textContent = '画像で保存';
+    save.textContent = (t?.save || '記入済みPDFを保存 ↓');
+    saveImage.textContent = (t?.image || '画像で保存');
     for (const item of selected) {
       if (!item.toggle && !item.text.trim()) selected.delete(item);
     }
@@ -317,7 +319,7 @@
   check.onclick = async () => {
     if (loading || !selected.size) return;
     loading = true;
-    check.textContent = '用紙を準備中…';
+    check.textContent = (t?.preview || '用紙を準備中…');
     try {
       await loadEditor();
       if (!selected.size) return;
@@ -325,10 +327,10 @@
       openEditor();
     } catch {
       if (!review.hidden) browse();
-      get('#count').textContent = '用紙を読み込めません。再試行してください。';
+      get('#count').textContent = (t?.error || '用紙を読み込めません。再試行してください。');
     } finally {
       loading = false;
-      check.textContent = '用紙で確認する →';
+      check.textContent = (t?.preview || '用紙で確認する →');
     }
   };
   function back() {
@@ -368,10 +370,10 @@
     if (!text) return;
     try {
       await navigator.clipboard.writeText(text);
-      get('#copied').textContent = item ? '1件コピーしました。' : 'まとめてコピーしました。';
+      get('#copied').textContent = t ? t.copied : item ? '1件コピーしました。' : 'まとめてコピーしました。';
       track(item ? 'wish_card_copy' : 'wish_list_copy');
     } catch {
-      get('#copied').textContent = '選択した文章をコピーしてください。';
+      get('#copied').textContent = (t?.copy || '選択した文章をコピーしてください。');
       const manual = get('#manual');
       manual.hidden = false;
       manual.value = text;
@@ -409,7 +411,7 @@
   }
   function zoom(on) {
     zoomBox.classList.toggle('zoomed', on);
-    get('#zoom').textContent = on ? '全体' : '拡大';
+    get('#zoom').textContent = on ? (t?.fit || '全体') : (t?.zoom || '拡大');
     get('#zoom').setAttribute('aria-pressed', on);
     if (!on) return;
     const row = rows().find(r => r.page === currentPage && r.lines);
@@ -426,15 +428,15 @@
       const field = item.field;
       field.setAttribute('aria-invalid', !parts);
       field.parentElement.querySelector('p').textContent = parts ? ''
-        : !lines ? 'このジャンルは10件までです。別のジャンルか用紙を選んでください。'
-        : !text ? '言葉を入れるか、この行を外してください。'
-        : 'この欄には収まりません。短くするか、別の用紙を選んでください。';
+        : !lines ? (t?.max || 'このジャンルは10件までです。別のジャンルか用紙を選んでください。')
+        : !text ? (t?.empty || '言葉を入れるか、この行を外してください。')
+        : (t?.long || 'この欄には収まりません。短くするか、別の用紙を選んでください。');
     }
     save.disabled = saveImage.disabled = invalid.length > 0;
-    saveImage.textContent = paper.pages.length > 1 ? (currentPage+1)+'枚目を画像で保存' : '画像で保存';
+    saveImage.textContent = paper.pages.length > 1 ? (t ? t.image+' · '+(currentPage+1) : (currentPage+1)+'枚目を画像で保存') : (t?.image || '画像で保存');
     issue.hidden = !invalid.length;
     if (invalid.length) {
-      issue.textContent = invalid.length + '件の入力を確認する ↑';
+      issue.textContent = t ? t.check+' ('+invalid.length+') ↑' : invalid.length + '件の入力を確認する ↑';
       issue.onclick = () => invalid[0].item.field.focus();
     }
     for (const [i,control] of [...get('#pagebuttons').children].entries()) {
@@ -442,7 +444,7 @@
     }
     composer.draw(get('#page'), paper, draft, currentPage).catch(() => {
       get('#page').width = 0;
-      status.textContent = '見本を表示できません。用紙を選び直してください。';
+      status.textContent = (t?.error || '見本を表示できません。用紙を選び直してください。');
     });
   }
   function editRow({item, slot, page, lines}) {
@@ -455,8 +457,8 @@
     field.value = item.text;
     field.autocomplete = 'off';
     field.spellcheck = false;
-    field.placeholder = 'やりたいことを書く';
-    field.setAttribute('aria-label', label.textContent + 'のやりたいこと');
+    field.placeholder = (t?.write || 'やりたいことを書く');
+    field.setAttribute('aria-label', t ? t.mine+' '+label.textContent : label.textContent + 'のやりたいこと');
     const error = el('p');
     error.id = 'error' + item.id;
     field.setAttribute('aria-describedby',error.id);
@@ -482,18 +484,18 @@
       const next = [...selected][Math.min(slot, selected.size-1)];
       next.field.focus({preventScroll:true});
     },'omit');
-    omit.setAttribute('aria-label', label.textContent + 'を外す');
-    const single = button('コピー', async () => {
+    omit.setAttribute('aria-label', t ? t.remove+' '+label.textContent : label.textContent + 'を外す');
+    const single = button((t?.copy || 'コピー'), async () => {
       if (!item.text.trim()) return field.focus();
       await copy(item);
-      if (get('#manual').hidden) single.textContent = '済み';
+      if (get('#manual').hidden) single.textContent = (t?.copied || '済み');
     });
-    field.addEventListener('input', () => single.textContent = 'コピー');
-    single.setAttribute('aria-label', label.textContent + 'をコピー');
+    field.addEventListener('input', () => single.textContent = (t?.copy || 'コピー'));
+    single.setAttribute('aria-label', t ? t.copy+' '+label.textContent : label.textContent + 'をコピー');
     row.append(label,field,single,omit,error);
     if (!item.toggle && paper.kind === 'by-category') {
       const select = el('select');
-      select.setAttribute('aria-label',label.textContent + 'のジャンル');
+      select.setAttribute('aria-label',t ? t.genre+' '+label.textContent : label.textContent + 'のジャンル');
       groups.forEach((g,i) => select.add(new Option(g,i)));
       select.value = item.genre;
       select.onchange = () => {
@@ -540,8 +542,8 @@
     get('#amount').textContent = entries.length;
     get('#write').disabled = entries.length >= 100;
     get('#rule').textContent = grouped
-      ? '各ジャンルに10件まで入ります。自分で書いた行は下のメニューでジャンルを変更できます。'
-      : '追加した順に、上から入ります。';
+      ? (t?.topics || '各ジャンルに10件まで入ります。自分で書いた行は下のメニューでジャンルを変更できます。')
+      : (t ? '' : '追加した順に、上から入ります。');
     get('#label').textContent = themeName(paper.theme)+' ・ '+paper.link.dataset.size;
     get('#fields').replaceChildren();
     entries.forEach(editRow);
@@ -562,7 +564,7 @@
     controls.replaceChildren();
     if (paper.pages.length > 1) paper.pages.forEach((_,i) => {
       const b = button(i+1, () => {clearDownload(); currentPage = i; zoom(false); redraw();});
-      b.setAttribute('aria-label', (i+1)+'枚目を見る');
+      b.setAttribute('aria-label', t ? t.page+' '+(i+1) : (i+1)+'枚目を見る');
       controls.append(b);
     });
     redraw();
@@ -583,12 +585,12 @@
     const task = ++job;
     clearDownload();
     save.disabled = saveImage.disabled = true;
-    const format = asImage ? '画像' : 'PDF';
+    const format = asImage ? (t?.image || '画像') : 'PDF';
     const control = asImage ? saveImage : save;
     const original = control.textContent;
     const page = currentPage;
     get('.editor').inert = true;
-    control.textContent = format+'を作成中…';
+    control.textContent = t ? '…' : format+'を作成中…';
     try {
       const blob = asImage ? await composer.image(paper, draft, page)
         : new Blob([await composer.writePDF(paper, draft)], {type:'application/pdf'});
@@ -596,14 +598,14 @@
       downloadUrl = URL.createObjectURL(blob);
       const retry = get('#retry-save');
       retry.href = downloadUrl;
-      retry.download = '記入済み-' + paper.link.getAttribute('href').replace(/\.pdf$/, asImage ? '-'+(page+1)+'.png' : '.pdf');
-      retry.textContent = format+'をもう一度保存 ↓';
+      retry.download = (t ? 'my-' : '記入済み-') + paper.link.getAttribute('href').replace(/\.pdf$/, asImage ? '-'+(page+1)+'.png' : '.pdf');
+      retry.textContent = t ? t.retry+' ↓' : format+'をもう一度保存 ↓';
       retry.hidden = false;
       retry.click();
-      status.textContent = '記入済みの'+format+'を作成しました。';
+      status.textContent = t ? t.ready : '記入済みの'+format+'を作成しました。';
       paper.link.dispatchEvent(new Event(asImage ? 'wish-image-created' : 'wish-pdf-created'));
     } catch {
-      if (task === job) status.textContent = format+'を作成できませんでした。入力内容は残っています。通信状況を確認して再度お試しください。';
+      if (task === job) status.textContent = t ? t.error : format+'を作成できませんでした。入力内容は残っています。通信状況を確認して再度お試しください。';
     } finally {
       if (task === job) {
         get('.editor').inert = false;

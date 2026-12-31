@@ -1,0 +1,88 @@
+/* The same article in each language. Keep the menu accessible without JS. */
+.wish-language {position:relative;flex:none;font-size:14px}
+.wish-language summary {display:block;cursor:pointer;white-space:nowrap;color:#774239;padding:6px 4px}
+.wish-language summary::-webkit-details-marker {display:none}
+.wish-language>div {position:absolute;right:0;top:100%;z-index:12;min-width:224px;max-height:68vh;overflow:auto;border:1px solid #dcccbc;border-radius:10px;background:#fffdf8;box-shadow:0 10px 25px #5034211f;padding:5px}
+.mast .wish-language>div a {display:block;padding:6px 13px;color:#412e28;white-space:nowrap}
+.wish-language a:is(:hover,:focus-visible,[aria-current]) {background:#f4e8db;border-radius:6px}
+.wish-language [aria-current] {font-weight:bold}
+@media(max-width:580px){
+  .mast:has(.wish-language) {gap:8px;flex-wrap:nowrap}
+  .mast:has(.wish-language) nav {min-width:0;gap:8px;margin-left:auto}
+  .mast:has(.wish-language) .app-logo {flex:none;font-size:14px;gap:6px;letter-spacing:0;white-space:nowrap}
+  .mast:has(.wish-language) .app-logo img {width:29px}
+  .mast:has(.wish-language) nav>a:not(.app-jump) {display:none}
+  .mast:has(.wish-language) nav a.app-jump {min-width:0;font-size:12px;padding:6px 8px;white-space:normal;line-height:1.4;text-align:center}
+  .wish-language {font-size:13px}
+}
+@media(max-width:370px){.mast:has(.wish-language) nav>a.app-jump {display:none}}
+.international {--book:Georgia,"Times New Roman",serif;line-height:1.65}
+.international:lang(ko),.international:lang(zh) {--book:serif}
+.international:lang(ko) {word-break:keep-all}
+.international .wish-ui {letter-spacing:0;line-height:1.6}
+.international .wish-ui h1 {font-size:clamp(30px,3.8vw,48px);line-height:1.14;letter-spacing:-.012em;margin:10px 0 16px}
+.international .intro p:not(.eyebrow),.international .wish-ui .question {font-size:clamp(15px,1.45vw,17px);line-height:1.65}
+.international .intro p.eyebrow {letter-spacing:.03em}
+.international .paper-stack .card {font-size:clamp(13px,1.45vw,18px);line-height:1.4;padding:9% 14%;text-wrap:balance}
+.international .intro .choices a {max-width:100%;flex:0 1 auto}
+.international .chapter h3 {line-height:1.25;margin-bottom:12px}
+.international .wish-topics>div,.dream-lp #columns .wish-topics>div {gap:0 3%}
+.international .wish-topics strong,.dream-lp #columns .wish-topics strong {font-size:16px;font-weight:500;line-height:1.55}
+.dream-lp #columns .wish-topics {padding:40px 0 64px;margin:0}
+.dream-lp #columns .wish-topics h2 {margin-bottom:4px}
+.dream-lp #columns .read-first {margin-bottom:14px}
+.dream-lp #columns .wish-topics .read-first {border:none}
+.international .wish-topics a,.dream-lp #columns .wish-topics>div a {border-top:1px solid var(--rule);border-bottom:none}
+.international .row-count button {min-width:54px}
+.international #formats {flex-wrap:wrap}
+.international .pick-theme button,.international #designs button {white-space:normal;min-width:0;overflow-wrap:anywhere}
+.international .print-work img.first-paper {aspect-ratio:297/210}
+.international :is(.is-portrait,.is-pair) img.first-paper {aspect-ratio:210/297}
+.international .print-app a {white-space:normal}
+.international .wish-ui .index p {font-size:14px;line-height:1.6}
+.international .edit-row {grid-template-columns:28px minmax(0,1fr) auto 24px}
+.international .edit-row button:not(.omit) {max-width:78px}
+.international .edit-row textarea {width:100%;line-height:1.4}
+.international .edit-row select {min-width:0}
+.international .buttons {grid-template-columns:1fr 1fr}
+.international .buttons button {white-space:normal;line-height:1.3;min-width:0}
+.international .bar span {flex-shrink:0}
+.international .bar button {line-height:1.25}
+.international .pitch .store-links a {display:block;max-width:100%}
+.international .pitch .store-links img {height:40px;width:auto}
+.international .pitch .store-links .badge-padded {height:58px;margin:-9px}
+.international .guide-text {max-width:740px;margin:0 auto 52px;font-size:17px;line-height:1.75}
+.international .guide-text h2 {font-size:clamp(21px,2.4vw,28px);margin:0 0 14px;line-height:1.3}
+.international .guide-text>h2 {margin-top:35px}
+.international .guide-text i {font:italic 21px Georgia;color:var(--wine);margin-right:14px}
+.international .guide-text ul {padding-left:22px;margin:8px 0}
+.international .guide-text li {margin-top:8px}
+@media(max-width:960px){
+  .international .wish-ui .intro {grid-template-columns:1.55fr 1fr}
+  .international #formats {gap:13px}
+  .international .buttons button {font-size:13px}
+}
+@media(max-width:740px){
+  .international .wish-ui h1 {font-size:clamp(26px,7.65vw,36px);line-height:1.22}
+  .international .intro .choices {display:flex;flex-wrap:wrap}
+  .international .intro .choices a {flex:auto;font-size:14px;padding:12px}
+  .international .start-tools {gap:0 16px}
+  .international .write-link {padding:5px 0;font-size:14px}
+  .international .bar button {font-size:14px;padding:11px 14px}
+  .international .buttons button {font-size:14px;padding:8px 6px}
+  .international .print-desk .formats button {white-space:normal;font-size:14px;line-height:1.4}
+  .international .pick-theme button {font-size:13px}
+  .international .wish-ui .index label {max-width:38%}
+  .international .wish-ui #genre {min-width:0}
+  .international .examples .pick-idea {font-size:15px}
+  .international .edit-tools {gap:10px}
+  .international #formats {gap:6px}
+  .international .end {gap:12px}
+  .international .pitch .bound {grid-template-columns:minmax(0,1fr)}
+  .international .bar span {font-size:13px}
+}
+@media(max-width:360px) {
+  .international .bar button {font-size:13px}
+  .international .pick-theme img,.international .pick-theme i {width:24px}
+  .international .buttons button {font-size:13px}
+}

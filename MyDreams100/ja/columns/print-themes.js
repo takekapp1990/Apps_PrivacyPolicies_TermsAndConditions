@@ -32,6 +32,8 @@
 
   const root = document.querySelector('.print-desk');
   if (!root) return;
+  const locale = document.querySelector('#wish-locale');
+  const t = locale && JSON.parse(locale.textContent);
   const get = sel => root.querySelector(sel);
   const formats = [...root.querySelectorAll('[data-layout]')];
   const themes = [...root.querySelectorAll('[data-theme]')];
@@ -44,7 +46,7 @@
   function imageLink() {
     const {format,style} = current.dataset;
     picture.href = 'print/' + format + '-' + style + '-' + (pages.value || 1) + '.jpg';
-    picture.setAttribute('aria-label',current.textContent + 'の' + (pages.value || 1) + '枚目を画像で保存');
+    picture.setAttribute('aria-label',t ? t.image+' · '+current.textContent+' · '+(pages.value || 1) : current.textContent + 'の' + (pages.value || 1) + '枚目を画像で保存');
   }
   picture?.addEventListener('click', () => report('wish_image_download', current));
   pages?.addEventListener('change', imageLink);
@@ -64,17 +66,17 @@
       counts.forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.limit) === limit));
     }
     get('.pick-theme').hidden = genre;
-    get('.print-label').textContent = genre ? '10の質問から考える' : '絵柄を選ぶ';
+    get('.print-label').textContent = t ? (genre ? t.genre : t.design) : genre ? '10の質問から考える' : '絵柄を選ぶ';
     const target = current.getAttribute('href');
     get('.print-view').classList.toggle('is-pair', genre);
     get('.print-view').classList.toggle('is-portrait', list && limit < 100);
     get('.print-view').href = target;
-    get('.print-view').setAttribute('aria-label', current.textContent + 'のPDFを別のタブで見る');
+    get('.print-view').setAttribute('aria-label', t ? t.view+' · '+current.textContent : current.textContent + 'のPDFを別のタブで見る');
     get('.first-paper').src = current.dataset.thumb;
     get('.second-paper').hidden = !genre;
     get('.save-pdf').href = target;
     get('.save-pdf small').textContent = current.dataset.size;
-    get('.save-pdf').setAttribute('aria-label', current.textContent + 'のPDFを保存');
+    get('.save-pdf').setAttribute('aria-label', t ? t.blank+' · '+current.textContent : current.textContent + 'のPDFを保存');
     get('.print-help').textContent = current.dataset.copy;
     get('.print-caption span').textContent = current.textContent;
     get('.open-paper').href = target;
@@ -82,7 +84,7 @@
       const total = genre ? 2 : list ? 1 : 4;
       pages.hidden = total === 1;
       pages.replaceChildren();
-      for (let i=1; i<=total; i++) pages.add(new Option(i+'枚目',i));
+      for (let i=1; i<=total; i++) pages.add(new Option(t ? t.page+' '+i : i+'枚目',i));
       imageLink();
     }
   }

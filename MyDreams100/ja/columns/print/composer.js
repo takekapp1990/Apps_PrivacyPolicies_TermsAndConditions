@@ -5,9 +5,38 @@ const size = p => portrait(p) ? [210,297] : [297,210];
 const resolution=15;
 const measure=document.createElement('canvas').getContext('2d');
 const jpFont=pt=>'500 '+(pt*resolution*25.4/72)+'px "Hiragino Sans","Yu Gothic",sans-serif';
+// A single ruled cell can hold two compact lines when needed.
+// Try a single line first. For two lines prefer a word boundary.
+function twoLines(text,lines) {
+  const [x,base,width]=lines[0], w=Math.floor((width-.8)*resolution);
+  const part=(phrase,pt,y)=>({x:x+.25,y:y-5,w,phrase,pt});
+  for(let pt=9.5;pt>=7.5;pt-=.25) {
+    measure.font=jpFont(pt);
+    if(measure.measureText(text).width<=w)return [part(text,pt,base)];
+  }
+  const chars=splitter?Array.from(splitter.segment(text),v=>v.segment):Array.from(text);
+  const breaks=[];
+  for(let i=1;i<chars.length;i++){
+    if(/[（「『【]/.test(chars[i-1])||/[、。！？」』）】,.!?]/.test(chars[i]))continue;
+    if(/\s/.test(chars[i])||/[ぁ-ヿ一-鿿]/.test(chars[i])||chars[i-1]==='-')breaks.push(i);
+  }
+  const middle=chars.length/2;
+  breaks.sort((a,b)=>Math.abs(a-middle)-Math.abs(b-middle));
+  for(let pt=8;pt>=7;pt-=.25){
+    measure.font=jpFont(pt);
+    const room=w*(pt===7?1.11:1);
+    for(const i of breaks){
+      const first=chars.slice(0,i).join('').trim(),second=chars.slice(i).join('').trim();
+      if(first && second && measure.measureText(first).width<=room && measure.measureText(second).width<=room)
+        return [part(first,pt,base-2.45),part(second,pt,base+.49)];
+    }
+  }
+  return null;
+}
 const splitter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ja',{granularity:'grapheme'}):null;
 export function lettering(row){
   if(!row.text || row.text.length>240)return null;
+  if(row.lines.length===1)return twoLines(row.text,row.lines);
   const chars=splitter?Array.from(splitter.segment(row.text),v=>v.segment):Array.from(row.text);
   // Try one line at a comfortable size before starting another line.
   for(let limit=1;limit<=row.lines.length;limit++){
@@ -22,6 +51,9 @@ export function lettering(row){
         const available=w*(pt===7.25?1.15:1);
         while(i<chars.length && measure.measureText(chars.slice(start,i+1).join('')).width<=available)i++;
         if(i<chars.length && limit>1){
+          // Prefer a space for words on narrow cut-out cards.
+          const space=chars.lastIndexOf(' ',i);
+          if(space>start+2 && row.lines.length===3 && space>=i-10 && i<chars.length-1)i=space+1;
           // Prefer a pause, then a particle. Do not strand one character on the next line.
           if(chars.length-i===1 && i-start>4)i-=2;
           for(let k=i;k>=Math.max(start+4,i-3);k--){
