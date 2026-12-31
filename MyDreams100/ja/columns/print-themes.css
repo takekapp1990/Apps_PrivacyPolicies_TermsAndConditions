@@ -1,0 +1,56 @@
+.print-desk{margin-top:54px;padding-top:36px;border-top:1px solid var(--rule)}
+.print-desk h2{margin:6px 0 23px}
+.print-desk .formats{display:flex;border-bottom:1px solid var(--rule);gap:32px}
+.print-desk .formats button{padding:6px 0 11px;min-height:44px;color:var(--sepia);font-weight:600;border-bottom:3px solid transparent}
+.print-desk .formats button[aria-pressed=true]{color:var(--wine);border-color:currentColor}
+.print-desk .formats small{font-size:.78rem;font-weight:400;margin-left:.6em}
+.print-work{display:grid;grid-template-columns:1.29fr 1fr;gap:5%;margin:26px 0 0;align-items:center}
+.print-view{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1.32;gap:1%;padding:5%;background:#ede4d6;border-radius:10px}
+.print-view img{width:100%;box-shadow:1px 3px 14px #5b341928;transform:rotate(-1.5deg)}
+.print-view.is-pair img{width:49%}
+.print-view.is-pair img+img{transform:rotate(1.5deg)}
+.print-view:is(:hover,:focus-visible) img{transform:none}
+.pick-theme{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.column .pick-theme button{display:flex;align-items:center;text-align:left;font-size:.89rem;font-weight:500;border:1px solid var(--rule);border-radius:8px;background:#fffaf3;gap:9px;padding:7px 9px;line-height:1.35;min-height:52px}
+.column .pick-theme button[aria-pressed=true]{border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine);background:#fff;color:var(--wine);font-weight:700}
+.pick-theme img,.pick-theme i{width:46px;height:36px;border:1px solid #583b2621;border-radius:5px;object-fit:cover;object-position:right center;flex:none}
+.pick-theme i{background:repeating-linear-gradient(white 0 7px,#c9c8c6 7px 8px)}
+.print-help{font-size:.94rem;line-height:1.85;margin:15px 0;color:var(--sepia);min-height:3.7em}
+.column a.save-pdf{display:flex;align-items:center;justify-content:center;gap:14px;background:var(--wine);color:#fffdf8;font-weight:600;border-radius:30px;font-size:.97rem;padding:12px 16px;line-height:1.5}
+.save-pdf small{font-size:.83rem;font-weight:400}
+.print-caption{margin:8px 0 0;font-size:.78rem;color:var(--sepia);text-align:center;line-height:1.7}
+.print-desk h3{font-size:1.15rem;line-height:1.6;margin:0 0 14px;font-weight:600}
+.print-aside{margin-top:21px;color:var(--sepia);font-size:.85rem;line-height:1.85}
+.column .open-paper,.print-aside a,.plain-links a{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+.plain-links a{display:inline-block;padding:0 14px 5px 0}
+@media (max-width:1040px){
+ .print-work{grid-template-columns:1fr 1fr;gap:3%}
+ .column .pick-theme button{font-size:.8rem;gap:6px;padding:5px 6px}
+ .pick-theme img,.pick-theme i{width:34px}
+}
+@media(max-width:860px){
+ .print-work{grid-template-columns:1fr;gap:19px;margin-top:16px}
+ .print-view{max-width:520px;margin:auto;aspect-ratio:1.46;padding:3% 6%}
+ .print-options-wrap{width:min(100%,520px);margin:auto}
+ .print-desk .formats{justify-content:space-between;gap:0}
+ .print-desk .formats button{flex:1}
+ .print-aside{max-width:520px;margin-inline:auto}
+}
+@media(max-width:600px){
+ .print-desk{padding-top:18px;margin-top:28px}
+ .print-desk h2{font-size:clamp(1.12rem,5.55vw,1.47rem);margin:3px 0 12px}
+ .print-desk .formats button{font-size:clamp(.78rem,3.6vw,.93rem);white-space:nowrap;padding:5px 0 8px}
+ .print-desk .formats small{display:block;margin:0;font-size:.73rem}
+ .print-work{gap:12px}
+ .print-desk h3{font-size:1rem;margin-bottom:8px}
+ .pick-theme{gap:6px}
+ .column .pick-theme button{min-height:44px;font-size:clamp(.72rem,3.35vw,.89rem);padding:5px 6px;gap:5px}
+ .pick-theme img,.pick-theme i{height:31px;width:clamp(28px,8.8vw,40px)}
+ .print-help{font-size:.83rem;min-height:0;margin:9px 0 12px;line-height:1.74}
+ .column a.save-pdf{padding:12px 8px;font-size:.9rem;gap:8px}
+ .save-pdf small{font-size:.76rem}
+ .print-aside{font-size:.79rem;margin-top:14px}
+ .print-caption{font-size:.73rem}
+}
+.print-app{margin:12px 0 0;text-align:center;color:var(--sepia);font-size:.82rem;line-height:1.75}
+.column .print-app a{color:var(--olive);font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
