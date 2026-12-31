@@ -8,6 +8,8 @@
   text-decoration:underline;text-decoration-color:#bb9384;text-decoration-thickness:1px;
 }
 .dream-lp a.read-first{padding:8px 0}
+.dream-lp .reading-links{display:flex;flex-wrap:wrap;gap:0 20px}
+@media(max-width:740px){.dream-lp .reading-links{justify-content:center;gap:0 14px}.dream-lp .reading-links a{font-size:clamp(.73rem,3.38vw,.87rem)}}
 .reading-hub{padding-block:72px}
 @media(min-width:365px){html[lang=ja] .dream-lp .hero .lead br{display:block}}
 html[lang=ja] .dream-lp #read-title,.column h1,.column h2{

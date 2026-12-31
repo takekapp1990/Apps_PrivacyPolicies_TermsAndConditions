@@ -1,319 +1,424 @@
-// The draft exists only in this tab. Never send wishes or selections to analytics.
+// Only the public template files are fetched. Draft text stays in this document.
 (() => {
   'use strict';
-  const get = s => document.querySelector(s);
-  const dialog = get('dialog');
-  if (!dialog?.showModal) return;
-  const deck = get('.deck');
-  const home = get('.home');
-  const tray = get('.tray');
-  const grid = get('.mine-grid');
-  const strip = get('.strip');
-  const suggestions = get('#suggestions');
-  const genre = get('#suggestions select');
-  const row = get('.suggestion-list');
-  const more = get('.more');
-  let editing;
-  const draft = new Set();
-  const groups = Array.from(document.querySelectorAll('.group'));
-  const menu = get('.navigator select');
-  const segmenter = typeof Intl.Segmenter === 'function'
-    ? new Intl.Segmenter('ja', {granularity: 'grapheme'}) : null;
-  const length = text => Array.from(segmenter ? segmenter.segment(text) : text).length;
-  const manual = get('.manual');
-  const feedback = get('.feedback');
-  const prompt = get('.how').textContent;
-  const step = 'カードをタップして一枚コピー。アプリの「やりたいことを追加」に貼り付けて、写真やメモを残せます。';
-  const track = event => window.gtag?.('event', event);
-  const button = (cls, text, action) => {
-    const node = document.createElement('button');
-    node.type = 'button';
-    node.className = cls;
+  const get = selector => document.querySelector(selector);
+  const article = get('#article');
+  const review = get('#review');
+  if (!article || !review) return;
+
+  const track = name => window.gtag?.('event', name);
+  const number = n => String(n).padStart(3, '0');
+  function el(tag, text = '', className = '') {
+    const node = document.createElement(tag);
+    node.className = className;
     node.textContent = text;
+    return node;
+  }
+  function button(text, action, className) {
+    const node = el('button', text, className);
+    node.type = 'button';
     node.addEventListener('click', action);
     return node;
-  };
-
-  // Keep all 100 examples in the source, including links to individual categories.
-  let current = 0;
-  function show(index, scroll = false) {
-    current = (index + groups.length) % groups.length;
-    groups.forEach((s, i) => s.hidden = i !== current);
-    menu.selectedIndex = current;
-    const next = (current + 1) % groups.length;
-    get('.advance').textContent = menu.options[next].text.trim().slice(2).trim() + 'へ →';
-    if (scroll) {
-      menu.focus({preventScroll: true});
-      get('#categories').scrollIntoView({block: 'start'});
-    }
-  }
-  function fromHash() {
-    const index = groups.findIndex(s => '#' + s.id === location.hash);
-    if (index >= 0) show(index, true);
-  }
-  menu.addEventListener('change', () => show(menu.selectedIndex));
-  get('.prev').addEventListener('click', () => show(current - 1));
-  get('.next').addEventListener('click', () => show(current + 1));
-  get('.advance').addEventListener('click', () => show(current + 1, true));
-  window.addEventListener('hashchange', fromHash);
-
-  function resetFeedback() {
-    feedback.textContent = '';
-    manual.hidden = true;
-    manual.querySelector('textarea').value = '';
-  }
-  function reveal(destination) {
-    if (dialog.open) {
-      dialog.scrollTop = destination.offsetTop - get('.deck-head').offsetHeight - 12;
-    } else {
-      destination.scrollIntoView({block:'nearest'});
-    }
-  }
-  function openDeck() {
-    if (dialog.open) return;
-    genre.selectedIndex = current;
-    dialog.append(deck);
-    dialog.showModal();
-    dialog.scrollTop = 0;
-    track('wish_cards_open');
-  }
-  function finishEdit(focus = false) {
-    if (!editing) return;
-    const {tile, cover, field, counter, controls} = editing;
-    editing = null;
-    tile.classList.remove('editing');
-    field.hidden = counter.hidden = controls.hidden = get('.all').hidden = true;
-    cover.hidden = false;
-    if (focus) cover.focus({preventScroll:true});
-  }
-  function edit(entry) {
-    openDeck();
-    finishEdit();
-    setMore(false);
-    resetFeedback();
-    editing = entry;
-    entry.tile.classList.add('editing');
-    entry.cover.hidden = true;
-    entry.field.hidden = entry.counter.hidden = entry.controls.hidden = false;
-    get('.all').hidden = draft.size < 2;
-    entry.field.focus({preventScroll:true});
-    entry.tile.scrollIntoView({block:'nearest'});
-  }
-  function refreshSuggestions() {
-    if (suggestions.hidden) return;
-    const group = groups[genre.selectedIndex];
-    const before = row.scrollLeft;
-    row.replaceChildren();
-    for (const source of group.querySelectorAll('.toggle')) {
-      const choice = button('suggestion ' + source.parentNode.className, '', () => {
-        if (source.getAttribute('aria-pressed') === 'true') return;
-        source.click();
-      });
-      const text = document.createElement('span');
-      text.textContent = source.querySelector('.idea').textContent;
-      choice.append(text);
-      choice.disabled = source.getAttribute('aria-pressed') === 'true';
-      choice.setAttribute('aria-label', text.textContent + (choice.disabled ? '（追加済み）' : 'を追加'));
-      row.append(choice);
-    }
-    row.scrollLeft = before;
-  }
-  function setMore(visible) {
-    suggestions.hidden = !visible;
-    more.setAttribute('aria-expanded', String(visible));
-    more.textContent = visible ? '例を閉じる ↑' : '＋ 例から選ぶ';
-    if (visible) {
-      refreshSuggestions();
-      suggestions.scrollIntoView({block:'nearest'});
-    }
-  }
-  more.addEventListener('click', () => {
-    openDeck();
-    finishEdit();
-    setMore(suggestions.hidden);
-  });
-  genre.addEventListener('change', () => {
-    row.scrollLeft = 0;
-    refreshSuggestions();
-  });
-  function update() {
-    const count = draft.size;
-    get('.empty').hidden = !!count;
-    get('.filled').hidden = !count;
-    tray.hidden = !count;
-    grid.classList.toggle('single', count === 1);
-    for (const el of document.querySelectorAll('.count')) el.textContent = count + '枚';
-    get('.how').textContent = count ? step : prompt;
-    get('.live').textContent = 'わたしのカードは' + count + '枚です';
-    let n = 0;
-    for (const e of draft) e.number.textContent = 'No. ' + String(++n).padStart(2, '0');
-    refreshSuggestions();
-    resetFeedback();
   }
 
-  async function copy(entry) {
-    resetFeedback();
-    const text = entry ? entry.field.value.trim()
-      : Array.from(draft, d => d.field.value.trim()).filter(Boolean).join('\n');
-    if (!text) {
-      feedback.textContent = 'カードにやりたいことを書いてください。';
-      edit(entry || draft.values().next().value);
+  const groups = [...document.querySelectorAll('.chapter')];
+  const selected = new Set();
+  const check = get('#check');
+  const save = get('#save');
+  const status = get('#status');
+  const issue = get('#issue');
+  const zoomBox = get('.paperbox');
+  const links = [...document.querySelectorAll('#template .plain-links a[download]')];
+  const themeName = key => get('#template [data-theme="' + key + '"]')?.textContent.trim() || 'ジャンル別';
+  let previousY = 0;
+  let job = 0;
+  let loading = false;
+  let lastTheme = 'flowers';
+  let nextId = 0;
+  let paper, papers, composer, currentPage, lastBlank, downloadUrl;
+
+  function reflect() {
+    get('.floating').hidden = !selected.size;
+    get('#count').textContent = selected.size + '件を選択中';
+    document.body.classList.toggle('has-selection', !!selected.size);
+  }
+  function remove(item) {
+    selected.delete(item);
+    item.toggle?.setAttribute('aria-pressed', 'false');
+    reflect();
+  }
+  function pick(item) {
+    if (selected.has(item)) {
+      remove(item);
       return;
     }
-    try {
-      await navigator.clipboard.writeText(text);
-      feedback.textContent = entry || draft.size === 1
-        ? '一枚コピーしました。アプリの「やりたいことを追加」に貼り付けられます。'
-        : 'まとめてコピーしました。メモなどに貼り付けて、手元に残せます。';
-      track(entry ? 'wish_card_copy' : 'wish_list_copy');
-    } catch {
-      manual.hidden = false;
-      const area = manual.querySelector('textarea');
-      area.value = text;
-      area.focus({preventScroll:true});
-      area.select();
+    if (selected.size >= 100) {
+      get('#count').textContent = '100件まで選べます';
+      return;
     }
-    reveal(get('.handoff'));
-  }
-  function remove(entry) {
-    const {tile, mini, source} = entry;
-    const next = tile.nextElementSibling || tile.previousElementSibling;
-    finishEdit();
-    draft.delete(entry);
-    if (source) source.setAttribute('aria-pressed','false');
-    tile.remove();
-    mini.remove();
-    update();
-    if (!draft.size && dialog.open) dialog.close();
-    else (next?.querySelector('.view-card') || source || get('.empty .new-card')).focus({preventScroll:true});
-  }
-
-  function add(value, style, source) {
-    const tile = document.createElement('div');
-    tile.className = 'entry';
-    const face = document.createElement('div');
-    face.className = 'face ' + style;
-    const field = document.createElement('textarea');
-    field.rows = 3;
-    field.autocomplete = 'off';
-    field.spellcheck = false;
-    field.value = value;
-    field.placeholder = 'やりたいことを書く';
-    const counter = document.createElement('span');
-    counter.className = 'limit';
-    const mini = button('mini ' + style, value, () => edit(entry));
-    const miniText = document.createElement('span');
-    mini.replaceChildren(miniText);
-    const cover = button('view-card','',() => edit(entry));
-    const number = document.createElement('span');
-    number.className = 'num';
-    const label = document.createElement('span');
-    label.className = 'card-title';
-    cover.append(number,label);
-    const controls = document.createElement('div');
-    const entry = {field, tile, mini, source, cover, number, counter, controls};
-    const removeBtn = button('remove', '外す', () => remove(entry));
-    const copyBtn = button('copy', '一枚コピー', () => copy(entry));
-    const done = button('done','完了',() => finishEdit(true));
-    controls.className = 'card-controls';
-    controls.append(removeBtn, copyBtn, done);
-    field.hidden = controls.hidden = counter.hidden = true;
-    function reflect() {
-      const text = field.value.trim() || 'やりたいことを書く';
-      const size = length(field.value);
-      counter.textContent = size + ' / 40';
-      face.classList.toggle('long', size > 28);
-      face.classList.toggle('over', size > 40);
-      field.setAttribute('aria-invalid', String(size > 40));
-      field.setAttribute('aria-label', 'カードを編集　' + (value || '自分で書く'));
-      copyBtn.disabled = size > 40 || !field.value.trim();
-      removeBtn.setAttribute('aria-label', text + 'を外す');
-      if (source && text === value) {
-        label.replaceChildren(...source.querySelector('.idea').cloneNode(true).childNodes);
-      } else label.textContent = text;
-      cover.setAttribute('aria-label', text + 'を編集');
-      miniText.textContent = text;
-      mini.setAttribute('aria-label', text + 'を編集');
-      resetFeedback();
-      if (size > 40) feedback.textContent = 'アプリのカードに貼るには40文字以内にしてください。';
-    }
-    field.addEventListener('input', reflect);
-    field.addEventListener('focus', () => {
-      requestAnimationFrame(() => field.scrollIntoView({block:'nearest'}));
-    });
-    field.addEventListener('blur', () => {
-      field.scrollTop = 0;
-      if (field.value.trim() !== value) track('wish_card_edit');
-    });
-    field.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !event.isComposing) {
-        event.preventDefault();
-        finishEdit(true);
-      }
-    });
+    selected.add(item);
+    item.toggle.setAttribute('aria-pressed', 'true');
     reflect();
-    face.append(cover,field,counter);
-    tile.append(face,controls);
-    draft.add(entry);
-    grid.append(tile);
-    strip.insertBefore(mini, get('.strip .new-card'));
-    if (source) source.setAttribute('aria-pressed','true');
-    update();
-    grid.scrollTop = grid.scrollHeight;
-    strip.scrollLeft = strip.scrollWidth;
-    if (!source) edit(entry);
-    else {
-      finishEdit();
-      openDeck();
-      if (suggestions.hidden) tile.scrollIntoView({block:'nearest'});
-      else {
-        const index = [...groups[genre.selectedIndex].querySelectorAll('.toggle')].indexOf(source);
-        const next = [...row.children].slice(index+1).find(b=>!b.disabled) || row.querySelector(':enabled') || genre;
-        next.focus({preventScroll:true});
-        next.scrollIntoView({block:'nearest',inline:'nearest'});
-      }
-    }
     track('wish_card_add');
   }
-  document.querySelectorAll('.group li').forEach(item => {
-    const value = item.querySelector('.idea').textContent;
-    const toggle = button('toggle','',() => {
-      const existing = Array.from(draft).find(d => d.source === toggle);
-      if (existing) edit(existing);
-      else add(value,item.className,toggle);
+  groups.forEach((group, genre) => {
+    for (const li of group.querySelectorAll('.examples li')) {
+      const original = li.querySelector('.example').textContent;
+      const item = {id: nextId++, genre, text: original};
+      const toggle = button('', () => pick(item), 'pick-idea');
+      item.toggle = toggle;
+      toggle.setAttribute('aria-pressed', 'false');
+      const mark = el('i');
+      mark.setAttribute('aria-hidden', 'true');
+      toggle.append(...li.childNodes, mark);
+      li.classList.add('interactive');
+      li.append(toggle);
+    }
+  });
+  get('.index').hidden = false;
+  get('#genre').onchange = event => {
+    const group = document.getElementById(event.target.value);
+    if (group) {
+      group.focus({preventScroll: true});
+      group.scrollIntoView();
+    }
+    event.target.value = '';
+  };
+
+  async function loadEditor() {
+    if (composer) return;
+    const [module, layout] = await Promise.all([
+      import('./print/composer.js'),
+      fetch('print/layouts.json').then(response => {
+        if (!response.ok) throw Error('layouts');
+        return response.json();
+      })
+    ]);
+    papers = links.map(link => {
+      const {format: kind, style: theme} = link.dataset;
+      const stem = kind + '-' + theme;
+      const pages = layout[stem];
+      if (pages?.flat().length !== 100) throw Error('template');
+      return {link, kind, theme, stem, pages};
     });
-    toggle.setAttribute('aria-pressed','false');
-    toggle.setAttribute('aria-haspopup','dialog');
-    toggle.append(...item.childNodes);
-    item.append(toggle);
+    composer = module;
+  }
+
+  function clearDownload() {
+    const retry = get('#retry-save');
+    retry.hidden = true;
+    retry.removeAttribute('href');
+    if (downloadUrl) {
+      const url = downloadUrl;
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      downloadUrl = null;
+    }
+    status.textContent = '';
+  }
+  function browse() {
+    job++;
+    get('.editor').inert = false;
+    save.textContent = '記入済みPDFを保存 ↓';
+    for (const item of selected) {
+      if (!item.toggle && !item.text.trim()) selected.delete(item);
+    }
+    clearDownload();
+    review.hidden = true;
+    article.hidden = false;
+    document.body.classList.remove('reviewing');
+    reflect();
+    (selected.size ? check : get('#genre')).focus({preventScroll:true});
+    window.scrollTo(0, previousY);
+  }
+  function openEditor() {
+    previousY = window.scrollY;
+    article.hidden = true;
+    review.hidden = false;
+    document.body.classList.add('reviewing');
+    const blank = get('.save-pdf').href;
+    if (blank !== lastBlank) {
+      lastBlank = blank;
+      paper = papers.find(p => p.link.href === blank) || papers[0];
+    }
+    choose(paper);
+    window.scrollTo(0, 0);
+    get('#review-heading').focus({preventScroll:true});
+    track('wish_sheet_review');
+  }
+  check.onclick = async () => {
+    if (loading || !selected.size) return;
+    loading = true;
+    check.textContent = '用紙を準備中…';
+    try {
+      await loadEditor();
+      if (!selected.size) return;
+      history.pushState({wishReview:true}, '', '#review');
+      openEditor();
+    } catch {
+      if (!review.hidden) browse();
+      get('#count').textContent = '用紙を読み込めません。再試行してください。';
+    } finally {
+      loading = false;
+      check.textContent = '用紙で確認する →';
+    }
+  };
+  function back() {
+    if (history.state?.wishReview) history.back();
+    else browse();
+  }
+  get('#back').onclick = get('#more').onclick = back;
+  window.addEventListener('popstate', () => {
+    if (location.hash === '#review' && selected.size && composer) {
+      if (review.hidden) openEditor();
+    } else if (!review.hidden) {
+      browse();
+    }
   });
-  document.querySelectorAll('.new-card').forEach(b => b.addEventListener('click', () => {
-    add('', ['paper-flowers','paper-forest','paper-cafe'][draft.size % 3], null);
-  }));
-  get('.all').addEventListener('click', () => copy(null));
-  get('.grow').addEventListener('click', openDeck);
-  get('.expand').addEventListener('click', openDeck);
-  get('.save-info').addEventListener('click', () => {
-    openDeck();
-    reveal(get('.handoff'));
-  });
-  get('.close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => {
-    finishEdit();
-    setMore(false);
-    home.append(deck);
-    for (const e of draft) {
-      if (!e.source && !e.field.value.trim()) {
-        draft.delete(e);
-        e.mini.remove();
-        e.tile.remove();
+  get('#review a[href="#template"]').onclick = event => {
+    event.preventDefault();
+    history.replaceState(null, '', '#template');
+    browse();
+    get('#template').scrollIntoView();
+  };
+  for (const link of document.querySelectorAll('a[href="#app"]')) {
+    link.addEventListener('click', event => {
+      if (review.hidden) return;
+      event.preventDefault();
+      get('#app').scrollIntoView();
+    });
+  }
+
+  function clearCopy() {
+    get('#copied').textContent = '';
+    get('#manual').hidden = true;
+    get('#manual').value = '';
+  }
+  async function copy(item) {
+    clearCopy();
+    const text = item ? item.text.trim() : rows().map(row => row.text).filter(Boolean).join('\n');
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      get('#copied').textContent = item ? '1件コピーしました。' : 'まとめてコピーしました。';
+      track(item ? 'wish_card_copy' : 'wish_list_copy');
+    } catch {
+      get('#copied').textContent = '選択した文章をコピーしてください。';
+      const manual = get('#manual');
+      manual.hidden = false;
+      manual.value = text;
+      manual.focus();
+      manual.select();
+    }
+  }
+  get('#copy-all').onclick = () => copy();
+
+  // Grouped sheets reserve ten spaces per topic. Other sheets follow selection order.
+  function rows() {
+    const grouped = paper.kind === 'by-category';
+    const items = [...selected];
+    if (grouped) items.sort((a,b) => a.genre - b.genre);
+    const ranks = groups.map(() => 0);
+    const length = paper.pages[0].length;
+    return items.map((item, index) => {
+      const rank = ranks[item.genre]++;
+      const slot = grouped ? item.genre * 10 + rank : index;
+      const overflow = grouped && rank >= 10;
+      const page = Math.floor(slot / length);
+      const lines = overflow ? null : paper.pages[page][slot % length];
+      return {item, slot, page, lines, text:item.text.trim()};
+    });
+  }
+  function prepare() {
+    return rows().map(row => {
+      const {item,lines,text} = row;
+      if (!lines) return {...row,parts:null};
+      if (item.cached?.lines !== lines || item.cached.text !== text) {
+        item.cached = {lines, text, parts:composer.lettering(row)};
+      }
+      return {...row,parts:item.cached.parts};
+    });
+  }
+  function zoom(on) {
+    zoomBox.classList.toggle('zoomed', on);
+    get('#zoom').textContent = on ? '全体' : '拡大';
+    get('#zoom').setAttribute('aria-pressed', on);
+    if (!on) return;
+    const row = rows().find(r => r.page === currentPage && r.lines);
+    const [x,y] = row?.lines[0] || [0,0];
+    const [w,h] = paper.kind === 'by-category' ? [210,297] : [297,210];
+    zoomBox.scrollTo(Math.max(0,(x-21)*zoomBox.scrollWidth/w), Math.max(0,(y-20)*zoomBox.scrollHeight/h));
+  }
+  get('#zoom').onclick = () => zoom(!zoomBox.classList.contains('zoomed'));
+
+  function redraw() {
+    const draft = prepare();
+    const invalid = draft.filter(row => !row.parts);
+    for (const {item,parts,lines,text} of draft) {
+      const field = item.field;
+      field.setAttribute('aria-invalid', !parts);
+      field.parentElement.querySelector('p').textContent = parts ? ''
+        : !lines ? 'このジャンルは10件までです。別のジャンルか用紙を選んでください。'
+        : !text ? '言葉を入れるか、この行を外してください。'
+        : 'この欄には収まりません。短くするか、別の用紙を選んでください。';
+    }
+    save.disabled = invalid.length > 0;
+    issue.hidden = !invalid.length;
+    if (invalid.length) {
+      issue.textContent = invalid.length + '件の入力を確認する ↑';
+      issue.onclick = () => invalid[0].item.field.focus();
+    }
+    for (const [i,control] of [...get('#pagebuttons').children].entries()) {
+      control.setAttribute('aria-pressed', i === currentPage);
+    }
+    composer.draw(get('#page'), paper, draft, currentPage).catch(() => {
+      get('#page').width = 0;
+      status.textContent = '見本を表示できません。用紙を選び直してください。';
+    });
+  }
+  function editRow({item, slot, page, lines}) {
+    const row = el('div','','edit-row');
+    const label = el('label', lines ? number(slot + 1) : '—');
+    const field = el('textarea');
+    field.rows = 2;
+    item.field = field;
+    label.htmlFor = field.id = 'edit' + item.id;
+    field.value = item.text;
+    field.autocomplete = 'off';
+    field.spellcheck = false;
+    field.placeholder = 'やりたいことを書く';
+    field.setAttribute('aria-label', label.textContent + 'のやりたいこと');
+    const error = el('p');
+    error.id = 'error' + item.id;
+    field.setAttribute('aria-describedby',error.id);
+    field.onfocus = () => {
+      if (lines && currentPage !== page) {
+        currentPage = page;
+        zoom(false);
+        redraw();
+      }
+    };
+    field.oninput = () => {
+      clearDownload();
+      clearCopy();
+      item.text = field.value.replace(/\r?\n/g, ' ');
+      if (lines) currentPage = page;
+      redraw();
+    };
+    field.onchange = () => track('wish_card_edit');
+    const omit = button('×', () => {
+      remove(item);
+      if (!selected.size) return back();
+      choose(paper);
+      const next = [...selected][Math.min(slot, selected.size-1)];
+      next.field.focus({preventScroll:true});
+    },'omit');
+    omit.setAttribute('aria-label', label.textContent + 'を外す');
+    const single = button('コピー', async () => {
+      if (!item.text.trim()) return field.focus();
+      await copy(item);
+      if (get('#manual').hidden) single.textContent = '済み';
+    });
+    field.addEventListener('input', () => single.textContent = 'コピー');
+    single.setAttribute('aria-label', label.textContent + 'をコピー');
+    row.append(label,field,single,omit,error);
+    if (!item.toggle && paper.kind === 'by-category') {
+      const select = el('select');
+      select.setAttribute('aria-label',label.textContent + 'のジャンル');
+      groups.forEach((g,i) => select.add(new Option(get('#genre').options[i+1].text,i)));
+      select.value = item.genre;
+      select.onchange = () => {
+        item.genre = Number(select.value);
+        choose(paper);
+        item.field.focus();
+      };
+      row.append(select);
+    }
+    get('#fields').append(row);
+  }
+  get('#write').onclick = () => {
+    if (selected.size >= 100) return;
+    const counts = groups.map(() => 0);
+    for (const item of selected) counts[item.genre]++;
+    let genre = [...selected].at(-1)?.genre || 0;
+    if (counts[genre] >= 10) genre = counts.findIndex(n => n < 10);
+    const item = {id:nextId++, genre, text:''};
+    selected.add(item);
+    reflect();
+    choose(paper);
+    item.field.focus();
+    track('wish_card_add');
+  };
+  function choose(next) {
+    clearDownload();
+    clearCopy();
+    zoom(false);
+    paper = next;
+    const grouped = paper.kind === 'by-category';
+    if (!grouped) lastTheme = paper.theme;
+    const entries = rows();
+    currentPage = entries[0].page;
+    get('#amount').textContent = entries.length;
+    get('#write').disabled = entries.length >= 100;
+    get('#rule').textContent = grouped ? 'ジャンルごとに、最初の欄から入ります。' : '選んだ順に、001から入ります。';
+    get('#label').textContent = themeName(paper.theme)+' ・ '+paper.link.dataset.size;
+    get('#fields').replaceChildren();
+    entries.forEach(editRow);
+    for (const b of document.querySelectorAll('[data-kind]')) {
+      b.setAttribute('aria-pressed', b.dataset.kind === paper.kind);
+    }
+    const designs = get('#designs');
+    designs.replaceChildren();
+    designs.hidden = grouped;
+    if (!grouped) for (const p of papers.filter(p => p.kind === paper.kind)) {
+      const b = button(themeName(p.theme), () => choose(p));
+      b.setAttribute('aria-pressed', p === paper);
+      const swatch = get('#template [data-theme="' + p.theme + '"] img');
+      if (swatch) b.prepend(swatch.cloneNode());
+      designs.append(b);
+    }
+    const controls = get('#pagebuttons');
+    controls.replaceChildren();
+    if (paper.pages.length > 1) paper.pages.forEach((_,i) => {
+      const b = button(i+1, () => {currentPage = i; zoom(false); redraw();});
+      b.setAttribute('aria-label', (i+1)+'枚目を見る');
+      controls.append(b);
+    });
+    redraw();
+  }
+  for (const b of document.querySelectorAll('[data-kind]')) {
+    b.onclick = () => {
+      const options = papers.filter(p => p.kind === b.dataset.kind);
+      choose(options.find(p => p.theme === lastTheme) || options[0]);
+    };
+  }
+
+  save.onclick = async () => {
+    const draft = prepare();
+    if (save.disabled || !draft.length || draft.some(row => !row.parts)) return;
+    const task = ++job;
+    clearDownload();
+    save.disabled = true;
+    get('.editor').inert = true;
+    save.textContent = 'PDFを作成中…';
+    try {
+      const bytes = await composer.writePDF(paper, draft);
+      if (task !== job || review.hidden) return;
+      downloadUrl = URL.createObjectURL(new Blob([bytes], {type:'application/pdf'}));
+      const retry = get('#retry-save');
+      retry.href = downloadUrl;
+      retry.download = '記入済み-' + paper.link.getAttribute('href');
+      retry.hidden = false;
+      retry.click();
+      status.textContent = '記入済みのPDFを作成しました。';
+      paper.link.dispatchEvent(new Event('wish-pdf-created'));
+    } catch {
+      if (task === job) status.textContent = 'PDFを作成できませんでした。入力内容は残っています。通信状況を確認して再度お試しください。';
+    } finally {
+      if (task === job) {
+        get('.editor').inert = false;
+        save.disabled = false;
+        save.textContent = '記入済みPDFを保存 ↓';
       }
     }
-    update();
-    strip.scrollLeft = strip.scrollWidth;
-  });
-  home.hidden = get('.navigator').hidden = get('.turn').hidden = false;
-  get('.picker').classList.add('active');
-  show(0);
-  fromHash();
+  };
 })();

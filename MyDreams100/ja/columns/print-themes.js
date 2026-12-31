@@ -13,14 +13,18 @@
     const pdf = links.find(a => a.href === link.href);
     if (!pdf || event.defaultPrevented || typeof window.gtag !== 'function') return;
     // GA4 enhanced measurement also counts preview links as file_download.
-    const action = link.hasAttribute('download') ? 'wish_template_download' : 'wish_template_preview';
+    const action = event.type === 'wish-pdf-created' ? 'wish_template_filled'
+      : link.hasAttribute('download') ? 'wish_template_download' : 'wish_template_preview';
     window.gtag('event', action, {
       content_type: layouts[pdf.dataset.format],
       content_id: designs[pdf.dataset.style],
       file_name: pdf.pathname
     });
   }
-  links.forEach(a => a.addEventListener('click', track));
+  links.forEach(a => {
+    a.addEventListener('click', track);
+    a.addEventListener('wish-pdf-created', track);
+  });
 
   const root = document.querySelector('.print-desk');
   if (!root) return;
