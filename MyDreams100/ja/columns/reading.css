@@ -425,3 +425,22 @@ dialog .privacy{text-align:center}
   .column .deck-head h2{font-size:1.01rem}
   .column dialog .close{font-size:.77rem;padding:4px 8px}
 }
+
+/* Links to the three collections of examples. */
+.wish-topics {margin:46px 0 16px}
+.wish-topics h2,.dream-lp .wish-topics h2 {font:500 clamp(21px,2.1vw,26px)/1.6 var(--book);margin:0 0 13px;text-align:left}
+.wish-topics>div {display:grid;gap:3%;grid-template-columns:repeat(3,minmax(0,1fr))}
+.wish-topics a {display:block;padding:15px 0;border-block:1px solid var(--rule);text-decoration:none}
+.wish-topics strong,.wish-topics span {display:block;line-height:1.8}
+.wish-topics strong {font-size:16px;color:var(--wine)}
+.wish-topics a:hover strong {text-decoration:underline;text-underline-offset:4px}
+.wish-topics span {font-size:14px;color:var(--sepia);margin-top:5px}
+.dream-lp .wish-topics {margin:0 0 66px}
+@media(max-width:740px){
+  .wish-topics {margin-top:30px}
+  .wish-topics>div {display:block}
+  .wish-topics a {padding:11px 0}
+  .wish-topics a+a {border-top:none}
+  .wish-topics strong {font-size:15px}
+  .wish-topics span {font-size:13px;margin-top:1px}
+}

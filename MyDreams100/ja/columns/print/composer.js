@@ -1,6 +1,6 @@
 // Printed coordinates are in mm from the upper left of the published blank PDFs.
-const byGenre = p => p.kind === 'by-category';
-const size = p => byGenre(p) ? [210,297] : [297,210];
+const portrait = p => p.kind === 'by-category' || p.limit < 100;
+const size = p => portrait(p) ? [210,297] : [297,210];
 // One transparent strip per printed line. Use the same rendering for preview and PDF.
 const resolution=15;
 const measure=document.createElement('canvas').getContext('2d');
@@ -56,20 +56,29 @@ function imageFor(p,pg){
   return imgs.get(src);
 }
 let previewId=0;
-export async function draw(canvas,p,rows,pg){
-  const id=++previewId;
+export async function draw(canvas,p,rows,pg,exporting=false){
+  const id=exporting ? 0 : ++previewId;
   const img=imageFor(p,pg);
-  try { await img.decode(); } catch(e) { if(id!==previewId)return;throw e; }
-  if(id!==previewId)return;
+  try { await img.decode(); } catch(e) { if(!exporting && id!==previewId)return;throw e; }
+  if(!exporting && id!==previewId)return;
   const [w,h]=size(p);
   canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
-  canvas.classList.toggle('portrait',byGenre(p));
+  canvas.classList.toggle('portrait',portrait(p));
   const ctx=canvas.getContext('2d');
   ctx.drawImage(img,0,0);ctx.scale(canvas.width/w,canvas.height/h);
   for(const r of rows)if(r.page===pg && r.parts)for(const line of r.parts){
     const ink=strip(line);
     ctx.drawImage(ink,line.x,line.y,ink.width/resolution,ink.height/resolution);
   }
+}
+
+export async function image(p,rows,pg){
+  const output=document.createElement('canvas');
+  await draw(output,p,rows,pg,true);
+  return new Promise((resolve,reject)=>output.toBlob(blob=>{
+    if(blob)resolve(blob);
+    else reject(Error('image'));
+  },'image/png'));
 }
 
 export async function writePDF(p,rows){

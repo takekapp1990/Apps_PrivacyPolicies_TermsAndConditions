@@ -7,7 +7,7 @@
   if (!article || !review) return;
 
   const track = name => window.gtag?.('event', name);
-  const number = n => String(n).padStart(3, '0');
+  const number = n => String(n).padStart(paper.limit < 100 ? 2 : 3, '0');
   function el(tag, text = '', className = '') {
     const node = document.createElement(tag);
     node.className = className;
@@ -21,10 +21,18 @@
     return node;
   }
 
-  const groups = [...document.querySelectorAll('.chapter')];
+  // The same example can be picked either in a chapter or in a set of suggestions.
+  const originals = [];
+  function markItem(item, on) {
+    for (const b of item.buttons || []) b.setAttribute('aria-pressed', on);
+  }
+  const chapters = [...document.querySelectorAll('.chapter')];
+  const groups = ['休日の過ごし方','旅・おでかけ','食べたいもの','趣味・ものづくり','友達・家族',
+    '家・暮らし','学び・仕事','体を動かす','季節の楽しみ','これからの自分'];
   const selected = new Set();
   const check = get('#check');
   const save = get('#save');
+  const saveImage = get('#save-image');
   const status = get('#status');
   const issue = get('#issue');
   const zoomBox = get('.paperbox');
@@ -38,13 +46,15 @@
   let paper, papers, composer, currentPage, lastBlank, downloadUrl;
 
   function reflect() {
+    if (!writing.hidden) countLines();
+    else protectDraft();
     get('.floating').hidden = !selected.size;
-    get('#count').textContent = selected.size + '件を選択中';
+    get('#count').textContent = selected.size + '件のリスト';
     document.body.classList.toggle('has-selection', !!selected.size);
   }
   function remove(item) {
     selected.delete(item);
-    item.toggle?.setAttribute('aria-pressed', 'false');
+    markItem(item, false);
     reflect();
   }
   function pick(item) {
@@ -57,16 +67,18 @@
       return;
     }
     selected.add(item);
-    item.toggle.setAttribute('aria-pressed', 'true');
+    markItem(item, true);
     reflect();
     track('wish_card_add');
   }
-  groups.forEach((group, genre) => {
+  chapters.forEach((group, genre) => {
     for (const li of group.querySelectorAll('.examples li')) {
       const original = li.querySelector('.example').textContent;
-      const item = {id: nextId++, genre, text: original};
+      const item = {id: nextId++, genre: Number(li.dataset.bucket ?? genre), text: original};
       const toggle = button('', () => pick(item), 'pick-idea');
       item.toggle = toggle;
+      item.buttons = [toggle];
+      originals.push(item);
       toggle.setAttribute('aria-pressed', 'false');
       const mark = el('i');
       mark.setAttribute('aria-hidden', 'true');
@@ -85,11 +97,161 @@
     event.target.value = '';
   };
 
+  const memo = get('#memo');
+  const writing = get('#write-list');
+  const prompts = get('#prompts');
+  let launcher;
+  // Keep the current document open when browsing another collection with a draft in progress.
+  function protectDraft() {
+    const draft = selected.size > 0 || !!memo.value.trim();
+    get('.wish-topics .draft-note').hidden = !draft;
+    for (const a of document.querySelectorAll('.wish-topics a')) {
+      if (draft) a.target = '_blank';
+      else a.removeAttribute('target');
+    }
+  }
+  function showPanel(panel, button) {
+    launcher = button;
+    writing.hidden = panel !== writing;
+    if (prompts) prompts.hidden = panel !== prompts;
+    if (panel === writing) countLines();
+    panel.scrollIntoView({block:'start'});
+    if (panel === writing) memo.focus({preventScroll:true});
+    else panel.querySelector('button:not(.return)')?.focus({preventScroll:true});
+  }
+  function closePanel() {
+    writing.hidden = true;
+    if (prompts) prompts.hidden = true;
+    if (location.hash === '#write-list' || location.hash === '#prompts') history.replaceState(null,'',location.pathname + location.search);
+    if (launcher) {
+      launcher.scrollIntoView({block:'center'});
+      launcher.focus({preventScroll:true});
+    } else get('#categories').scrollIntoView();
+  }
+  function addLaunchers(selector, panel) {
+    for (const trigger of document.querySelectorAll(selector)) {
+      trigger.hidden = false;
+      trigger.setAttribute('aria-controls',panel.id);
+      trigger.onclick = () => showPanel(panel, trigger);
+    }
+  }
+  addLaunchers('[data-compose]',writing);
+  get('#cancel-write').onclick = closePanel;
+  function parseMemo() {
+    const clean = get('#clean-list').checked;
+    return memo.value.split(/\r\n?|\n/).map(line => {
+      let text = line.trim();
+      if (clean) {
+        // Preserve years, decimals, routes and dates such as 2027年, 3.5km or 7/10.
+        text = text.replace(/^(?:[・●○◆□■✓✔☐☑]|[-*+]\s+|[0-9０-９]{1,3}(?:[、)）]|[.．](?![0-9０-９]))|[（(][0-9０-９]{1,3}[）)]|[①-⑳])\s*/u,'');
+      }
+      return text.trim();
+    }).filter(Boolean);
+  }
+  function countLines() {
+    const amount = parseMemo().length;
+    const remaining = 100 - selected.size;
+    const tooMany = amount > remaining;
+    get('#line-count').textContent = tooMany
+      ? 'あと' + remaining + '件まで。' + (amount-remaining) + '件減らしてください。'
+      : amount+'件' + (selected.size ? '（選んだ分と合わせて'+(amount+selected.size)+'件）' : '');
+    protectDraft();
+    memo.setAttribute('aria-invalid', tooMany);
+    get('#use-lines').disabled = get('#add-lines').disabled = !amount || tooMany;
+  }
+  memo.oninput = countLines;
+  get('#clean-list').onchange = countLines;
+  function addMemo(open) {
+    const lines = parseMemo();
+    if (!lines.length || lines.length + selected.size > 100) return countLines();
+    const counts = groups.map(() => 0);
+    for (const item of selected) counts[item.genre]++;
+    for (const text of lines) {
+      const genre = counts.findIndex(n => n < 10);
+      selected.add({id:nextId++, genre, text});
+      counts[genre]++;
+    }
+    track('wish_memo_add');
+    memo.value = '';
+    reflect();
+    writing.hidden = true;
+    if (location.hash === '#write-list') history.replaceState(null,'','#categories');
+    get('#categories').scrollIntoView();
+    if (open) check.click();
+    else get('#genre').focus({preventScroll:true});
+  }
+  get('#use-lines').onclick = () => addMemo(true);
+  get('#add-lines').onclick = () => addMemo(false);
+
+  if (prompts) {
+    // The numbers point to the original 100 public examples. No answers are logged.
+    const paths = [
+      ['家で過ごしたい','家で何をしたい？',[
+        ['時計を見ないで過ごす',[2,10,9,8]],['台所に立つ',[21,23,24,26]],['部屋の一角を変える',[51,52,53,55]]]],
+      ['どこかへ出かけたい','玄関を出て、どこまで行こう？',[
+        ['歩いて行けるところ',[71,5,6,4]],['電車に乗って少し先へ',[3,11,7,14]],['思い切って遠くへ',[12,13,18,20]]]],
+      ['誰かに会いたい','その人と何をして過ごしたい？',[
+        ['一緒にごはんを作る',[46,27,30,28]],['久しぶりに話す',[41,42,45,48]],['外で思いきり遊ぶ',[49,73,74,84]]]],
+      ['やったことのないことを試したい','どんなことを試してみたい？',[
+        ['手を動かして何か作る',[31,34,36,39]],['好きな曲を弾いたり踊ったりする',[33,99,61,72]],['近所の風景を記録する',[32,35,65,90]]]]
+    ];
+    const title = get('#prompt-title'), answers = get('#choices'), examples = get('#prompt-samples');
+    const first = title.textContent;
+    const reset = get('#reset-prompt');
+    function start() {
+      title.textContent = first;
+      reset.hidden = true;
+      examples.replaceChildren();
+      answers.replaceChildren();
+      for (const [text,question,options] of paths) {
+        const option = button(text, () => {
+          title.textContent = question;
+          reset.hidden = false;
+          answers.replaceChildren();
+          for (const [label,ids] of options) {
+            const choice = button(label, () => {
+              for (const b of answers.children) b.setAttribute('aria-pressed', b === choice);
+              for (const item of originals) item.buttons.length = 1;
+              const intro = el('p','＋でリストに追加できます。');
+              const list = el('div','','examples');
+              for (const id of ids) {
+                const item = originals[id-1];
+                const b = item.toggle.cloneNode(true);
+                b.onclick = () => pick(item);
+                item.buttons.push(b);
+                list.append(b);
+              }
+              examples.replaceChildren(intro,list);
+              track('wish_prompt_results');
+            });
+            answers.append(choice);
+          }
+          answers.firstElementChild.focus({preventScroll:true});
+        });
+        answers.append(option);
+      }
+    }
+    start();
+    reset.onclick = () => { start(); answers.firstElementChild.focus(); };
+    get('#cancel-prompts').onclick = closePanel;
+    addLaunchers('[data-ask]',prompts);
+  }
+  function linkedPanel() {
+    if (location.hash === '#write-list') showPanel(writing);
+    if (prompts && location.hash === '#prompts') showPanel(prompts);
+  }
+  window.addEventListener('hashchange', linkedPanel);
+  linkedPanel();
+
+  let listLimit;
+  const bestLimit = () => [10, 30, 50, 100].find(n => n >= selected.size);
+  const findList = (limit, theme) => papers.find(p => p.kind === 'one-page' && p.limit === limit && p.theme === theme);
+
   async function loadEditor() {
     if (composer) return;
     const [module, layout] = await Promise.all([
-      import('./print/composer.js'),
-      fetch('print/layouts.json').then(response => {
+      import('./print/composer.js?v=3'),
+      fetch('print/layouts.json?v=3').then(response => {
         if (!response.ok) throw Error('layouts');
         return response.json();
       })
@@ -98,8 +260,10 @@
       const {format: kind, style: theme} = link.dataset;
       const stem = kind + '-' + theme;
       const pages = layout[stem];
-      if (pages?.flat().length !== 100) throw Error('template');
-      return {link, kind, theme, stem, pages};
+      const short = kind.startsWith('list-');
+      const limit = short ? Number(kind.slice(5)) : 100;
+      if (pages?.flat().length !== limit) throw Error('template');
+      return {link, kind:short ? 'one-page' : kind, theme, stem, pages, limit};
     });
     composer = module;
   }
@@ -119,6 +283,7 @@
     job++;
     get('.editor').inert = false;
     save.textContent = '記入済みPDFを保存 ↓';
+    saveImage.textContent = '画像で保存';
     for (const item of selected) {
       if (!item.toggle && !item.text.trim()) selected.delete(item);
     }
@@ -136,9 +301,13 @@
     review.hidden = false;
     document.body.classList.add('reviewing');
     const blank = get('.save-pdf').href;
-    if (blank !== lastBlank) {
+    if (blank !== lastBlank || get('#template').dataset.chosen) {
       lastBlank = blank;
       paper = papers.find(p => p.link.href === blank) || papers[0];
+      if (paper.kind === 'one-page' && !get('#template').dataset.chosen) {
+        paper = findList(bestLimit(), paper.theme);
+      }
+      delete get('#template').dataset.chosen;
     }
     choose(paper);
     window.scrollTo(0, 0);
@@ -245,7 +414,7 @@
     if (!on) return;
     const row = rows().find(r => r.page === currentPage && r.lines);
     const [x,y] = row?.lines[0] || [0,0];
-    const [w,h] = paper.kind === 'by-category' ? [210,297] : [297,210];
+    const [w,h] = paper.kind === 'by-category' || paper.limit < 100 ? [210,297] : [297,210];
     zoomBox.scrollTo(Math.max(0,(x-21)*zoomBox.scrollWidth/w), Math.max(0,(y-20)*zoomBox.scrollHeight/h));
   }
   get('#zoom').onclick = () => zoom(!zoomBox.classList.contains('zoomed'));
@@ -261,7 +430,8 @@
         : !text ? '言葉を入れるか、この行を外してください。'
         : 'この欄には収まりません。短くするか、別の用紙を選んでください。';
     }
-    save.disabled = invalid.length > 0;
+    save.disabled = saveImage.disabled = invalid.length > 0;
+    saveImage.textContent = paper.pages.length > 1 ? (currentPage+1)+'枚目を画像で保存' : '画像で保存';
     issue.hidden = !invalid.length;
     if (invalid.length) {
       issue.textContent = invalid.length + '件の入力を確認する ↑';
@@ -324,7 +494,7 @@
     if (!item.toggle && paper.kind === 'by-category') {
       const select = el('select');
       select.setAttribute('aria-label',label.textContent + 'のジャンル');
-      groups.forEach((g,i) => select.add(new Option(get('#genre').options[i+1].text,i)));
+      groups.forEach((g,i) => select.add(new Option(g,i)));
       select.value = item.genre;
       select.onchange = () => {
         item.genre = Number(select.value);
@@ -352,14 +522,26 @@
     clearDownload();
     clearCopy();
     zoom(false);
-    paper = next;
+    paper = next.limit < selected.size ? findList(bestLimit(), next.theme) : next;
+    get('#edit-count').hidden = paper.kind !== 'one-page';
+    if (paper.kind === 'one-page') {
+      listLimit = paper.limit;
+      for (const b of get('#edit-count').querySelectorAll('[data-limit]')) {
+        const n = Number(b.dataset.limit);
+        b.disabled = n < selected.size;
+        b.setAttribute('aria-pressed', n === listLimit);
+        b.onclick = () => choose(findList(n, paper.theme));
+      }
+    }
     const grouped = paper.kind === 'by-category';
     if (!grouped) lastTheme = paper.theme;
     const entries = rows();
-    currentPage = entries[0].page;
+    currentPage = entries.find(r => r.lines)?.page || 0;
     get('#amount').textContent = entries.length;
     get('#write').disabled = entries.length >= 100;
-    get('#rule').textContent = grouped ? 'ジャンルごとに、最初の欄から入ります。' : '選んだ順に、001から入ります。';
+    get('#rule').textContent = grouped
+      ? '各ジャンルに10件まで入ります。自分で書いた行は下のメニューでジャンルを変更できます。'
+      : '追加した順に、上から入ります。';
     get('#label').textContent = themeName(paper.theme)+' ・ '+paper.link.dataset.size;
     get('#fields').replaceChildren();
     entries.forEach(editRow);
@@ -369,7 +551,7 @@
     const designs = get('#designs');
     designs.replaceChildren();
     designs.hidden = grouped;
-    if (!grouped) for (const p of papers.filter(p => p.kind === paper.kind)) {
+    if (!grouped) for (const p of papers.filter(p => p.kind === paper.kind && p.limit === paper.limit)) {
       const b = button(themeName(p.theme), () => choose(p));
       b.setAttribute('aria-pressed', p === paper);
       const swatch = get('#template [data-theme="' + p.theme + '"] img');
@@ -379,7 +561,7 @@
     const controls = get('#pagebuttons');
     controls.replaceChildren();
     if (paper.pages.length > 1) paper.pages.forEach((_,i) => {
-      const b = button(i+1, () => {currentPage = i; zoom(false); redraw();});
+      const b = button(i+1, () => {clearDownload(); currentPage = i; zoom(false); redraw();});
       b.setAttribute('aria-label', (i+1)+'枚目を見る');
       controls.append(b);
     });
@@ -387,38 +569,47 @@
   }
   for (const b of document.querySelectorAll('[data-kind]')) {
     b.onclick = () => {
-      const options = papers.filter(p => p.kind === b.dataset.kind);
+      const options = papers.filter(p => p.kind === b.dataset.kind &&
+        (p.kind !== 'one-page' || p.limit === (listLimit || bestLimit())));
       choose(options.find(p => p.theme === lastTheme) || options[0]);
     };
   }
 
-  save.onclick = async () => {
+  save.onclick = () => exportPaper(false);
+  saveImage.onclick = () => exportPaper(true);
+  async function exportPaper(asImage) {
     const draft = prepare();
     if (save.disabled || !draft.length || draft.some(row => !row.parts)) return;
     const task = ++job;
     clearDownload();
-    save.disabled = true;
+    save.disabled = saveImage.disabled = true;
+    const format = asImage ? '画像' : 'PDF';
+    const control = asImage ? saveImage : save;
+    const original = control.textContent;
+    const page = currentPage;
     get('.editor').inert = true;
-    save.textContent = 'PDFを作成中…';
+    control.textContent = format+'を作成中…';
     try {
-      const bytes = await composer.writePDF(paper, draft);
+      const blob = asImage ? await composer.image(paper, draft, page)
+        : new Blob([await composer.writePDF(paper, draft)], {type:'application/pdf'});
       if (task !== job || review.hidden) return;
-      downloadUrl = URL.createObjectURL(new Blob([bytes], {type:'application/pdf'}));
+      downloadUrl = URL.createObjectURL(blob);
       const retry = get('#retry-save');
       retry.href = downloadUrl;
-      retry.download = '記入済み-' + paper.link.getAttribute('href');
+      retry.download = '記入済み-' + paper.link.getAttribute('href').replace(/\.pdf$/, asImage ? '-'+(page+1)+'.png' : '.pdf');
+      retry.textContent = format+'をもう一度保存 ↓';
       retry.hidden = false;
       retry.click();
-      status.textContent = '記入済みのPDFを作成しました。';
-      paper.link.dispatchEvent(new Event('wish-pdf-created'));
+      status.textContent = '記入済みの'+format+'を作成しました。';
+      paper.link.dispatchEvent(new Event(asImage ? 'wish-image-created' : 'wish-pdf-created'));
     } catch {
-      if (task === job) status.textContent = 'PDFを作成できませんでした。入力内容は残っています。通信状況を確認して再度お試しください。';
+      if (task === job) status.textContent = format+'を作成できませんでした。入力内容は残っています。通信状況を確認して再度お試しください。';
     } finally {
       if (task === job) {
         get('.editor').inert = false;
-        save.disabled = false;
-        save.textContent = '記入済みPDFを保存 ↓';
+        save.disabled = saveImage.disabled = false;
+        control.textContent = original;
       }
     }
-  };
+  }
 })();
