@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>Fun Statistics · Choose your language</title>
+  <link rel="icon" href="favicon.ico">
+  <style>
+    body { margin: 0; background: #f3faf8; color: #163b3c; font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 22rem; margin: 8vh auto; padding: 1.5rem; text-align: center; }
+    img { border-radius: 22%; }
+    h1 { margin: .75rem 0 1.5rem; font-size: 1.6rem; }
+    a { display: block; margin: .7rem 0; padding: .8rem; border-radius: .8rem;
+        border: 1px solid #a1c9c1; background: white; color: #065751; font-weight: 600; }
+    a:hover, a:focus-visible { background: #dbf3ed; outline: 2px solid #08756b; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="images/landing/icon.png" width="84" height="84" alt="">
+    <h1>Fun Statistics</h1>
+    <nav aria-label="Choose your language">
+      <a href="ja/app_introduction.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="en/app_introduction.html" hreflang="en" lang="en">English</a>
+      <a href="es/app_introduction.html" hreflang="es" lang="es">Español</a>
+      <a href="ko/app_introduction.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </main>
+  <script>
+    (() => {
+      const pages = new Map(Array.from(document.querySelectorAll('nav a[hreflang]'),
+        link => [link.hreflang, link.href]));
+      const url = new URL(location.href);
+      const choices = [url.searchParams.get('lang')];
+      try {
+        choices.push(localStorage.getItem('preferred-language'));
+      } catch {
+        // Storage can be disabled in private browsing.
+      }
+      choices.push(...(navigator.languages?.length ? navigator.languages : [navigator.language]));
+      const language = choices.map(tag => (tag || '').toLowerCase().split(/[-_]/)[0])
+        .find(code => pages.has(code)) || 'en';
+      const destination = new URL(pages.get(language));
+      destination.search = url.search;
+      destination.hash = url.hash;
+      location.replace(destination.href);
+    })();
+  </script>
+</body>
+</html>
