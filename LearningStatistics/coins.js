@@ -26,6 +26,13 @@
       chance: '앞면이 딱 5번 나올 확률은 약 25%입니다. ',
       sets: (matches, rounds) => rounds + '세트 중 앞면이 5번 나온 것은 ' + matches + '세트입니다.',
     },
+    pt: {
+      // "Cara" and "coroa" share their first letter. Schools in Brazil write K for "coroa".
+      faces: ['C', 'K'], again: 'Lançar de novo',
+      score: heads => heads + (heads === 1 ? ' cara' : ' caras') + ' em 10 lançamentos',
+      chance: 'Com uma moeda honesta, cerca de 1 em cada 4 séries de 10 lançamentos tem exatamente 5 caras. ',
+      sets: (matches, rounds) => 'Saíram 5 caras em ' + matches + ' de ' + rounds + ' séries.',
+    },
   }[document.documentElement.lang];
   const button = document.getElementById('flip');
   const result = document.getElementById('result');

@@ -56,6 +56,20 @@
       "legal_nav": "약관 및 정책",
       "english": "영어 앱 소개 페이지"
     },
+    "pt": {
+      "skip": "Ir para o conteúdo",
+      "nav": "Navegação do site",
+      "own": "Sobre o app",
+      "more": "Mais apps",
+      "heading": "Um pouco mais de diversão no dia a dia.",
+      "intro": "Conheça outros apps da TakeKApp, para curtir com mais gente ou ter um momento só seu.",
+      "all": "Ver todos os apps",
+      "cta": "Saiba mais",
+      "terms": "Termos de Uso",
+      "privacy": "Política de Privacidade",
+      "legal_nav": "Termos e políticas",
+      "english": "Página em inglês"
+    },
     "zh-Hans": {
       "skip": "跳至正文",
       "nav": "网站导航",
@@ -88,6 +102,9 @@
   "limited_languages": {
     "es": [
       "LearningStatistics"
+    ],
+    "pt": [
+      "LearningStatistics"
     ]
   },
   "apps": {
@@ -110,6 +127,10 @@
         "ko": {
           "name": "스마트 주사위",
           "description": "함께 주사위를 굴리고 결과 기록을 그래프로 확인하세요."
+        },
+        "pt": {
+          "name": "Dado Inteligente",
+          "description": "Role dados em grupo e veja o histórico das jogadas em gráficos."
         },
         "zh-Hans": {
           "name": "智能骰子",
@@ -140,6 +161,10 @@
         "ko": {
           "name": "재미있는 대화 주제",
           "description": "친구나 가족과 나눌 대화 주제를 무작위로 만나보세요."
+        },
+        "pt": {
+          "name": "Tópicos Divertidos",
+          "description": "Sorteie um assunto para conversar com amigos ou familiares."
         },
         "zh-Hans": {
           "name": "有趣的话题",
@@ -184,6 +209,10 @@
         "ko": {
           "name": "스도쿠 힌트",
           "description": "스도쿠가 막힐 때 논리적인 힌트로 풀이 방법을 배워보세요."
+        },
+        "pt": {
+          "name": "Dicas de Sudoku",
+          "description": "Travou no sudoku? Veja dicas que mostram o raciocínio e aprenda a resolver."
         },
         "zh-Hans": {
           "name": "数独提示",

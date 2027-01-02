@@ -414,18 +414,26 @@ footer .takekapp-site-nav { background: white; color: var(--muted); padding-bott
 /* Keep the language choices together above the introduction on small screens. */
 @media (max-width: 640px) {
   header:has(.more-language) { flex-wrap: wrap; justify-content: center }
-  header:has(.more-language) nav { justify-content: center; gap: 6px }
+  header:has(.more-language) nav { justify-content: center; gap: 5px }
+  header:has(.more-language) :is(.language,.more-language) { font-size: .78rem; padding-inline: .5em }
+  header:has(.more-language) .language svg { display: none }
 }
 
-/* The app name, five links and three languages share one line on wide screens. */
+/* The app name, the links and the language buttons share one line on wide screens. */
 @media (min-width: 801px) {
   header:has(.more-language) .brand { flex: none; white-space: nowrap }
-  header:has(.more-language) nav { gap: clamp(9px,1.7vw,28px) }
+  header:has(.more-language) nav { gap: clamp(9px,1.3vw,18px) }
   header:has(.more-language) :is(.language,.more-language) { padding: .3em .7em }
-  header:has(.more-language) .more-language { margin-left: calc(-.5 * clamp(9px,1.7vw,28px) + 3px) }
+  header:has(.more-language) .more-language { margin-left: calc(-.5 * clamp(9px,1.3vw,18px) + 3px) }
+}
+@media (min-width: 801px) and (max-width: 1279px) {
+  header:has(.more-language) .language svg { display: none }
+  header:has(.more-language) nav { font-size: .92rem }
 }
 @media (min-width: 801px) and (max-width: 1100px) {
-  header:has(.more-language) nav { font-size: .85rem }
+  header:has(.more-language) nav { font-size: .85rem; gap: 10px }
+  header:has(.more-language) .more-language { margin-left: -4px }
+  header:has(.more-language) nav a[href$="#tour"] { display: none }
   header:has(.more-language) .brand { font-size: 1.15rem }
 }
 @media (min-width: 801px) and (max-width: 1000px) {

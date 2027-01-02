@@ -177,6 +177,15 @@ Aprende estadística con lecciones ilustradas, ejercicios y experimentos.
 * [개인정보 처리방침](https://takekapp.com/LearningStatistics/ko/privacy_policy_ko.html)
 * [문의하기](mailto:takekapp1990@gmail.com)
 
+## Estatística do Zero
+<img src="https://takekapp.com/LearningStatistics/images/landing/icon.png" width="100" alt="Ícone do Estatística do Zero">
+Aprenda estatística com figuras, exercícios explicados e experimentos.
+
+* [Apresentação do app](https://takekapp.com/LearningStatistics/pt/app_introduction.html)
+* [Termos de Uso](https://takekapp.com/LearningStatistics/pt/terms_and_conditions_pt.html)
+* [Política de Privacidade](https://takekapp.com/LearningStatistics/pt/privacy_policy_pt.html)
+* [Contato](mailto:takekapp1990@gmail.com)
+
 ## Tificat
 <img src="https://takekapp.com/Tificat/images/app_icon.png" width="100" alt="app icon">
 Smart reminders that cheer you on. AI generates positive messages for every task notification.

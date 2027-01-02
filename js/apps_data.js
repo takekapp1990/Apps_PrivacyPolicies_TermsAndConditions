@@ -508,6 +508,11 @@ const appsData = [
                 title: '재미있는 통계학',
                 description: '친숙한 예와 그림으로 통계학을 배우고, 문제와 실험으로 확인해 보세요.',
                 lp: 'https://takekapp.com/LearningStatistics/ko/app_introduction.html'
+            },
+            pt: {
+                title: 'Estatística do Zero',
+                description: 'Aprenda estatística com exemplos do dia a dia, exercícios explicados e experimentos.',
+                lp: 'https://takekapp.com/LearningStatistics/pt/app_introduction.html'
             }
         }
     },

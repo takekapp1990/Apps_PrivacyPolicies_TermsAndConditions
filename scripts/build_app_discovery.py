@@ -20,7 +20,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((Path(__file__).with_name("app_discovery.json")).read_text())
-LANG_NAMES = {"ja": "日本語", "en": "English", "es": "Español", "ko": "한국어", "zh-Hans": "简体中文", "zh-Hant": "繁體中文"}
+LANG_NAMES = {"ja": "日本語", "en": "English", "es": "Español", "ko": "한국어", "pt": "Português", "zh-Hans": "简体中文", "zh-Hant": "繁體中文"}
 HUB_LANGS = {"zh-Hans": "zh_CN", "zh-Hant": "zh_TW"}
 LANG_ALIASES = {"zh-CN": "zh-Hans", "zh-TW": "zh-Hant", "zh_CN": "zh-Hans", "zh_TW": "zh-Hant"}
 

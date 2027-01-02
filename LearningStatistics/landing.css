@@ -21,13 +21,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .radio:focus-visib
 header, nav, .brand, .stores, .tour, #coins { display: flex; flex-wrap: wrap; align-items: center; }
 header { justify-content: space-between; padding-block: .95rem; gap: .25rem; }
 nav { gap: .5rem 2rem; font-weight: 650; }
-header nav { gap: .5rem clamp(.75rem,1.8vw,2rem); }
+header nav { gap: .5rem clamp(.6rem,1.2vw,1.25rem); font-size: .9rem; }
 nav a, .brand { color: inherit; text-decoration: none; padding-block: .4rem; }
 nav a:hover { color: var(--blue); text-decoration: underline; }
 .brand { font-size: 1.25rem; font-weight: 800; letter-spacing: -.04em; gap: .55rem; padding: 0; }
 .brand img, #download > img { border-radius: 23%; }
-header nav [lang] { border: 1px solid #b6d6ea; border-radius: 2rem; padding: .5rem .9rem; font-size: .875rem; }
-header nav [lang] + [lang] { margin-left: calc(.4rem - .5 * clamp(.75rem,1.8vw,2rem)); }
+header nav [lang] { border: 1px solid #b6d6ea; border-radius: 2rem; padding: .45rem .7rem; font-size: .8rem; }
+header nav [lang] + [lang] { margin-left: calc(.3rem - .5 * clamp(.6rem,1.2vw,1.25rem)); }
 .split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4%; }
 h1, h2, h3 { font-weight: 800; letter-spacing: -.037em; line-height: 1.09; text-wrap: balance; }
 h1 { font-size: clamp(2.4rem,5.35vw,4.55rem); }
@@ -107,10 +107,13 @@ footer nav { margin-bottom: 1rem; }
 @media (max-width: 66rem) {
   #coins { max-width: 14rem; margin: auto; }
 }
-@media (max-width: 48rem) {
+/* Below this width, the header only has room for the app name and the languages. */
+@media (max-width: 67rem) {
   header nav :not([lang]) { display: none; }
   header nav { gap: .5rem; }
   header nav [lang] + [lang] { margin-left: 0; }
+}
+@media (max-width: 48rem) {
   .split { grid-template-columns: 1fr; gap: 2rem; }
   .hero { background-size: auto, 24px 24px, 24px 24px, auto; }
   .intro { text-align: center; }
@@ -127,10 +130,6 @@ footer nav { margin-bottom: 1rem; }
   .tour label { font-size: .95rem; padding: .6rem .85rem; }
   .tour figure { margin-top: 1.6rem; }
   footer nav { gap: .5rem 1rem; }
-}
-/* The language buttons beside the app name. */
-@media (max-width: 30rem) {
-  header nav [lang] { padding: .45rem .7rem; }
 }
 @media (max-width: 24rem) {
   header { padding-block: .75rem; }

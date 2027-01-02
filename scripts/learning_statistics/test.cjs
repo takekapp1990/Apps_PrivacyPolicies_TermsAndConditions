@@ -25,6 +25,7 @@ async function layout(p, context) {
 }
 
 const catalog=require('./columns/catalog.cjs');
+// Portuguese has a landing page and no guides.
 const languages=['en','es','ja','ko'];
 // Only the Japanese and English landing pages have the practice sections besides the coin.
 const hasLanding=lang=>['ja','en'].includes(lang);
@@ -343,8 +344,8 @@ async function check(browser,lang,width) {
     links:[...document.links].map(a=>a.href)
   }));
   assert.deepEqual(metadata.canonical,[url]);
-  assert.deepEqual(metadata.alternates,['en','es','ja','ko'].map(l=>l+' '+base+l+'/app_introduction.html'));
-  for (const other of ['es','ko']) assert(metadata.links.includes(base+other+'/app_introduction.html'));
+  assert.deepEqual(metadata.alternates,[...languages,'pt'].map(l=>l+' '+base+l+'/app_introduction.html'));
+  for (const other of ['es','ko','pt']) assert(metadata.links.includes(base+other+'/app_introduction.html'));
   assert.equal(metadata.schema.url,url);
   assert.equal(metadata.og,base+'images/'+lang+'/share.png');
   const destinations = await p.locator('.stores a').evaluateAll(links=>links.map(a=>a.href));

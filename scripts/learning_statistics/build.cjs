@@ -105,6 +105,8 @@ const base = 'https://takekapp.com/LearningStatistics/';
 const names = {en:'English',ja:'日本語',es:'Español',ko:'한국어'};
 // These landing pages come from the Flutter project. Their guides are generated here.
 const imported = {es:names.es,ko:names.ko};
+// This one has a landing page from the Flutter project and no guides yet.
+const landingOnly = {pt:'Português'};
 const hasLanding = lang => !Object.hasOwn(imported,lang);
 const canonicalPath = filename => filename === indexFile ? 'columns/' : filename;
 
@@ -172,14 +174,15 @@ function save(data,kind,body) {
     Object.entries(names).map(([code,name])=>'\n      '+(code===data.lang
       ? '<span lang="'+code+'" aria-current="true">'+name+'</span>'
       : '<a href="'+data.root+code+'/'+data.filename+'" hreflang="'+code+'" lang="'+code+'">'+name+'</a>')).join('')+'\n    </nav>';
+  const more=kind==='app'?{...imported,...landingOnly}:imported;
   const html = fill(layout,context,{
     // The rounded headline font has no Hangul or accented letters. Those pages use system fonts.
     fontPreload:hasLanding(data.lang)
       ? '  <link rel="preload" href="'+data.root+'fonts/rounded.woff" as="font" type="font/woff" crossorigin>':'',
     guideLanguages,
-    moreAlternates:Object.keys(imported).map(other=>
+    moreAlternates:Object.keys(more).map(other=>
       '\n  <link rel="alternate" hreflang="'+other+'" href="'+base+other+'/'+data.canonical+'">').join(''),
-    moreLinks:kind==='app'?Object.entries(imported).map(([other,name])=>
+    moreLinks:kind==='app'?Object.entries(more).map(([other,name])=>
       '\n      <a class="more-language" href="../'+other+'/'+appFile+'" hreflang="'+other+'" lang="'+other+'">'+name+'</a>').join(''):'',
     viewer:fill(viewer,context),
     articleStyle:kind==='app'?'':'<link rel="stylesheet" href="'+data.root+'article.css">',
@@ -188,7 +191,7 @@ function save(data,kind,body) {
   writePage(path.join(output,data.lang,data.filename),html);
 }
 
-// The Spanish and Korean landing pages come from Flutter. Reapply the same site-only
+// The landing pages in the other languages come from Flutter. Reapply the same site-only
 // assets after refreshing those pages, without taking ownership of their copy.
 function writePage(file,html) {
   if (path.basename(file) === appFile) {
@@ -197,7 +200,7 @@ function writePage(file,html) {
     assert(html.includes('</head>'), 'Missing head in '+file);
     html = html.replace(dock,'').replace('</head>',dock+'</head>');
     const lang = path.basename(path.dirname(file));
-    if (!hasLanding(lang)) html = linkGuides(html,copy[lang],file);
+    if (Object.hasOwn(imported,lang)) html = linkGuides(html,copy[lang],file);
   }
   if (args.includes('--check')) assert(fs.readFileSync(file,'utf8')===html,'Stale '+file);
   else {
@@ -277,7 +280,7 @@ for (const lang of Object.keys(copy)) {
   }
 }
 
-for (const lang of Object.keys(imported)) {
+for (const lang of Object.keys({...imported,...landingOnly})) {
   const file = path.join(output,lang,appFile);
   writePage(file,fs.readFileSync(file,'utf8'));
 }
