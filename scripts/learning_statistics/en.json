@@ -100,15 +100,15 @@
     "storeNote": "Android offers English, Japanese and optional Premium. The iOS app is currently in Japanese. Spanish is coming soon to both platforms."
   },
   "released": {
-    "description": "Learn statistics for beginners with pictures and everyday examples. Explore 194 lessons, 313 questions with explanations and 18 experiments in English, Japanese or Spanish.",
+    "description": "Learn statistics for beginners with pictures and everyday examples. Explore 194 lessons, 313 questions with explanations and 18 experiments in English, Japanese, Spanish or Korean.",
     "schemaText": "Learn statistics through illustrated lessons, exercises and experiments. Free with ads and optional Premium purchases.",
     "priceInfo": "Free with ads · Optional in-app purchases",
     "questions": "Frequently asked questions",
     "download": "Try Fun Statistics",
-    "downloadNote": "Free with ads · Optional in-app purchases · English, Japanese and Spanish",
-    "availability": "English, Japanese and Spanish",
+    "downloadNote": "Free with ads · Optional in-app purchases · English, Japanese, Spanish and Korean",
+    "availability": "English, Japanese, Spanish and Korean",
     "toolLabel": "Try it in the app",
-    "storeNote": "Free with ads and optional purchases. Available in English, Japanese and Spanish."
+    "storeNote": "Free with ads and optional purchases. Available in English, Japanese, Spanish and Korean."
   },
   "awardsEnd": "progress grow",
   "showTrial": "A sample result with six heads in ten flips",

@@ -34,7 +34,7 @@ const settings = {
   },
 };
 // The guides announce the app until both stores deliver it in that language. Then empty this set.
-const upcoming = new Set(['ko']);
+const upcoming = new Set();
 const stateOf = lang => upcoming.has(lang) ? 'preview' : state;
 
 // Same twelve months and cup counts as the app's lc3_800.py, image_2.
@@ -115,8 +115,8 @@ function schema(data, kind) {
   if (kind === 'app') return {
     '@context':'https://schema.org', '@type':'SoftwareApplication',
     name, alternateName:copy[data.other].brand, applicationCategory:'EducationalApplication',
-    // Add ko once both stores deliver the app in Korean.
-    operatingSystem:'Android, iOS', inLanguage:state==='preview'?['ja','en']:['ja','en','es'],
+    // List the languages that both stores deliver.
+    operatingSystem:'Android, iOS', inLanguage:state==='preview'?['ja','en']:['ja','en','es','ko'],
     description:schemaText, url, image:base+'images/landing/icon.png',
     offers:{'@type':'Offer',price:'0',priceCurrency:currency}, author
   };
